@@ -1,0 +1,68 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Designed networks}
+Table~\ref{tab:networks} compares the designs with Metrorail (\texttt{wmata}) and with
+Metrorail plus the committed Purple Line (\texttt{wmata\_purple}), the do-minimum for
+the expansion scenarios. Expansions are measured against \texttt{wmata\_purple} with
+existing assets sunk; the greenfield design is measured against Metrorail with both
+costed at replacement value. Figure~\ref{fig:maps} maps the designs.
+
+\begin{table}[t]\centering\scriptsize
+\caption{Evaluated networks. Trips are modeled average weekday station entries (90\% interval
+from the coefficient bootstrap). Capital cost is P50, excluding optimism bias; for expansions
+it is new works only. Full-cost \$/trip annualizes the whole system at replacement cost
+(7\% real, 50 years) and adds O\&M.}
+\label{tab:networks}
+\resizebox{\linewidth}{!}{\input{../outputs/tables/networks.tex}}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{maps.png}
+\caption{Designed networks. Existing lines in gray.}
+\label{fig:maps}
+\end{figure}
+
+%RESULTS-NETWORKS%
+
+\subsection{Algorithm comparison}
+\begin{table}[t]\centering\scriptsize
+\caption{Final weekday trips by algorithm over \NSeeds\ seeds with \NEvals\ evaluations each.
+$\hat{A}_{12}$ is the probability that the best algorithm beats the row algorithm in a
+random pair of runs; $p$ is from Holm-corrected Wilcoxon signed-rank tests.}
+\label{tab:algorithms}
+\resizebox{\linewidth}{!}{\input{../outputs/tables/algorithms.tex}}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{algorithms.png}
+\caption{Distribution of final objective values by algorithm and scenario.}
+\label{fig:algorithms}
+\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{convergence.png}
+\caption{Best feasible objective against unique evaluations (median and interquartile range
+over seeds).}
+\label{fig:convergence}
+\end{figure}
+
+%RESULTS-ALGORITHMS%
+
+\subsection{Cost--ridership trade-off and equity}
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{pareto.png}
+\caption{Pooled non-dominated designs: weekday trips against P50 capital cost.}
+\label{fig:pareto}
+\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.7\linewidth]{lorenz.png}
+\caption{Lorenz curves of jobs reachable within 45 minutes, across residents.}
+\label{fig:lorenz}
+\end{figure}
+
+%RESULTS-EQUITY%
+
+\subsection{Sensitivity}
+%RESULTS-SENSITIVITY%

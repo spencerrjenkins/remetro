@@ -1,13 +1,13 @@
 """One-at-a-time sensitivity analysis of every flagged ASSUMPTION.
 
-For each perturbed case the *whole* behavioural chain is re-run, not just the last
+For each perturbed case the *whole* behavioral chain is re-run, not just the last
 step:
   access tables (if access parameters change) → baseline GC → re-estimated choice
   coefficients (same MLE as `choice.py`, without bootstrap) → re-fitted scale κ →
   objective for every scenario network (baseline, expansions, greenfield).
 So a different transfer penalty, for example, is met by a correspondingly
 re-estimated β_gc, as an analyst would have to do.  Cost-only cases reuse the
-behavioural model.
+behavioral model.
 
 The question asked is whether the *conclusions* are robust: the ranking of designs,
 the sign and rough size of each design's gain over its baseline, and the
@@ -131,8 +131,8 @@ def run_sensitivity(cfg: Cfg, force: bool = False) -> pd.DataFrame:
             od, zones = _od_variant(c, case["supplement"])
         access = compute_access(c, st, int(c.access.get("k_universe", 32))) if "access" in case else None
         U = Universe(c, w, access=access, od=od, zones=zones)
-        behavioural = any(k in case for k in ("access", "weights", "supplement", "cfg"))
-        if behavioural:
+        behavioral = any(k in case for k in ("access", "weights", "supplement", "cfg"))
+        if behavioral:
             gc = U.od_gc(U.compile_json(nets["wmata"]))
             est = Estimator(U, gc, tracts)
             beta = est.fit(x0=base_params.beta.copy())
@@ -176,11 +176,11 @@ def run_sensitivity(cfg: Cfg, force: bool = False) -> pd.DataFrame:
         )
     df = pd.DataFrame(rows)
     df.to_csv(out, index=False)
-    (paths.OUTPUTS / "validation" / "sensitivity.json").write_text(json.dumps(summarise(df), indent=1))
+    (paths.OUTPUTS / "validation" / "sensitivity.json").write_text(json.dumps(summarize(df), indent=1))
     return df
 
 
-def summarise(df: pd.DataFrame) -> dict:
+def summarize(df: pd.DataFrame) -> dict:
     """Robustness of conclusions: design ranking and gains vs baseline, per case."""
     base = df[df["case"] == "base"].set_index("network")["weekday_trips"]
     res = {}

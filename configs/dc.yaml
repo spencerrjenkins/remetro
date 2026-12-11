@@ -74,7 +74,7 @@ access:
   k_universe: 32              # nearest universe stations stored per zone end (sorted by access cost)
   k_active: 32                # station choice set: the k cheapest-access ACTIVE stations at each zone end.
                               # 32 (= k_universe) keeps all, so GC is exactly monotone in added service.
-                              # Smaller k raises transfers towards the observed 0.30/trip but makes added
+                              # Smaller k raises transfers toward the observed 0.30/trip but makes added
                               # service LOSE riders (adding the Purple Line: -5.9k trips at k=2); see
                               # outputs/validation/choice_set_selection.csv and docs/VALIDATION.md §4.
                               # Sensitivity: k=2.
@@ -114,7 +114,15 @@ design:
   max_stations_per_line: 40
 
 optimize:
-  evaluations: 3000                 # equal budget (unique model evaluations) for every algorithm
+  # Design objective (docs/METHODS.md §7), maximized subject to the capital budget: annual user
+  # benefit = consumer surplus from the logit logsum (de Jong et al. 2007) valued at the USDOT
+  # value of time, M$/yr.  'trips' (FTA-style ridership) is the sensitivity case.  O&M and the
+  # benefit-cost ratio are reported, not optimized ('net_benefit' degenerates to building nothing).
+  objective: user_benefit
+  objective_sensitivity:
+    objective: trips
+    n_seeds: 6                      # re-optimized with each scenario's best phase-1 algorithm
+  evaluations: 2000                 # equal budget (unique model evaluations) for every algorithm
   # 12 seeds: smallest attainable two-sided Wilcoxon p = 2/2^12 ≈ 0.0005 (Holm-safe for 5 comparisons).
   # Fewer than the ≥30 often recommended (Derrac et al. 2011) because of compute (≈90 min on 8 cores);
   # effect sizes (Â12) are reported alongside p-values. Raise freely: runs are cached per seed.
@@ -124,18 +132,19 @@ cost:
   base_year: 2025
   ae_contingency_note: "Concept screening (AACE Class 5): expected accuracy -50%/+100%"
 
-# Experimental design (docs/METHODS.md §Optimisation).  Every algorithm gets the same
+# Experimental design (docs/METHODS.md §Optimization).  Every algorithm gets the same
 # route pool, the same evaluation budget and the same seeds.
 scenarios:
   expansion:
     base_network: wmata_purple      # committed network; its cost is sunk
     budgets_busd: [10, 25, 50]
   greenfield:
-    baseline_network: wmata         # budget = modelled replacement cost of this network
+    baseline_network: wmata         # budget = modeled replacement cost of this network
     max_line_km: 70                 # admits WMATA's longest line (Silver, 69.8 km) for a fair comparison
     max_stations_per_line: 40
-algorithms: [random, greedy, sa, mmas, ga, nsga2]
+algorithms: [random, greedy, sa, alns, mmas, ga, nsga2]
 economics:
   discount_rate: 0.07               # USDOT BCA guidance (OMB A-94 1992, reinstated by M-25-23); 3.1% as sensitivity
   asset_life_years: 50
   annualization_factor: 300         # weekday-equivalent days per year (ASSUMPTION; NTD ratio)
+  value_of_time_usd_per_hour: 20.10 # USDOT BCA Guidance 2026, Table A-2: personal travel (commuting), 2024$

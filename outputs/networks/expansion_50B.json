@@ -863,6 +863,20 @@
    "kind": "candidate"
   },
   {
+   "id": "C0010",
+   "name": "Sunset Hills",
+   "lon": -77.3585361,
+   "lat": 38.96138599999999,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0013",
+   "name": "Buckingham",
+   "lon": -77.1121316,
+   "lat": 38.87390080000001,
+   "kind": "candidate"
+  },
+  {
    "id": "C0026",
    "name": "Alexandria Historic District",
    "lon": -77.0483281,
@@ -905,6 +919,13 @@
    "kind": "candidate"
   },
   {
+   "id": "C0054",
+   "name": "High View Park",
+   "lon": -77.1311757,
+   "lat": 38.8957563,
+   "kind": "candidate"
+  },
+  {
    "id": "C0057",
    "name": "Penrose",
    "lon": -77.0854088,
@@ -923,6 +944,13 @@
    "name": "Oakmont Manor",
    "lon": -77.1892739,
    "lat": 39.14004490000001,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0061",
+   "name": "Garfield Heights",
+   "lon": -76.9747544,
+   "lat": 38.851234299999994,
    "kind": "candidate"
   },
   {
@@ -947,27 +975,6 @@
    "kind": "candidate"
   },
   {
-   "id": "C0095",
-   "name": "South Central",
-   "lon": -76.9658035,
-   "lat": 38.9246445,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0106",
-   "name": "Brookland",
-   "lon": -76.9816478,
-   "lat": 38.9267464,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0112",
-   "name": "Boulevard Estates",
-   "lon": -77.2665744,
-   "lat": 38.866604099999996,
-   "kind": "candidate"
-  },
-  {
    "id": "C0113",
    "name": "Bellevue",
    "lon": -77.0098837,
@@ -975,10 +982,10 @@
    "kind": "candidate"
   },
   {
-   "id": "C0123",
-   "name": "Franklin",
-   "lon": -77.2548131,
-   "lat": 38.9057702,
+   "id": "C0116",
+   "name": "Deepwood",
+   "lon": -77.3647835,
+   "lat": 38.9403615,
    "kind": "candidate"
   },
   {
@@ -1003,10 +1010,10 @@
    "kind": "candidate"
   },
   {
-   "id": "C0217",
-   "name": "Lee Meadows",
-   "lon": -77.2709275,
-   "lat": 38.8428533,
+   "id": "C0215",
+   "name": "Greenbriar",
+   "lon": -77.39594,
+   "lat": 38.8812055,
    "kind": "candidate"
   },
   {
@@ -1021,20 +1028,6 @@
    "name": "Kathmoor",
    "lon": -77.1402809,
    "lat": 38.78598550000001,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0242",
-   "name": "White House Heights",
-   "lon": -76.8756872,
-   "lat": 38.90845869999999,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0248",
-   "name": "Highland Park",
-   "lon": -76.8976987,
-   "lat": 38.904327900000006,
    "kind": "candidate"
   },
   {
@@ -1070,6 +1063,27 @@
    "name": "Vienna Woods",
    "lon": -77.2490864,
    "lat": 38.88046389999999,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0282",
+   "name": "Franklin Farm",
+   "lon": -77.3981376,
+   "lat": 38.9142182,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0340",
+   "name": "Navy Northwest",
+   "lon": -77.4092094,
+   "lat": 38.8994317,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0361",
+   "name": "Fox Mill",
+   "lon": -77.3813153,
+   "lat": 38.92534609999999,
    "kind": "candidate"
   }
  ],
@@ -1767,7 +1781,7 @@
     696.2,
     745.5
    ],
-   "headway_peak_min": 8.0,
+   "headway_peak_min": 10.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
@@ -2086,73 +2100,82 @@
    "name": "Plum Line",
    "color": "#8E24AA",
    "stations": [
-    "C0261",
-    "C0217",
-    "C0112",
-    "C0280",
-    "C0123"
+    "STN_F09",
+    "C0061",
+    "STN_F06",
+    "STN_F05",
+    "STN_F04",
+    "STN_C07",
+    "STN_C08",
+    "C0057",
+    "C0013",
+    "STN_K04",
+    "C0054"
    ],
    "seg_time_s": [
-    242.0,
-    181.8,
-    161.2,
-    189.6
+    137.1,
+    164.7,
+    120.0,
+    120.0,
+    206.9,
+    120.0,
+    165.1,
+    178.4,
+    109.3,
+    161.2
    ],
    "track_m": [
-    4383.3,
-    2829.6,
-    2295.8,
-    3030.7
+    1673.6,
+    2387.4,
+    1890.7,
+    1157.1,
+    3476.7,
+    982.3,
+    2397.3,
+    2740.9,
+    990.9,
+    2296.0
    ],
-   "headway_peak_min": 4.0,
+   "headway_peak_min": 8.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
-   "description": "Townes of Burke \u2013 Franklin"
+   "description": "Naylor Rd \u2013 High View Park"
   },
   {
    "id": "N10",
    "name": "Slate Line",
    "color": "#546E7A",
    "stations": [
-    "C0242",
-    "C0248",
-    "STN_D11",
-    "STN_D10",
-    "C0095",
-    "C0106",
-    "STN_B04",
-    "C0006",
-    "STN_E01",
-    "STN_C02"
+    "C0010",
+    "STN_N07",
+    "C0116",
+    "C0361",
+    "C0282",
+    "C0340",
+    "C0215"
    ],
    "seg_time_s": [
-    153.0,
-    160.2,
-    120.0,
-    204.8,
-    129.6,
-    129.8,
-    135.8,
-    122.1,
-    119.6
+    111.0,
+    131.2,
+    162.7,
+    150.9,
+    150.5,
+    168.0
    ],
    "track_m": [
-    2085.7,
-    2271.6,
-    1851.7,
-    3423.0,
-    1480.3,
-    1485.4,
-    1641.9,
-    1288.4,
-    1227.5
+    1028.0,
+    1523.0,
+    2335.6,
+    2030.9,
+    2020.5,
+    2473.2
    ],
-   "headway_peak_min": 6.0,
+   "headway_peak_min": 8.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
-   "description": "White House Heights \u2013 McPherson Sq"
+   "description": "Sunset Hills \u2013 Greenbriar"
   }
  ],
  "transfer_links": [
@@ -2184,9 +2207,11 @@
  ],
  "design": {
   "scenario": "expansion_50B",
+  "objective": "user_benefit",
   "algorithm": "greedy",
   "seed": 11,
   "budget_musd": 50000.0,
-  "trips_model": 471402.42773601477
+  "objective_value": 1076.474365021528,
+  "trips_model": 482777.8942502936
  }
 }

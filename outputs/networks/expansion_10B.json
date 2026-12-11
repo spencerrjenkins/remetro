@@ -1738,9 +1738,11 @@
  ],
  "design": {
   "scenario": "expansion_10B",
+  "objective": "user_benefit",
   "algorithm": "greedy",
   "seed": 11,
   "budget_musd": 10000.0,
-  "trips_model": 452242.55543485394
+  "objective_value": 1028.264114928577,
+  "trips_model": 462622.75399919896
  }
 }

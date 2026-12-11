@@ -21,7 +21,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ---------------------------------------------------------------------------
-Third-party data redistributed in this repository keeps its own licence; see
+Third-party data redistributed in this repository keeps its own license; see
 docs/DATA.md. In particular, data/reference/transitcosts_* and the cost table
 derived from them are from the Transit Costs Project (CC BY-NC 4.0, non-commercial
 use only), and OpenStreetMap-derived data is (c) OpenStreetMap contributors (ODbL).

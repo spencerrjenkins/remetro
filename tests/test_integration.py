@@ -75,11 +75,13 @@ def test_assignment_conserves_trips(U, P):
     assert a.line_boardings.sum() >= a.trips - 1e-6  # boardings = trips + transfers
 
 
-def test_transfer_rate_is_reported_and_plausible(U, P):
-    from remetro.evaluate import assign
-
-    a = assign(U, U.compile_json(json.loads((paths.PROCESSED / "networks" / "wmata.json").read_text())), P)
-    assert 0.05 < a.transfers / a.trips < 0.5  # observed (NTD/WMATA FY2025): 0.30
+def test_adding_committed_line_gains_riders(U, P):
+    """Face validity: adding the Purple Line to Metrorail must not lose riders.
+    (Restricted station choice sets fail this; see docs/VALIDATION.md §4.)"""
+    nets = paths.PROCESSED / "networks"
+    t0, _ = U.trips_fast(U.compile_json(json.loads((nets / "wmata.json").read_text())), P)
+    t1, _ = U.trips_fast(U.compile_json(json.loads((nets / "wmata_purple.json").read_text())), P)
+    assert t1 > t0
 
 
 def test_station_names_unique_for_candidates():

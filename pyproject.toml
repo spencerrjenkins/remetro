@@ -34,8 +34,6 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.5", "pytest-cov>=5"]
-# High-fidelity multimodal validation (requires Java 21)
-r5 = ["r5py>=0.1.2"]
 
 [project.scripts]
 remetro = "remetro.cli:main"

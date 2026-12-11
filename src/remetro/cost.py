@@ -17,7 +17,7 @@ reported ~$190B networks with no uncertainty.  Here:
   is reported separately so the raw and bias-adjusted numbers are both visible.
 * O&M = annual train-hours × cars × cost per vehicle revenue hour (NTD, WMATA HR).
 
-The optimisers need only the fast deterministic P50 (``CostModel.capex``); the
+The optimizers need only the fast deterministic P50 (``CostModel.capex``); the
 Monte Carlo is run for the final reported networks.
 """
 
@@ -101,7 +101,7 @@ class CostBreakdown:
 
 
 class CostModel:
-    """Fast deterministic P50 costing for optimisation + Monte Carlo for reporting."""
+    """Fast deterministic P50 costing for optimization + Monte Carlo for reporting."""
 
     def __init__(self, universe, params: dict | None = None, *, sunk_existing: bool = True):
         self.U = universe
@@ -183,6 +183,10 @@ class CostModel:
             cars *= self._new_line_fraction(net)
         fleet = cars * self.p["car_musd"]["p50"]
         return (civil + stations) * (1 + self.p["soft_cost_share"]) + fleet
+
+    def om_musd(self, net) -> float:
+        """Annual operating and maintenance cost (M$/yr) of the whole network."""
+        return self.fleet(net)[1] * self.p["om_usd_per_vehicle_revenue_hour"] / 1e6
 
     def _new_line_fraction(self, net) -> float:
         tot = sum(float(np.sum(s)) for s in net.seg_min) or 1.0

@@ -20,19 +20,19 @@ provenance (`data/legacy/`).
 - Binary logit mode-choice model **estimated** on ACS tract shares (v1 used
   hand-set weights), with a cluster bootstrap and leave-one-county-out
   cross-validation, then validated out of sample against WMATA station entries.
-- Generalised cost on a line-expanded graph with explicit waits, transfers, and
+- Generalized cost on a line-expanded graph with explicit waits, transfers, and
   walk or feeder access.
 - Kinematic run-time model fitted to GTFS segment times.
 - Capital cost from a US reference class, split by alignment with P50/P80 and
   optimism bias; O&M cost from NTD. Discounting follows OMB A-94 and USDOT.
 - Accessibility (jobs within 30/45/60 min) and equity (Palma ratio, by group).
 
-### Optimisation
+### Optimization
 - Six algorithms: random search, greedy, SA, MMAS, GA and NSGA-II. They share an
   evaluation budget, route pool and seeds, and are compared with Friedman,
   Holm–Wilcoxon and Vargha–Delaney Â12 tests.
 - Scenarios: budget-constrained expansion ($10B/$25B/$50B) and a greenfield redesign
-  at the modelled replacement cost of Metrorail.
+  at the modeled replacement cost of Metrorail.
 - Hard constraints with Deb's feasibility rules: budget, track capacity, line
   geometry.
 

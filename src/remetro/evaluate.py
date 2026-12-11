@@ -8,7 +8,7 @@ Everything reported for a network comes from one consistent model chain:
 
 Accessibility (cumulative opportunities, jobs reachable within 30/45/60 min door to
 door by rail + walk/feeder access, or by walking alone) is computed for every zone
-of the design area, then summarised by population group (all, low-income <200% FPL,
+of the design area, then summarized by population group (all, low-income <200% FPL,
 minority, zero-vehicle households) with Palma ratios.  Unlike v1's "Gini across
 stations", these are distributional measures *over people*, which is what transport
 equity analysis requires (Lucas et al. 2016; Pereira, Schwanen & Banister 2017).

@@ -1,5 +1,5 @@
 // Dependency-free SVG charts with hover tooltips and table fallbacks.
-// Conventions: thin marks, recessive grid, one axis, text in ink colours (never series colours).
+// Conventions: thin marks, recessive grid, one axis, text in ink colors (never series colors).
 
 import { esc, fmt } from "./data";
 
@@ -148,7 +148,7 @@ export function lineChart(title: string, series: { name: string; color: string; 
     el("text", { x: f.x(mk.x) + 9, y: f.y(mk.y) + 4, fill: "var(--ink)" }, f.svg).textContent = mk.label;
   }
   if (series.length > 1 && series.length <= 8) {
-    // legend row (identity never colour-alone: names are always listed)
+    // legend row (identity never color-alone: names are always listed)
     let lx = f.m.l;
     const ly = 24;
     f.svg.setAttribute("viewBox", `0 -${16} ${f.W} ${f.H + 16}`);
@@ -197,7 +197,7 @@ export function scatterLog(title: string, pts: { x: number; y: number; label: st
   el("line", { x1: f.x(lo), y1: f.y(lo), x2: f.x(hi), y2: f.y(hi), stroke: "var(--axis)", "stroke-dasharray": "4 3" }, f.svg);
   for (const p of pts) {
     const c = el("circle", { cx: f.x(Math.max(p.x, lo)), cy: f.y(Math.max(p.y, lo)), r: 4, fill: "var(--s1)", "fill-opacity": 0.85, stroke: "var(--surface)", "stroke-width": 1.5, tabindex: 0 }, f.svg);
-    hover(c, () => `<b>${esc(p.label)}</b><br>observed ${fmt.int(p.y)}<br>modelled ${fmt.int(p.x)}<br>ratio ${(p.x / p.y).toFixed(2)}`);
+    hover(c, () => `<b>${esc(p.label)}</b><br>observed ${fmt.int(p.y)}<br>modeled ${fmt.int(p.x)}<br>ratio ${(p.x / p.y).toFixed(2)}`);
   }
   return f.svg;
 }

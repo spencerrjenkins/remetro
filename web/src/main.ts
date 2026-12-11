@@ -234,7 +234,7 @@ function renderOverview() {
   const el = $("pane-overview");
   el.innerHTML = `
     <h2>${esc(prettyName(S.a.name))}</h2>
-    <p class="muted small">${design ? `Optimised by <b>${esc(ALGO[design.algorithm] ?? design.algorithm)}</b> (seed ${design.seed}) under a ${fmt.busd(design.budget_musd)} capital budget.` : esc(S.a.title)}${S.b ? ` Compared with <b>${esc(prettyName(S.b.name))}</b>.` : ""}</p>
+    <p class="muted small">${design ? `Optimized by <b>${esc(ALGO[design.algorithm] ?? design.algorithm)}</b> (seed ${design.seed}) under a ${fmt.busd(design.budget_musd)} capital budget.` : esc(S.a.title)}${S.b ? ` Compared with <b>${esc(prettyName(S.b.name))}</b>.` : ""}</p>
     <div class="kpis">
       ${kpi("Weekday trips", fmt.k(a.weekday_trips), ci ? `90% CI ${fmt.k(ci[0])}–${fmt.k(ci[1])}` : "", delta(a.weekday_trips, b?.weekday_trips))}
       ${kpi(inc && !S.a.name.startsWith("greenfield") ? "New capital cost (P50)" : "Capital cost (P50)", fmt.busd(c?.capex_p50_musd), c?.capex_mc ? `P80 ${fmt.busd(c.capex_mc.raw.p80)}` : "", "")}
@@ -243,12 +243,12 @@ function renderOverview() {
       ${kpi("…for low-income residents", fmt.k(acc.jobs_45min?.low_income), "below 200% poverty line", delta(acc.jobs_45min?.low_income, bacc.jobs_45min?.low_income))}
       ${kpi("Transfers per trip", fmt.one(a.transfers_per_trip), "", delta(a.transfers_per_trip, b?.transfers_per_trip, (x) => x.toFixed(2), false))}
       ${kpi("Operating cost", fmt.busd(c?.om_musd_per_year), "per year (NTD unit cost)", delta(c?.om_musd_per_year, b?.cost?.om_musd_per_year, fmt.busd, false))}
-      ${kpi("Cost per trip", fmt.usd(c?.usd_per_trip_full_cost), "whole system at replacement cost, annualised, + O&M", delta(c?.usd_per_trip_full_cost, b?.cost?.usd_per_trip_full_cost, fmt.usd, false))}
+      ${kpi("Cost per trip", fmt.usd(c?.usd_per_trip_full_cost), "whole system at replacement cost, annualized, + O&M", delta(c?.usd_per_trip_full_cost, b?.cost?.usd_per_trip_full_cost, fmt.usd, false))}
       ${inc ? kpi("Cost per new trip", inc.usd_per_new_trip ? fmt.usd(inc.usd_per_new_trip) : "—", `${fmt.k(inc.weekday_trips)} trips vs ${esc(prettyName(inc.comparator))}`, "") : ""}
     </div>
     <h3>Who gains access</h3>
     <table><thead><tr><th>Group</th><th class="num">Jobs ≤ 30 min</th><th class="num">≤ 45 min</th><th class="num">≤ 60 min</th></tr></thead><tbody>
-      ${["all", "low_income", "minority", "zero_vehicle_hh"].map((g) => `<tr><td>${{ all: "All residents", low_income: "Low-income", minority: "People of colour", zero_vehicle_hh: "Zero-vehicle households" }[g]}</td>${[30, 45, 60].map((t) => `<td class="num">${fmt.k(acc[`jobs_${t}min`]?.[g])}</td>`).join("")}</tr>`).join("")}
+      ${["all", "low_income", "minority", "zero_vehicle_hh"].map((g) => `<tr><td>${{ all: "All residents", low_income: "Low-income", minority: "People of color", zero_vehicle_hh: "Zero-vehicle households" }[g]}</td>${[30, 45, 60].map((t) => `<td class="num">${fmt.k(acc[`jobs_${t}min`]?.[g])}</td>`).join("")}</tr>`).join("")}
     </tbody></table>
     <p class="small muted">Palma ratio (top 10% ÷ bottom 40% of residents by job access, 45 min): <b>${fmt.one(acc.palma_45min)}</b>${bacc.palma_45min ? ` vs ${fmt.one(bacc.palma_45min)}` : ""}. Lower is more equal.</p>
     <h3>Coverage (800 m of a station)</h3>
@@ -259,7 +259,7 @@ function renderOverview() {
     ${c?.km_by_align ? `<h3>Alignment & cost</h3><table><tbody>${Object.entries(c.km_by_align).map(([k, v]) => `<tr><td>${{ tunnel: "Tunnel", elevated: "Elevated", at_grade: "At grade" }[k] ?? k}</td><td class="num">${fmt.one(v)} km</td></tr>`).join("")}
       <tr><td>Fleet</td><td class="num">${fmt.int(c.trains)} trains · ${fmt.int(c.cars)} cars</td></tr>
       ${c.capex_mc ? `<tr><td>With optimism-bias uplift (P50)</td><td class="num">${fmt.busd(c.capex_mc.with_optimism_bias_p50)}</td></tr>` : ""}</tbody></table>` : ""}
-    <div class="callout">Ridership is modelled weekday station entries from a mode-choice model calibrated to ACS commuting and scaled to WMATA's FY2025 average weekday (438,000). Costs are AACE Class 5 concept estimates (−50%/+100%). See the <a href="#" data-tab="valid">Validation</a> and <a href="#" data-tab="about">About</a> tabs.</div>`;
+    <div class="callout">Ridership is modeled weekday station entries from a mode-choice model calibrated to ACS commuting and scaled to WMATA's FY2025 average weekday (438,000). Costs are AACE Class 5 concept estimates (−50%/+100%). See the <a href="#" data-tab="valid">Validation</a> and <a href="#" data-tab="about">About</a> tabs.</div>`;
   el.querySelectorAll<HTMLAnchorElement>("[data-tab]").forEach((x) => x.addEventListener("click", (e) => (e.preventDefault(), selectTab(x.dataset.tab!))));
 }
 
@@ -317,7 +317,7 @@ function renderTrip() {
   const st = [...S.a.stations].sort((x, y) => x.name.localeCompare(y.name));
   const nameOf = (id: string | null) => (id ? S.a.stations.find((s) => s.id === id)?.name ?? "" : "");
   el.innerHTML = `<h2>Plan a trip</h2>
-    <p class="muted small">Pick two stations (or click them on the map). Times include the expected wait (half the headway, max 10 min) and transfers; routes minimise generalised cost the same way the model does.</p>
+    <p class="muted small">Pick two stations (or click them on the map). Times include the expected wait (half the headway, max 10 min) and transfers; routes minimize generalized cost the same way the model does.</p>
     <datalist id="stationList">${st.map((s) => `<option value="${esc(s.name)}"></option>`).join("")}</datalist>
     <div class="field"><label for="tripFrom">From</label><input id="tripFrom" type="text" list="stationList" autocomplete="off" value="${esc(nameOf(S.tripFrom))}" /></div>
     <div class="field"><label for="tripTo">To</label><input id="tripTo" type="text" list="stationList" autocomplete="off" value="${esc(nameOf(S.tripTo))}" /></div>
@@ -348,7 +348,7 @@ function showTrip() {
     const s = S.a.stations.find((x) => x.id === S.tripFrom)!;
     if (!S.tripTo) M.flyToStation(s.lon, s.lat);
     const reach = [15, 30, 45].map((t) => [...times.values()].filter((v) => v <= t).length - 1);
-    out.innerHTML = `<p class="small">Stations reachable from <b>${esc(nm(S.tripFrom))}</b>: ${reach.map((r, i) => `<b>${r}</b> within ${[15, 30, 45][i]} min`).join(", ")}. Map colours show travel time.</p>`;
+    out.innerHTML = `<p class="small">Stations reachable from <b>${esc(nm(S.tripFrom))}</b>: ${reach.map((r, i) => `<b>${r}</b> within ${[15, 30, 45][i]} min`).join(", ")}. Map colors show travel time.</p>`;
   } else {
     M.setIsochrone(null);
     out.innerHTML = "";
@@ -379,13 +379,13 @@ function renderSketch() {
   sketch.bind($("pane-sketch"));
 }
 
-// ---------------------------------------------------------------- optimisation
+// ---------------------------------------------------------------- optimization
 async function renderOpt() {
   const el = $("pane-opt");
   el.innerHTML = `<p class="muted">Loading…</p>`;
   const opt = await load<any>("optimization.json").catch(() => null);
   if (!opt?.runs?.length) {
-    el.innerHTML = `<h2>Algorithms</h2><p>No optimisation results in this bundle.</p>`;
+    el.innerHTML = `<h2>Algorithms</h2><p>No optimization results in this bundle.</p>`;
     return;
   }
   el.innerHTML = `<h2>How the designs were found</h2><p class="muted small">Every algorithm searched the same candidate route pool with the same budget of model evaluations and the same random seeds. Dots are independent runs; bars are medians. Differences are tested with Friedman and Holm-corrected Wilcoxon tests.</p><label class="picker"><span>Scenario</span><select id="optScen"></select></label><div id="optBody"></div>`;
@@ -458,12 +458,12 @@ async function renderValid() {
     </div><div id="valCharts"></div>
     <h3>Estimated coefficients</h3>
     <table><thead><tr><th>Term</th><th class="num">β</th><th class="num">bootstrap s.e.</th></tr></thead><tbody>${Object.entries(S.meta.model.beta).map(([k, b]) => `<tr><td>${esc(k)}</td><td class="num">${b.toFixed(3)}</td><td class="num">${(S.meta.model.beta_sd[k] ?? 0).toFixed(3)}</td></tr>`).join("")}</tbody></table>
-    <p class="small muted">Value of in-vehicle time implied relative to the access/wait weights is fixed by design (walk & wait ×2, 10-min transfer penalty); β<sub>gc</sub> converts generalised minutes into utility.</p>`;
+    <p class="small muted">Value of in-vehicle time implied relative to the access/wait weights is fixed by design (walk & wait ×2, 10-min transfer penalty); β<sub>gc</sub> converts generalized minutes into utility.</p>`;
   const box = $("valCharts");
   if (v.station_entries?.length) {
-    box.appendChild(scatterLog("Station entries: modelled vs observed", v.station_entries.map((r: any) => ({ x: r.modelled, y: r.observed, label: r.station })), "modelled", "observed (WMATA)"));
+    box.appendChild(scatterLog("Station entries: modeled vs observed", v.station_entries.map((r: any) => ({ x: r.modeled, y: r.observed, label: r.station })), "modeled", "observed (WMATA)"));
     box.insertAdjacentHTML("beforeend", `<p class="chart-caption">Each dot is a Metrorail station; dashed line = perfect agreement. Under-predicted stations are mostly federal/military worksites and airports, which commute data under-represent (see docs/VALIDATION.md).</p>`);
-    box.appendChild(tableView(["Station", "Observed", "Modelled"], v.station_entries.map((r: any) => [r.station, Math.round(r.observed), Math.round(r.modelled)])));
+    box.appendChild(tableView(["Station", "Observed", "Modeled"], v.station_entries.map((r: any) => [r.station, Math.round(r.observed), Math.round(r.modeled)])));
   }
   if (v.runtime_fit) box.insertAdjacentHTML("beforeend", `<h3>Run-time model</h3><p class="small">Kinematic model fitted to ${v.runtime_fit.n_segments} GTFS segments: R² ${v.runtime_fit.r2?.toFixed(2)}, mean abs. error ${Math.round(v.runtime_fit.mae_s)} s.</p>`);
   if (v.alignment_classifier) box.insertAdjacentHTML("beforeend", `<h3>Alignment rule</h3><p class="small">Tunnel / elevated / at-grade rule calibrated on Metrorail's built alignments; cross-validated accuracy ${fmt.pct(v.alignment_classifier.cv_accuracy ?? v.alignment_classifier.cv_balanced_accuracy, 0)}.</p>`);
@@ -473,16 +473,16 @@ async function renderValid() {
 function renderAbout() {
   const m = S.meta;
   $("pane-about").innerHTML = `<h2>About remetro</h2>
-    <p>remetro designs and evaluates rail networks for the Washington region from open data. Designs are produced by six optimisation algorithms competing on equal terms, then evaluated with one consistent model chain: commute demand (LEHD LODES 2024) → generalised travel cost over the network → a mode-choice model calibrated to Census commuting → assignment, crowding, job access, equity and cost.</p>
+    <p>remetro designs and evaluates rail networks for the Washington region from open data. Designs are produced by six optimization algorithms competing on equal terms, then evaluated with one consistent model chain: commute demand (LEHD LODES 2024) → generalized travel cost over the network → a mode-choice model calibrated to Census commuting → assignment, crowding, job access, equity and cost.</p>
     <h3>Read this before quoting a number</h3>
     <ul class="small">
       <li>These are <b>sketch-planning</b> results, not a forecast for a funded project. Capital costs are AACE Class 5 (−50%/+100%).</li>
       <li>The model represents weekday commuting; non-work and airport trips enter only through one system-wide scale factor.</li>
-      <li>Hypothetical lines assume WMATA-like heavy rail, 6-minute peak headways unless optimised otherwise, and Metrorail-calibrated run times.</li>
+      <li>Hypothetical lines assume WMATA-like heavy rail, 6-minute peak headways unless optimized otherwise, and Metrorail-calibrated run times.</li>
       <li>Every assumption, with its source or sensitivity test, is listed in docs/METHODS.md and docs/VALIDATION.md.</li>
     </ul>
     <h3>Data sources</h3>
-    <table><tbody>${m.sources.slice(0, 40).map((s) => `<tr><td class="small">${esc(s.description)}</td><td class="small">${esc(s.licence ?? "")}</td></tr>`).join("")}</tbody></table>
+    <table><tbody>${m.sources.slice(0, 40).map((s) => `<tr><td class="small">${esc(s.description)}</td><td class="small">${esc(s.license ?? "")}</td></tr>`).join("")}</tbody></table>
     <p class="small muted">Bundle generated ${esc(m.generated_utc)}. Basemap © OpenStreetMap contributors, OpenFreeMap.</p>`;
 }
 

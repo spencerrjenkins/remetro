@@ -62,7 +62,7 @@ def read_acs_table(cfg: Cfg, table: str, sumlev: str) -> pd.DataFrame:
             out[f"{table.upper()}_{line:03d}_moe"] = pd.to_numeric(df[col], errors="coerce")
     res = pd.DataFrame(out, index=df.index)
     # ACS "jam values" (e.g. -666666666 = not computable) must become NaN — v1 fed them
-    # into a min-max normalisation, collapsing every real income to ~1.0.
+    # into a min-max normalization, collapsing every real income to ~1.0.
     return res.mask(res < -1)
 
 

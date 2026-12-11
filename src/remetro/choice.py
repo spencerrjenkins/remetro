@@ -1,12 +1,12 @@
 """Rail mode-choice model calibrated to observed commuting, with spatial validation.
 
-v1 had no behavioural model at all: "ridership" was population near a station
+v1 had no behavioral model at all: "ridership" was population near a station
 re-scaled so that *every* network carried exactly 350,000 riders (and 9-12 of 20
 lines in each network carried zero).  Here:
 
   P_rail(o,d) = logistic( β0 + β_gc·GC_od + β_d·ln dist_od + β_zv·ZeroVeh_o + β_j·ln(1+JobDens_d/1000) )
 
-* GC_od: generalised rail cost over the *network being evaluated* (access, wait,
+* GC_od: generalized rail cost over the *network being evaluated* (access, wait,
   in-vehicle, transfers, egress) — the only network-dependent term.
 * Estimated by maximum likelihood on ACS 2020-24 tract counts of commuters whose
   usual mode is "subway or elevated rail" (B08301_012, Metrorail), aggregating
@@ -150,7 +150,7 @@ def calibrate(cfg: Cfg, force: bool = False, n_boot: int = 200) -> None:
         "beta_boot_draws": draws.tolist(),
         "scale_trips": scale,
         "scale_source": ref,
-        "modelled_rail_commuters_baseline": model_commuters,
+        "modeled_rail_commuters_baseline": model_commuters,
         "fit": {
             "n_tracts": int(v.sum()),
             "mean_nll": float(nll),
@@ -184,7 +184,7 @@ def calibrate(cfg: Cfg, force: bool = False, n_boot: int = 200) -> None:
 
 
 def validate_transfers(U: Universe, base: dict, params) -> dict:
-    """Modelled transfers per trip vs NTD boardings ÷ WMATA entries (FY2025)."""
+    """Modeled transfers per trip vs NTD boardings ÷ WMATA entries (FY2025)."""
     import yaml
 
     from .evaluate import assign
@@ -194,7 +194,7 @@ def validate_transfers(U: Universe, base: dict, params) -> dict:
     )
     a = assign(U, U.compile_json(base), params)
     return {
-        "modelled_transfers_per_trip": float(a.transfers / a.trips),
+        "modeled_transfers_per_trip": float(a.transfers / a.trips),
         "observed_transfers_per_trip": float(t["value"] - 1) if t else None,
         "source": "NTD 2025 unlinked trips / WMATA FY2025 entries" if t else None,
     }
@@ -244,7 +244,7 @@ def choice_set_selection(cfg: Cfg, ks: tuple[int, ...] = (1, 2, 3, 4, 32)) -> pd
                 "station_spearman_rho": sv.get("spearman_rho"),
                 "station_r2_log": sv.get("r2_log"),
                 "station_median_abs_pct_error": sv.get("median_abs_pct_error"),
-                "transfers_per_trip": tr["modelled_transfers_per_trip"],
+                "transfers_per_trip": tr["modeled_transfers_per_trip"],
                 "transfers_per_trip_observed": tr["observed_transfers_per_trip"],
                 "delta_trips_adding_purple_line": d_purple,
                 "share_of_flow_with_higher_gc_after_purple": float(U.flow[worse].sum() / U.flow.sum()),
@@ -258,7 +258,7 @@ def choice_set_selection(cfg: Cfg, ks: tuple[int, ...] = (1, 2, 3, 4, 32)) -> pd
 
 
 def validate_stations(U: Universe, base: dict, params=None, write: bool = True) -> dict:
-    """Out-of-sample check: modelled vs observed average weekday entries by station.
+    """Out-of-sample check: modeled vs observed average weekday entries by station.
 
     The observed counts (WMATA ridership portal snapshot, data/reference) were *not*
     used in estimation; only the system total enters, via the single scale factor.
@@ -297,7 +297,7 @@ def validate_stations(U: Universe, base: dict, params=None, write: bool = True) 
                 "station": nm,
                 "portal_name": m,
                 "observed": float(obs[m]),
-                "modelled": float(asg.entries[U.id2i[s["id"]]]),
+                "modeled": float(asg.entries[U.id2i[s["id"]]]),
                 "airport": "Airport" in m,
             }
         )
@@ -317,13 +317,13 @@ STATION_ALIASES = {
 def _fit_stats(df: pd.DataFrame) -> dict:
     from scipy import stats as st
 
-    o, m = df["observed"].to_numpy(), df["modelled"].to_numpy()
+    o, m = df["observed"].to_numpy(), df["modeled"].to_numpy()
     lo = np.log(np.maximum(o, 1))
     lm = np.log(np.maximum(m, 1))
     return {
         "n_stations": int(len(df)),
         "observed_total": float(o.sum()),
-        "modelled_total": float(m.sum()),
+        "modeled_total": float(m.sum()),
         "pearson_r": float(np.corrcoef(o, m)[0, 1]),
         "spearman_rho": float(st.spearmanr(o, m).statistic),
         "r2_log": float(1 - np.sum((lo - lm) ** 2) / np.sum((lo - lo.mean()) ** 2)),
@@ -338,6 +338,6 @@ def _wmata_reference() -> dict | None:
 
     f = paths.REFERENCE / "calibration_targets.yaml"
     if not f.exists():
-        log.warning("no calibration_targets.yaml yet — trips left in modelled-commuter units")
+        log.warning("no calibration_targets.yaml yet — trips left in modeled-commuter units")
         return None
     return yaml.safe_load(f.read_text())["wmata_rail_weekday"]

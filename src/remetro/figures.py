@@ -3,7 +3,7 @@
 Palette: validated categorical order (blue, orange, aqua, yellow, magenta, green,
 violet, red); single-hue blue ramp for magnitude; thin marks, recessive grid,
 direct labels where ≤ 4 series.  Algorithm comparisons put algorithms on a
-categorical axis in one hue so identity never depends on colour.
+categorical axis in one hue so identity never depends on color.
 """
 
 from __future__ import annotations
@@ -203,19 +203,19 @@ def fig_validation() -> None:
     if s.exists():
         d = pd.read_csv(s)
         ax = axes[1]
-        ax.loglog(d["modelled"], d["observed"], "o", ms=4, color=CAT[0], alpha=0.8, mec="white", mew=0.5)
-        lo, hi = 100, max(d["observed"].max(), d["modelled"].max()) * 1.2
+        ax.loglog(d["modeled"], d["observed"], "o", ms=4, color=CAT[0], alpha=0.8, mec="white", mew=0.5)
+        lo, hi = 100, max(d["observed"].max(), d["modeled"].max()) * 1.2
         ax.plot([lo, hi], [lo, hi], color=INK2, lw=1, ls="--")
         for r in d.nlargest(4, "observed").itertuples():
             ax.annotate(
                 r.station,
-                (r.modelled, r.observed),
+                (r.modeled, r.observed),
                 xytext=(4, 2),
                 textcoords="offset points",
                 fontsize=7,
                 color=INK,
             )
-        ax.set_xlabel("Modelled weekday entries")
+        ax.set_xlabel("Modeled weekday entries")
         ax.set_ylabel("Observed (WMATA portal)")
         ax.set_title("Station entries (out of sample)")
     r = paths.PROCESSED / "wmata_segments.parquet"

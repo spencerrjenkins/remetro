@@ -17,7 +17,7 @@ no transport meaning.  Here:
 4. **Alignment type** (tunnel / elevated / at-grade-in-corridor, with water-crossing
    length) from a transparent rule whose tunnel-density threshold is *calibrated
    against the actual WMATA alignment* (OpenStreetMap tunnel tags) and reported as
-   a confusion matrix.  (v1 labelled each new segment with the type of whatever OSM
+   a confusion matrix.  (v1 labeled each new segment with the type of whatever OSM
    way happened to be nearest, so all 80 generated lines came out as "street".)
 """
 
@@ -44,7 +44,7 @@ ACT_RADIUS = 800.0
 
 
 def activity_density(blocks: pd.DataFrame, xy: np.ndarray, radius: float = ACT_RADIUS) -> np.ndarray:
-    """(residents + jobs) per km² within ``radius`` of each point (vectorised KD-tree sums)."""
+    """(residents + jobs) per km² within ``radius`` of each point (vectorized KD-tree sums)."""
     tree = cKDTree(blocks[["x", "y"]].to_numpy())
     w = (blocks["pop"] + blocks["jobs"]).to_numpy(dtype=float)
     nb = tree.query_ball_point(xy, r=radius, workers=-1)
@@ -357,7 +357,7 @@ def compute_access(cfg: Cfg, st: pd.DataFrame, K: int = 32, zones: pd.DataFrame 
 
     Walk: crow-fly × circuity at walk speed, up to walk_max_km.
     Feeder (bus or park-and-ride): penalty + crow-fly × circuity at feeder speed,
-    up to feeder_max_km.  The cheaper (generalised) option is used.
+    up to feeder_max_km.  The cheaper (generalized) option is used.
     """
     a = cfg.access
     z = pd.read_parquet(paths.PROCESSED / "zones.parquet") if zones is None else zones

@@ -12,15 +12,15 @@ Constraints (hard; checked by :meth:`Problem.feasible`)
     * capital cost (P50, incl. fleet and soft costs) ≤ budget
 
 Objectives
-    f1 = modelled weekday rail trips (maximise)
-    f2 = capital cost P50 (minimise; a constraint in single-objective runs)
+    f1 = modeled weekday rail trips (maximize)
+    f2 = capital cost P50 (minimize; a constraint in single-objective runs)
     f3 = low-wage-worker rail commuters (reported; equity objective for NSGA-II runs)
 
 Feasible-first comparison (Deb 2000): a feasible solution beats any infeasible one;
 infeasible ones are ranked by budget violation.
 
 Route pool
-    Candidate lines are generated once per scenario, independent of the optimiser and
+    Candidate lines are generated once per scenario, independent of the optimizer and
     seed (so all algorithms search the same space): shortest run-time paths between
     terminal pairs sampled ∝ activity × activity, diversified with the iterative
     edge-penalty k-shortest-path method (cf. Mumford 2013 route generation;
@@ -69,6 +69,10 @@ class Result:
     low_wage: float
     feasible: bool
     violation: float
+    value: float = 0.0  # the objective being maximized (see Problem.objective)
+    surplus_hours: float = 0.0  # weekday consumer surplus vs. no rail, generalized hours
+    om_musd: float = 0.0  # annual O&M of the whole network
+    td_trips: float = 0.0  # trips by transit-dependent commuters
 
 
 @dataclass
@@ -102,6 +106,16 @@ class Problem:
         self.edge_km = e["track_m"].to_numpy() / 1000
         self.fixed_tph = self._fixed_tph()
         self.fixed_compiled = self.U.compile(self.fixed) if self.fixed else None
+        # Objective (configs: optimize.objective), maximized subject to the capital budget:
+        #   user_benefit — annual consumer surplus from the logit logsum (de Jong et al. 2007),
+        #                  valued at the USDOT value of time, M$/yr.
+        #   trips        — modeled weekday station entries (FTA-style ridership; sensitivity).
+        #   net_benefit  — user_benefit minus annual O&M.  Degenerate here: commute user benefits
+        #                  (~$7/trip) are below rail O&M (~$13/trip), so "build nothing" wins.
+        self.objective = str(self.cfg.optimize.get("objective", "user_benefit"))
+        econ = self.cfg.get("economics", {})
+        self.usd_per_hour = float(econ.get("value_of_time_usd_per_hour", 20.10))
+        self.days = float(econ.get("annualization_factor", 300))
 
     # ------------------------------------------------------------- structure
     def _fixed_tph(self) -> np.ndarray:
@@ -169,14 +183,22 @@ class Problem:
             raise BudgetExhausted
         self.n_evals += 1
         net = self.U.compile(self.to_lines(sol))
-        trips, low = self.U.trips_fast(net, self.params)
+        ob = self.U.objective_fast(net, self.params)
         capex = self.cost.capex(net)
+        om = self.cost.om_musd(net)
         viol = (
             max(capex - self.budget_musd, 0.0) / max(self.budget_musd, 1.0)
             + self.tph_violation(sol) / self.tph_cap
             + max(len(sol) - self.max_lines, 0)
         )
-        r = Result(trips, capex, low, viol <= 0, viol)
+        benefit = ob.surplus_hours * self.usd_per_hour * self.days / 1e6
+        if self.objective == "trips":
+            value = ob.trips
+        elif self.objective == "net_benefit":
+            value = benefit - om
+        else:
+            value = benefit
+        r = Result(ob.trips, capex, ob.low_wage, viol <= 0, viol, value, ob.surplus_hours, om, ob.td_trips)
         self.cache[k] = r
         if self.on_eval is not None:
             self.on_eval(sol, r)
@@ -189,7 +211,7 @@ class Problem:
             return a.feasible
         if not a.feasible:
             return a.violation < b.violation
-        return a.trips > b.trips
+        return a.value > b.value
 
     # ------------------------------------------------------------ route pool
     def build_pool(self, n_pairs: int = 1200, k_alt: int = 3, seed: int = 0) -> list[tuple[int, ...]]:
@@ -269,7 +291,7 @@ class Problem:
         return Line(t, ln.headway) if self.line_ok(t) else None
 
     def mutate(self, sol: list[Line], rng: np.random.Generator) -> list[Line]:
-        """One random neighbourhood move; always returns a structurally valid route set."""
+        """One random neighborhood move; always returns a structurally valid route set."""
         sol = list(sol)
         ops = ["add", "remove", "replace", "extend", "truncate", "headway"]
         for _ in range(10):

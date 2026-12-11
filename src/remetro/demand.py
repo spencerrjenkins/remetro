@@ -93,7 +93,7 @@ def supplement_worksites(
     cfg: Cfg, zones: pd.DataFrame, agg: pd.DataFrame, template_radius_m: float = 3000.0, write: bool = True
 ) -> tuple[pd.DataFrame, float]:
     """Add commuters to workplaces that LODES does not cover (uniformed military,
-    some defence/intelligence agencies, the legislative branch).
+    some defense/intelligence agencies, the legislative branch).
 
     Source: data/reference/federal_worksites_supplement.csv (every row cites an
     official employment figure; see data/reference/LODES_FEDERAL_COVERAGE.md).

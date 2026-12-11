@@ -1,4 +1,4 @@
-"""The evaluation core shared by calibration, optimisation and reporting.
+"""The evaluation core shared by calibration, optimization and reporting.
 
 ``Universe`` holds everything that does not change between candidate networks
 (zones, OD flows, candidate stations/segments, access tables, mode-choice
@@ -40,9 +40,19 @@ COVARIATES = ["asc", "gc", "ln_dist", "zero_veh", "ln_jobdens_d"]
 
 
 @dataclass
+class Objective:
+    """Network-level measures from the fused kernel (weekday, scaled to station entries)."""
+
+    trips: float  # modeled weekday station entries
+    low_wage: float  # ... by low-wage (LODES SE01) commuters
+    surplus_hours: float  # consumer surplus vs. no rail, generalized hours per weekday
+    td_trips: float  # ... by transit-dependent (zero-vehicle-household) commuters
+
+
+@dataclass
 class ChoiceParams:
     beta: np.ndarray  # aligned with COVARIATES
-    scale_trips: float = 1.0  # weekday station entries per modelled rail commuter
+    scale_trips: float = 1.0  # weekday station entries per modeled rail commuter
 
     @classmethod
     def load(cls) -> ChoiceParams:
@@ -170,7 +180,7 @@ class Universe:
         """OD pairs with at least one universe station within access range at both ends.
 
         The remaining pairs (~18%) can never use rail under any candidate network, so
-        the optimiser's kernel skips them (they stay in all reported denominators).
+        the optimizer's kernel skips them (they stay in all reported denominators).
         """
         return (self.orig.idx >= 0).any(1)[self.o] & (self.dest.idx >= 0).any(1)[self.d]
 
@@ -183,6 +193,8 @@ class Universe:
             np.ascontiguousarray(self.d[m], dtype=np.int32),
             np.ascontiguousarray(self.flow[m], dtype=np.float32),
             np.ascontiguousarray(self.flow_low[m], dtype=np.float32),
+            # transit-dependent commuters: flow × zero-vehicle-household share at home (FTA CIG)
+            np.ascontiguousarray((self.flow * self.X[:, 3])[m], dtype=np.float32),
         )
 
     def static_utility(self, beta: np.ndarray) -> np.ndarray:
@@ -194,19 +206,19 @@ class Universe:
             self._vstat_key = key
         return self._vstat
 
-    def trips_fast(self, net: CompiledNetwork, params: ChoiceParams) -> tuple[float, float]:
-        """(weekday trips, low-wage trips) via the fused kernel — the optimiser objective."""
+    def objective_fast(self, net: CompiledNetwork, params: ChoiceParams) -> Objective:
+        """All optimizer measures for one network in a single fused pass (see network.fast)."""
         from .network.fast import od_trips, zone_to_station_pos
 
         act, T = station_skim(net, self.w)
         if len(act) == 0:
-            return 0.0, 0.0
+            return Objective(0.0, 0.0, 0.0, 0.0)
         orig, dest = self.access_for(act)
         pos = np.full(self.S + 1, -1, dtype=np.int64)
         pos[act] = np.arange(len(act))
         ZS = zone_to_station_pos(pos[orig.idx], orig.gc, T)
-        o, d, f, fl = self._kernel_arrays
-        tot, low = od_trips(
+        o, d, f, fl, ftd = self._kernel_arrays
+        tot, low, ls, td = od_trips(
             ZS,
             pos[dest.idx].astype(np.int32),
             dest.gc,
@@ -216,8 +228,16 @@ class Universe:
             float(params.beta[1]),
             f,
             fl,
+            ftd,
         )
-        return tot * params.scale_trips, low * params.scale_trips
+        k = params.scale_trips
+        # consumer surplus (logsum / |β_gc|, generalized minutes) per scaled trip, in hours
+        return Objective(tot * k, low * k, ls * k / abs(float(params.beta[1])) / 60.0, td * k)
+
+    def trips_fast(self, net: CompiledNetwork, params: ChoiceParams) -> tuple[float, float]:
+        """(weekday trips, low-wage trips) via the fused kernel."""
+        r = self.objective_fast(net, params)
+        return r.trips, r.low_wage
 
     def rail_prob(self, gc: np.ndarray, beta: np.ndarray) -> np.ndarray:
         X = self.X
@@ -227,6 +247,6 @@ class Universe:
         return p
 
     def ridership(self, net: CompiledNetwork, params: ChoiceParams) -> float:
-        """Objective used by the optimisers: modelled weekday rail trips (station entries)."""
+        """Objective used by the optimizers: modeled weekday rail trips (station entries)."""
         p = self.rail_prob(self.od_gc(net), params.beta)
         return float(self.flow @ p) * params.scale_trips

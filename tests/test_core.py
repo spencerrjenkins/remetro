@@ -138,9 +138,34 @@ def test_fused_kernel_matches_numpy():
     pos[act] = np.arange(A)
     ZS = zone_to_station_pos(pos[orig.idx], orig.gc, T)
     np.testing.assert_allclose(ZS, zone_to_station(orig, act, T, S), rtol=1e-6)
-    tot, lo = od_trips(ZS, pos[dest.idx], dest.gc, o, d, vstat, -0.05, flow, low)
+    td = flow * 0.1
+    v = vstat - 0.05 * np.where(np.isfinite(gc), gc, 0)
+    logsum = np.where(np.isfinite(gc), np.log1p(np.exp(v)), 0.0)
+    tot, lo, ls, t_td = od_trips(ZS, pos[dest.idx], dest.gc, o, d, vstat, -0.05, flow, low, td)
     assert tot == pytest.approx(float(flow @ p), rel=1e-5)
     assert lo == pytest.approx(float(low @ p), rel=1e-5)
+    assert ls == pytest.approx(float(flow @ logsum), rel=1e-5)
+    assert t_td == pytest.approx(float(td @ p), rel=1e-5)
+    # NumPy fallback agrees with the Numba kernel
+    import remetro.network.fast as fast
+
+    have, fast.HAVE_NUMBA = fast.HAVE_NUMBA, False
+    try:
+        ref = od_trips(ZS, pos[dest.idx], dest.gc, o, d, vstat, -0.05, flow, low, td)
+    finally:
+        fast.HAVE_NUMBA = have
+    np.testing.assert_allclose([tot, lo, ls, t_td], ref, rtol=1e-5)
+
+
+def test_logsum_is_stable_for_large_utilities():
+    ZS = np.zeros((1, 1), dtype=np.float32)
+    epos = np.zeros((1, 1), dtype=np.int64)
+    egc = np.zeros((1, 1), dtype=np.float32)
+    one = np.ones(2)
+    _, _, ls, _ = od_trips(
+        ZS, epos, egc, np.zeros(2, int), np.zeros(2, int), np.array([800.0, -800.0]), -0.05, one, one, one
+    )
+    assert ls == pytest.approx(800.0)
 
 
 @pytest.mark.skipif(not HAVE_NUMBA, reason="numba not installed")
@@ -148,9 +173,19 @@ def test_kernel_handles_unreachable():
     ZS = np.full((2, 2), np.inf, dtype=np.float32)
     epos = np.array([[0, 1], [-1, -1]])
     egc = np.ones((2, 2), dtype=np.float32)
-    tot, _ = od_trips(
-        ZS, epos, egc, np.array([0, 1]), np.array([0, 1]), np.zeros(2), -0.1, np.ones(2), np.ones(2)
+    tot, _, ls, _ = od_trips(
+        ZS,
+        epos,
+        egc,
+        np.array([0, 1]),
+        np.array([0, 1]),
+        np.zeros(2),
+        -0.1,
+        np.ones(2),
+        np.ones(2),
+        np.ones(2),
     )
+    assert ls == 0.0
     assert tot == 0.0
 
 
@@ -213,7 +248,7 @@ def test_choice_fit_recovers_coefficients():
     assert b[1] == pytest.approx(true[1], abs=0.01)
 
 
-# --------------------------------------------------------------- optimisation
+# --------------------------------------------------------------- optimization
 def test_a12_and_pareto():
     from remetro.optimize.algorithms import _nondominated_sort
     from remetro.optimize.experiment import a12
@@ -250,7 +285,7 @@ def test_palma():
     assert palma(v, w) == pytest.approx(10 / np.mean([1, 2, 3, 4]))
 
 
-# ------------------------------------------------------------------ optimisation rules
+# ------------------------------------------------------------------ optimization rules
 def test_deb_feasibility_rules():
     from remetro.optimize.problem import Problem, Result
 

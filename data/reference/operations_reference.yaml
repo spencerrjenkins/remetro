@@ -196,7 +196,7 @@ rolling_stock:
     crush_capacity: NOT FOUND - ASSUMPTION use 7000-series 232 (open gangways may add a few %)
     performance: NOT FOUND - ASSUMPTION same as 7000-series (must run in same ATC system)
     source_url: https://www.wmata.com/content/dam/wmata-com/migrated-assets/about/board/meetings/board-pdfs/upload/3b-8000-series-update.pdf
-    confidence: medium (programme facts), low (performance assumptions)
+    confidence: medium (program facts), low (performance assumptions)
   max_train_length_cars: 8
   platform_length_ft: 600
   train_length_source: Fleet Management Plan Rev.6 pdf_page 10 ("All station platforms are 600 feet long ... trains up to eight-cars") and pdf_page 29 ("maximum of eight, 75-foot cars")

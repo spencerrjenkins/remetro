@@ -7,7 +7,7 @@ import { hideTip, showTip } from "./charts";
 const STYLE = { light: "https://tiles.openfreemap.org/styles/positron", dark: "https://tiles.openfreemap.org/styles/dark" };
 const EMPTY: GeoJSON.FeatureCollection = { type: "FeatureCollection", features: [] };
 
-// single-hue sequential ramp (blue 100→700) and a blue↔red diverging ramp with grey midpoint
+// single-hue sequential ramp (blue 100→700) and a blue↔red diverging ramp with gray midpoint
 const SEQ = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"];
 const DIV = ["#b3261e", "#ec4647", "#f4a3a3", "#d9d9d9", "#9dc8f7", "#338ced", "#1757ac"];
 
@@ -159,7 +159,7 @@ export function createMap(container: string, theme: "light" | "dark"): Promise<M
     };
     src.setData({ ...zones, features: zones.features.map((f) => ({ ...f, properties: { ...f.properties, _c: color(val(f.properties)) } })) });
     const fmtv = zoneLayer === "low_inc" || zoneLayer === "minority" || zoneLayer === "zero_veh" ? (x: number) => fmt.pct(x, 0) : fmt.k;
-    const titles: Record<string, string> = { density: "Residents + jobs per km²", acc45: "Jobs reachable within 45 min", accdelta: "Change in jobs reachable (selected − comparison)", low_inc: "Share below 200% of poverty", minority: "Share people of colour", zero_veh: "Share of households without a vehicle" };
+    const titles: Record<string, string> = { density: "Residents + jobs per km²", acc45: "Jobs reachable within 45 min", accdelta: "Change in jobs reachable (selected − comparison)", low_inc: "Share below 200% of poverty", minority: "Share people of color", zero_veh: "Share of households without a vehicle" };
     legend({ title: titles[zoneLayer], ramp, lo: fmtv(zoneLayer === "accdelta" ? breaks[0] : vals[0]), hi: fmtv(zoneLayer === "accdelta" ? breaks[breaks.length - 1] : vals[vals.length - 1]) });
   }
 

@@ -34,7 +34,7 @@ and each one is covered by a sensitivity test in VALIDATION.md.
   aggregated to block-group pairs: 2,246,896 block flows → 1,205,511 pairs, 2.61 M
   commuters. Low-wage flows (SE01, ≤ $1,250/month) are kept for equity reporting.
 - **Worksite supplement:** some workplaces are not in LODES (uniformed military,
-  some defence/intelligence agencies, the legislative branch). These are added from
+  some defense/intelligence agencies, the legislative branch). These are added from
   `data/reference/federal_worksites_supplement.csv`, where each figure is sourced.
   The residences of added workers follow the LODES residence distribution of all
   jobs within 3 km of the site (**ASSUMPTION**).
@@ -103,7 +103,7 @@ is 0.80; 5-fold CV accuracy is 0.77. Water crossings (TIGER AREAWATER polygons
 ### 3.4 Access (`network/candidates.build_access`)
 
 For each zone end, the 32 nearest universe stations within 15 km are stored, sorted
-by generalised access cost:
+by generalized access cost:
 
 - **walk:** crow-fly distance × 1.30 circuity at 4.8 km/h, up to 2 km, weighted ×2;
 - **feeder:** distance × 1.25 at 25 km/h, weighted ×1.5, plus a penalty of 12 min
@@ -111,21 +111,14 @@ by generalised access cost:
   These penalties are **ASSUMPTION**s.
 
 When a network is evaluated, the tables are compacted to its active stations
-(`skim.compact`). The **station choice set** keeps the k = 2 cheapest-access active
-stations at each zone end (`access.k_active`). Each OD pair then uses the cheapest
-of the 2 × 2 access–path–egress combinations.
+(`skim.compact`). Every active station in the 32-station neighborhood is kept
+(`access.k_active` = 32), so generalized cost is exactly monotone in added service
+(tested). Smaller choice sets were tested and rejected because they make added
+service lose riders. The resulting under-prediction of transfers (0.008 per trip
+vs. 0.30 observed) is a documented limitation (VALIDATION.md §4), and k = 2 is a
+sensitivity case.
 
-With every active station allowed (k = 32), riders avoid nearly all transfers by
-walking or feeding to the line that serves their destination: 0.008 transfers per
-trip, against 0.30 observed (NTD FY2025 boardings ÷ WMATA entries). k was selected
-among {1, 2, 3, 4, 32} on ACS likelihood, station-entry fit and transfer rate
-(VALIDATION.md §4). k = 1 and k = 3 are sensitivity cases.
-
-With k = 32, generalised cost is exactly monotone in added service (tested). With
-k = 2, a new station can draw riders from a better line, which is a behavioural
-property of the restricted choice set.
-
-### 3.5 Generalised cost (`network/skim.py`)
+### 3.5 Generalized cost (`network/skim.py`)
 
 GC = 2·access + 2·wait₁ + IVT + Σ_transfers (2·wait + 3 + 10) + 2·egress  (minutes)
 
@@ -156,7 +149,7 @@ V = β₀ + β_gc·GC(o,d) + β_dist·ln dist(o,d) + β_zv·ZeroVehShare(o) + β
   mode is "subway or elevated rail" (B08301_012), out of all commuters (total minus
   work-from-home), for 1,557 tracts. Each tract's predicted share is the
   LODES-flow-weighted mean of its OD probabilities, and y_t ~ Bin(n_t, p_t).
-  - The likelihood is minimised with an analytic gradient (L-BFGS-B); the gradient
+  - The likelihood is minimized with an analytic gradient (L-BFGS-B); the gradient
     is checked by finite differences in the tests.
   - Overdispersion is reported as a Pearson dispersion. Parameter uncertainty comes
     from a 200-draw tract-cluster bootstrap, and these draws are propagated into the
@@ -164,14 +157,14 @@ V = β₀ + β_gc·GC(o,d) + β_dist·ln dist(o,d) + β_zv·ZeroVehShare(o) + β
 - **Validation:**
   - leave-one-county-out cross-validation (18 folds);
   - station entries from WMATA's ridership portal, which play no role in estimation.
-- **Scale:** modelled rail commuters → weekday station entries via a single factor
+- **Scale:** modeled rail commuters → weekday station entries via a single factor
   κ, calibrated so the Metrorail baseline reproduces FY2025 average weekday trips
   (438,000; WMATA FY25 Service Excellence Report). κ absorbs return trips, non-work
   trips and hybrid work.
 
 ## 5. Assignment, crowding, accessibility, equity (`evaluate.py`)
 
-**Assignment.** All-or-nothing on the generalised-cost shortest paths.
+**Assignment.** All-or-nothing on the generalized-cost shortest paths.
 
 - The station-to-station demand matrix is built from each OD pair's chosen access
   and egress stations (the arg-min of the GC).
@@ -190,8 +183,8 @@ and 60 min.
 
 - Door to door, rail with unweighted waits, or walking alone (crow-fly × 1.3 at
   4.8 km/h).
-- Summarised as population-weighted means for all residents, low-income residents
-  (< 200% of the poverty line), people of colour and zero-vehicle households.
+- Summarized as population-weighted means for all residents, low-income residents
+  (< 200% of the poverty line), people of color and zero-vehicle households.
 - Inequality is reported as the Palma ratio (top 10% / bottom 40% of residents by
   access) and Lorenz curves.
 
@@ -229,7 +222,7 @@ Other components:
 **Uncertainty.** Lognormal unit costs in a 5,000-draw Monte Carlo. Draws are
 perfectly correlated within an alignment class and independent across classes.
 The optimism-bias uplift (+44.7%, the mean rail cost overrun in Flyvbjerg, Holm &
-Buhl 2002) is reported separately and never enters the optimiser.
+Buhl 2002) is reported separately and never enters the optimizer.
 
 **Operations and maintenance.** Annual car revenue-hours × $438.12 (NTD 2025, WMATA
 heavy rail). Service hours: 6 peak + 13 off-peak hours per weekday, 255 weekdays,
@@ -242,7 +235,7 @@ and 110 weekend days of 18 h (**ASSUMPTION**).
   annual/weekday ratio was ~316 in FY2025).
 - A 3.1% discount rate is a sensitivity case.
 
-## 7. Optimisation (`optimize/`)
+## 7. Optimization (`optimize/`)
 
 **Decision.** Up to 10 new lines. Each line is a simple path in the candidate graph
 with a peak headway in {4, 6, 8, 10, 12} min.
@@ -258,13 +251,13 @@ with a peak headway in {4, 6, 8, 10, 12} min.
 
 Infeasible solutions are handled with Deb's feasibility rules.
 
-**Objective.** Maximise modelled weekday trips. NSGA-II jointly maximises trips and
-minimises capital cost. Low-wage trips are recorded for every evaluated solution.
+**Objective.** Maximize modeled weekday trips. NSGA-II jointly maximizes trips and
+minimizes capital cost. Low-wage trips are recorded for every evaluated solution.
 
 **Scenarios:**
 
 1. Expansion of Metrorail + Purple Line with $10 B, $25 B or $50 B.
-2. Greenfield: the budget equals the modelled replacement cost of today's
+2. Greenfield: the budget equals the modeled replacement cost of today's
    Metrorail under the same cost model.
 
 **Route pool.** 1,200 terminal pairs sampled ∝ (station activity)^0.75. For each
@@ -287,7 +280,7 @@ or truncate lines beyond the pool.
 
 **Fairness:**
 
-- a hard limit of 2,000 *unique* model evaluations per run, counting initialisation
+- a hard limit of 2,000 *unique* model evaluations per run, counting initialization
   and repair;
 - the same 12 seeds for every algorithm;
 - each run starts from a fresh cache.
@@ -313,4 +306,4 @@ See [PERFORMANCE.md](PERFORMANCE.md). Each objective evaluation does the followi
 - compute capital cost (~0.2 ms).
 
 Every intermediate is cached as typed Parquet or NPZ, and every download is recorded
-with its URL, SHA-256 and licence in `data/manifest.lock.json`.
+with its URL, SHA-256 and license in `data/manifest.lock.json`.

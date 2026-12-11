@@ -47,23 +47,23 @@ place. Uncertainty comes from a 200-draw cluster bootstrap over tracts.
 
 | Coefficient | Estimate | Bootstrap SD |
 |---|---|---|
-| ASC | −3.950 | 0.417 |
-| Generalised cost (per min) | −0.0556 | 0.0041 |
-| ln(distance) | 0.955 | 0.150 |
-| Zero-vehicle household share | 1.794 | 0.344 |
-| ln(1 + destination job density / 1000) | 0.980 | 0.088 |
+| ASC | −4.150 | 0.430 |
+| Generalized cost (per min) | −0.0581 | 0.0047 |
+| ln(distance) | 1.097 | 0.173 |
+| Zero-vehicle household share | 1.639 | 0.329 |
+| ln(1 + destination job density / 1000) | 0.946 | 0.093 |
 
 All signs are as expected, and every coefficient is more than 5 bootstrap SDs from
-zero. The GC coefficient implies that a 10-minute cut in generalised cost raises the
-odds of using rail by a factor of e^0.556 ≈ 1.74.
+zero. The GC coefficient implies that a 10-minute cut in generalized cost raises the
+odds of using rail by a factor of e^0.58 ≈ 1.79.
 
 | Fit statistic | Value |
 |---|---|
-| Weighted R² of tract shares, in sample | 0.675 |
-| Weighted R², **leave-one-county-out** | **0.587** |
+| Weighted R² of tract shares, in sample | 0.669 |
+| Weighted R², **leave-one-county-out** | **0.557** |
 | Observed vs. predicted regional share | 4.79% vs. 4.63% |
 | Share of observed Metrorail commuters in tracts the model cannot serve | 3.2% |
-| Pearson dispersion φ (served tracts) | 60 |
+| Pearson dispersion φ (served tracts) | 61 |
 
 The large φ means tract shares vary far more than binomial sampling allows. That is
 expected from unobserved tract-level heterogeneity, and it is why uncertainty comes
@@ -71,86 +71,85 @@ from the cluster bootstrap and not from the binomial Hessian.
 
 ### Scale factor
 
-κ = 3.09 converts modelled rail commuters (141,900 on the baseline) into average
+κ = 3.09 converts modeled rail commuters (141,800 on the baseline) into average
 weekday station entries. It is fitted so the WMATA baseline reproduces **438,000**
 (WMATA FY2025; source in `data/reference/calibration_targets.yaml`). κ absorbs
 non-work trips, the return leg, and LODES/ACS definitional differences. It is held
 fixed when networks are compared, so designs are compared on the commute
 response, scaled. The FY2019 figure (610,000) is a sensitivity case (§6).
 
-## 4. Station choice set and transfers (`choice_set_selection.csv`)
+## 4. Transfers and the station choice set (`choice_set_selection.csv`)
 
-Each OD pair is assigned to the cheapest combination of access station, rail path
-and egress station. If *every* active station within reach is allowed, riders
-"line-shop": instead of transferring, they walk or take a feeder to a station on
-the line that serves their destination. The model then gives **0.008 transfers
-per trip**. The observed figure is **0.30**: NTD counts 179.6 M unlinked
-boardings against WMATA's 138.6 M station entries in FY2025, so each entry carries
-1.30 boardings. A model with almost no transfers would undervalue connectivity in
-network design.
+**This is a known limitation of the model.** Each OD pair uses the cheapest
+combination of access station, rail path and egress station, chosen from every
+active station among the 32 nearest. With that freedom the model avoids transfers:
+it prefers walking a few hundred meters further, or taking a feeder, to a station on
+the line that serves the destination. It gives **0.008 transfers per trip**. The
+observed figure is **0.30**: NTD counts 179.6 M unlinked boardings against WMATA's
+138.6 M station entries in FY2025, so each entry carries 1.30 boardings.
 
-The choice set is therefore restricted to the k cheapest-access *active*
-stations at each zone end (`access.k_active`). k was selected among five values,
-with the logit re-estimated and κ refitted for each:
+Restricting each zone end to its k cheapest-access active stations was tested. For
+each k the logit was re-estimated and κ refitted:
 
-| k | ACS NLL (total) | Tract R² | Station r | Station ρ | Station log-R² | Station MAPE | Transfers/trip |
+| k | ACS NLL | Tract R² | Station r | Station MAPE | Transfers/trip | Δ trips, adding Purple Line | Flow made worse off |
 |---|---|---|---|---|---|---|---|
-| 1 | **516,394** | **0.689** | 0.701 | 0.630 | −2.63 | 0.366 | **0.283** |
-| **2 (chosen)** | 517,139 | 0.675 | 0.771 | 0.722 | 0.423 | **0.313** | 0.153 |
-| 3 | 517,663 | 0.667 | 0.763 | 0.733 | 0.422 | 0.340 | 0.104 |
-| 4 | 517,860 | 0.664 | 0.765 | 0.733 | 0.427 | 0.350 | 0.073 |
-| 32 | 517,629 | 0.669 | 0.778 | 0.719 | 0.385 | 0.346 | 0.008 |
+| 1 | 516,394 | 0.689 | 0.701 | 0.366 | **0.283** | **−10,780** | 4.1% |
+| 2 | 517,139 | 0.675 | 0.771 | 0.313 | 0.153 | **−5,864** | 3.3% |
+| 3 | 517,663 | 0.667 | 0.763 | 0.340 | 0.104 | **−3,873** | 2.7% |
+| 4 | 517,860 | 0.664 | 0.765 | 0.350 | 0.073 | **−2,870** | 2.5% |
+| **32 (used)** | 517,629 | 0.669 | 0.778 | 0.346 | 0.008 | **+2,077** | **0%** |
 
 (Station statistics exclude the two airports; observed transfers per trip = 0.296.)
 
-- **k = 1** fits the ACS shares best and nearly reproduces the transfer rate. But
-  it maps every block group onto a single station, so stations that are never
-  "nearest" to a job centroid get almost nothing (Pentagon: 2 modelled entries vs.
-  10,424 observed; Farragut West 10% of observed). That is an artefact of
-  representing a block group by one point.
-- **k = 2** gives the best station-entry fit (median error 31%, log-R² 0.42) and
-  near-best correlation. It recovers about half of the observed transfers. The
-  remainder is consistent with what a commute-only model cannot see: non-work
-  trips, and transfers riders make on the shared Orange/Blue/Silver trunk for a
-  faster train.
+Smaller choice sets move transfers toward the observed rate and slightly improve
+the station fit. **But every k < 32 makes the committed Purple Line lose riders.**
+New Purple stations become among the k cheapest-access stations for nearby zones and
+push Red Line stations out of their choice set, which no real rider would accept. A
+network-design model in which added service loses riders would steer the optimizer
+away from stations near existing lines. Monotonicity in added service was therefore
+treated as a hard requirement, and k = 32 is used. No monotone restriction can
+raise the transfer rate: rules that do not depend on the network (distance caps,
+fixed station ranks) leave the short downtown walks between lines untouched.
 
-**Disclosure.** Station entries and the transfer rate were used for this one
-structural choice. For k = 2 they are therefore not fully out-of-sample. No
-coefficient was fitted to them. k = 1 and k = 3 are sensitivity cases (§6).
+**Consequence for design.** The model gives riders more flexibility to avoid
+transfers than they use in practice. It may therefore under-value transfer-free
+service relative to coverage, and over-value parallel lines a short walk apart. The
+sensitivity analysis re-runs every design with k = 2 (§6) to test whether the
+conclusions depend on this.
 
-A restricted choice set means a new station on a slow line can draw riders away
-from a nearer-to-ideal one, so generalised cost is no longer strictly monotone in
-added service. With k = 32 it is (tested in CI).
+The transfer shortfall is not all line-shopping. Even with k = 1 the rate is 0.28,
+and the remainder is consistent with what a commute-only model cannot see:
+non-work trips, and transfers riders make on the shared Orange/Blue/Silver trunk for
+a faster train.
 
-## 5. Station entries (`station_entries.csv`)
+## 5. Station entries, out of sample (`station_entries.csv`)
 
-Modelled vs. average weekday entries by station from the WMATA ridership portal
-(98 stations matched).
+The model was **not** fitted to station counts. It is compared with average
+weekday entries by station from the WMATA ridership portal (98 stations matched).
 
 | | All stations | Excluding airports |
 |---|---|---|
-| Pearson r | 0.768 | 0.771 |
-| Spearman ρ | 0.700 | 0.722 |
-| R² on log entries | 0.33 | 0.42 |
-| Median absolute % error | 32% | 31% |
-| Within ±50% | 77% | 78% |
+| Pearson r | 0.775 | 0.778 |
+| Spearman ρ | 0.696 | 0.719 |
+| R² on log entries | 0.29 | 0.39 |
+| Median absolute % error | 36% | 35% |
+| Within ±50% | 68% | 70% |
 
 Residuals follow interpretable patterns:
 
-- **Under-predicted:** stations whose ridership is mostly non-commute. Reagan
-  National Airport (modelled at 14% of observed), Arlington Cemetery (15%),
-  Smithsonian (15%; tourism), Dulles Airport (28%), Federal Center SW and Federal
-  Triangle (visitors, plus federal jobs the LODES supplement does not cover), and
-  Union Station (35%; Amtrak, MARC and VRE transfers, which are not modelled).
+- **Under-predicted:** stations whose ridership is mostly non-commute. Smithsonian
+  (modeled at 6% of observed; tourism), both airports (13% and 30%),
+  Stadium-Armory (events), Federal Triangle and Federal Center SW (visitors, plus
+  federal jobs the LODES supplement does not cover).
 - **Over-predicted:** Metro Center and Farragut North (about 1.8–1.9×). The model
-  loads each block group's jobs onto its best stations; real riders spread across
+  loads each block group's jobs onto its best station; real riders spread across
   the dense cluster of downtown stations within a few minutes' walk. Peripheral
-  park-and-ride stations (Van Dorn St, Reston Town Center, Herndon) are also
-  over-predicted, because feeder access is modelled as uniform and does not see
-  parking supply.
+  park-and-ride stations (Van Dorn St 2.7×, Reston Town Center 2.5×, Herndon 1.8×)
+  are also over-predicted, because feeder access is modeled as uniform and does
+  not see parking supply.
 
 These are the expected limits of a commute-only model. They matter more for
-station-level loads than for network-level trips, which is what the optimisation
+station-level loads than for network-level trips, which is what the optimization
 compares.
 
 ## 6. Sensitivity of conclusions
@@ -162,10 +161,9 @@ the full run).
 
 - The baseline reproduces the calibration target to 0.1%.
 - The fused Numba kernel and the pure-NumPy reference agree to 10⁻⁵.
-- With the full choice set (k = 32), adding a line never increases any OD pair's
-  generalised cost.
-- The modelled transfer rate on the baseline lies in a plausible band (0.05–0.5).
-- Assignment conserves trips: station entries sum to modelled trips, and boardings
+- Adding a line never increases any OD pair's generalized cost.
+- Adding the committed Purple Line increases modeled ridership.
+- Assignment conserves trips: station entries sum to modeled trips, and boardings
   are at least trips.
 - Every candidate station has a unique name.
 - Unit tests cover the logit gradient (vs. finite differences), the Dijkstra skim

@@ -26,7 +26,7 @@ log = logging.getLogger(__name__)
 def run_time_s(
     d_m: np.ndarray, vmax_kmh: float, accel: float, decel: float, dwell_s: float, padding: float
 ) -> np.ndarray:
-    """Scheduled station-to-station time (s) for track lengths ``d_m`` (vectorised)."""
+    """Scheduled station-to-station time (s) for track lengths ``d_m`` (vectorized)."""
     d = np.asarray(d_m, dtype=float)
     v = vmax_kmh / 3.6
     d_crit = v * v / 2 * (1 / accel + 1 / decel)  # distance needed to reach vmax and stop

@@ -49,7 +49,7 @@ def fetch_tiger(cfg: Cfg, force: bool = False) -> None:
                     fetch(
                         f"{CENSUS}/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_{fips}_tabblock20.zip",
                         dest_dir / src.name,
-                        licence=PUBLIC_DOMAIN,
+                        license=PUBLIC_DOMAIN,
                         description=f"2020 Census blocks with POP20 ({abbr.upper()}), {ext} component (from v1 project)",
                         local_candidates=(src,),
                         force=force,
@@ -58,7 +58,7 @@ def fetch_tiger(cfg: Cfg, force: bool = False) -> None:
             fetch(
                 f"{CENSUS}/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_{fips}_tabblock20.zip",
                 paths.RAW / "tiger" / "tabblock20" / f"tl_2023_{fips}_tabblock20.zip",
-                licence=PUBLIC_DOMAIN,
+                license=PUBLIC_DOMAIN,
                 description=f"2020 Census blocks with POP20 ({abbr.upper()})",
                 force=force,
             )
@@ -66,14 +66,14 @@ def fetch_tiger(cfg: Cfg, force: bool = False) -> None:
             fetch(
                 f"{CENSUS}/geo/tiger/GENZ{y}/shp/cb_{y}_{fips}_{layer}_500k.zip",
                 paths.RAW / "tiger" / f"cb_{y}_{fips}_{layer}_500k.zip",
-                licence=PUBLIC_DOMAIN,
+                license=PUBLIC_DOMAIN,
                 description=f"Cartographic boundary {layer} ({abbr.upper()}) {y}",
                 force=force,
             )
     fetch(
         f"{CENSUS}/geo/tiger/GENZ{y}/shp/cb_{y}_us_county_500k.zip",
         paths.RAW / "tiger" / f"cb_{y}_us_county_500k.zip",
-        licence=PUBLIC_DOMAIN,
+        license=PUBLIC_DOMAIN,
         description=f"Cartographic boundary counties {y}",
         force=force,
     )
@@ -81,7 +81,7 @@ def fetch_tiger(cfg: Cfg, force: bool = False) -> None:
         fetch(
             f"{CENSUS}/geo/tiger/TIGER{y}/AREAWATER/tl_{y}_{geoid}_areawater.zip",
             paths.RAW / "tiger" / "areawater" / f"tl_{y}_{geoid}_areawater.zip",
-            licence=PUBLIC_DOMAIN,
+            license=PUBLIC_DOMAIN,
             description=f"TIGER area hydrography county {geoid}",
             force=force,
         )
@@ -102,7 +102,7 @@ def fetch_lodes(cfg: Cfg, force: bool = False) -> None:
             fetch(
                 f"{base}/{rel}",
                 paths.RAW / "lodes" / Path(rel).name,
-                licence=PUBLIC_DOMAIN,
+                license=PUBLIC_DOMAIN,
                 description=f"LEHD {v} {y} {abbr.upper()}: {desc}",
                 force=force,
             )
@@ -115,20 +115,20 @@ def fetch_acs(cfg: Cfg, force: bool = False) -> None:
         fetch(
             f"{base}/data/5YRData/acsdt5y{y}-{table}.dat",
             paths.RAW / "acs" / f"acsdt5y{y}-{table}.dat",
-            licence=PUBLIC_DOMAIN,
+            license=PUBLIC_DOMAIN,
             description=f"ACS {y - 4}-{y} 5-year {table.upper()}: {desc} (all U.S. geographies)",
             force=force,
         )
     fetch(
         f"{base}/documentation/ACS{y}5YR_Table_Shells.txt",
         paths.RAW / "acs" / f"ACS{y}5YR_Table_Shells.txt",
-        licence=PUBLIC_DOMAIN,
+        license=PUBLIC_DOMAIN,
         description="ACS table shells (line definitions)",
         force=force,
     )
 
 
-GTFS_LICENCES = {
+GTFS_LICENSES = {
     "wmata_rail": "WMATA Transit Data Terms of Use (mirrored by MobilityData Mobility Database)",
     "marc": "MDOT MTA open data (mirrored by MobilityData Mobility Database)",
     "vre": "VRE open GTFS (mirrored by MobilityData Mobility Database)",
@@ -140,7 +140,7 @@ def fetch_gtfs(cfg: Cfg, force: bool = False) -> None:
         fetch(
             url,
             paths.RAW / "gtfs" / f"{name}.zip",
-            licence=GTFS_LICENCES.get(name, "see agency terms"),
+            license=GTFS_LICENSES.get(name, "see agency terms"),
             description=f"GTFS static feed: {name}",
             force=force,
         )

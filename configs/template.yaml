@@ -1,6 +1,6 @@
 # Template for a new region.  Copy to configs/<region>.yaml, fill in the region and data
 # sections, and run `make all CFG=configs/<region>.yaml`.  Everything not stated here is
-# inherited from dc.yaml (behavioural weights, run-time defaults, optimiser settings) —
+# inherited from dc.yaml (behavioral weights, run-time defaults, optimizer settings) —
 # review each inherited value for your context (docs/ADAPTING.md lists which ones matter).
 inherit: dc.yaml
 

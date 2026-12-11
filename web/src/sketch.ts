@@ -1,6 +1,6 @@
 // "Sketch a line": click stations (existing or candidate) to draw a new line along the
 // candidate segment graph.  Between clicked stations the shortest candidate path is used,
-// so sketches respect the same right-of-way universe as the optimisers.  Shows length,
+// so sketches respect the same right-of-way universe as the optimizers.  Shows length,
 // alignment mix, a P50 capital cost with the same unit costs as the Python model, run
 // time, and design-rule checks; exports JSON for `remetro evaluate-network`.
 
@@ -145,7 +145,7 @@ export class Sketch {
     const ok = (c: boolean, t: string) => `<li>${c ? "✓" : "✗"} ${t}</li>`;
     const names = this.path.map((i) => u.stations[i].name);
     return `<h2>Sketch a line</h2>
-      <p class="muted small">Click stations on the map (grey dots are candidate sites). Between clicks the line follows the shortest candidate corridor. Ridership needs the full model: export the sketch and run <code>remetro evaluate-network sketch.json</code>.</p>
+      <p class="muted small">Click stations on the map (gray dots are candidate sites). Between clicks the line follows the shortest candidate corridor. Ridership needs the full model: export the sketch and run <code>remetro evaluate-network sketch.json</code>.</p>
       ${this.path.length ? `<div class="kpis">
         <div class="kpi"><div class="label">Length</div><div class="value">${fmt.one(s.km)} km</div><div class="sub">${this.path.length} stations</div></div>
         <div class="kpi"><div class="label">End-to-end</div><div class="value">${Math.round(s.time / 60)} min</div><div class="sub">avg ${fmt.one(s.km / (s.time / 3600 || 1))} km/h</div></div>

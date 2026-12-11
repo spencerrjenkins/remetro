@@ -13,7 +13,7 @@ Reference-class unit costs (Flyvbjerg 2006 'reference class forecasting'):
   class).  TCP per-km costs are *all-in* (civil, stations, systems, soft costs; rolling
   stock excluded), so the model adds rolling stock only — no separate station or
   soft-cost markup (that would double count).  The P50 is the median of the US class
-  excluding New York City (whose costs the TCP attributes to NYC-specific labour,
+  excluding New York City (whose costs the TCP attributes to NYC-specific labor,
   procurement and station over-design; Goldwyn et al. 2023); the P80/P50 ratio is
   taken from the log-dispersion of the *full* US class so the uncertainty band keeps
   the NYC tail.  A 'us_all' sensitivity uses the full class medians.
@@ -142,7 +142,7 @@ def build_reference_params(force: bool = False) -> None:
         "cars_per_train": 8,
         "spare_ratio": 0.20,
         # Flyvbjerg, Holm & Buhl (2002) Table 1: rail cost overrun mean 44.7% (n=58); used as a
-        # reported adjustment, never inside the optimiser.
+        # reported adjustment, never inside the optimizer.
         "optimism_bias": {"p50": 0.447, "p80": 0.447 * 1.4},
         "om_usd_per_vehicle_revenue_hour": vrh_cost or 438.12,
         "service_hours": {

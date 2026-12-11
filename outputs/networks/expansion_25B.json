@@ -1,5 +1,5 @@
 {
- "name": "remetro expansion_25B (sa, seed 23)",
+ "name": "remetro expansion_25B (alns, seed 23)",
  "stations": [
   {
    "id": "STN_N06",
@@ -835,24 +835,52 @@
    "kind": "purple"
   },
   {
-   "id": "C0001",
-   "name": "Adams Morgan",
-   "lon": -77.0394236,
-   "lat": 38.91783649999999,
+   "id": "C0000",
+   "name": "Edsall Park",
+   "lon": -77.1682735,
+   "lat": 38.800115699999985,
    "kind": "candidate"
   },
   {
-   "id": "C0007",
-   "name": "Pleasant Plains",
-   "lon": -77.0189348,
-   "lat": 38.929961699999986,
+   "id": "C0002",
+   "name": "Leewood",
+   "lon": -77.1796922,
+   "lat": 38.79972819999998,
    "kind": "candidate"
   },
   {
-   "id": "C0021",
-   "name": "Stronghold",
-   "lon": -77.0079497,
-   "lat": 38.925348099999994,
+   "id": "C0004",
+   "name": "Georgetown",
+   "lon": -77.0661479,
+   "lat": 38.9039509,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0008",
+   "name": "West End",
+   "lon": -77.0564391,
+   "lat": 38.90728339999999,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0034",
+   "name": "WestEnd Alexandria",
+   "lon": -77.1345487,
+   "lat": 38.81053849999999,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0038",
+   "name": "George Washington University",
+   "lon": -77.0441925,
+   "lat": 38.8928746,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0044",
+   "name": "Brookville",
+   "lon": -77.1265577,
+   "lat": 38.82322189999999,
    "kind": "candidate"
   },
   {
@@ -870,13 +898,6 @@
    "kind": "candidate"
   },
   {
-   "id": "C0055",
-   "name": "Seminary Valley",
-   "lon": -77.1203796,
-   "lat": 38.8102625,
-   "kind": "candidate"
-  },
-  {
    "id": "C0057",
    "name": "Penrose",
    "lon": -77.0854088,
@@ -891,38 +912,24 @@
    "kind": "candidate"
   },
   {
-   "id": "C0111",
-   "name": "Emory Grove",
-   "lon": -77.1686197,
-   "lat": 39.1618533,
+   "id": "C0067",
+   "name": "Winter Hill",
+   "lon": -77.176341,
+   "lat": 38.880170400000004,
    "kind": "candidate"
   },
   {
-   "id": "C0160",
-   "name": "Middlebrook",
-   "lon": -77.2357507,
-   "lat": 39.178074499999994,
+   "id": "C0079",
+   "name": "Pine Spring",
+   "lon": -77.2138015,
+   "lat": 38.874487499999994,
    "kind": "candidate"
   },
   {
-   "id": "C0173",
-   "name": "Beacon Pond",
-   "lon": -77.2926394,
-   "lat": 38.789344299999996,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0178",
-   "name": "Watkins Mill",
-   "lon": -77.2061214,
-   "lat": 39.174603600000005,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0221",
-   "name": "Wexford",
-   "lon": -77.24189470000002,
-   "lat": 39.1967613,
+   "id": "C0150",
+   "name": "Monticello Forest",
+   "lon": -77.1889848,
+   "lat": 38.78753079999999,
    "kind": "candidate"
   },
   {
@@ -933,45 +940,10 @@
    "kind": "candidate"
   },
   {
-   "id": "C0226",
-   "name": "Hamlet North",
-   "lon": -77.1646902,
-   "lat": 39.1472445,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0249",
-   "name": "Colony Park",
-   "lon": -77.3018616,
-   "lat": 38.80826819999999,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0273",
-   "name": "Beau Monde Estates",
-   "lon": -77.2642323,
-   "lat": 39.20446479999998,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0294",
-   "name": "Westview Hills",
-   "lon": -77.218124,
-   "lat": 38.766092199999996,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0316",
-   "name": "Keene Mill Heights Southeast",
-   "lon": -77.2511934,
-   "lat": 38.7605517,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0354",
-   "name": "Five Forks",
-   "lon": -77.2768744,
-   "lat": 38.7660322,
+   "id": "C0262",
+   "name": "Donna Lee Gardens",
+   "lon": -77.1961871,
+   "lat": 38.882369699999984,
    "kind": "candidate"
   }
  ],
@@ -1609,151 +1581,197 @@
    "name": "Teal Line",
    "color": "#00897B",
    "stations": [
-    "STN_C04",
-    "STN_A03",
     "STN_A04",
-    "STN_A05",
-    "STN_A06",
-    "STN_A07",
-    "STN_A08",
-    "STN_A09",
-    "STN_A10",
-    "STN_A11",
-    "STN_A12",
-    "STN_A13",
-    "STN_A14",
-    "STN_A15",
-    "C0226",
-    "C0111",
-    "C0178",
-    "C0160",
-    "C0221",
-    "C0273"
+    "C0008",
+    "C0004",
+    "STN_C05",
+    "STN_C06",
+    "C0057",
+    "C0066",
+    "C0052",
+    "C0049",
+    "C0044",
+    "C0034",
+    "C0000",
+    "C0002",
+    "C0150",
+    "C0223"
    ],
    "seg_time_s": [
-    120.1,
+    156.8,
+    108.6,
+    111.0,
     120.0,
-    120.0,
-    120.0,
-    120.0,
-    120.0,
-    180.0,
-    120.0,
-    180.0,
-    120.0,
-    180.0,
-    180.0,
-    240.0,
-    197.0,
-    140.4,
-    217.7,
-    178.8,
-    160.3,
-    159.1
+    196.5,
+    156.3,
+    124.2,
+    136.7,
+    128.5,
+    136.8,
+    201.8,
+    112.2,
+    137.1,
+    161.9
    ],
    "track_m": [
-    1240.5,
-    1727.9,
-    1439.6,
-    913.1,
-    1544.5,
-    1634.6,
-    2760.7,
-    1653.8,
-    3478.1,
-    2339.3,
-    1768.3,
-    3387.3,
-    4296.5,
-    3221.7,
-    1760.2,
-    3756.9,
-    2750.4,
-    2274.9,
-    2242.1
+    2182.9,
+    977.1,
+    1028.7,
+    1602.9,
+    3207.7,
+    2169.8,
+    1342.1,
+    1665.2,
+    1451.4,
+    1667.5,
+    3345.8,
+    1054.7,
+    1674.7,
+    2314.2
    ],
-   "headway_peak_min": 6.0,
+   "headway_peak_min": 4.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
-   "description": "Foggy Bottom-GWU \u2013 Beau Monde Estates"
+   "description": "Woodley Park \u2013 Fair Vernon"
   },
   {
    "id": "N2",
    "name": "Gold Line",
    "color": "#C99A06",
    "stations": [
-    "C0249",
-    "C0173",
-    "C0354",
-    "C0316",
-    "C0294",
-    "C0223",
-    "STN_J03",
-    "STN_J02",
-    "C0055",
+    "C0079",
+    "C0262",
+    "C0067",
+    "STN_K05",
+    "STN_K04",
+    "STN_K03",
+    "STN_K02",
+    "STN_K01",
+    "STN_C05",
+    "STN_C04",
+    "STN_C03",
+    "STN_C02",
+    "STN_E01"
+   ],
+   "seg_time_s": [
+    144.7,
+    143.8,
+    146.5,
+    240.0,
+    120.0,
+    60.0,
+    120.0,
+    120.0,
+    180.0,
+    120.0,
+    60.0,
+    119.6
+   ],
+   "track_m": [
+    1871.0,
+    1847.6,
+    1916.6,
+    4113.8,
+    799.8,
+    805.3,
+    1071.7,
+    1647.0,
+    2069.2,
+    939.1,
+    634.6,
+    1227.5
+   ],
+   "headway_peak_min": 8.0,
+   "headway_offpeak_min": 10.0,
+   "existing": false,
+   "mode": "heavy_rail",
+   "description": "Pine Spring \u2013 Mt Vernon Sq"
+  },
+  {
+   "id": "N3",
+   "name": "Rose Line",
+   "color": "#D81B60",
+   "stations": [
+    "STN_A14",
+    "STN_A13",
+    "STN_A12",
+    "STN_A11",
+    "STN_A10",
+    "STN_A09",
+    "STN_A08",
+    "STN_A07",
+    "STN_A06",
+    "STN_A05"
+   ],
+   "seg_time_s": [
+    180.0,
+    180.0,
+    120.0,
+    180.0,
+    120.0,
+    180.0,
+    120.0,
+    120.0,
+    120.0
+   ],
+   "track_m": [
+    3387.3,
+    1768.3,
+    2339.3,
+    3478.1,
+    1653.8,
+    2760.7,
+    1634.6,
+    1544.5,
+    913.1
+   ],
+   "headway_peak_min": 6.0,
+   "headway_offpeak_min": 10.0,
+   "existing": false,
+   "mode": "heavy_rail",
+   "description": "Rockville \u2013 Cleveland Park"
+  },
+  {
+   "id": "N4",
+   "name": "Sky Line",
+   "color": "#039BE5",
+   "stations": [
+    "C0034",
+    "C0044",
     "C0049",
     "C0052",
     "C0066",
     "C0057",
     "STN_C06",
-    "STN_C04",
-    "STN_A03",
-    "C0001",
-    "STN_E04",
-    "C0007",
-    "C0021",
-    "STN_B05"
+    "C0038",
+    "STN_C03"
    ],
    "seg_time_s": [
-    164.7,
-    192.7,
-    167.4,
-    193.2,
-    145.9,
-    179.9,
-    300.0,
-    131.6,
-    156.5,
+    136.8,
+    128.5,
     136.7,
     124.2,
     156.3,
     196.5,
-    159.2,
-    120.1,
-    110.2,
-    122.7,
-    121.9,
-    116.3,
-    131.8
+    149.6,
+    112.2
    ],
    "track_m": [
-    2388.5,
-    3110.7,
-    2457.7,
-    3122.4,
-    1902.2,
-    2779.7,
-    5807.3,
-    1531.9,
-    2175.2,
+    1667.5,
+    1451.4,
     1665.2,
     1342.1,
     2169.8,
     3207.7,
-    2245.9,
-    1240.5,
-    1010.8,
-    1305.2,
-    1284.6,
-    1148.8,
-    1537.9
+    1997.8,
+    1055.9
    ],
-   "headway_peak_min": 4.0,
+   "headway_peak_min": 6.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
-   "description": "Colony Park \u2013 Brookland-CUA"
+   "description": "WestEnd Alexandria \u2013 Farragut West"
   }
  ],
  "transfer_links": [
@@ -1785,9 +1803,11 @@
  ],
  "design": {
   "scenario": "expansion_25B",
-  "algorithm": "sa",
+  "objective": "user_benefit",
+  "algorithm": "alns",
   "seed": 23,
   "budget_musd": 25000.0,
-  "trips_model": 461699.3499567292
+  "objective_value": 1038.4909551836745,
+  "trips_model": 466566.1125515243
  }
 }

@@ -359,6 +359,9 @@ def export_all(cfg: Cfg, force: bool = False) -> None:
     from .figures import make_figures
 
     make_figures(cfg)
+    from .report import write_numbers
+
+    write_numbers(cfg)
     log.info("exported %d networks to %s", len(nets), web)
 
 
@@ -371,11 +374,11 @@ def _sources() -> list[dict]:
     out = []
     seen = set()
     for _k, v in items.items() if isinstance(items, dict) else enumerate(items):
-        lic = v.get("licence") or v.get("license")
+        lic = v.get("license") or v.get("license")
         desc = v.get("description", "")
         key = (desc.split(":")[0], lic)
         if key in seen:
             continue
         seen.add(key)
-        out.append({"description": desc, "licence": lic, "url": v.get("url")})
+        out.append({"description": desc, "license": lic, "url": v.get("url")})
     return out

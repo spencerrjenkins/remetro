@@ -1,4 +1,4 @@
-"""Fast network skims: station→station generalised cost and door-to-door times.
+"""Fast network skims: station→station generalized cost and door-to-door times.
 
 Performance design (v1 evaluated KDE densities point-by-point in Python and rebuilt
 pyproj Transformers inside inner loops; a single evaluation took minutes):
@@ -11,7 +11,7 @@ pyproj Transformers inside inner loops; a single evaluation took minutes):
   (``AccessTable``); per network only array gathers remain.
 * All heavy arrays are float32 and contiguous.
 
-Generalised cost (minutes of in-vehicle-time equivalent)::
+Generalized cost (minutes of in-vehicle-time equivalent)::
 
     GC = w_access·access + w_wait·wait₁ + IVT + Σ_transfers (w_wait·wait + walk + P_xfer) + w_access·egress
 """
@@ -224,7 +224,7 @@ def od_cost(
     d: np.ndarray,
     use_time: bool = False,
 ) -> np.ndarray:
-    """Generalised cost for sparse OD pairs (o[i], d[i])."""
+    """Generalized cost for sparse OD pairs (o[i], d[i])."""
     pos = np.full(n_universe + 1, -1, dtype=np.int64)
     pos[act] = np.arange(len(act))
     A = len(act)

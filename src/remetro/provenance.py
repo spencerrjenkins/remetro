@@ -1,10 +1,10 @@
 """Provenance-tracked downloads.
 
 Every external file used by the pipeline is fetched through :func:`fetch`, which
-records URL, SHA-256, byte size, retrieval time and licence in
+records URL, SHA-256, byte size, retrieval time and license in
 ``data/manifest.lock.json``.  Re-runs reuse the cached copy; ``verify_manifest``
 detects silent upstream changes.  This replaces v1's ad-hoc ``requests.get`` calls
-(no checksums, no licences, cached HTTP payloads of unknown vintage).
+(no checksums, no licenses, cached HTTP payloads of unknown vintage).
 """
 
 from __future__ import annotations
@@ -45,7 +45,7 @@ def _save_manifest(m: dict) -> None:
     paths.MANIFEST.write_text(json.dumps(m, indent=1) + "\n")
 
 
-def record(dest: Path, url: str, licence: str, description: str, local_source: str | None = None) -> dict:
+def record(dest: Path, url: str, license: str, description: str, local_source: str | None = None) -> dict:
     m = _load_manifest()
     rel = str(dest.relative_to(paths.ROOT))
     entry = {
@@ -53,7 +53,7 @@ def record(dest: Path, url: str, licence: str, description: str, local_source: s
         "sha256": sha256_of(dest),
         "bytes": dest.stat().st_size,
         "retrieved_utc": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "licence": licence,
+        "license": license,
         "description": description,
     }
     if local_source:
@@ -67,7 +67,7 @@ def fetch(
     url: str,
     dest: Path,
     *,
-    licence: str,
+    license: str,
     description: str,
     local_candidates: tuple[Path, ...] = (),
     force: bool = False,
@@ -80,13 +80,13 @@ def fetch(
     if dest.exists() and not force:
         m = _load_manifest()
         if str(dest.relative_to(paths.ROOT)) not in m["files"]:
-            record(dest, url, licence, description)
+            record(dest, url, license, description)
         return dest
     for cand in local_candidates:
         if cand.exists():
             log.info("using local copy %s", cand)
             shutil.copy2(cand, dest)
-            record(dest, url, licence, description, local_source=str(cand))
+            record(dest, url, license, description, local_source=str(cand))
             return dest
     tmp = dest.with_suffix(dest.suffix + ".part")
     for attempt in range(1, retries + 1):
@@ -98,7 +98,7 @@ def fetch(
                     for block in r.iter_content(1 << 20):
                         fh.write(block)
             tmp.replace(dest)
-            record(dest, url, licence, description)
+            record(dest, url, license, description)
             return dest
         except (requests.RequestException, OSError) as exc:
             log.warning("download failed (%s/%s) %s: %s", attempt, retries, url, exc)

@@ -1,10 +1,13 @@
-"""Optimisers for the route-set design problem, all under an identical evaluation budget.
+"""Optimizers for the route-set design problem, all under an identical evaluation budget.
 
 * ``random``  — random feasible route sets (sanity baseline every method must beat)
 * ``greedy``  — budget-constrained greedy: repeatedly add the sampled pool line with
                 the best marginal trips per M$ (sampled candidate lists keep the budget equal)
-* ``sa``      — simulated annealing over the neighbourhood moves (add/remove/replace/
+* ``sa``      — simulated annealing over the neighborhood moves (add/remove/replace/
                 extend/truncate/headway), geometric cooling, restart-free
+* ``alns``    — adaptive large neighborhood search (Ropke & Pisinger 2006): adaptive
+                roulette over destroy (random / related / shorten) and repair (greedy
+                insertion / random insertion / extend / headway) operators, SA acceptance
 * ``mmas``    — MAX–MIN Ant System (Stützle & Hoos 2000) over pool lines: ants pick
                 lines ∝ τ^α η^β until the budget is exhausted; iteration-/global-best
                 deposit with τ ∈ [τ_min, τ_max].  (v1's ACO deposited 1/(1+|F|) ≈ 0
@@ -37,7 +40,7 @@ class Run:
     best: list[Line]
     result: Result
     curve: list[tuple[int, float]] = field(default_factory=list)
-    archive: list[tuple[float, float, float]] = field(default_factory=list)  # (trips, capex, low_wage)
+    archive: list[tuple[float, float, float]] = field(default_factory=list)  # (value, capex, trips)
     seconds: float = 0.0
     n_evals: int = 0
     front: list[list[Line]] = field(default_factory=list)
@@ -64,7 +67,7 @@ class Tracker:
         self.seen.append((list(sol), r))
         if self.best_r is None or self.P.better(r, self.best_r):
             self.best, self.best_r = list(sol), r
-            self.curve.append((self.P.n_evals, r.trips if r.feasible else float("nan")))
+            self.curve.append((self.P.n_evals, r.value if r.feasible else float("nan")))
 
     @property
     def used(self) -> int:
@@ -79,12 +82,12 @@ class Tracker:
     def pareto(self) -> list[tuple[list[Line], Result]]:
         """Non-dominated (trips ↑, capex ↓) among all evaluated solutions within 2× budget."""
         pts = [(s, r) for s, r in self.seen if r.capex <= 2 * self.P.budget_musd]
-        pts.sort(key=lambda x: (x[1].capex, -x[1].trips))
+        pts.sort(key=lambda x: (x[1].capex, -x[1].value))
         front, best = [], -1.0
         for s, r in pts:
-            if r.trips > best:
+            if r.value > best:
                 front.append((s, r))
-                best = r.trips
+                best = r.value
         return front
 
 
@@ -130,7 +133,7 @@ def greedy(P: Problem, seed: int, budget: int, sample: int = 40) -> Run:
             r = T.eval(cand)
             if not r.feasible:
                 continue
-            score = (r.trips - cur.trips) / max(r.capex - cur.capex, 1.0)
+            score = (r.value - cur.value) / max(r.capex - cur.capex, 1.0)
             if score > best_score:
                 best, best_score = cand, score
         if best is None:
@@ -162,10 +165,123 @@ def simulated_annealing(P: Problem, seed: int, budget: int, t0: float = 0.05, t1
         if P.better(r, cur):
             sol, cur = cand, r
         elif r.feasible and cur.feasible:
-            delta = (r.trips - cur.trips) / max(cur.trips, 1.0)
+            delta = (r.value - cur.value) / max(abs(cur.value), 1.0)
             if rng.random() < math.exp(delta / temp):
                 sol, cur = cand, r
     return Run("sa", seed, T.best, T.best_r, T.curve)
+
+
+# ------------------------------------------------------------------------ ALNS
+def _destroy(P: Problem, sol: list[Line], op: int, rng) -> list[Line]:
+    sol = list(sol)
+    if not sol:
+        return sol
+    if op == 0:  # random removal of 1–2 lines
+        for _ in range(min(len(sol), int(rng.integers(1, 3)))):
+            sol.pop(int(rng.integers(len(sol))))
+    elif op == 1:  # related removal: a line and every line sharing a station with it
+        i = int(rng.integers(len(sol)))
+        st = set(sol[i].stops)
+        sol = [ln for j, ln in enumerate(sol) if j != i and not (st & set(ln.stops))]
+    else:  # shorten one line by up to 3 stops at one end
+        i = int(rng.integers(len(sol)))
+        ln = sol[i]
+        for _ in range(int(rng.integers(1, 4))):
+            t = P.truncate(ln, rng)
+            if t is None:
+                break
+            ln = t
+        sol[i] = ln
+    return sol
+
+
+def _repair(P: Problem, T: Tracker, sol: list[Line], op: int, rng, k: int = 6) -> list[Line]:
+    sol = list(sol)
+    if op == 0 and len(sol) < P.max_lines:  # greedy insertion: best of k sampled pool lines
+        best, best_r = None, None
+        for _ in range(k):
+            if T.done():
+                break
+            cand = sol + [P.random_line(rng)]
+            r = T.eval(cand)
+            if best_r is None or P.better(r, best_r):
+                best, best_r = cand, r
+        return best if best is not None else sol
+    if op == 1 and len(sol) < P.max_lines:  # random insertion
+        return sol + [P.random_line(rng)]
+    if op == 2 and sol:  # extend one line by up to 3 stops
+        i = int(rng.integers(len(sol)))
+        ln = sol[i]
+        for _ in range(int(rng.integers(1, 4))):
+            e = P.extend(ln, rng)
+            if e is None:
+                break
+            ln = e
+        sol[i] = ln
+        return sol
+    if sol:  # retune one line's headway
+        i = int(rng.integers(len(sol)))
+        sol[i] = Line(sol[i].stops, float(rng.choice([h for h in HEADWAYS if h != sol[i].headway])))
+    return sol
+
+
+def alns(
+    P: Problem,
+    seed: int,
+    budget: int,
+    segment: int = 25,
+    reaction: float = 0.1,
+    scores: tuple[float, float, float] = (33.0, 9.0, 13.0),
+    t0: float = 0.05,
+    t1: float = 0.0005,
+) -> Run:
+    """Adaptive large neighborhood search (Ropke & Pisinger 2006): roulette-wheel choice of
+    destroy/repair operators with weights adapted per segment from their success, and a
+    simulated-annealing acceptance criterion with the same cooling schedule as ``sa``."""
+    rng = np.random.default_rng(seed)
+    T = Tracker(P, budget)
+    nd, nr = 3, 4
+    wd, wr = np.ones(nd), np.ones(nr)
+    sd, sr = np.zeros(nd), np.zeros(nr)
+    cd, cr = np.zeros(nd), np.zeros(nr)
+    sol = _random_feasible(P, rng)
+    cur = T.eval(sol)
+    it = 0
+    while not T.done():
+        temp = t0 * (t1 / t0) ** (T.used / budget)
+        d = int(rng.choice(nd, p=wd / wd.sum()))
+        r_ = int(rng.choice(nr, p=wr / wr.sum()))
+        cand = _repair(P, T, _destroy(P, sol, d, rng), r_, rng)
+        if T.done():
+            break
+        r = T.eval(cand)
+        if not r.feasible:
+            cand = P.repair(cand, rng)
+            r = T.eval(cand)
+        gain = 0.0
+        if T.best_r is not None and r is T.best_r:
+            gain = scores[0]
+        if P.better(r, cur):
+            gain = max(gain, scores[1])
+            sol, cur = cand, r
+        elif r.feasible and cur.feasible:
+            delta = (r.value - cur.value) / max(abs(cur.value), 1.0)
+            if rng.random() < math.exp(delta / temp):
+                gain = max(gain, scores[2])
+                sol, cur = cand, r
+        sd[d] += gain
+        sr[r_] += gain
+        cd[d] += 1
+        cr[r_] += 1
+        it += 1
+        if it % segment == 0:
+            for w, sc, c in ((wd, sd, cd), (wr, sr, cr)):
+                m = c > 0
+                w[m] = (1 - reaction) * w[m] + reaction * sc[m] / c[m]
+                np.maximum(w, 0.05, out=w)
+                sc[:] = 0
+                c[:] = 0
+    return Run("alns", seed, T.best, T.best_r, T.curve)
 
 
 # ------------------------------------------------------------------------ MMAS
@@ -218,7 +334,7 @@ def mmas(
         # evaporation + deposit by iteration-best (alternating with global-best)
         tau *= 1 - rho
         dep_sol, dep_r = (gb, gb_r) if rng.random() < 0.3 else (it_best, it_r)
-        if dep_r.feasible and dep_r.trips > 0:
+        if dep_r.feasible and dep_r.value > 0:
             idx = {j for j in (P.pool_id(ln.stops) for ln in dep_sol) if j is not None}
             for j in idx:
                 tau[j] += rho * tau_max
@@ -266,7 +382,7 @@ def genetic(
     while not T.done():
         order = sorted(
             range(len(pop)),
-            key=lambda i: (not fit[i].feasible, -fit[i].trips if fit[i].feasible else fit[i].violation),
+            key=lambda i: (not fit[i].feasible, -fit[i].value if fit[i].feasible else fit[i].violation),
         )
         new = [pop[i] for i in order[:elite]]
         while len(new) < pop_size and not T.done():
@@ -286,7 +402,7 @@ def genetic(
 
 # ---------------------------------------------------------------------- NSGA-II
 def _nondominated_sort(F: np.ndarray) -> list[np.ndarray]:
-    """F: (n, m) objectives to *minimise*."""
+    """F: (n, m) objectives to *minimize*."""
     n = len(F)
     dom = (F[:, None, :] <= F[None, :, :]).all(-1) & (F[:, None, :] < F[None, :, :]).any(-1)
     count = dom.sum(0)
@@ -321,7 +437,7 @@ def nsga2(P: Problem, seed: int, budget: int, pop_size: int = 40) -> Run:
     def objs(s):
         r = T.eval(s)
         pen = max(r.capex - cap, 0) * 1e3 + P.tph_violation(s) * 1e6
-        return np.array([-r.trips + pen, r.capex + pen])
+        return np.array([-r.value + pen, r.capex + pen])
 
     pop = [_random_feasible(P, rng) for _ in range(pop_size)]
     F = np.array([objs(s) for s in pop])
@@ -362,6 +478,7 @@ ALGORITHMS = {
     "random": random_search,
     "greedy": greedy,
     "sa": simulated_annealing,
+    "alns": alns,
     "mmas": mmas,
     "ga": genetic,
 }
@@ -378,7 +495,7 @@ def run_algorithm(P: Problem, name: str, seed: int, budget: int, **kw) -> Run:
     T = P.tracker
     r.best, r.result, r.curve = T.best, T.best_r, T.curve  # tracker sees every evaluation
     front = T.pareto()
-    r.archive = [(f[1].trips, f[1].capex, f[1].low_wage) for f in front]
+    r.archive = [(f[1].value, f[1].capex, f[1].trips) for f in front]
     if name == "nsga2":
         r.front = [f[0] for f in front]
     r.seconds = time.perf_counter() - t

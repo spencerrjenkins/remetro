@@ -1,6 +1,6 @@
 """remetro — calibrated sketch-planning for rapid transit network design.
 
-The package is organised as a pipeline:
+The package is organized as a pipeline:
 
     data/      reproducible, provenance-tracked fetchers (TIGER, LODES, ACS, GTFS, OSM)
     zones      analysis zones with population, workers, jobs, equity attributes

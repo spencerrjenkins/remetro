@@ -17,9 +17,9 @@ downloading raw data. `make data` re-fetches everything and checks hashes agains
 
 - **No unsourced numbers.** Every parameter is either estimated from data in this
   repository, taken from a cited source (put the source in `data/reference/` or
-  `docs/METHODS.md`), or labelled `ASSUMPTION` in the code and listed in the
+  `docs/METHODS.md`), or labeled `ASSUMPTION` in the code and listed in the
   sensitivity analysis (`src/remetro/sensitivity.py`).
-- **Fair comparisons.** Any new optimisation algorithm must use the shared
+- **Fair comparisons.** Any new optimization algorithm must use the shared
   `Problem.evaluate` (it enforces the evaluation budget) and the shared route pool,
   and must be run over the same seeds as the others.
 - **Performance.** The objective is the inner loop. Run `make bench` before and
@@ -30,9 +30,9 @@ downloading raw data. `make data` re-fetches everything and checks hashes agains
   calibration, monotonicity of cost in added service, trip conservation).
 - **Style.** `ruff format` and `ruff check` for Python; `tsc --noEmit` for the web app.
 - **Accessibility.** UI changes must work with the keyboard, in both themes, at
-  320 px width and under `prefers-reduced-motion` and forced colours.
+  320 px width and under `prefers-reduced-motion` and forced colors.
 
-## Data licences
+## Data licenses
 
-The Transit Costs Project data are CC BY-NC 4.0. Do not add data whose licence
+The Transit Costs Project data are CC BY-NC 4.0. Do not add data whose license
 forbids redistribution; add a fetcher to `src/remetro/data/sources.py` instead.

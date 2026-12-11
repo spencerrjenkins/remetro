@@ -1,11 +1,11 @@
-"""Controlled optimisation experiments: scenarios × algorithms × seeds, in parallel.
+"""Controlled optimization experiments: scenarios × algorithms × seeds, in parallel.
 
 Fairness controls (absent in v1, which compared a 20-line ~1,400 km design with
 WMATA's 6-line 213 km network):
   * identical route pool, evaluation budget (unique evaluations), and seeds per algorithm
-  * greenfield designs are budget-matched to the *modelled* replacement cost of WMATA,
+  * greenfield designs are budget-matched to the *modeled* replacement cost of WMATA,
     using the same cost model, and use the same line-length cap WMATA itself satisfies
-  * results summarised by median/IQR; Friedman test across algorithms (blocks = seeds),
+  * results summarized by median/IQR; Friedman test across algorithms (blocks = seeds),
     Holm-corrected Wilcoxon signed-rank tests against the best algorithm, and
     Vargha–Delaney Â12 effect sizes (Arcuri & Briand 2011)
 
@@ -105,17 +105,23 @@ def _init(cfg_dict: dict, threads: int) -> None:
     _W["problems"] = {}
 
 
-def _task(spec: dict, algo: str, seed: int, budget: int) -> dict:
-    key = spec["name"]
+def _task(spec: dict, algo: str, seed: int, budget: int, objective: str) -> dict:
+    key = (spec["name"], objective)
     if key not in _W["problems"]:
-        _W["problems"][key] = build_problem(_W["cfg"], _W["U"], _W["params"], dict(spec))
+        cfg = _W["cfg"].override("optimize.objective", objective)
+        _W["problems"][key] = build_problem(cfg, _W["U"], _W["params"], dict(spec))
     P = _W["problems"][key]
     r = run_algorithm(P, algo, seed, budget)
     return {
-        "scenario": key,
+        "scenario": spec["name"],
+        "objective": objective,
         "algorithm": algo,
         "seed": seed,
+        "value": r.result.value,
         "trips": r.result.trips,
+        "surplus_hours": r.result.surplus_hours,
+        "om_musd": r.result.om_musd,
+        "td_trips": r.result.td_trips,
         "capex_musd": r.result.capex,
         "low_wage_trips": r.result.low_wage,
         "feasible": r.result.feasible,
@@ -141,7 +147,7 @@ def a12(x: np.ndarray, y: np.ndarray) -> float:
 def compare(runs: pd.DataFrame) -> dict:
     out = {}
     for sc, g in runs.groupby("scenario"):
-        piv = g.pivot_table(index="seed", columns="algorithm", values="trips")
+        piv = g.pivot_table(index="seed", columns="algorithm", values="value")
         summ = {
             a: {
                 "median": float(piv[a].median()),
@@ -184,55 +190,88 @@ def compare(runs: pd.DataFrame) -> dict:
 
 
 # ---------------------------------------------------------------------- driver
+def _run_tasks(cfg: Cfg, tasks: list, budget: int, workers: int, rows: list, runs_f) -> None:
+    if not tasks:
+        return
+    with ProcessPoolExecutor(workers, initializer=_init, initargs=(dict(cfg), 1)) as ex:
+        futs = {ex.submit(_task, s, a, sd, budget, ob): (s["name"], a, sd, ob) for s, a, sd, ob in tasks}
+        for i, f in enumerate(as_completed(futs), 1):
+            r = f.result()
+            rows.append(r)
+            log.info(
+                "[%d/%d] %s %-5s %-6s seed %3d: value %.1f, %.0f trips, $%.1fB, %d lines (%.0fs)",
+                i,
+                len(tasks),
+                r["scenario"],
+                r["objective"][:5],
+                r["algorithm"],
+                r["seed"],
+                r["value"],
+                r["trips"],
+                r["capex_musd"] / 1000,
+                r["n_lines"],
+                r["seconds"],
+            )
+            if i % 8 == 0 or i == len(tasks):
+                _save(rows, runs_f)
+
+
 def run_experiments(cfg: Cfg, force: bool = False, workers: int | None = None, quick: bool = False) -> None:
+    """Phase 1: every algorithm × seed × scenario under the primary objective.
+    Phase 2 (objective sensitivity): each scenario re-optimized under the alternative
+    objective with that scenario's best phase-1 algorithm."""
     out = paths.OUTPUTS / "optimization"
     out.mkdir(parents=True, exist_ok=True)
     runs_f = out / "runs.parquet"
-    budget = 400 if quick else int(cfg.optimize["evaluations"])
-    seeds = list(cfg.optimize["seeds"])[: 2 if quick else None]
-    algos = list(cfg.get("algorithms", ["random", "greedy", "sa", "mmas", "ga", "nsga2"]))
+    o = cfg.optimize
+    budget = 400 if quick else int(o["evaluations"])
+    seeds = list(o["seeds"])[: 2 if quick else None]
+    algos = list(cfg.get("algorithms", ["random", "greedy", "sa", "alns", "mmas", "ga", "nsga2"]))
+    primary = str(o.get("objective", "user_benefit"))
+    alt = o.get("objective_sensitivity", {}) or {}
     specs = scenario_specs(cfg)
     done = pd.read_parquet(runs_f) if runs_f.exists() and not force else pd.DataFrame()
+    if len(done) and "objective" not in done:
+        done = pd.DataFrame()  # pre-objective cache format
     have = (
-        set(zip(done.get("scenario", []), done.get("algorithm", []), done.get("seed", [])))
-        if len(done)
-        else set()
+        set(zip(done["scenario"], done["algorithm"], done["seed"], done["objective"])) if len(done) else set()
     )
-    tasks = [(s, a, sd) for s in specs for a in algos for sd in seeds if (s["name"], a, sd) not in have]
     workers = workers or max(1, (os.cpu_count() or 2) - 1)
+    rows = done.to_dict("records") if len(done) else []
+    t0 = time.time()
+    tasks = [
+        (s, a, sd, primary)
+        for s in specs
+        for a in algos
+        for sd in seeds
+        if (s["name"], a, sd, primary) not in have
+    ]
     log.info(
-        "%d optimisation runs (%d cached), budget %d evaluations, %d workers",
+        "phase 1: %d runs (%d cached), %d evaluations each, %d workers",
         len(tasks),
         len(have),
         budget,
         workers,
     )
-    rows = done.to_dict("records") if len(done) else []
-    t0 = time.time()
-    if tasks:
-        with ProcessPoolExecutor(workers, initializer=_init, initargs=(dict(cfg), 1)) as ex:
-            futs = {ex.submit(_task, s, a, sd, budget): (s["name"], a, sd) for s, a, sd in tasks}
-            for i, f in enumerate(as_completed(futs), 1):
-                r = f.result()
-                rows.append(r)
-                log.info(
-                    "[%d/%d] %s %-6s seed %d: %.0f trips, $%.1fB, %d lines (%.0fs)",
-                    i,
-                    len(tasks),
-                    r["scenario"],
-                    r["algorithm"],
-                    r["seed"],
-                    r["trips"],
-                    r["capex_musd"] / 1000,
-                    r["n_lines"],
-                    r["seconds"],
-                )
-                if i % 8 == 0 or i == len(tasks):
-                    _save(rows, runs_f)
+    _run_tasks(cfg, tasks, budget, workers, rows, runs_f)
     runs = pd.DataFrame(rows)
-    (out / "comparison.json").write_text(json.dumps(compare(runs), indent=1))
-    _export_best(cfg, runs, specs)
-    log.info("optimisation finished in %.0fs", time.time() - t0)
+    cmp = compare(runs[runs["objective"] == primary])
+    if alt.get("objective"):
+        n = 2 if quick else int(alt.get("n_seeds", 6))
+        tasks = [
+            (s, cmp[s["name"]]["best_algorithm"], sd, alt["objective"])
+            for s in specs
+            if s["name"] in cmp
+            for sd in seeds[:n]
+            if (s["name"], cmp[s["name"]]["best_algorithm"], sd, alt["objective"]) not in have
+        ]
+        log.info("phase 2 (objective = %s): %d runs", alt["objective"], len(tasks))
+        _run_tasks(cfg, tasks, budget, workers, rows, runs_f)
+        runs = pd.DataFrame(rows)
+    _save(rows, runs_f)
+    (out / "comparison.json").write_text(json.dumps(cmp | {"_objective": primary}, indent=1))
+    _export_best(cfg, runs, specs, primary, alt.get("objective"))
+    log.info("optimization finished in %.0fs", time.time() - t0)
 
 
 def _save(rows: list[dict], f) -> None:
@@ -242,46 +281,59 @@ def _save(rows: list[dict], f) -> None:
     df.to_parquet(f, index=False)
 
 
-def _export_best(cfg: Cfg, runs: pd.DataFrame, specs: list[dict]) -> None:
+def _export_best(cfg: Cfg, runs: pd.DataFrame, specs: list[dict], primary: str, alt: str | None) -> None:
     """Best design per scenario (across algorithms and seeds) → network JSON for evaluation/web,
-    plus each scenario's pooled Pareto front."""
+    plus each scenario's pooled Pareto front under the primary objective.  Designs found under
+    the alternative objective are exported as ``<scenario>_tripsobj`` (objective sensitivity)."""
+    from ..naming import name_network
+
     U = Universe(cfg)
     params = ChoiceParams.load()
     outn = paths.OUTPUTS / "networks"
     outn.mkdir(parents=True, exist_ok=True)
+    for f in outn.glob("*.json"):  # stale designs from earlier configurations
+        f.unlink()
     fronts = {}
     for spec in specs:
-        g = runs[(runs["scenario"] == spec["name"]) & runs["feasible"]]
-        if g.empty:
-            continue
-        P = build_problem(cfg, U, params, dict(spec))
-        row = g.loc[g["trips"].idxmax()]
-        best = json.loads(row["best"]) if isinstance(row["best"], str) else row["best"]
-        sol = [Line(tuple(s), float(h)) for s, h in best]
-        from ..naming import name_network
-
-        net = P.network_json(
-            sol,
-            f"remetro {spec['name']} ({row['algorithm']}, seed {row['seed']})",
-            base=P.base_json if spec["kind"] == "expansion" else None,
-        )
-        net = name_network(cfg, net)
-        net["design"] = {
-            "scenario": spec["name"],
-            "algorithm": row["algorithm"],
-            "seed": int(row["seed"]),
-            "budget_musd": float(P.budget_musd),
-            "trips_model": float(row["trips"]),
-        }
-        (outn / f"{spec['name']}.json").write_text(json.dumps(net, indent=1))
-        pts = []
-        for fr in g["front"]:
-            pts += json.loads(fr) if isinstance(fr, str) else list(fr)
-        pts.sort(key=lambda p: (p[1], -p[0]))
-        front, best_t = [], -1.0
-        for t, c, lo in pts:
-            if t > best_t:
-                front.append({"trips": t, "capex_musd": c, "low_wage_trips": lo})
-                best_t = t
-        fronts[spec["name"]] = front
-    (paths.OUTPUTS / "optimization" / "pareto.json").write_text(json.dumps(fronts, indent=1))
+        for objective, suffix in ((primary, ""), (alt, "_tripsobj" if alt == "trips" else f"_{alt}obj")):
+            if objective is None:
+                continue
+            g = runs[(runs["scenario"] == spec["name"]) & runs["feasible"] & (runs["objective"] == objective)]
+            if g.empty:
+                continue
+            P = build_problem(cfg.override("optimize.objective", objective), U, params, dict(spec))
+            row = g.loc[g["value"].idxmax()]
+            best = json.loads(row["best"]) if isinstance(row["best"], str) else row["best"]
+            sol = [Line(tuple(s), float(h)) for s, h in best]
+            name = spec["name"] + suffix
+            net = P.network_json(
+                sol,
+                f"remetro {name} ({row['algorithm']}, seed {row['seed']})",
+                base=P.base_json if spec["kind"] == "expansion" else None,
+            )
+            net = name_network(cfg, net)
+            net["design"] = {
+                "scenario": spec["name"],
+                "objective": objective,
+                "algorithm": row["algorithm"],
+                "seed": int(row["seed"]),
+                "budget_musd": float(P.budget_musd),
+                "objective_value": float(row["value"]),
+                "trips_model": float(row["trips"]),
+            }
+            (outn / f"{name}.json").write_text(json.dumps(net, indent=1))
+            if objective != primary:
+                continue
+            pts = []
+            for fr in g["front"]:
+                pts += json.loads(fr) if isinstance(fr, str) else list(fr)
+            pts.sort(key=lambda p: (p[1], -p[0]))
+            front, best_v = [], -np.inf
+            for v, c, t in pts:
+                if v > best_v:
+                    front.append({"value": v, "capex_musd": c, "trips": t})
+                    best_v = v
+            fronts[spec["name"]] = front
+    (paths.OUTPUTS / "optimization" / "pareto.json").write_text(
+        json.dumps({"_objective": primary} | fronts, indent=1)
+    )

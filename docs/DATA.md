@@ -1,9 +1,9 @@
-# Data: sources, provenance, licences
+# Data: sources, provenance, licenses
 
 ## Provenance
 
 - **Every download** is fetched by `remetro fetch` and recorded in
-  `data/manifest.lock.json`: URL, SHA-256, size, retrieval time, licence and a
+  `data/manifest.lock.json`: URL, SHA-256, size, retrieval time, license and a
   description. `remetro verify` re-hashes the local files against it.
 - **Raw downloads** (`data/raw/`, ~830 MB) are git-ignored and can be re-fetched.
 - **Compact processed tables** (`data/processed/`, ~7 MB) and **sourced reference
@@ -12,7 +12,7 @@
 
 ## Primary sources
 
-| Source | Vintage | Used for | Licence |
+| Source | Vintage | Used for | License |
 |---|---|---|---|
 | LEHD **LODES8** OD (main + aux), WAC, RAC, JT01 — DC, MD, VA | 2024 | Commute OD (1.2 M block-group pairs), jobs by sector, low-wage flows | U.S. Government work (public domain) |
 | **ACS** 5-year table-based summary files: B08301, B25044, C17002, B03002, B19013, B01003 | 2020–2024 | Metrorail commute shares (estimation target), zero-vehicle households, poverty, race/ethnicity, income | Public domain |
@@ -39,18 +39,18 @@ manifest (`v1_arcgis_source_manifest.json`).
 - MARC and VRE lines and stations.
 - DC streetcar routes and stops.
 - WMATA lines and stations (used only for cross-checks).
-- DC Office of Planning neighbourhood labels and Arlington neighbourhood areas (used
+- DC Office of Planning neighborhood labels and Arlington neighborhood areas (used
   for station naming).
 - DC and MD POI layers.
 - Regional bus stops (compacted to Parquet).
 
-**Excluded:** v1's "Subway" seed points (Simplemaps restaurant locations, licence
+**Excluded:** v1's "Subway" seed points (Simplemaps restaurant locations, license
 unclear) are not redistributed or used. The empty v1 Virginia POI file is not
 carried forward.
 
 ## Known data limitations
 
-1. **LODES coverage.** LODES omits uniformed military, some defence and
+1. **LODES coverage.** LODES omits uniformed military, some defense and
    intelligence employers, and the legislative branch. The sourced supplement
    (`federal_worksites_supplement.csv`) covers the largest sites; smaller ones
    remain missing. See `data/reference/LODES_FEDERAL_COVERAGE.md`.
@@ -63,9 +63,9 @@ carried forward.
    shares are lower than in 2019. The model's scale factor is calibrated to FY2025
    ridership, which is consistent with the post-pandemic level.
 4. **Commuting only.** Non-work trips, airport trips and event trips are not
-   modelled separately; they enter only through the single scale factor κ.
+   modeled separately; they enter only through the single scale factor κ.
 5. **Cost reference class.** US heavy-rail projects are few, especially at grade
    (only the two Silver Line phases) and elevated (Honolulu, Miami). The intervals
    are wide by design; AACE Class 5 accuracy is −50%/+100%.
-6. **Purple Line run times** are modelled, not scheduled; the line is not yet in
+6. **Purple Line run times** are modeled, not scheduled; the line is not yet in
    revenue service.

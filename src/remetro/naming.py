@@ -3,7 +3,7 @@
 v1 named stations "<county> <n>" (e.g. "Potomac 12") and repeated names freely.
 Here, in priority order and within a search radius:
   1. existing WMATA / Purple Line station names (never changed)
-  2. DC Office of Planning neighbourhood labels and Arlington neighbourhood areas
+  2. DC Office of Planning neighborhood labels and Arlington neighborhood areas
   3. OpenStreetMap place nodes (neighbourhood > quarter > suburb > village > hamlet > town > city)
   4. Census TIGER incorporated places / CDPs
 A name already taken gets the next nearest unused candidate; only if none exists
@@ -36,7 +36,7 @@ PRIORITY = {
     "city": 5,
     "tiger": 6,
 }
-LINE_COLOURS = [
+LINE_COLORS = [
     ("Teal", "#00897B"),
     ("Gold", "#C99A06"),
     ("Rose", "#D81B60"),
@@ -135,7 +135,7 @@ def name_network(cfg: Cfg, net: dict) -> dict:
     for ln in net["lines"]:
         if ln.get("existing"):
             continue
-        cname, col = LINE_COLOURS[k % len(LINE_COLOURS)]
+        cname, col = LINE_COLORS[k % len(LINE_COLORS)]
         k += 1
         ends = [names.get(ln["stations"][0], ""), names.get(ln["stations"][-1], "")]
         ln["name"] = f"{cname} Line"

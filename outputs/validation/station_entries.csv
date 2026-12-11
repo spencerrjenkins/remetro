@@ -1,99 +1,99 @@
 station,portal_name,observed,modelled,airport
-Wiehle-Reston East,Wiehle-Reston East,2005.0,2885.8105422322997,False
-Spring Hill,Spring Hill,839.0,1143.066288373398,False
-Greensboro,Greensboro,1261.0,1790.6386267054454,False
-Tysons,Tysons,2654.0,3232.797066166406,False
-McLean,McLean,2461.0,3269.301230258758,False
-Vienna,Vienna,5105.0,4204.320951983448,False
-Dunn Loring,Dunn Loring,2307.0,2952.5153057737634,False
-West Falls Church,West Falls Church,1775.0,1910.9588501155686,False
-East Falls Church,East Falls Church,3147.0,4382.301705789285,False
-Ballston-MU,Ballston-MU,7185.0,8889.902140943788,False
-Virginia Sq-GMU,Virginia Sq-GMU,2892.0,4839.349712927861,False
-Clarendon,Clarendon,3738.0,2518.728071513168,False
-Court House,Court House,4957.0,4409.333769894771,False
-Franconia-Springfield,Franconia-Springfield,4074.0,4462.100627209098,False
-Van Dorn St,Van Dorn St,1690.0,5361.306166848434,False
-Downtown Largo,Downtown Largo,3271.0,2937.6856810977965,False
-Morgan Blvd,Morgan Blvd,1220.0,896.4418980182429,False
-Addison Rd,Addison Rd,1624.0,1286.3678433306304,False
-Capitol Heights,Capitol Heights,1661.0,1439.8398271918545,False
-Benning Rd,Benning Rd,2127.0,3517.179804822714,False
-Branch Av,Branch Av,3822.0,2590.1929618360964,False
-Suitland,Suitland,3876.0,1243.6429556013168,False
-Naylor Rd,Naylor Rd,1448.0,1688.7822883928322,False
-Southern Av,Southern Av,2981.0,2446.051901803552,False
-Congress Heights,Congress Heights,2481.0,4290.669889544311,False
-Anacostia,Anacostia,5415.0,1898.4924647341163,False
-Navy Yard-Ballpark,Navy Yard-Ballpark,9998.0,5691.302673550231,False
-Waterfront,Waterfront,4962.0,1759.241846482341,False
-Archives,Archives,6234.0,4208.192583882779,False
-Greenbelt,Greenbelt,3953.0,2320.861345630551,False
-College Park-U of Md,College Park-U of Md,2646.0,1108.066028380051,False
-Hyattsville Crossing,Hyattsville Crossing,3879.0,1511.7995832621255,False
-West Hyattsville,West Hyattsville,2833.0,1479.8239678609254,False
-Georgia Av-Petworth,Georgia Av-Petworth,5560.0,4083.671910795696,False
-Columbia Heights,Columbia Heights,9886.0,6599.111666061124,False
-U St,U St,6208.0,3887.2251980833566,False
-Shaw-Howard U,Shaw-Howard U,4635.0,3905.7547572984563,False
-Mt Vernon Sq,Mt Vernon Sq,4558.0,2733.237244971454,False
-New Carrollton,New Carrollton,4229.0,2199.146804713784,False
-Landover,Landover,1516.0,1450.3511536640137,False
-Cheverly,Cheverly,732.0,724.4189426025633,False
-Deanwood,Deanwood,1383.0,1054.012680726987,False
-Minnesota Av,Minnesota Av,2171.0,1418.283281676334,False
-Stadium-Armory,Stadium-Armory,2465.0,2159.5204434332886,False
-Potomac Av,Potomac Av,3282.0,4203.409659831728,False
-Eastern Market,Eastern Market,4786.0,2420.7101893094077,False
-Capitol South,Capitol South,6473.0,5328.490714902613,False
-Federal Center SW,Federal Center SW,3506.0,601.3018173428749,False
-L'Enfant Plaza,L'Enfant Plaza,13963.0,7481.466685721402,False
-Smithsonian,Smithsonian,6618.0,1003.7800646127853,False
-Federal Triangle,Federal Triangle,5478.0,1307.301191225768,False
-Huntington,Huntington,4459.0,3278.312476188974,False
-Eisenhower Av,Eisenhower Av,1929.0,1649.861251400016,False
-King St-Old Town,King St-Old Town,5028.0,2559.8508307422644,False
-Braddock Rd,Braddock Rd,2972.0,3762.299462598399,False
-Ronald Reagan Washington National Airport,Reagan National Airport,5793.0,833.400258838556,True
-Crystal City,Crystal City,6586.0,3992.8007304509774,False
-Pentagon City,Pentagon City,9866.0,9355.75381199245,False
-Pentagon,Pentagon,10424.0,10670.335067255071,False
-Arlington Cemetery,Arlington Cemetery,743.0,108.99850664578662,False
-Rosslyn,Rosslyn,9447.0,12678.462753640168,False
-Foggy Bottom-GWU,Foggy Bottom-GWU,16410.0,6017.775308213442,False
-Farragut West,Farragut West,12861.0,14024.842521368235,False
-McPherson Sq,McPherson Sq,9306.0,11122.998838112073,False
-NoMa-Gallaudet U,NoMa-Gallaudet U,13854.0,9640.54277630785,False
-Glenmont,Glenmont,4105.0,2771.3466474103225,False
-Wheaton,Wheaton,2509.0,2001.1084941151387,False
-Forest Glen,Forest Glen,1710.0,2446.525071109212,False
-Silver Spring,Silver Spring,7748.0,5596.12871992822,False
-Takoma,Takoma,5022.0,5521.095887801129,False
-Fort Totten,Fort Totten,7773.0,6371.257164990189,False
-Brookland-CUA,Brookland-CUA,5763.0,2153.1023328817173,False
-Rhode Island Av,Rhode Island Av,5071.0,3657.00436314526,False
-Union Station,Union Station,19347.0,6718.519289429015,False
-Judiciary Sq,Judiciary Sq,5357.0,3893.399379182596,False
-Gallery Place,Gallery Place,16970.0,23386.51616266636,False
-Shady Grove,Shady Grove,7475.0,6309.2975555636785,False
-Rockville,Rockville,2931.0,4141.186400473913,False
-Twinbrook,Twinbrook,2819.0,2675.4543235586443,False
-North Bethesda,North Bethesda,2614.0,2539.781043380539,False
-Grosvenor-Strathmore,Grosvenor-Strathmore,3308.0,2887.541971333459,False
-Medical Center,Medical Center,3612.0,4062.525949815117,False
-Bethesda,Bethesda,6459.0,7251.556981060847,False
-Friendship Heights,Friendship Heights,5188.0,4781.939627130668,False
-Tenleytown-AU,Tenleytown-AU,5375.0,3105.1966668484465,False
-Van Ness-UDC,Van Ness-UDC,4155.0,2544.9900042502254,False
-Cleveland Park,Cleveland Park,3067.0,2179.78394930732,False
-Woodley Park,Woodley Park,4634.0,5342.679207509145,False
-Dupont Circle,Dupont Circle,12752.0,12727.497694969177,False
-Farragut North,Farragut North,14812.0,26690.547379946518,False
-Metro Center,Metro Center,17059.0,32049.064263042867,False
-Reston Town Center,Reston Town Center,1263.0,3078.2495605515055,False
-Herndon,Herndon,1251.0,2322.3729649970037,False
-Innovation Center,Innovation Center,1121.0,1896.8514783660908,False
-Washington Dulles International Airport,Dulles Airport,2373.0,662.1337412242608,True
-Loudoun Gateway,Loudoun Gateway,475.0,452.80469666087953,False
-Ashburn,Ashburn,1998.0,2499.9818136111694,False
-Potomac Yard,Potomac Yard,1960.0,2458.0636108533754,False
+Wiehle-Reston East,Wiehle-Reston East,2005.0,2817.6936936061948,False
+Spring Hill,Spring Hill,839.0,1349.9573912021087,False
+Greensboro,Greensboro,1261.0,1822.654265900837,False
+Tysons,Tysons,2654.0,3181.17081183001,False
+McLean,McLean,2461.0,3199.551499694051,False
+Vienna,Vienna,5105.0,4256.643569037814,False
+Dunn Loring,Dunn Loring,2307.0,2848.494293717595,False
+West Falls Church,West Falls Church,1775.0,1925.2257674072796,False
+East Falls Church,East Falls Church,3147.0,4206.987415876348,False
+Ballston-MU,Ballston-MU,7185.0,7931.714270047264,False
+Virginia Sq-GMU,Virginia Sq-GMU,2892.0,4221.5106425483345,False
+Clarendon,Clarendon,3738.0,4790.340776310497,False
+Court House,Court House,4957.0,4113.9517828565795,False
+Franconia-Springfield,Franconia-Springfield,4074.0,3962.0070863016044,False
+Van Dorn St,Van Dorn St,1690.0,4533.235181357693,False
+Downtown Largo,Downtown Largo,3271.0,2741.48438186542,False
+Morgan Blvd,Morgan Blvd,1220.0,741.2206979634317,False
+Addison Rd,Addison Rd,1624.0,1324.1324694665282,False
+Capitol Heights,Capitol Heights,1661.0,1294.8809958531124,False
+Benning Rd,Benning Rd,2127.0,3241.589363641555,False
+Branch Av,Branch Av,3822.0,2760.1740047659455,False
+Suitland,Suitland,3876.0,1413.026054494258,False
+Naylor Rd,Naylor Rd,1448.0,1325.629236382425,False
+Southern Av,Southern Av,2981.0,2191.6767470379023,False
+Congress Heights,Congress Heights,2481.0,4184.533406015648,False
+Anacostia,Anacostia,5415.0,2329.629326663442,False
+Navy Yard-Ballpark,Navy Yard-Ballpark,9998.0,4142.318777317094,False
+Waterfront,Waterfront,4962.0,2205.9851482486074,False
+Archives,Archives,6234.0,5736.478190670075,False
+Greenbelt,Greenbelt,3953.0,2300.9273618238385,False
+College Park-U of Md,College Park-U of Md,2646.0,1352.050226776848,False
+Hyattsville Crossing,Hyattsville Crossing,3879.0,1225.4368328938087,False
+West Hyattsville,West Hyattsville,2833.0,925.0173663706146,False
+Georgia Av-Petworth,Georgia Av-Petworth,5560.0,2878.1522014600046,False
+Columbia Heights,Columbia Heights,9886.0,3807.1144723475013,False
+U St,U St,6208.0,3276.0276748812707,False
+Shaw-Howard U,Shaw-Howard U,4635.0,3647.393248235952,False
+Mt Vernon Sq,Mt Vernon Sq,4558.0,3082.4612654953244,False
+New Carrollton,New Carrollton,4229.0,2078.510590830641,False
+Landover,Landover,1516.0,1487.343849922125,False
+Cheverly,Cheverly,732.0,667.9800382066561,False
+Deanwood,Deanwood,1383.0,785.238244703395,False
+Minnesota Av,Minnesota Av,2171.0,991.3503153144823,False
+Stadium-Armory,Stadium-Armory,2465.0,885.0300483236573,False
+Potomac Av,Potomac Av,3282.0,3015.8320575547314,False
+Eastern Market,Eastern Market,4786.0,2111.1055286847063,False
+Capitol South,Capitol South,6473.0,2669.733566348418,False
+Federal Center SW,Federal Center SW,3506.0,1059.548546946869,False
+L'Enfant Plaza,L'Enfant Plaza,13963.0,8989.080941864244,False
+Smithsonian,Smithsonian,6618.0,423.8658189381972,False
+Federal Triangle,Federal Triangle,5478.0,1517.045293110348,False
+Huntington,Huntington,4459.0,2688.3859385052942,False
+Eisenhower Av,Eisenhower Av,1929.0,1086.3005118725862,False
+King St-Old Town,King St-Old Town,5028.0,3379.5167838424927,False
+Braddock Rd,Braddock Rd,2972.0,3687.849078592304,False
+Ronald Reagan Washington National Airport,Reagan National Airport,5793.0,735.55437259262,True
+Crystal City,Crystal City,6586.0,3564.2619964844407,False
+Pentagon City,Pentagon City,9866.0,10922.523359115174,False
+Pentagon,Pentagon,10424.0,6729.074755352551,False
+Arlington Cemetery,Arlington Cemetery,743.0,271.0066510310215,False
+Rosslyn,Rosslyn,9447.0,11474.197266715906,False
+Foggy Bottom-GWU,Foggy Bottom-GWU,16410.0,6320.343438743688,False
+Farragut West,Farragut West,12861.0,12711.154798710919,False
+McPherson Sq,McPherson Sq,9306.0,12219.095857595346,False
+NoMa-Gallaudet U,NoMa-Gallaudet U,13854.0,7562.52242420945,False
+Glenmont,Glenmont,4105.0,2807.941893586905,False
+Wheaton,Wheaton,2509.0,1909.2070462843567,False
+Forest Glen,Forest Glen,1710.0,2670.8489192230813,False
+Silver Spring,Silver Spring,7748.0,5385.042321190905,False
+Takoma,Takoma,5022.0,4753.2502843783495,False
+Fort Totten,Fort Totten,7773.0,6049.838457033209,False
+Brookland-CUA,Brookland-CUA,5763.0,3435.5658300861496,False
+Rhode Island Av,Rhode Island Av,5071.0,4108.674371693618,False
+Union Station,Union Station,19347.0,10750.590375701682,False
+Judiciary Sq,Judiciary Sq,5357.0,6701.0385353160445,False
+Gallery Place,Gallery Place,16970.0,26441.569176703702,False
+Shady Grove,Shady Grove,7475.0,6080.370451426231,False
+Rockville,Rockville,2931.0,4033.945856529037,False
+Twinbrook,Twinbrook,2819.0,2373.6685995745684,False
+North Bethesda,North Bethesda,2614.0,3025.3547035623883,False
+Grosvenor-Strathmore,Grosvenor-Strathmore,3308.0,3403.1862719337105,False
+Medical Center,Medical Center,3612.0,4112.764585729759,False
+Bethesda,Bethesda,6459.0,7384.541598525929,False
+Friendship Heights,Friendship Heights,5188.0,4485.295727290782,False
+Tenleytown-AU,Tenleytown-AU,5375.0,2930.923110851632,False
+Van Ness-UDC,Van Ness-UDC,4155.0,2867.5852634210964,False
+Cleveland Park,Cleveland Park,3067.0,2671.1405106959214,False
+Woodley Park,Woodley Park,4634.0,8007.815497573221,False
+Dupont Circle,Dupont Circle,12752.0,15890.396552474962,False
+Farragut North,Farragut North,14812.0,27173.05695961735,False
+Metro Center,Metro Center,17059.0,32372.646568882912,False
+Reston Town Center,Reston Town Center,1263.0,3186.6608607557573,False
+Herndon,Herndon,1251.0,2235.9348155536904,False
+Innovation Center,Innovation Center,1121.0,1731.0781932397012,False
+Washington Dulles International Airport,Dulles Airport,2373.0,701.9153425401697,True
+Loudoun Gateway,Loudoun Gateway,475.0,364.6730267583009,False
+Ashburn,Ashburn,1998.0,2354.9588313903087,False
+Potomac Yard,Potomac Yard,1960.0,2276.5894879974526,False

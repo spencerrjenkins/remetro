@@ -2,7 +2,7 @@
 PY ?= python
 CFG ?= configs/dc.yaml
 
-.PHONY: install data model optimize evaluate export web all quick test lint bench clean-outputs
+.PHONY: install data model optimize evaluate export web paper all quick test lint bench clean-outputs
 
 install:            ## create the environment (uv recommended)
 	uv venv --python 3.12 && uv pip install -e ".[dev]"
@@ -33,7 +33,10 @@ export:             ## web bundle, GTFS feeds, figures, tables
 web:                ## build the static site into web/dist
 	cd web && npm run build
 
-all: data model optimize evaluate export web
+paper:              ## build paper/main.pdf (numbers come from outputs/tables/numbers.tex)
+	cd paper && pdflatex -interaction=nonstopmode main.tex && bibtex main && pdflatex -interaction=nonstopmode main.tex && pdflatex -interaction=nonstopmode main.tex
+
+all: data model optimize evaluate export web paper
 
 quick:              ## smoke test of the downstream pipeline (minutes)
 	$(PY) -m remetro optimize --quick --config $(CFG)

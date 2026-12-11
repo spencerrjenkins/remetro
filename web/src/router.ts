@@ -1,6 +1,6 @@
 // Client-side journey planner on the same line-expanded graph used by the Python model
 // (src/remetro/network/skim.py): hub node per station, one node per (line, stop);
-// boarding = expected wait (min(headway/2, 10 min)) [+ transfer penalty when generalised],
+// boarding = expected wait (min(headway/2, 10 min)) [+ transfer penalty when generalized],
 // riding = scheduled/kinematic segment time, walking links between nearby stations.
 
 import type { Network } from "./data";
@@ -70,7 +70,7 @@ export class Router {
     }
   }
 
-  private dijkstra(src: number, generalised: boolean): { dist: Float64Array; time: Float64Array; prev: Int32Array; prevEdge: (Edge | null)[] } {
+  private dijkstra(src: number, generalized: boolean): { dist: Float64Array; time: Float64Array; prev: Int32Array; prevEdge: (Edge | null)[] } {
     const N = this.adj.length;
     const dist = new Float64Array(N).fill(Infinity);
     const time = new Float64Array(N).fill(Infinity);
@@ -112,7 +112,7 @@ export class Router {
       const [d, u] = pop();
       if (d > dist[u]) continue;
       for (const e of this.adj[u]) {
-        const w = generalised ? e.w : e.t;
+        const w = generalized ? e.w : e.t;
         const nd = d + w;
         if (nd < dist[e.to]) {
           dist[e.to] = nd;
@@ -126,7 +126,7 @@ export class Router {
     return { dist, time, prev, prevEdge };
   }
 
-  /** Door-to-door (station-to-station) journey minimising generalised cost. */
+  /** Door-to-door (station-to-station) journey minimizing generalized cost. */
   plan(fromId: string, toId: string): Journey | null {
     const s = this.hub.get(fromId);
     const t = this.hub.get(toId);

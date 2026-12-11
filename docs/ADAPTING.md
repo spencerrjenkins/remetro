@@ -1,7 +1,7 @@
 # Adapting remetro to another US region
 
 The pipeline is driven by a config file plus national open data (LODES, ACS, TIGER,
-GTFS, OSM), so any US metro with a rail GTFS feed can be modelled. Outside the US,
+GTFS, OSM), so any US metro with a rail GTFS feed can be modeled. Outside the US,
 the demand (LODES) and census (ACS) loaders must be replaced; everything downstream
 of `zones.parquet` and `od_bg.parquet` is country-agnostic.
 
@@ -41,9 +41,9 @@ of `zones.parquet` and `od_bg.parquet` is country-agnostic.
 
 | Parameter | Why it matters |
 |---|---|
-| `access.feeder_*` | Park-and-ride and bus feeder behaviour varies widely; check against your survey data. |
+| `access.feeder_*` | Park-and-ride and bus feeder behavior varies widely; check against your survey data. |
 | `service.train_capacity_pax` | Car size and planning load standard. |
-| `service.track_capacity_tph` | Signalling (fixed block vs CBTC). |
+| `service.track_capacity_tph` | Signaling (fixed block vs CBTC). |
 | `candidates.min_spacing_*`, `density_*` | Urban form; spacing norms differ between legacy metros and newer systems. |
 | `design.max_line_km` | Must admit the existing system's longest line for a fair greenfield comparison. |
 | `scenarios.*.budgets_busd` | Scale to the region. |
@@ -53,6 +53,6 @@ of `zones.parquet` and `od_bg.parquet` is country-agnostic.
 
 - The baseline reproduces the calibration target exactly (`pytest -k calibration_target`).
 - Leave-one-county-out R² is reported and not drastically below the in-sample R².
-- Modelled station entries correlate with observed counts, if you have them. Put a
+- Modeled station entries correlate with observed counts, if you have them. Put a
   CSV with `Station Name` / `Avg Daily Entries` columns in `data/reference/`.
 - The run-time model error is under ~20 s per segment.

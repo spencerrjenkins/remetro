@@ -23,7 +23,7 @@
 \title{Designing a Better Metrorail?\\
 \large Estimated demand, reference-class costs and fair metaheuristic comparison\\
 for rapid-transit network design in Washington, DC}
-\author{remetro contributors}
+\author{Spencer Jenkins}
 \date{\today}
 
 \begin{document}
@@ -32,7 +32,7 @@ for rapid-transit network design in Washington, DC}
 \begin{abstract}
 We ask how much more commuting a rapid-transit network for the Washington, DC region could
 serve per dollar than today's Metrorail, either as a budget-constrained expansion of the
-existing system or as a greenfield redesign at Metrorail's own modelled replacement cost.
+existing system or as a greenfield redesign at Metrorail's own modeled replacement cost.
 Demand comes from 2024 LODES origin–destination flows (including interstate
 commuters, plus a sourced supplement for federal worksites that LODES omits). It feeds a
 binary logit mode-choice model \emph{estimated} on ACS tract mode shares, cross-validated
@@ -55,14 +55,14 @@ seriously. First, demand responds to the network: the number of riders a line at
 depends on the travel times it offers compared with the alternatives
 \citep{ortuzar2011,cascetta2009}. Second, costs are uncertain and systematically
 under-estimated \citep{flyvbjerg2002,flyvbjerg2003,flyvbjerg2006}, and US rail costs per
-kilometre are among the highest in the world \citep{goldwyn2023}. Third, claims that one
-optimisation algorithm beats another are only meaningful under equal computational
+kilometer are among the highest in the world \citep{goldwyn2023}. Third, claims that one
+optimization algorithm beats another are only meaningful under equal computational
 budgets and with proper statistics \citep{derrac2011,arcuri2011}.
 
 An earlier version of this project (v1) attempted the same question with kernel-density
 demand surfaces, hand-set scoring weights and a single genetic algorithm. An audit
 (repository \texttt{docs/AUDIT.md}) found that its demand was not tied to observed travel
-behaviour, its costs were not grounded in a reference class, its algorithm comparison was
+behavior, its costs were not grounded in a reference class, its algorithm comparison was
 not controlled, and it omitted interstate commuters. This paper reports a full
 reimplementation. Contributions:
 \begin{enumerate}
@@ -83,13 +83,13 @@ iliopoulou2019,duranmicco2022} and rapid-transit variants
 geometries \citep{daganzo2010,badia2014} give insight but do not take real OD data.
 Metaheuristics dominate practice: genetic algorithms \citep{chakroborty2003,chien2001},
 the route-set crossover of \citet{mumford2013} and \citet{john2014}, ant colony
-optimisation \citep{stutzle2000,dorigo2004,nikolic2013,ahmed2019} and multi-objective
+optimization \citep{stutzle2000,dorigo2004,nikolic2013,ahmed2019} and multi-objective
 evolutionary methods \citep{deb2002,zitzler1999}. Recent work applies learned heuristics
 \citep{yoo2023,holliday2023,holliday2025}. We include classical baselines (random
 search, greedy) because published comparisons often omit them.
 
 \paragraph{Demand.} Elastic demand via discrete choice \citep{benakiva1985,train2009}
-is standard in planning models \citep{ortuzar2011}. Generalised cost weights for
+is standard in planning models \citep{ortuzar2011}. Generalized cost weights for
 walking, waiting and transfers follow meta-analyses \citep{wardman2004,iseki2009}.
 Station-level direct ridership models \citep{kuby2004,cervero2006,guerra2012} provide
 an external check. LODES \citep{lodes85,graham2014} and the ACS \citep{acs5yr,spielman2014}
@@ -112,11 +112,11 @@ are now standard in transit appraisal \citep{pereira2017}.
 \item \textbf{Zones:} \NZones\ census block groups (TIGER 2024) in the design and
   commute-shed counties of DC, Maryland and Virginia.
 \item \textbf{Demand:} LODES8 2024 JT01, main \emph{and} auxiliary files (interstate
-  commuters are \InterstateShare\ of flows), aggregated to \NPairs\ block-group OD
-  pairs. LODES omits uniformed military, several defence and intelligence employers
+  commuters are \InterstateShare\ of all commuters in the shed), aggregated to \NPairs\ block-group OD
+  pairs. LODES omits uniformed military, several defense and intelligence employers
   and the legislative branch, so the Pentagon has almost no LODES jobs. A sourced
   supplement adds \SupplementJobs\ jobs at 11 sites.
-\item \textbf{Behaviour:} ACS 2020--24 tract shares of commuting by subway or
+\item \textbf{Behavior:} ACS 2020--24 tract shares of commuting by subway or
   elevated rail (B08301\_012), vehicle availability, poverty, race and ethnicity.
 \item \textbf{Networks:} current WMATA GTFS; the Purple Line alignment (MDOT) as a
   committed project.
@@ -136,7 +136,7 @@ GTFS ($R^2=\RuntimeRsq$, MAE \RuntimeMAE\,s). Each segment's construction type
 (tunnel, elevated, at-grade) is assigned by a three-parameter rule calibrated on OSM
 tags of existing track (5-fold CV accuracy \AlignCV).
 
-Generalised cost in minutes, on a line-expanded graph solved by Dijkstra:
+Generalized cost in minutes, on a line-expanded graph solved by Dijkstra:
 \begin{equation}
 GC = 2\,t_\text{acc} + 2\,w_1 + \text{IVT} + \sum_\text{transfers}\left(2\,w + t_\text{walk} + 10\right) + 2\,t_\text{egr},
 \qquad w = \min(h/2,\,10),
@@ -144,11 +144,13 @@ GC = 2\,t_\text{acc} + 2\,w_1 + \text{IVT} + \sum_\text{transfers}\left(2\,w + t
 where $h$ is the headway. Access and egress are by walking (circuity 1.3, 4.8\,km/h, up
 to 2\,km) or by feeder (25\,km/h, weight 1.5, plus a penalty of 12\,min at the home end
 and 18\,min at the work end).
-Each zone end may use its $k=2$ cheapest-access active stations. With an unrestricted
-choice set, riders avoid almost all transfers by ``line shopping'' (0.008 transfers per
-trip, against 0.30 implied by NTD boardings per WMATA entry). $k$ was selected among
-$\{1,2,3,4,32\}$ on ACS likelihood, station-entry fit and transfer rate; the chosen
-model gives \TransfersModel\ transfers per trip.
+Every active station among a zone's 32 nearest is a candidate for access or egress,
+so generalized cost is exactly monotone in added service. Restricting the choice set
+to the $k$ cheapest-access stations would move the modeled transfer rate
+(\TransfersModel\ per trip) toward the 0.30 implied by NTD boardings per WMATA
+entry. But for every $k<32$, adding the committed Purple Line \emph{loses} riders
+(e.g.\ $-5{,}864$ weekday trips at $k=2$), so the full set is used and $k=2$ is a
+sensitivity case.
 
 \subsection{Mode choice}
 For OD pair $(o,d)$ with $n_{od}$ commuters, the probability of choosing rail is
@@ -168,9 +170,9 @@ excluding New York, with lognormal uncertainty. Optimism bias (P50 \OptBias) is 
 separately and not added to the P50. In expansion scenarios, existing infrastructure is
 sunk.
 
-\subsection{Optimisation}
+\subsection{Optimization}
 A solution is a set of lines, each a simple path through the candidate graph with a
-headway in $\{4,6,8,10,12\}$\,min. The objective is to maximise modelled weekday trips,
+headway in $\{4,6,8,10,12\}$\,min. The objective is to maximize modeled weekday trips,
 subject to capital cost $\leq$ budget, track capacity, and line length, spacing and
 turning limits, with constraints handled by Deb's rules \citep{deb2000}. All
 algorithms draw lines from the same pool of \NPool\ k-shortest-path routes, use
@@ -199,15 +201,15 @@ station entries (out of sample).}
 
 \section{Limitations}
 \begin{itemize}
-\item Only commuting is modelled; other trip purposes enter only through the scale
+\item Only commuting is modeled; other trip purposes enter only through the scale
   factor $\kappa$. This is the main reason tourist and airport stations are
   under-predicted.
-\item Route choice is all-or-nothing on generalised cost, with no crowding feedback.
+\item Route choice is all-or-nothing on generalized cost, with no crowding feedback.
   Peak loads are reported against capacity but do not deter riders.
 \item The cost reference class is small (\NRefTunnel\ US tunnel projects), so the P80
   range is wide by design.
 \item Land use is fixed at 2024. Induced development, which can be large for new rail,
-  is not modelled.
+  is not modeled.
 \item Bus and commuter rail are represented only through feeder access, not as
   competing or complementary networks.
 \end{itemize}
@@ -217,7 +219,7 @@ Code, processed data, configuration and this paper are open source. \texttt{make
 rebuilds every number from raw downloads, whose hashes are pinned in
 \texttt{data/manifest.lock.json}. The test suite checks the exact calibration target,
 agreement between the fast kernel and a reference implementation, monotonicity of
-generalised cost in added service, and trip conservation in assignment.
+generalized cost in added service, and trip conservation in assignment.
 
 \bibliographystyle{plainnat}
 \bibliography{references}

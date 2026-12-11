@@ -87,7 +87,7 @@ export interface Meta {
   networks: NetIndex[];
   model: { beta: Record<string, number>; beta_sd: Record<string, number>; scale_trips: number; fit: Record<string, any> };
   assumptions: Record<string, number>;
-  sources: { description: string; licence: string; url: string }[];
+  sources: { description: string; license: string; url: string }[];
 }
 
 export interface Universe {

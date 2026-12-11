@@ -30,7 +30,7 @@ def transformer(src: str, dst: str) -> Transformer:
 
 
 def haversine_m(lon1, lat1, lon2, lat2) -> np.ndarray:
-    """Vectorised great-circle distance in metres."""
+    """Vectorized great-circle distance in meters."""
     lon1, lat1, lon2, lat2 = map(np.radians, (lon1, lat1, lon2, lat2))
     a = np.sin((lat2 - lat1) / 2) ** 2 + np.cos(lat1) * np.cos(lat2) * np.sin((lon2 - lon1) / 2) ** 2
     return 2 * EARTH_RADIUS_M * np.arcsin(np.sqrt(np.clip(a, 0.0, 1.0)))

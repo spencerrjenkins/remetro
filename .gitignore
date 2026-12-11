@@ -22,3 +22,11 @@ web/dist/
 .idea/
 .vscode/
 *.swp
+
+# LaTeX build artefacts
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/*.toc

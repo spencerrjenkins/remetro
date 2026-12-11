@@ -1,19 +1,19 @@
 {
  "beta": {
-  "asc": -3.9500100078447566,
-  "gc": -0.05564338870249649,
-  "ln_dist": 0.955231339229793,
-  "zero_veh": 1.7938977115981791,
-  "ln_jobdens_d": 0.9799163606322439
+  "asc": -4.149803122947459,
+  "gc": -0.058117986219611,
+  "ln_dist": 1.0965499744819855,
+  "zero_veh": 1.6392085792083515,
+  "ln_jobdens_d": 0.9455933180935612
  },
  "beta_boot_sd": {
-  "asc": 0.41664638831422496,
-  "gc": 0.004139519926090348,
-  "ln_dist": 0.14956536418115213,
-  "zero_veh": 0.3444996832561056,
-  "ln_jobdens_d": 0.08754405130476633
+  "asc": 0.430138752361929,
+  "gc": 0.0047024831839152514,
+  "ln_dist": 0.17254015193271233,
+  "zero_veh": 0.3290406905976149,
+  "ln_jobdens_d": 0.09330492056805542
  },
- "scale_trips": 3.0868047549512463,
+ "scale_trips": 3.0889318321527375,
  "scale_source": {
   "weekday_entries": 438000,
   "period": "WMATA FY2025 (Jul 2024 - Jun 2025)",
@@ -24,41 +24,41 @@
    "fy2026_q1_q3": 456000
   }
  },
- "modelled_rail_commuters_baseline": 141894.30001928253,
+ "modelled_rail_commuters_baseline": 141796.58982462852,
  "fit": {
   "n_tracts": 1557,
-  "mean_nll": 332.13832647433986,
-  "weighted_r2_in_sample": 0.6752704374794459,
-  "weighted_r2_leave_one_county_out": 0.5870643867471832,
-  "dispersion": 59.61068234484946,
+  "mean_nll": 332.4528651269708,
+  "weighted_r2_in_sample": 0.6690149945508848,
+  "weighted_r2_leave_one_county_out": 0.5567361728975376,
+  "dispersion": 61.140288031716224,
   "share_obs_in_unserved_tracts": 0.03211455687538974,
   "observed_metro_share_total": 0.047925854113668,
-  "predicted_metro_share_total": 0.04627864056886023,
+  "predicted_metro_share_total": 0.046342327592134976,
   "station_validation": {
    "source": "wmata_portal_avg_weekday_entries_by_station_snapshot_2026-12-10.csv",
    "all": {
     "n_stations": 98,
     "observed_total": 495724.0,
-    "modelled_total": 437999.9999999999,
-    "pearson_r": 0.7681432804255193,
-    "spearman_rho": 0.6999789606564275,
-    "r2_log": 0.3332182878196599,
-    "median_abs_pct_error": 0.32358946968542823,
-    "share_within_50pct": 0.7653061224489796
+    "modelled_total": 437999.99999999994,
+    "pearson_r": 0.775417462297062,
+    "spearman_rho": 0.6963066388692308,
+    "r2_log": 0.2891618598425829,
+    "median_abs_pct_error": 0.35534232813262345,
+    "share_within_50pct": 0.6836734693877551
    },
    "excluding_airports": {
     "n_stations": 96,
     "observed_total": 487558.0,
-    "modelled_total": 436504.46599993703,
-    "pearson_r": 0.7706160519279114,
-    "spearman_rho": 0.7216766142159523,
-    "r2_log": 0.4233045075632791,
-    "median_abs_pct_error": 0.3132133685816333,
-    "share_within_50pct": 0.78125
+    "modelled_total": 436562.53028486716,
+    "pearson_r": 0.7778750048250563,
+    "spearman_rho": 0.7191535539880629,
+    "r2_log": 0.38517055239229525,
+    "median_abs_pct_error": 0.3456440041692147,
+    "share_within_50pct": 0.6979166666666666
    }
   },
   "transfers": {
-   "modelled_transfers_per_trip": 0.1530371899312949,
+   "modelled_transfers_per_trip": 0.008478846337903396,
    "observed_transfers_per_trip": 0.2957000000000001,
    "source": "NTD 2025 unlinked trips / WMATA FY2025 entries"
   }
