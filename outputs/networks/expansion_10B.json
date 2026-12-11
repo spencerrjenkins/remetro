@@ -835,10 +835,10 @@
    "kind": "purple"
   },
   {
-   "id": "C0005",
-   "name": "Ash Grove",
-   "lon": -77.229909,
-   "lat": 38.92938349999999,
+   "id": "C0031",
+   "name": "McNair East",
+   "lon": -77.3995783,
+   "lat": 38.9505023,
    "kind": "candidate"
   },
   {
@@ -902,6 +902,13 @@
    "name": "Observatory Heights",
    "lon": -77.2049086,
    "lat": 39.14128589999999,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0241",
+   "name": "Amberleigh",
+   "lon": -77.1745545,
+   "lat": 38.7522652,
    "kind": "candidate"
   }
  ],
@@ -1631,35 +1638,56 @@
    "name": "Gold Line",
    "color": "#C99A06",
    "stations": [
-    "C0005",
+    "STN_C05",
+    "STN_K01",
+    "STN_K02",
+    "STN_K03",
+    "STN_K04",
+    "STN_K05",
+    "STN_N01",
+    "STN_N02",
+    "STN_N03",
     "STN_N04",
     "STN_N06",
     "STN_N07",
     "STN_N08",
-    "STN_N09",
-    "STN_N10"
+    "C0031"
    ],
    "seg_time_s": [
-    114.3,
+    120.0,
+    120.0,
+    60.0,
+    120.0,
+    240.0,
+    360.0,
+    120.0,
+    120.0,
+    120.0,
     420.0,
     120.0,
     180.0,
-    180.0,
-    240.0
+    124.7
    ],
    "track_m": [
-    1104.0,
+    1647.0,
+    1071.7,
+    805.3,
+    799.8,
+    4113.8,
+    7544.1,
+    1313.7,
+    1128.3,
+    1108.0,
     9505.4,
     1859.0,
     2169.1,
-    2771.8,
-    3347.9
+    1354.1
    ],
-   "headway_peak_min": 4.0,
+   "headway_peak_min": 6.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
-   "description": "Ash Grove \u2013 Washington Dulles International Airport"
+   "description": "Rosslyn \u2013 McNair East"
   },
   {
    "id": "N3",
@@ -1676,7 +1704,8 @@
     "C0044",
     "C0034",
     "STN_J02",
-    "STN_J03"
+    "STN_J03",
+    "C0241"
    ],
    "seg_time_s": [
     112.2,
@@ -1688,7 +1717,8 @@
     128.5,
     136.8,
     127.0,
-    300.0
+    300.0,
+    141.4
    ],
    "track_m": [
     1055.9,
@@ -1700,13 +1730,14 @@
     1451.4,
     1667.5,
     1412.9,
-    5807.3
+    5807.3,
+    1785.3
    ],
    "headway_peak_min": 4.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
-   "description": "Farragut West \u2013 Franconia-Springfield"
+   "description": "Farragut West \u2013 Amberleigh"
   }
  ],
  "transfer_links": [
@@ -1742,7 +1773,7 @@
   "algorithm": "greedy",
   "seed": 11,
   "budget_musd": 10000.0,
-  "objective_value": 1028.264114928577,
-  "trips_model": 462622.75399919896
+  "objective_value": 1736.744019426602,
+  "trips_model": 458119.42922584986
  }
 }

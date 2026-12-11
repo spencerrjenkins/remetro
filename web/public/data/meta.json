@@ -1,0 +1,687 @@
+{
+ "generated_utc": "2026-12-11T06:03:23+00:00",
+ "region": {
+  "id": "dc",
+  "name": "Washington, DC metropolitan core"
+ },
+ "networks": [
+  {
+   "id": "wmata",
+   "title": "WMATA Metrorail (GTFS 20261209)",
+   "kind": "baseline",
+   "weekday_trips": 438000.0,
+   "capex_p50_musd": 100952.41246762405,
+   "route_km": 213.53170481279997,
+   "user_benefit_musd_yr": 1657.87831108704,
+   "capex_full_replacement_musd": 100952.41246762405,
+   "om_musd_yr": 1793.51519544,
+   "jobs_45_all": 403013.8604147376,
+   "incremental": null
+  },
+  {
+   "id": "wmata_purple",
+   "title": "WMATA + Purple Line (2027 committed)",
+   "kind": "baseline",
+   "weekday_trips": 439530.8492924371,
+   "capex_p50_musd": 0.0,
+   "route_km": 239.53727381339027,
+   "user_benefit_musd_yr": 1662.9945716247971,
+   "capex_full_replacement_musd": 107239.31333787642,
+   "om_musd_yr": 2016.480346566001,
+   "jobs_45_all": 407338.20072122023,
+   "incremental": {
+    "comparator": "wmata",
+    "weekday_trips": 1530.8492924370803,
+    "om_musd_per_year": 222.96515112600082,
+    "user_benefit_musd_per_year": 5.116260537757171,
+    "transit_dependent_trips": 183.64770836745447,
+    "capex_musd": 0.0,
+    "annualized_cost_musd": 222.96515112600082,
+    "capital_sunk": true,
+    "usd_per_new_trip": null,
+    "bcr": null,
+    "net_benefit_musd_per_year": -217.84889058824365,
+    "dominates_comparator": false,
+    "cig": {
+     "project_boardings_per_weekday": 5031.6611787746315,
+     "weighted_project_boardings": 6114.255541182127,
+     "transit_dependent_weight": 2.0,
+     "annualized_cost_per_project_boarding_usd": null
+    }
+   }
+  },
+  {
+   "id": "expansion_10B",
+   "title": "remetro expansion_10B (greedy, seed 11)",
+   "kind": "expansion",
+   "weekday_trips": 458119.5682807204,
+   "capex_p50_musd": 9986.364549274609,
+   "route_km": 263.3669622169714,
+   "user_benefit_musd_yr": 1736.7444582960343,
+   "capex_full_replacement_musd": 117445.24329308007,
+   "om_musd_yr": 2644.303960209402,
+   "jobs_45_all": 445079.5506560307,
+   "incremental": {
+    "comparator": "wmata_purple",
+    "weekday_trips": 18588.718988283304,
+    "om_musd_per_year": 627.8236136434009,
+    "user_benefit_musd_per_year": 73.74988667123716,
+    "transit_dependent_trips": 2029.5829019592056,
+    "capex_musd": 9986.364549274609,
+    "annualized_cost_musd": 1351.434086331511,
+    "capital_sunk": false,
+    "usd_per_new_trip": 242.33946893334183,
+    "bcr": 0.054571575052862836,
+    "net_benefit_musd_per_year": -1277.6841996602739,
+    "dominates_comparator": false,
+    "cig": {
+     "project_boardings_per_weekday": 108037.0943850469,
+     "weighted_project_boardings": 130817.41605275779,
+     "transit_dependent_weight": 2.0,
+     "annualized_cost_per_project_boarding_usd": 41.69660720156499
+    }
+   }
+  },
+  {
+   "id": "expansion_10B_tripsobj",
+   "title": "remetro expansion_10B_tripsobj (nsga2, seed 37)",
+   "kind": "expansion",
+   "weekday_trips": 457900.2146773221,
+   "capex_p50_musd": 9725.110634981766,
+   "route_km": 262.19029429176044,
+   "user_benefit_musd_yr": 1736.0833500367703,
+   "capex_full_replacement_musd": 117045.56993874397,
+   "om_musd_yr": 2501.101475192697,
+   "jobs_45_all": 441057.1259854846,
+   "incremental": {
+    "comparator": "wmata_purple",
+    "weekday_trips": 18369.365384884994,
+    "om_musd_per_year": 484.62112862669596,
+    "user_benefit_musd_per_year": 73.08877841197318,
+    "transit_dependent_trips": 1883.1194294539018,
+    "capex_musd": 9725.110634981766,
+    "annualized_cost_musd": 1189.3011819935132,
+    "capital_sunk": false,
+    "usd_per_new_trip": 215.81242412292136,
+    "bcr": 0.06145523061657214,
+    "net_benefit_musd_per_year": -1116.21240358154,
+    "dominates_comparator": false,
+    "cig": {
+     "project_boardings_per_weekday": 108031.18110469455,
+     "weighted_project_boardings": 130786.61332291886,
+     "transit_dependent_weight": 2.0,
+     "annualized_cost_per_project_boarding_usd": 36.69623189132603
+    }
+   }
+  },
+  {
+   "id": "expansion_25B",
+   "title": "remetro expansion_25B (sa, seed 131)",
+   "kind": "expansion",
+   "weekday_trips": 469419.77515777,
+   "capex_p50_musd": 24959.484210104834,
+   "route_km": 291.451283805597,
+   "user_benefit_musd_yr": 1780.7530142737676,
+   "capex_full_replacement_musd": 132404.08251821742,
+   "om_musd_yr": 2572.20858434788,
+   "jobs_45_all": 449070.2385232968,
+   "incremental": {
+    "comparator": "wmata_purple",
+    "weekday_trips": 29888.925865332945,
+    "om_musd_per_year": 555.728237781879,
+    "user_benefit_musd_per_year": 117.75844264897046,
+    "transit_dependent_trips": 2535.885668224859,
+    "capex_musd": 24959.484210104834,
+    "annualized_cost_musd": 2364.2887082322886,
+    "capital_sunk": false,
+    "usd_per_new_trip": 263.6749944204295,
+    "bcr": 0.049807133214714326,
+    "net_benefit_musd_per_year": -2246.5302655833184,
+    "dominates_comparator": false,
+    "cig": {
+     "project_boardings_per_weekday": 135862.16816852792,
+     "weighted_project_boardings": 163966.503013655,
+     "transit_dependent_weight": 2.0,
+     "annualized_cost_per_project_boarding_usd": 58.00704101084631
+    }
+   }
+  },
+  {
+   "id": "expansion_25B_tripsobj",
+   "title": "remetro expansion_25B_tripsobj (sa, seed 97)",
+   "kind": "expansion",
+   "weekday_trips": 467006.8859474886,
+   "capex_p50_musd": 24789.854602717303,
+   "route_km": 288.1695864672425,
+   "user_benefit_musd_yr": 1765.7843568304022,
+   "capex_full_replacement_musd": 132238.11899513053,
+   "om_musd_yr": 2485.668088776115,
+   "jobs_45_all": 455808.0370675709,
+   "incremental": {
+    "comparator": "wmata_purple",
+    "weekday_trips": 27476.036655051517,
+    "om_musd_per_year": 469.18774221011404,
+    "user_benefit_musd_per_year": 102.78978520560509,
+    "transit_dependent_trips": 2319.785938920919,
+    "capex_musd": 24789.854602717303,
+    "annualized_cost_musd": 2265.456876831761,
+    "capital_sunk": false,
+    "usd_per_new_trip": 274.84032786745377,
+    "bcr": 0.04537265143151014,
+    "net_benefit_musd_per_year": -2162.6670916261555,
+    "dominates_comparator": false,
+    "cig": {
+     "project_boardings_per_weekday": 92568.87069195871,
+     "weighted_project_boardings": 111773.69127823575,
+     "transit_dependent_weight": 2.0,
+     "annualized_cost_per_project_boarding_usd": 81.57734739901632
+    }
+   }
+  },
+  {
+   "id": "expansion_50B",
+   "title": "remetro expansion_50B (alns, seed 97)",
+   "kind": "expansion",
+   "weekday_trips": 481610.093809355,
+   "capex_p50_musd": 48657.20163620921,
+   "route_km": 337.94024388357707,
+   "user_benefit_musd_yr": 1823.3120594624338,
+   "capex_full_replacement_musd": 156277.21541021267,
+   "om_musd_yr": 3052.031417172574,
+   "jobs_45_all": 480687.2644634883,
+   "incremental": {
+    "comparator": "wmata_purple",
+    "weekday_trips": 42079.24451691791,
+    "om_musd_per_year": 1035.5510706065731,
+    "user_benefit_musd_per_year": 160.3174878376367,
+    "transit_dependent_trips": 3477.1362650160736,
+    "capex_musd": 48657.20163620921,
+    "annualized_cost_musd": 4561.244580184644,
+    "capital_sunk": false,
+    "usd_per_new_trip": 361.3218054450258,
+    "bcr": 0.03514775079900382,
+    "net_benefit_musd_per_year": -4400.927092347008,
+    "dominates_comparator": false,
+    "cig": {
+     "project_boardings_per_weekday": 151461.54102688038,
+     "weighted_project_boardings": 182295.72021712846,
+     "transit_dependent_weight": 2.0,
+     "annualized_cost_per_project_boarding_usd": 100.38289916723579
+    }
+   }
+  },
+  {
+   "id": "expansion_50B_tripsobj",
+   "title": "remetro expansion_50B_tripsobj (nsga2, seed 11)",
+   "kind": "expansion",
+   "weekday_trips": 477200.007791138,
+   "capex_p50_musd": 45767.53171401904,
+   "route_km": 331.8951496849493,
+   "user_benefit_musd_yr": 1801.5886878359574,
+   "capex_full_replacement_musd": 153424.45586512933,
+   "om_musd_yr": 3031.3667838842484,
+   "jobs_45_all": 479550.27123270225,
+   "incremental": {
+    "comparator": "wmata_purple",
+    "weekday_trips": 37669.15849870094,
+    "om_musd_per_year": 1014.8864373182475,
+    "user_benefit_musd_per_year": 138.59411621116033,
+    "transit_dependent_trips": 3361.04218542896,
+    "capex_musd": 45767.53171401904,
+    "annualized_cost_musd": 4331.194899115289,
+    "capital_sunk": false,
+    "usd_per_new_trip": 383.266229079213,
+    "bcr": 0.0319990486319307,
+    "net_benefit_musd_per_year": -4192.600782904129,
+    "dominates_comparator": false,
+    "cig": {
+     "project_boardings_per_weekday": 138508.9072504225,
+     "weighted_project_boardings": 166933.11141726025,
+     "transit_dependent_weight": 2.0,
+     "annualized_cost_per_project_boarding_usd": 104.23384760578466
+    }
+   }
+  },
+  {
+   "id": "greenfield",
+   "title": "remetro greenfield (sa, seed 97)",
+   "kind": "greenfield",
+   "weekday_trips": 464437.2000663715,
+   "capex_p50_musd": 100931.03166401794,
+   "route_km": 222.78918504259516,
+   "user_benefit_musd_yr": 1770.7438295452107,
+   "capex_full_replacement_musd": 100931.03166401794,
+   "om_musd_yr": 1679.9661325082084,
+   "jobs_45_all": 436200.15488019964,
+   "incremental": {
+    "comparator": "wmata",
+    "weekday_trips": 26437.20006637147,
+    "om_musd_per_year": -113.5490629317917,
+    "user_benefit_musd_per_year": 112.86551845817075,
+    "transit_dependent_trips": 3466.108216125387,
+    "capex_musd": -21.38080360610911,
+    "annualized_cost_musd": -115.09831274412626,
+    "capital_sunk": false,
+    "usd_per_new_trip": null,
+    "bcr": null,
+    "net_benefit_musd_per_year": 227.963831202297,
+    "dominates_comparator": true,
+    "cig": {
+     "project_boardings_per_weekday": 479827.1470313589,
+     "weighted_project_boardings": 580919.9496787401,
+     "transit_dependent_weight": 2.0,
+     "annualized_cost_per_project_boarding_usd": null
+    }
+   }
+  },
+  {
+   "id": "greenfield_tripsobj",
+   "title": "remetro greenfield_tripsobj (sa, seed 37)",
+   "kind": "greenfield",
+   "weekday_trips": 448781.60218400316,
+   "capex_p50_musd": 100428.49316235144,
+   "route_km": 220.08525782055636,
+   "user_benefit_musd_yr": 1701.5488221308844,
+   "capex_full_replacement_musd": 100428.49316235144,
+   "om_musd_yr": 1626.3656610908392,
+   "jobs_45_all": 422774.1744055254,
+   "incremental": {
+    "comparator": "wmata",
+    "weekday_trips": 10781.60218400316,
+    "om_musd_per_year": -167.14953434916083,
+    "user_benefit_musd_per_year": 43.6705110438445,
+    "transit_dependent_trips": 384.8680183353572,
+    "capex_musd": -523.9193052726041,
+    "annualized_cost_musd": -205.11264838010948,
+    "capital_sunk": false,
+    "usd_per_new_trip": null,
+    "bcr": null,
+    "net_benefit_musd_per_year": 248.78315942395398,
+    "dominates_comparator": true,
+    "cig": {
+     "project_boardings_per_weekday": 463215.4562316744,
+     "weighted_project_boardings": 561032.568198468,
+     "transit_dependent_weight": 2.0,
+     "annualized_cost_per_project_boarding_usd": null
+    }
+   }
+  }
+ ],
+ "model": {
+  "beta": {
+   "asc": -4.568013864688637,
+   "gc": -0.03313698618009795,
+   "ln_dist": 0.5068378416480335,
+   "zero_veh": 1.5250121282666855,
+   "ln_jobdens_d": 0.993404989909975
+  },
+  "beta_sd": {
+   "asc": 0.3670439546228156,
+   "gc": 0.003111617609275043,
+   "ln_dist": 0.14709344567632424,
+   "zero_veh": 0.3200193054680323,
+   "ln_jobdens_d": 0.07998951781998599
+  },
+  "scale_trips": 3.0351877853964755,
+  "fit": {
+   "n_tracts": 1557,
+   "mean_nll": 294.9082632374891,
+   "weighted_r2_in_sample": 0.6450382354725935,
+   "weighted_r2_leave_one_county_out": 0.46221140219079315,
+   "dispersion": 63.014086312512774,
+   "share_obs_in_unserved_tracts": 0.015133310012319578,
+   "observed_metro_share_total": 0.047925854113668,
+   "predicted_metro_share_total": 0.04738967175556342,
+   "station_validation": {
+    "source": "wmata_portal_avg_weekday_entries_by_station_snapshot_2026-12-10.csv",
+    "all": {
+     "n_stations": 98,
+     "observed_total": 495724.0,
+     "modeled_total": 438000.00000000006,
+     "pearson_r": 0.7752931344922847,
+     "spearman_rho": 0.6978112707125961,
+     "r2_log": 0.31415666698721545,
+     "median_abs_pct_error": 0.3671756529410363,
+     "share_within_50pct": 0.7040816326530612
+    },
+    "excluding_airports": {
+     "n_stations": 96,
+     "observed_total": 487558.0,
+     "modeled_total": 436010.06870706286,
+     "pearson_r": 0.7778531872614823,
+     "spearman_rho": 0.7197097124253934,
+     "r2_log": 0.38430193026244286,
+     "median_abs_pct_error": 0.3595130532984151,
+     "share_within_50pct": 0.71875
+    }
+   },
+   "transfers": {
+    "modeled_transfers_per_trip": 0.016649273081209122,
+    "observed_transfers_per_trip": 0.2957000000000001,
+    "source": "NTD 2025 unlinked trips / WMATA FY2025 entries"
+   },
+   "od_2015": {
+    "source": "WMATA PlanItMetro OD, October 2015 average weekday (Internet Archive)",
+    "n_stations": 91,
+    "n_pairs": 4095,
+    "pair_share_pearson_r": 0.5817380086558924,
+    "pair_share_spearman_rho": 0.3702728686532699,
+    "top20_observed_pairs_share_of_trips": 0.061811054492041405,
+    "top20_model_share_of_same_pairs": 0.08185802337194367,
+    "station_share_pearson_r": 0.8010978934767068,
+    "trip_time": {
+     "coincidence_ratio": 0.5866702486315389,
+     "mean_min_observed": 25.038436387649565,
+     "mean_min_model": 16.569941981679477
+    },
+    "transfers_per_trip_observed_od_on_model_network": 0.35996115841374926,
+    "transfers_per_trip_model": 0.016649273081209122,
+    "note": "pattern comparison on shares; 2015 vs 2024 demand; see module docstring"
+   }
+  }
+ },
+ "assumptions": {
+  "walk_speed_kmh": 4.8,
+  "transfer_penalty_min": 10,
+  "train_capacity_pax": 800,
+  "peak_hour_share": 0.12,
+  "discount_rate": 0.07
+ },
+ "sources": [
+  {
+   "description": "v1 input: data/neighborhoods/Arlington_Neighborhoods_Program_Areas.geojson",
+   "license": "see v1 data_manifest / originating open-data portal",
+   "url": "v1 project file data/neighborhoods/Arlington_Neighborhoods_Program_Areas.geojson"
+  },
+  {
+   "description": "bus stops compacted from v1",
+   "license": "agency open data",
+   "url": "v1 bus stop layers (WMATA, Ride On, MTA, TheBus, VA statewide)"
+  },
+  {
+   "description": "ACS table shells (line definitions)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/documentation/ACS20245YR_Table_Shells.txt"
+  },
+  {
+   "description": "ACS 2020-2024 5-year B01003: Total population (all U.S. geographies)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat"
+  },
+  {
+   "description": "ACS 2020-2024 5-year B03002: Hispanic or Latino origin by race (all U.S. geographies)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b03002.dat"
+  },
+  {
+   "description": "ACS 2020-2024 5-year B08301: Means of transportation to work (workers 16+) (all U.S. geographies)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08301.dat"
+  },
+  {
+   "description": "ACS 2020-2024 5-year B19013: Median household income (all U.S. geographies)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat"
+  },
+  {
+   "description": "ACS 2020-2024 5-year B25044: Tenure by vehicles available (households) (all U.S. geographies)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25044.dat"
+  },
+  {
+   "description": "ACS 2020-2024 5-year C17002: Ratio of income to poverty level (all U.S. geographies)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-c17002.dat"
+  },
+  {
+   "description": "GTFS static feed: marc",
+   "license": "MDOT MTA open data (mirrored by MobilityData Mobility Database)",
+   "url": "https://files.mobilitydatabase.org/mdb-468/latest.zip"
+  },
+  {
+   "description": "GTFS static feed: vre",
+   "license": "VRE open GTFS (mirrored by MobilityData Mobility Database)",
+   "url": "https://files.mobilitydatabase.org/tld-61/latest.zip"
+  },
+  {
+   "description": "GTFS static feed: wmata_rail",
+   "license": "WMATA Transit Data Terms of Use (mirrored by MobilityData Mobility Database)",
+   "url": "https://files.mobilitydatabase.org/mdb-1847/latest.zip"
+  },
+  {
+   "description": "LEHD LODES8 2024 DC: OD, workplace in state, residence out of state",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/dc/od/dc_od_aux_JT01_2024.csv.gz"
+  },
+  {
+   "description": "LEHD LODES8 2024 MD: OD, workplace in state, residence out of state",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/md/od/md_od_aux_JT01_2024.csv.gz"
+  },
+  {
+   "description": "LEHD LODES8 2024 VA: OD, workplace in state, residence out of state",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/va/od/va_od_aux_JT01_2024.csv.gz"
+  },
+  {
+   "description": "OpenStreetMap extract: corridors",
+   "license": "ODbL 1.0 (\u00a9 OpenStreetMap contributors)",
+   "url": "https://overpass-api.de/api/interpreter (query: [out:json][timeout:900];(way[\"railway\"~\"^(rail|subway|light_rail)$\"](38.3,-78.05,39.75,-76.35);way[\"highway\"~\"^(motorway|trunk)$\"](38.3,-78.05,39.75,-76.35););out geom tags;)"
+  },
+  {
+   "description": "TIGER area hydrography county 11001",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_11001_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 24003",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_24003_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 24009",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_24009_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 24017",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_24017_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 24021",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_24021_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 24027",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_24027_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 24031",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_24031_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 24033",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_24033_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 51013",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51013_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 51059",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51059_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 51107",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51107_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 51153",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51153_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 51179",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51179_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 51510",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51510_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 51600",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51600_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 51610",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51610_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 51683",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51683_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 51685",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51685_areawater.zip"
+  },
+  {
+   "description": "Cartographic boundary bg (DC) 2024",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_11_bg_500k.zip"
+  },
+  {
+   "description": "Cartographic boundary place (DC) 2024",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_11_place_500k.zip"
+  },
+  {
+   "description": "Cartographic boundary tract (DC) 2024",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_11_tract_500k.zip"
+  },
+  {
+   "description": "Cartographic boundary bg (MD) 2024",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_24_bg_500k.zip"
+  },
+  {
+   "description": "Cartographic boundary place (MD) 2024",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_24_place_500k.zip"
+  },
+  {
+   "description": "Cartographic boundary tract (MD) 2024",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_24_tract_500k.zip"
+  },
+  {
+   "description": "Cartographic boundary bg (VA) 2024",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_51_bg_500k.zip"
+  },
+  {
+   "description": "Cartographic boundary place (VA) 2024",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_51_place_500k.zip"
+  },
+  {
+   "description": "Cartographic boundary tract (VA) 2024",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_51_tract_500k.zip"
+  },
+  {
+   "description": "Cartographic boundary counties 2024",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_500k.zip"
+  },
+  {
+   "description": "2020 Census blocks with POP20 (DC), cpg component (from v1 project)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_11_tabblock20.zip"
+  },
+  {
+   "description": "2020 Census blocks with POP20 (DC), dbf component (from v1 project)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_11_tabblock20.zip"
+  },
+  {
+   "description": "2020 Census blocks with POP20 (DC), prj component (from v1 project)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_11_tabblock20.zip"
+  },
+  {
+   "description": "2020 Census blocks with POP20 (DC), shp component (from v1 project)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_11_tabblock20.zip"
+  },
+  {
+   "description": "2020 Census blocks with POP20 (DC), shx component (from v1 project)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_11_tabblock20.zip"
+  },
+  {
+   "description": "2020 Census blocks with POP20 (MD), cpg component (from v1 project)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_24_tabblock20.zip"
+  },
+  {
+   "description": "2020 Census blocks with POP20 (MD), dbf component (from v1 project)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_24_tabblock20.zip"
+  },
+  {
+   "description": "2020 Census blocks with POP20 (MD), prj component (from v1 project)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_24_tabblock20.zip"
+  },
+  {
+   "description": "2020 Census blocks with POP20 (MD), shp component (from v1 project)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_24_tabblock20.zip"
+  },
+  {
+   "description": "2020 Census blocks with POP20 (MD), shx component (from v1 project)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_24_tabblock20.zip"
+  },
+  {
+   "description": "2020 Census blocks with POP20 (VA), cpg component (from v1 project)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_51_tabblock20.zip"
+  },
+  {
+   "description": "2020 Census blocks with POP20 (VA), dbf component (from v1 project)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_51_tabblock20.zip"
+  },
+  {
+   "description": "2020 Census blocks with POP20 (VA), prj component (from v1 project)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_51_tabblock20.zip"
+  },
+  {
+   "description": "2020 Census blocks with POP20 (VA), shp component (from v1 project)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_51_tabblock20.zip"
+  },
+  {
+   "description": "2020 Census blocks with POP20 (VA), shx component (from v1 project)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_51_tabblock20.zip"
+  }
+ ]
+}

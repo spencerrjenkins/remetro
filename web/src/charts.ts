@@ -155,15 +155,26 @@ export function lineChart(
   }
   if (series.length > 1 && series.length <= 8) {
     // legend row (identity never color-alone: names are always listed)
-    let lx = f.m.l;
-    const ly = 24;
-    f.svg.setAttribute("viewBox", `0 -${16} ${f.W} ${f.H + 16}`);
+    // items flow from the left edge and wrap onto extra rows above the title
+    const pos: { x: number; row: number }[] = [];
+    let lx = 0;
+    let row = 0;
     for (const s of series) {
-      el("rect", { x: lx, y: ly - 36, width: 10, height: 3, rx: 1.5, fill: s.color }, f.svg);
-      const t = el("text", { x: lx + 13, y: ly - 32 }, f.svg);
-      t.textContent = s.name;
-      lx += 18 + s.name.length * 6;
+      const w = 24 + s.name.length * 6.6;
+      if (lx > 0 && lx + w > f.W) {
+        lx = 0;
+        row++;
+      }
+      pos.push({ x: lx, row });
+      lx += w;
     }
+    const top = 16 * (row + 1);
+    f.svg.setAttribute("viewBox", `0 -${top} ${f.W} ${f.H + top}`);
+    series.forEach((s, j) => {
+      const ly = -top + 8 + pos[j].row * 16;
+      el("rect", { x: pos[j].x, y: ly - 4, width: 10, height: 3, rx: 1.5, fill: s.color }, f.svg);
+      el("text", { x: pos[j].x + 13, y: ly }, f.svg).textContent = s.name;
+    });
   }
   // crosshair
   const hit = el("rect", { x: f.m.l, y: f.m.t, width: f.W - f.m.l - f.m.r, height: f.H - f.m.t - f.m.b, class: "hit" }, f.svg);
@@ -246,8 +257,25 @@ export function barChart(
   const nS = series.length;
   const band = nS > 1 ? 30 : 22;
   const labW = Math.min(150, 12 + Math.max(...rows.map((r) => r.label.length)) * 6.2);
-  const legendH = nS > 1 ? 18 : 0;
   const W = 400;
+  // legend items flow left to right from the chart's left edge and wrap, so long
+  // network names never run off the right side
+  const legendPos: { x: number; row: number }[] = [];
+  {
+    let lx = 0;
+    let row = 0;
+    for (const s of series) {
+      const w = 30 + s.name.length * 6.6;
+      if (lx > 0 && lx + w > W) {
+        lx = 0;
+        row++;
+      }
+      legendPos.push({ x: lx, row });
+      lx += w;
+    }
+  }
+  const legendRows = nS > 1 ? Math.max(...legendPos.map((p) => p.row)) + 1 : 0;
+  const legendH = legendRows * 16 + (legendRows ? 2 : 0);
   const H = 34 + legendH + rows.length * band + 26;
   const m = { l: labW, r: 52, t: 26 + legendH, b: 26 };
   const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart", role: "img", "aria-label": title });
@@ -260,12 +288,12 @@ export function barChart(
   }
   if (opts.xlab) el("text", { x: (m.l + W - m.r) / 2, y: H - 2, "text-anchor": "middle" }, svg).textContent = opts.xlab;
   if (nS > 1) {
-    let lx = m.l;
-    for (const s of series) {
-      el("rect", { x: lx, y: 22, width: 10, height: 10, rx: 2, fill: s.color }, svg);
-      el("text", { x: lx + 14, y: 31 }, svg).textContent = s.name;
-      lx += 26 + s.name.length * 6;
-    }
+    series.forEach((s, j) => {
+      const { x: lx, row } = legendPos[j];
+      const ly = 22 + row * 16;
+      el("rect", { x: lx, y: ly, width: 10, height: 10, rx: 2, fill: s.color }, svg);
+      el("text", { x: lx + 14, y: ly + 9 }, svg).textContent = s.name;
+    });
   }
   const bh = nS > 1 ? 10 : 12;
   rows.forEach((r, i) => {
@@ -349,7 +377,12 @@ export function tornado(title: string, rows: { label: string; pct: number; tip?:
   }
   sorted.forEach((r, i) => {
     const y = m.t + i * band + 3;
-    el("text", { x: m.l - 8, y: y + 11, "text-anchor": "end" }, svg).textContent = r.label;
+    // labels longer than the gutter are shortened with an ellipsis; the full text stays
+    // in a <title> (native tooltip) and in the table view
+    const maxChars = Math.floor((labW - 12) / 5.6);
+    const lt = el("text", { x: m.l - 8, y: y + 11, "text-anchor": "end" }, svg);
+    lt.textContent = r.label.length > maxChars ? `${r.label.slice(0, maxChars - 1)}…` : r.label;
+    if (r.label.length > maxChars) el("title", {}, lt).textContent = r.label;
     const xa = x(Math.min(0, r.pct));
     const xb = x(Math.max(0, r.pct));
     const rect = el("rect", { x: xa, y, width: Math.max(1, xb - xa), height: 14, rx: 3, fill: r.pct >= 0 ? "var(--s1)" : "var(--s8)", tabindex: 0 }, svg);

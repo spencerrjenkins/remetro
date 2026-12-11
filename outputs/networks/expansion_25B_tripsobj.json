@@ -1,5 +1,5 @@
 {
- "name": "remetro expansion_25B_tripsobj (alns, seed 11)",
+ "name": "remetro expansion_25B_tripsobj (sa, seed 97)",
  "stations": [
   {
    "id": "STN_N06",
@@ -835,31 +835,38 @@
    "kind": "purple"
   },
   {
-   "id": "C0004",
-   "name": "Georgetown",
-   "lon": -77.0661479,
-   "lat": 38.9039509,
+   "id": "C0000",
+   "name": "Edsall Park",
+   "lon": -77.1682735,
+   "lat": 38.800115699999985,
    "kind": "candidate"
   },
   {
-   "id": "C0011",
-   "name": "Burleith/Hillandale",
-   "lon": -77.0670025,
-   "lat": 38.9122308,
+   "id": "C0001",
+   "name": "Adams Morgan",
+   "lon": -77.0394236,
+   "lat": 38.91783649999999,
    "kind": "candidate"
   },
   {
-   "id": "C0024",
-   "name": "Stanton Park",
-   "lon": -76.9892767,
-   "lat": 38.89417969999999,
+   "id": "C0034",
+   "name": "WestEnd Alexandria",
+   "lon": -77.1345487,
+   "lat": 38.81053849999999,
    "kind": "candidate"
   },
   {
-   "id": "C0038",
-   "name": "George Washington University",
-   "lon": -77.0441925,
-   "lat": 38.8928746,
+   "id": "C0035",
+   "name": "Dixie Hill",
+   "lon": -77.360518,
+   "lat": 38.85155099999999,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0042",
+   "name": "Random Hills",
+   "lon": -77.3482232,
+   "lat": 38.8550448,
    "kind": "candidate"
   },
   {
@@ -884,24 +891,10 @@
    "kind": "candidate"
   },
   {
-   "id": "C0055",
-   "name": "Seminary Valley",
-   "lon": -77.1203796,
-   "lat": 38.8102625,
-   "kind": "candidate"
-  },
-  {
    "id": "C0057",
    "name": "Penrose",
    "lon": -77.0854088,
    "lat": 38.86371319999999,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0059",
-   "name": "Oakmont Manor",
-   "lon": -77.1892739,
-   "lat": 39.14004490000001,
    "kind": "candidate"
   },
   {
@@ -912,31 +905,17 @@
    "kind": "candidate"
   },
   {
-   "id": "C0101",
-   "name": "Pleasant Run",
-   "lon": -77.22907150000002,
-   "lat": 39.14229790000001,
+   "id": "C0103",
+   "name": "Fairchester",
+   "lon": -77.3330966,
+   "lat": 38.8557595,
    "kind": "candidate"
   },
   {
-   "id": "C0120",
-   "name": "Observatory Heights",
-   "lon": -77.2049086,
-   "lat": 39.14128589999999,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0151",
-   "name": "Germantown Park",
-   "lon": -77.254846,
-   "lat": 39.17118860000001,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0181",
-   "name": "Oak Grove West",
-   "lon": -77.4383647,
-   "lat": 38.9880227,
+   "id": "C0108",
+   "name": "Mosby Woods",
+   "lon": -77.3039688,
+   "lat": 38.8745676,
    "kind": "candidate"
   },
   {
@@ -947,17 +926,38 @@
    "kind": "candidate"
   },
   {
-   "id": "C0205",
-   "name": "Ryan",
-   "lon": -77.5007893,
-   "lat": 39.01677949999999,
+   "id": "C0191",
+   "name": "Fairfax Circle",
+   "lon": -77.2862942,
+   "lat": 38.86921120000001,
    "kind": "candidate"
   },
   {
-   "id": "C0238",
-   "name": "Kathmoor",
-   "lon": -77.1402809,
-   "lat": 38.78598550000001,
+   "id": "C0214",
+   "name": "Legato",
+   "lon": -77.3790595,
+   "lat": 38.8536791,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0215",
+   "name": "Greenbriar",
+   "lon": -77.39594,
+   "lat": 38.8812055,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0222",
+   "name": "Greens of Fair Lakes",
+   "lon": -77.396287,
+   "lat": 38.8617308,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0234",
+   "name": "Springfield Estates",
+   "lon": -77.1733207,
+   "lat": 38.780177099999996,
    "kind": "candidate"
   },
   {
@@ -972,6 +972,13 @@
    "name": "Newberry Station",
    "lon": -77.180461,
    "lat": 38.73210410000001,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0340",
+   "name": "Navy Northwest",
+   "lon": -77.4092094,
+   "lat": 38.8994317,
    "kind": "candidate"
   }
  ],
@@ -1609,44 +1616,71 @@
    "name": "Teal Line",
    "color": "#00897B",
    "stations": [
-    "STN_C03",
-    "C0038",
-    "STN_C06",
-    "C0057",
-    "C0066",
-    "C0052",
+    "C0184",
+    "C0275",
+    "C0241",
+    "STN_J03",
+    "C0234",
+    "C0000",
+    "C0034",
+    "C0044",
     "C0049",
-    "C0044"
+    "C0052",
+    "C0066",
+    "C0057",
+    "STN_C06",
+    "STN_C04",
+    "STN_A03",
+    "C0001"
    ],
    "seg_time_s": [
-    112.2,
-    149.6,
-    196.5,
-    156.3,
-    124.2,
+    195.5,
+    166.7,
+    141.4,
+    137.5,
+    165.1,
+    201.8,
+    136.8,
+    128.5,
     136.7,
-    128.5
+    124.2,
+    156.3,
+    196.5,
+    159.2,
+    120.1,
+    110.2
    ],
    "track_m": [
-    1055.9,
-    1997.8,
-    3207.7,
-    2169.8,
-    1342.1,
+    3181.9,
+    2439.3,
+    1785.3,
+    1685.6,
+    2397.0,
+    3345.8,
+    1667.5,
+    1451.4,
     1665.2,
-    1451.4
+    1342.1,
+    2169.8,
+    3207.7,
+    2245.9,
+    1240.5,
+    1010.8
    ],
    "headway_peak_min": 4.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
-   "description": "Farragut West \u2013 Brookville"
+   "description": "Pohick Estates \u2013 Adams Morgan"
   },
   {
    "id": "N2",
    "name": "Gold Line",
    "color": "#C99A06",
    "stations": [
+    "C0001",
+    "STN_A03",
+    "STN_C04",
     "STN_C05",
     "STN_K01",
     "STN_K02",
@@ -1655,9 +1689,21 @@
     "STN_K05",
     "STN_K06",
     "STN_K07",
-    "STN_K08"
+    "STN_K08",
+    "C0191",
+    "C0108",
+    "C0103",
+    "C0042",
+    "C0035",
+    "C0214",
+    "C0222",
+    "C0215",
+    "C0340"
    ],
    "seg_time_s": [
+    110.2,
+    120.1,
+    180.0,
     120.0,
     120.0,
     60.0,
@@ -1665,9 +1711,21 @@
     240.0,
     180.0,
     180.0,
-    240.0
+    240.0,
+    134.7,
+    139.9,
+    207.1,
+    126.4,
+    118.7,
+    139.2,
+    143.9,
+    161.2,
+    168.0
    ],
    "track_m": [
+    1010.8,
+    1240.5,
+    2069.2,
     1647.0,
     1071.7,
     805.3,
@@ -1675,201 +1733,22 @@
     4113.8,
     3402.7,
     3875.3,
-    3921.2
+    3921.2,
+    1612.6,
+    1747.6,
+    3483.2,
+    1397.5,
+    1206.4,
+    1728.2,
+    1850.8,
+    2297.1,
+    2473.2
    ],
    "headway_peak_min": 8.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
-   "description": "Rosslyn \u2013 Vienna"
-  },
-  {
-   "id": "N3",
-   "name": "Rose Line",
-   "color": "#D81B60",
-   "stations": [
-    "C0184",
-    "C0275",
-    "C0241",
-    "STN_J03",
-    "STN_J02",
-    "C0055",
-    "C0049",
-    "C0052",
-    "C0066",
-    "C0057",
-    "STN_C06",
-    "STN_C05",
-    "C0004",
-    "C0011"
-   ],
-   "seg_time_s": [
-    195.5,
-    166.7,
-    141.4,
-    300.0,
-    131.6,
-    156.5,
-    136.7,
-    124.2,
-    156.3,
-    196.5,
-    120.0,
-    111.0,
-    108.8
-   ],
-   "track_m": [
-    3181.9,
-    2439.3,
-    1785.3,
-    5807.3,
-    1531.9,
-    2175.2,
-    1665.2,
-    1342.1,
-    2169.8,
-    3207.7,
-    1602.9,
-    1028.7,
-    979.6
-   ],
-   "headway_peak_min": 6.0,
-   "headway_offpeak_min": 10.0,
-   "existing": false,
-   "mode": "heavy_rail",
-   "description": "Pohick Estates \u2013 Burleith/Hillandale"
-  },
-  {
-   "id": "N4",
-   "name": "Sky Line",
-   "color": "#039BE5",
-   "stations": [
-    "STN_A05",
-    "STN_A06",
-    "STN_A07",
-    "STN_A08",
-    "STN_A09",
-    "STN_A10",
-    "STN_A11",
-    "STN_A12",
-    "STN_A13",
-    "STN_A14",
-    "STN_A15",
-    "C0059",
-    "C0120",
-    "C0101",
-    "C0151"
-   ],
-   "seg_time_s": [
-    120.0,
-    120.0,
-    120.0,
-    180.0,
-    120.0,
-    180.0,
-    120.0,
-    180.0,
-    180.0,
-    240.0,
-    199.1,
-    128.1,
-    158.3,
-    232.9
-   ],
-   "track_m": [
-    913.1,
-    1544.5,
-    1634.6,
-    2760.7,
-    1653.8,
-    3478.1,
-    2339.3,
-    1768.3,
-    3387.3,
-    4296.5,
-    3276.7,
-    1443.3,
-    2222.3,
-    4148.6
-   ],
-   "headway_peak_min": 10.0,
-   "headway_offpeak_min": 10.0,
-   "existing": false,
-   "mode": "heavy_rail",
-   "description": "Cleveland Park \u2013 Germantown Park"
-  },
-  {
-   "id": "N5",
-   "name": "Lime Line",
-   "color": "#7CB342",
-   "stations": [
-    "STN_N09",
-    "C0181",
-    "STN_N11",
-    "STN_N12",
-    "C0205"
-   ],
-   "seg_time_s": [
-    220.3,
-    153.9,
-    180.0,
-    134.8
-   ],
-   "track_m": [
-    3824.3,
-    2108.4,
-    3154.5,
-    1614.8
-   ],
-   "headway_peak_min": 10.0,
-   "headway_offpeak_min": 10.0,
-   "existing": false,
-   "mode": "heavy_rail",
-   "description": "Innovation Center \u2013 Ryan"
-  },
-  {
-   "id": "N6",
-   "name": "Copper Line",
-   "color": "#B5651D",
-   "stations": [
-    "C0238",
-    "STN_J02",
-    "STN_C13",
-    "STN_C12",
-    "STN_C11",
-    "STN_C10",
-    "STN_F04",
-    "STN_F05",
-    "STN_D06",
-    "C0024"
-   ],
-   "seg_time_s": [
-    144.6,
-    300.0,
-    120.0,
-    180.0,
-    180.0,
-    213.4,
-    120.0,
-    123.3,
-    122.1
-   ],
-   "track_m": [
-    1869.5,
-    6124.0,
-    1111.9,
-    2448.1,
-    2522.5,
-    3645.3,
-    1157.1,
-    1319.9,
-    1288.4
-   ],
-   "headway_peak_min": 8.0,
-   "headway_offpeak_min": 10.0,
-   "existing": false,
-   "mode": "heavy_rail",
-   "description": "Kathmoor \u2013 Stanton Park"
+   "description": "Adams Morgan \u2013 Navy Northwest"
   }
  ],
  "transfer_links": [
@@ -1902,10 +1781,10 @@
  "design": {
   "scenario": "expansion_25B",
   "objective": "trips",
-  "algorithm": "alns",
-  "seed": 11,
+  "algorithm": "sa",
+  "seed": 97,
   "budget_musd": 25000.0,
-  "objective_value": 465326.836518821,
-  "trips_model": 465326.836518821
+  "objective_value": 467006.5114518777,
+  "trips_model": 467006.5114518777
  }
 }

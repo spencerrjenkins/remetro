@@ -22,7 +22,7 @@ import requests
 from . import paths
 
 log = logging.getLogger(__name__)
-USER_AGENT = "remetro/2.0 (open-source transit research; +https://github.com/spencerrjenkins/remaking_wmata)"
+USER_AGENT = "remetro/2.0 (open-source transit research; +https://github.com/spencerrjenkins/remetro)"
 
 
 def sha256_of(path: Path, chunk: int = 1 << 20) -> str:

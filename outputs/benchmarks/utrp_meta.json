@@ -1,0 +1,11 @@
+{
+ "evaluations": 10000,
+ "seeds": [
+  11,
+  23,
+  37,
+  51,
+  73
+ ],
+ "best_known_source": "Holliday et al. 2025, Transportmetrica B, doi:10.1080/21680566.2025.2561863"
+}

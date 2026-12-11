@@ -1,5 +1,5 @@
 {
- "name": "remetro expansion_50B_tripsobj (greedy, seed 11)",
+ "name": "remetro expansion_50B_tripsobj (nsga2, seed 11)",
  "stations": [
   {
    "id": "STN_N06",
@@ -849,6 +849,13 @@
    "kind": "candidate"
   },
   {
+   "id": "C0003",
+   "name": "Indian Springs",
+   "lon": -77.1790278,
+   "lat": 38.8084474,
+   "kind": "candidate"
+  },
+  {
    "id": "C0006",
    "name": "Truxton Circle",
    "lon": -77.0105803,
@@ -863,31 +870,38 @@
    "kind": "candidate"
   },
   {
-   "id": "C0026",
-   "name": "Alexandria Historic District",
-   "lon": -77.0483281,
-   "lat": 38.8067914,
+   "id": "C0010",
+   "name": "Sunset Hills",
+   "lon": -77.3585361,
+   "lat": 38.96138599999999,
    "kind": "candidate"
   },
   {
-   "id": "C0034",
-   "name": "WestEnd Alexandria",
-   "lon": -77.1345487,
-   "lat": 38.81053849999999,
+   "id": "C0025",
+   "name": "Claremont",
+   "lon": -77.1144328,
+   "lat": 38.8392466,
    "kind": "candidate"
   },
   {
-   "id": "C0038",
-   "name": "George Washington University",
-   "lon": -77.0441925,
-   "lat": 38.8928746,
+   "id": "C0028",
+   "name": "Mosaic District",
+   "lon": -77.2283444,
+   "lat": 38.87329319999999,
    "kind": "candidate"
   },
   {
-   "id": "C0044",
-   "name": "Brookville",
-   "lon": -77.1265577,
-   "lat": 38.82322189999999,
+   "id": "C0029",
+   "name": "Strathmeade Springs",
+   "lon": -77.2303204,
+   "lat": 38.862116,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0033",
+   "name": "Madrillon Farms",
+   "lon": -77.2270936,
+   "lat": 38.91310269999999,
    "kind": "candidate"
   },
   {
@@ -905,17 +919,17 @@
    "kind": "candidate"
   },
   {
+   "id": "C0055",
+   "name": "Seminary Valley",
+   "lon": -77.1203796,
+   "lat": 38.8102625,
+   "kind": "candidate"
+  },
+  {
    "id": "C0057",
    "name": "Penrose",
    "lon": -77.0854088,
    "lat": 38.86371319999999,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0058",
-   "name": "Washington Highlands",
-   "lon": -76.9947046,
-   "lat": 38.8275175,
    "kind": "candidate"
   },
   {
@@ -926,20 +940,6 @@
    "kind": "candidate"
   },
   {
-   "id": "C0061",
-   "name": "Garfield Heights",
-   "lon": -76.9747544,
-   "lat": 38.851234299999994,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0064",
-   "name": "Green Acres",
-   "lon": -77.3069005,
-   "lat": 38.83660570000001,
-   "kind": "candidate"
-  },
-  {
    "id": "C0066",
    "name": "Green Valley",
    "lon": -77.0896831,
@@ -947,59 +947,73 @@
    "kind": "candidate"
   },
   {
-   "id": "C0073",
-   "name": "Maple Hills",
-   "lon": -77.2987435,
-   "lat": 38.827980799999985,
+   "id": "C0075",
+   "name": "Glenmere",
+   "lon": -77.2113733,
+   "lat": 38.9024487,
    "kind": "candidate"
   },
   {
-   "id": "C0112",
-   "name": "Boulevard Estates",
-   "lon": -77.2665744,
-   "lat": 38.866604099999996,
+   "id": "C0093",
+   "name": "Ardmore",
+   "lon": -77.3089806,
+   "lat": 38.84860719999999,
    "kind": "candidate"
   },
   {
-   "id": "C0113",
-   "name": "Bellevue",
-   "lon": -77.0098837,
-   "lat": 38.82831519999999,
+   "id": "C0101",
+   "name": "Pleasant Run",
+   "lon": -77.22907150000002,
+   "lat": 39.14229790000001,
    "kind": "candidate"
   },
   {
-   "id": "C0123",
-   "name": "Franklin",
-   "lon": -77.2548131,
-   "lat": 38.9057702,
+   "id": "C0103",
+   "name": "Fairchester",
+   "lon": -77.3330966,
+   "lat": 38.8557595,
    "kind": "candidate"
   },
   {
-   "id": "C0147",
-   "name": "Connecticut Avenue Estates",
-   "lon": -77.0686754,
-   "lat": 39.05731980000001,
+   "id": "C0116",
+   "name": "Deepwood",
+   "lon": -77.3647835,
+   "lat": 38.9403615,
    "kind": "candidate"
   },
   {
-   "id": "C0150",
-   "name": "Monticello Forest",
-   "lon": -77.1889848,
-   "lat": 38.78753079999999,
+   "id": "C0117",
+   "name": "Stoneridge",
+   "lon": -77.2727682,
+   "lat": 39.15954839999999,
    "kind": "candidate"
   },
   {
-   "id": "C0158",
-   "name": "Deer Park Heights",
-   "lon": -76.9534616,
-   "lat": 38.83176230000001,
+   "id": "C0120",
+   "name": "Observatory Heights",
+   "lon": -77.2049086,
+   "lat": 39.14128589999999,
    "kind": "candidate"
   },
   {
-   "id": "C0196",
-   "name": "Aspen Hill Park",
-   "lon": -77.0949038,
-   "lat": 39.070639199999995,
+   "id": "C0174",
+   "name": "Dowden Terrace",
+   "lon": -77.1329714,
+   "lat": 38.835753499999996,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0198",
+   "name": "Ravensworth Grove",
+   "lon": -77.2187557,
+   "lat": 38.819426,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0215",
+   "name": "Greenbriar",
+   "lon": -77.39594,
+   "lat": 38.8812055,
    "kind": "candidate"
   },
   {
@@ -1010,73 +1024,80 @@
    "kind": "candidate"
   },
   {
-   "id": "C0234",
-   "name": "Springfield Estates",
-   "lon": -77.1733207,
-   "lat": 38.780177099999996,
+   "id": "C0223",
+   "name": "Fair Vernon",
+   "lon": -77.1979036,
+   "lat": 38.76919049999999,
    "kind": "candidate"
   },
   {
-   "id": "C0238",
-   "name": "Kathmoor",
-   "lon": -77.1402809,
-   "lat": 38.78598550000001,
+   "id": "C0262",
+   "name": "Donna Lee Gardens",
+   "lon": -77.1961871,
+   "lat": 38.882369699999984,
    "kind": "candidate"
   },
   {
-   "id": "C0253",
-   "name": "Vienna Southwest",
-   "lon": -77.269073,
-   "lat": 38.89625319999999,
+   "id": "C0267",
+   "name": "Westlawn",
+   "lon": -77.1817409,
+   "lat": 38.8652958,
    "kind": "candidate"
   },
   {
-   "id": "C0261",
-   "name": "Townes of Burke",
-   "lon": -77.2763261,
-   "lat": 38.8059261,
+   "id": "C0282",
+   "name": "Franklin Farm",
+   "lon": -77.3981376,
+   "lat": 38.9142182,
    "kind": "candidate"
   },
   {
-   "id": "C0265",
-   "name": "Red Fox Forest",
-   "lon": -77.2490948,
-   "lat": 38.8004435,
+   "id": "C0294",
+   "name": "Westview Hills",
+   "lon": -77.218124,
+   "lat": 38.766092199999996,
    "kind": "candidate"
   },
   {
-   "id": "C0270",
-   "name": "Ravensworth",
-   "lon": -77.2188591,
-   "lat": 38.799788,
+   "id": "C0316",
+   "name": "Keene Mill Heights Southeast",
+   "lon": -77.2511934,
+   "lat": 38.7605517,
    "kind": "candidate"
   },
   {
-   "id": "C0280",
-   "name": "Vienna Woods",
-   "lon": -77.2490864,
-   "lat": 38.88046389999999,
+   "id": "C0333",
+   "name": "Belvedere",
+   "lon": -77.15509160000002,
+   "lat": 38.836722699999996,
    "kind": "candidate"
   },
   {
-   "id": "C0309",
-   "name": "Ballard",
-   "lon": -76.8894768,
-   "lat": 38.7764089,
+   "id": "C0340",
+   "name": "Navy Northwest",
+   "lon": -77.4092094,
+   "lat": 38.8994317,
    "kind": "candidate"
   },
   {
-   "id": "C0351",
-   "name": "Camp Springs",
-   "lon": -76.9148211,
-   "lat": 38.79295629999999,
+   "id": "C0344",
+   "name": "Wakefield Forest",
+   "lon": -77.2414717,
+   "lat": 38.839666599999994,
    "kind": "candidate"
   },
   {
-   "id": "C0378",
-   "name": "Broadview",
-   "lon": -76.9252676,
-   "lat": 38.8096263,
+   "id": "C0354",
+   "name": "Five Forks",
+   "lon": -77.2768744,
+   "lat": 38.7660322,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0361",
+   "name": "Fox Mill",
+   "lon": -77.3813153,
+   "lat": 38.92534609999999,
    "kind": "candidate"
   }
  ],
@@ -1714,6 +1735,9 @@
    "name": "Teal Line",
    "color": "#00897B",
    "stations": [
+    "C0117",
+    "C0101",
+    "C0120",
     "C0059",
     "STN_A15",
     "STN_A14",
@@ -1728,13 +1752,12 @@
     "STN_A05",
     "STN_A04",
     "STN_A03",
-    "STN_A02",
-    "STN_A01_C01",
-    "STN_D01",
-    "STN_D02",
-    "STN_D03_F03"
+    "STN_A02"
    ],
    "seg_time_s": [
+    246.5,
+    158.3,
+    128.1,
     199.1,
     240.0,
     180.0,
@@ -1748,13 +1771,12 @@
     120.0,
     120.0,
     120.0,
-    90.0,
-    120.0,
-    60.0,
-    60.0,
-    120.0
+    90.0
    ],
    "track_m": [
+    4498.9,
+    2222.3,
+    1443.3,
     3276.7,
     4296.5,
     3387.3,
@@ -1768,140 +1790,124 @@
     913.1,
     1439.6,
     1727.9,
-    1128.4,
-    1220.1,
-    527.8,
-    696.2,
-    745.5
+    1128.4
    ],
-   "headway_peak_min": 10.0,
+   "headway_peak_min": 6.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
-   "description": "Oakmont Manor \u2013 L'Enfant Plaza"
+   "description": "Stoneridge \u2013 Farragut North"
   },
   {
    "id": "N2",
    "name": "Gold Line",
    "color": "#C99A06",
    "stations": [
-    "STN_N04",
-    "STN_N06",
-    "STN_N07"
+    "C0215",
+    "C0340",
+    "C0282",
+    "C0361",
+    "C0116",
+    "STN_N07",
+    "C0010"
    ],
    "seg_time_s": [
-    420.0,
-    120.0
+    168.0,
+    150.5,
+    150.9,
+    162.7,
+    131.2,
+    111.0
    ],
    "track_m": [
-    9505.4,
-    1859.0
+    2473.2,
+    2020.5,
+    2030.9,
+    2335.6,
+    1523.0,
+    1028.0
    ],
    "headway_peak_min": 4.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
-   "description": "Spring Hill \u2013 Reston Town Center"
+   "description": "Greenbriar \u2013 Sunset Hills"
   },
   {
    "id": "N3",
    "name": "Rose Line",
    "color": "#D81B60",
    "stations": [
-    "C0034",
-    "C0044",
+    "C0354",
+    "C0316",
+    "C0294",
+    "C0223",
+    "STN_J03",
+    "STN_J02",
+    "C0055",
     "C0049",
     "C0052",
     "C0066",
     "C0057",
     "STN_C06",
-    "C0038",
-    "STN_C03"
+    "STN_C04",
+    "STN_A03",
+    "C0001",
+    "STN_E04",
+    "C0007"
    ],
    "seg_time_s": [
-    136.8,
-    128.5,
+    167.4,
+    193.2,
+    145.9,
+    179.9,
+    300.0,
+    131.6,
+    156.5,
     136.7,
     124.2,
     156.3,
     196.5,
-    149.6,
-    112.2
+    159.2,
+    120.1,
+    110.2,
+    122.7,
+    121.9
    ],
    "track_m": [
-    1667.5,
-    1451.4,
+    2457.7,
+    3122.4,
+    1902.2,
+    2779.7,
+    5807.3,
+    1531.9,
+    2175.2,
     1665.2,
     1342.1,
     2169.8,
     3207.7,
-    1997.8,
-    1055.9
+    2245.9,
+    1240.5,
+    1010.8,
+    1305.2,
+    1284.6
    ],
-   "headway_peak_min": 6.0,
+   "headway_peak_min": 4.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
-   "description": "WestEnd Alexandria \u2013 Farragut West"
+   "description": "Five Forks \u2013 Pleasant Plains"
   },
   {
    "id": "N4",
    "name": "Sky Line",
    "color": "#039BE5",
    "stations": [
-    "C0058",
-    "C0113",
-    "C0026",
-    "STN_C13",
-    "STN_J02",
-    "C0238",
-    "C0234",
-    "C0150",
-    "C0270",
-    "C0265",
-    "C0261",
-    "C0073",
-    "C0064"
-   ],
-   "seg_time_s": [
-    126.6,
-    241.1,
-    117.0,
-    300.0,
-    144.6,
-    193.3,
-    137.5,
-    192.8,
-    180.3,
-    172.7,
-    200.9,
-    121.1
-   ],
-   "track_m": [
-    1403.3,
-    4361.2,
-    1167.0,
-    6124.0,
-    1869.5,
-    3125.6,
-    1686.0,
-    3113.0,
-    2791.3,
-    2594.8,
-    3323.1,
-    1265.2
-   ],
-   "headway_peak_min": 4.0,
-   "headway_offpeak_min": 10.0,
-   "existing": false,
-   "mode": "heavy_rail",
-   "description": "Washington Highlands \u2013 Green Acres"
-  },
-  {
-   "id": "N5",
-   "name": "Lime Line",
-   "color": "#7CB342",
-   "stations": [
+    "C0006",
+    "STN_E01",
+    "STN_C02",
+    "STN_C03",
+    "STN_C04",
     "STN_C05",
     "STN_K01",
     "STN_K02",
@@ -1910,10 +1916,15 @@
     "STN_K05",
     "STN_K06",
     "STN_K07",
-    "C0280",
-    "C0253"
+    "C0028",
+    "C0029"
    ],
    "seg_time_s": [
+    122.1,
+    119.6,
+    60.0,
+    120.0,
+    180.0,
     120.0,
     120.0,
     60.0,
@@ -1921,10 +1932,15 @@
     240.0,
     180.0,
     180.0,
-    151.6,
-    173.7
+    119.5,
+    123.8
    ],
    "track_m": [
+    1288.4,
+    1227.5,
+    634.6,
+    939.1,
+    2069.2,
     1647.0,
     1071.7,
     805.3,
@@ -1932,234 +1948,108 @@
     4113.8,
     3402.7,
     3875.3,
-    2048.2,
-    2619.3
+    1225.5,
+    1330.7
    ],
-   "headway_peak_min": 6.0,
+   "headway_peak_min": 8.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
-   "description": "Rosslyn \u2013 Vienna Southwest"
+   "description": "Truxton Circle \u2013 Strathmeade Springs"
+  },
+  {
+   "id": "N5",
+   "name": "Lime Line",
+   "color": "#7CB342",
+   "stations": [
+    "STN_N10",
+    "STN_N09",
+    "STN_N08",
+    "STN_N07",
+    "STN_N06",
+    "STN_N04",
+    "STN_N03",
+    "C0033",
+    "C0075",
+    "C0262",
+    "C0267",
+    "C0333",
+    "C0174",
+    "C0025",
+    "C0052"
+   ],
+   "seg_time_s": [
+    240.0,
+    180.0,
+    180.0,
+    120.0,
+    420.0,
+    120.0,
+    116.9,
+    146.5,
+    178.8,
+    165.7,
+    233.8,
+    151.4,
+    140.4,
+    135.0
+   ],
+   "track_m": [
+    3347.9,
+    2771.8,
+    2169.1,
+    1859.0,
+    9505.4,
+    1108.0,
+    1162.6,
+    1917.5,
+    2750.6,
+    2414.1,
+    4170.5,
+    2043.4,
+    1758.7,
+    1619.4
+   ],
+   "headway_peak_min": 8.0,
+   "headway_offpeak_min": 10.0,
+   "existing": false,
+   "mode": "heavy_rail",
+   "description": "Washington Dulles International Airport \u2013 Fairlington"
   },
   {
    "id": "N6",
    "name": "Copper Line",
    "color": "#B5651D",
    "stations": [
-    "C0196",
-    "C0147",
-    "STN_B10",
-    "STN_B09",
-    "STN_B08",
-    "STN_B07",
-    "STN_B06_E06",
-    "STN_B05",
-    "STN_B04",
-    "C0006",
-    "STN_E01",
-    "STN_C02"
+    "C0000",
+    "C0003",
+    "C0198",
+    "C0344",
+    "C0217",
+    "C0093",
+    "C0103"
    ],
    "seg_time_s": [
-    183.7,
-    184.2,
-    180.0,
-    180.0,
-    180.0,
-    180.0,
-    120.0,
-    120.0,
-    135.8,
-    122.1,
-    119.6
+    126.3,
+    222.8,
+    195.3,
+    178.5,
+    210.7,
+    164.4
    ],
    "track_m": [
-    2877.8,
-    2890.2,
-    2703.1,
-    2862.1,
-    2340.8,
-    2941.4,
-    2153.1,
-    1609.7,
-    1641.9,
-    1288.4,
-    1227.5
+    1396.5,
+    3887.4,
+    3176.2,
+    2742.6,
+    3574.5,
+    2378.5
    ],
    "headway_peak_min": 6.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
-   "description": "Aspen Hill Park \u2013 McPherson Sq"
-  },
-  {
-   "id": "N7",
-   "name": "Indigo Line",
-   "color": "#3949AB",
-   "stations": [
-    "PL_00",
-    "PL_01",
-    "PL_02",
-    "PL_03",
-    "PL_04",
-    "PL_05",
-    "PL_06",
-    "PL_07",
-    "PL_08",
-    "PL_09"
-   ],
-   "seg_time_s": [
-    194.5,
-    197.5,
-    162.9,
-    109.8,
-    91.0,
-    113.5,
-    110.9,
-    100.2,
-    96.3
-   ],
-   "track_m": [
-    2211.9,
-    2259.5,
-    1705.9,
-    856.3,
-    555.4,
-    916.8,
-    874.8,
-    702.6,
-    640.0
-   ],
-   "headway_peak_min": 4.0,
-   "headway_offpeak_min": 10.0,
-   "existing": false,
-   "mode": "heavy_rail",
-   "description": "Bethesda Station \u2013 Piney Branch Road"
-  },
-  {
-   "id": "N8",
-   "name": "Coral Line",
-   "color": "#F4511E",
-   "stations": [
-    "C0007",
-    "STN_E04",
-    "C0001",
-    "STN_A03",
-    "STN_C04",
-    "STN_C06",
-    "C0057",
-    "C0066",
-    "C0052",
-    "C0049",
-    "C0044",
-    "C0034",
-    "C0000"
-   ],
-   "seg_time_s": [
-    121.9,
-    122.7,
-    110.2,
-    120.1,
-    159.2,
-    196.5,
-    156.3,
-    124.2,
-    136.7,
-    128.5,
-    136.8,
-    201.8
-   ],
-   "track_m": [
-    1284.6,
-    1305.2,
-    1010.8,
-    1240.5,
-    2245.9,
-    3207.7,
-    2169.8,
-    1342.1,
-    1665.2,
-    1451.4,
-    1667.5,
-    3345.8
-   ],
-   "headway_peak_min": 4.0,
-   "headway_offpeak_min": 10.0,
-   "existing": false,
-   "mode": "heavy_rail",
-   "description": "Pleasant Plains \u2013 Edsall Park"
-  },
-  {
-   "id": "N9",
-   "name": "Plum Line",
-   "color": "#8E24AA",
-   "stations": [
-    "C0261",
-    "C0217",
-    "C0112",
-    "C0280",
-    "C0123"
-   ],
-   "seg_time_s": [
-    242.0,
-    181.8,
-    161.2,
-    189.6
-   ],
-   "track_m": [
-    4383.3,
-    2829.6,
-    2295.8,
-    3030.7
-   ],
-   "headway_peak_min": 4.0,
-   "headway_offpeak_min": 10.0,
-   "existing": false,
-   "mode": "heavy_rail",
-   "description": "Townes of Burke \u2013 Franklin"
-  },
-  {
-   "id": "N10",
-   "name": "Slate Line",
-   "color": "#546E7A",
-   "stations": [
-    "C0309",
-    "C0351",
-    "C0378",
-    "C0158",
-    "STN_F08",
-    "C0061",
-    "STN_F06",
-    "STN_F05",
-    "STN_D04",
-    "STN_F02"
-   ],
-   "seg_time_s": [
-    190.2,
-    157.0,
-    214.9,
-    160.5,
-    119.0,
-    164.7,
-    120.0,
-    125.5,
-    114.5
-   ],
-   "track_m": [
-    3046.0,
-    2189.3,
-    3684.7,
-    2279.9,
-    1213.0,
-    2387.4,
-    1890.7,
-    1374.4,
-    1107.3
-   ],
-   "headway_peak_min": 8.0,
-   "headway_offpeak_min": 10.0,
-   "existing": false,
-   "mode": "heavy_rail",
-   "description": "Ballard \u2013 Archives"
+   "description": "Edsall Park \u2013 Fairchester"
   }
  ],
  "transfer_links": [
@@ -2192,10 +2082,10 @@
  "design": {
   "scenario": "expansion_50B",
   "objective": "trips",
-  "algorithm": "greedy",
+  "algorithm": "nsga2",
   "seed": 11,
   "budget_musd": 50000.0,
-  "objective_value": 481688.43544597214,
-  "trips_model": 481688.43544597214
+  "objective_value": 477200.3625979274,
+  "trips_model": 477200.3625979274
  }
 }

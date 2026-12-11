@@ -1,5 +1,5 @@
 {
- "name": "remetro greenfield (greedy, seed 11)",
+ "name": "remetro greenfield (sa, seed 97)",
  "stations": [
   {
    "id": "STN_N06",
@@ -16,6 +16,13 @@
    "kind": "wmata"
   },
   {
+   "id": "STN_N03",
+   "name": "Greensboro",
+   "lon": -77.23416237,
+   "lat": 38.9212686,
+   "kind": "wmata"
+  },
+  {
    "id": "STN_N02",
    "name": "Tysons",
    "lon": -77.22158868,
@@ -27,27 +34,6 @@
    "name": "McLean",
    "lon": -77.21053,
    "lat": 38.92433888,
-   "kind": "wmata"
-  },
-  {
-   "id": "STN_K08",
-   "name": "Vienna",
-   "lon": -77.2724589,
-   "lat": 38.87757822,
-   "kind": "wmata"
-  },
-  {
-   "id": "STN_K07",
-   "name": "Dunn Loring",
-   "lon": -77.22724305,
-   "lat": 38.8836488,
-   "kind": "wmata"
-  },
-  {
-   "id": "STN_K06",
-   "name": "West Falls Church",
-   "lon": -77.18922099,
-   "lat": 38.9007884,
    "kind": "wmata"
   },
   {
@@ -86,6 +72,13 @@
    "kind": "wmata"
   },
   {
+   "id": "STN_J03",
+   "name": "Franconia-Springfield",
+   "lon": -77.16799097,
+   "lat": 38.76650549,
+   "kind": "wmata"
+  },
+  {
    "id": "STN_J02",
    "name": "Van Dorn St",
    "lon": -77.12926966,
@@ -93,10 +86,59 @@
    "kind": "wmata"
   },
   {
-   "id": "STN_F08",
-   "name": "Southern Av",
-   "lon": -76.97521082,
-   "lat": 38.84095364,
+   "id": "STN_G05",
+   "name": "Downtown Largo",
+   "lon": -76.84465397,
+   "lat": 38.90051057,
+   "kind": "wmata"
+  },
+  {
+   "id": "STN_G04",
+   "name": "Morgan Blvd",
+   "lon": -76.86770736,
+   "lat": 38.89400109,
+   "kind": "wmata"
+  },
+  {
+   "id": "STN_G03",
+   "name": "Addison Rd",
+   "lon": -76.8941346,
+   "lat": 38.88673121,
+   "kind": "wmata"
+  },
+  {
+   "id": "STN_G02",
+   "name": "Capitol Heights",
+   "lon": -76.91183314,
+   "lat": 38.88942916,
+   "kind": "wmata"
+  },
+  {
+   "id": "STN_G01",
+   "name": "Benning Rd",
+   "lon": -76.93861946,
+   "lat": 38.89106901,
+   "kind": "wmata"
+  },
+  {
+   "id": "STN_F11",
+   "name": "Branch Av",
+   "lon": -76.9118167,
+   "lat": 38.82671771,
+   "kind": "wmata"
+  },
+  {
+   "id": "STN_F10",
+   "name": "Suitland",
+   "lon": -76.93286932,
+   "lat": 38.84466776,
+   "kind": "wmata"
+  },
+  {
+   "id": "STN_F09",
+   "name": "Naylor Rd",
+   "lon": -76.95660457,
+   "lat": 38.85112092,
    "kind": "wmata"
   },
   {
@@ -118,20 +160,6 @@
    "name": "Archives",
    "lon": -77.02190866,
    "lat": 38.89322449,
-   "kind": "wmata"
-  },
-  {
-   "id": "STN_E04",
-   "name": "Columbia Heights",
-   "lon": -77.03252102,
-   "lat": 38.92750233,
-   "kind": "wmata"
-  },
-  {
-   "id": "STN_E01",
-   "name": "Mt Vernon Sq",
-   "lon": -77.02192049,
-   "lat": 38.90657966,
    "kind": "wmata"
   },
   {
@@ -226,17 +254,24 @@
    "kind": "wmata"
   },
   {
-   "id": "STN_C15",
-   "name": "Huntington",
-   "lon": -77.07530039,
-   "lat": 38.79382977,
+   "id": "STN_C13",
+   "name": "King St-Old Town",
+   "lon": -77.0609744,
+   "lat": 38.80660864,
    "kind": "wmata"
   },
   {
-   "id": "STN_C14",
-   "name": "Eisenhower Av",
-   "lon": -77.07115634,
-   "lat": 38.8003537,
+   "id": "STN_C12",
+   "name": "Braddock Rd",
+   "lon": -77.05372176,
+   "lat": 38.81408652,
+   "kind": "wmata"
+  },
+  {
+   "id": "STN_C10",
+   "name": "Ronald Reagan Washington National Airport",
+   "lon": -77.04404792,
+   "lat": 38.85350503,
    "kind": "wmata"
   },
   {
@@ -296,6 +331,27 @@
    "kind": "wmata"
   },
   {
+   "id": "STN_B35",
+   "name": "NoMa-Gallaudet U",
+   "lon": -77.00331114,
+   "lat": 38.90661683,
+   "kind": "wmata"
+  },
+  {
+   "id": "STN_B09",
+   "name": "Forest Glen",
+   "lon": -77.04292734,
+   "lat": 39.01494587,
+   "kind": "wmata"
+  },
+  {
+   "id": "STN_B08",
+   "name": "Silver Spring",
+   "lon": -77.03130704,
+   "lat": 38.99379857,
+   "kind": "wmata"
+  },
+  {
    "id": "STN_B07",
    "name": "Takoma",
    "lon": -77.01812559,
@@ -321,6 +377,20 @@
    "name": "Rhode Island Av",
    "lon": -76.99594187,
    "lat": 38.92091636,
+   "kind": "wmata"
+  },
+  {
+   "id": "STN_B03",
+   "name": "Union Station",
+   "lon": -77.0074665,
+   "lat": 38.89749513,
+   "kind": "wmata"
+  },
+  {
+   "id": "STN_B02",
+   "name": "Judiciary Sq",
+   "lon": -77.01680402,
+   "lat": 38.8962183,
    "kind": "wmata"
   },
   {
@@ -457,31 +527,52 @@
    "kind": "wmata"
   },
   {
-   "id": "PL_07",
-   "name": "Manchester Place",
-   "lon": -77.0075862953681,
-   "lat": 39.00114921036781,
+   "id": "STN_N10",
+   "name": "Washington Dulles International Airport",
+   "lon": -77.44818941,
+   "lat": 38.95578589,
+   "kind": "wmata"
+  },
+  {
+   "id": "STN_N11",
+   "name": "Loudoun Gateway",
+   "lon": -77.460685,
+   "lat": 38.99204,
+   "kind": "wmata"
+  },
+  {
+   "id": "STN_N12",
+   "name": "Ashburn",
+   "lon": -77.49143447,
+   "lat": 39.00519576,
+   "kind": "wmata"
+  },
+  {
+   "id": "STN_C11",
+   "name": "Potomac Yard",
+   "lon": -77.04641974,
+   "lat": 38.83319218,
+   "kind": "wmata"
+  },
+  {
+   "id": "PL_03",
+   "name": "Woodside/16th Street",
+   "lon": -77.0375663796719,
+   "lat": 38.99808937894329,
    "kind": "purple"
   },
   {
-   "id": "C0005",
-   "name": "Ash Grove",
-   "lon": -77.229909,
-   "lat": 38.92938349999999,
+   "id": "C0009",
+   "name": "West End Park",
+   "lon": -77.1568737,
+   "lat": 39.087907099999995,
    "kind": "candidate"
   },
   {
-   "id": "C0006",
-   "name": "Truxton Circle",
-   "lon": -77.0105803,
-   "lat": 38.912973,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0022",
-   "name": "Lanier Heights",
-   "lon": -77.0425681,
-   "lat": 38.9310369,
+   "id": "C0026",
+   "name": "Alexandria Historic District",
+   "lon": -77.0483281,
+   "lat": 38.8067914,
    "kind": "candidate"
   },
   {
@@ -534,13 +625,6 @@
    "kind": "candidate"
   },
   {
-   "id": "C0063",
-   "name": "Glover Park",
-   "lon": -77.077482,
-   "lat": 38.9216162,
-   "kind": "candidate"
-  },
-  {
    "id": "C0066",
    "name": "Green Valley",
    "lon": -77.0896831,
@@ -548,87 +632,38 @@
    "kind": "candidate"
   },
   {
-   "id": "C0072",
-   "name": "Long Branch Creek",
-   "lon": -77.0686289,
-   "lat": 38.84166869999999,
+   "id": "C0091",
+   "name": "Westmore",
+   "lon": -77.1622487,
+   "lat": 39.09871389999999,
    "kind": "candidate"
   },
   {
-   "id": "C0101",
-   "name": "Pleasant Run",
-   "lon": -77.22907150000002,
-   "lat": 39.14229790000001,
+   "id": "C0099",
+   "name": "Walhaven",
+   "lon": -77.1503512,
+   "lat": 38.76707319999999,
    "kind": "candidate"
   },
   {
-   "id": "C0117",
-   "name": "Stoneridge",
-   "lon": -77.2727682,
-   "lat": 39.15954839999999,
+   "id": "C0150",
+   "name": "Monticello Forest",
+   "lon": -77.1889848,
+   "lat": 38.78753079999999,
    "kind": "candidate"
   },
   {
-   "id": "C0120",
-   "name": "Observatory Heights",
-   "lon": -77.2049086,
-   "lat": 39.14128589999999,
+   "id": "C0183",
+   "name": "Northwood Forest",
+   "lon": -77.0249036,
+   "lat": 39.03121640000001,
    "kind": "candidate"
   },
   {
-   "id": "C0131",
-   "name": "North Hill",
-   "lon": -77.0830172,
-   "lat": 38.7581845,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0140",
-   "name": "North Takoma Park",
-   "lon": -77.0088124,
-   "lat": 38.9878881,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0153",
-   "name": "Bryn Mawr",
-   "lon": -77.1787953,
-   "lat": 38.934741300000006,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0158",
-   "name": "Deer Park Heights",
-   "lon": -76.9534616,
-   "lat": 38.83176230000001,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0179",
-   "name": "Columbia Park",
-   "lon": -76.8880789,
-   "lat": 38.919248200000006,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0180",
-   "name": "Cameron Villa Farms",
-   "lon": -77.1333703,
-   "lat": 38.77096979999999,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0188",
-   "name": "Braddock Heights",
-   "lon": -77.0807587,
-   "lat": 38.83133769999999,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0190",
-   "name": "Penn Daw",
-   "lon": -77.0832097,
-   "lat": 38.7780112,
+   "id": "C0234",
+   "name": "Springfield Estates",
+   "lon": -77.1733207,
+   "lat": 38.780177099999996,
    "kind": "candidate"
   },
   {
@@ -639,73 +674,45 @@
    "kind": "candidate"
   },
   {
-   "id": "C0243",
-   "name": "Clover",
-   "lon": -77.0835429,
-   "lat": 38.812823599999994,
+   "id": "C0270",
+   "name": "Ravensworth",
+   "lon": -77.2188591,
+   "lat": 38.799788,
    "kind": "candidate"
   },
   {
-   "id": "C0309",
-   "name": "Ballard",
-   "lon": -76.8894768,
-   "lat": 38.7764089,
+   "id": "C0304",
+   "name": "Smithville",
+   "lon": -76.9895125,
+   "lat": 39.0684324,
    "kind": "candidate"
   },
   {
-   "id": "C0314",
-   "name": "Gum Springs",
-   "lon": -77.07037690000001,
-   "lat": 38.740722899999994,
+   "id": "C0334",
+   "name": "Windsor Park",
+   "lon": -76.8356696,
+   "lat": 38.8043713,
    "kind": "candidate"
   },
   {
-   "id": "C0317",
-   "name": "McLean Hamlet",
-   "lon": -77.215765,
-   "lat": 38.9429403,
+   "id": "C0346",
+   "name": "Springbrook Forest",
+   "lon": -77.022808,
+   "lat": 39.04942369999999,
    "kind": "candidate"
   },
   {
-   "id": "C0322",
-   "name": "Stafford-Albemarle-Glebe",
-   "lon": -77.1484768,
-   "lat": 38.9245414,
+   "id": "C0366",
+   "name": "Hollaway Estates",
+   "lon": -76.8235632,
+   "lat": 38.75550059999999,
    "kind": "candidate"
   },
   {
-   "id": "C0332",
-   "name": "Foxhall Crescents",
-   "lon": -77.1004279,
-   "lat": 38.922858999999995,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0336",
-   "name": "Gulf Branch",
-   "lon": -77.1286948,
-   "lat": 38.9154001,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0349",
-   "name": "Snowden",
-   "lon": -77.0542235,
-   "lat": 38.727272599999985,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0351",
-   "name": "Camp Springs",
-   "lon": -76.9148211,
-   "lat": 38.79295629999999,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0378",
-   "name": "Broadview",
-   "lon": -76.9252676,
-   "lat": 38.8096263,
+   "id": "C0368",
+   "name": "Andrews Manor",
+   "lon": -76.8974128,
+   "lat": 38.81267569999999,
    "kind": "candidate"
   }
  ],
@@ -715,150 +722,20 @@
    "name": "Teal Line",
    "color": "#00897B",
    "stations": [
-    "STN_C09",
-    "STN_C07",
-    "STN_D02",
-    "STN_F02",
+    "C0304",
+    "C0346",
+    "C0183",
+    "STN_B09",
+    "PL_03",
+    "STN_B08",
+    "STN_B07",
+    "STN_B06_E06",
+    "STN_B05",
+    "STN_B04",
+    "STN_B35",
+    "STN_B03",
+    "STN_B02",
     "STN_B01_F01",
-    "STN_E01",
-    "C0006",
-    "STN_B04",
-    "STN_B05",
-    "STN_B06_E06",
-    "STN_B07",
-    "C0140",
-    "PL_07"
-   ],
-   "seg_time_s": [
-    125.6,
-    198.9,
-    101.7,
-    60.0,
-    120.0,
-    122.1,
-    135.8,
-    120.0,
-    120.0,
-    180.0,
-    135.8,
-    133.0
-   ],
-   "track_m": [
-    1377.5,
-    3271.5,
-    832.7,
-    569.9,
-    808.7,
-    1288.4,
-    1641.9,
-    1609.7,
-    2153.1,
-    2941.4,
-    1641.0,
-    1567.9
-   ],
-   "headway_peak_min": 8.0,
-   "headway_offpeak_min": 10.0,
-   "existing": false,
-   "mode": "heavy_rail",
-   "description": "Crystal City \u2013 Manchester Place"
-  },
-  {
-   "id": "N2",
-   "name": "Gold Line",
-   "color": "#C99A06",
-   "stations": [
-    "STN_C03",
-    "STN_C02",
-    "STN_E01",
-    "C0006",
-    "STN_B04",
-    "STN_B05",
-    "STN_B06_E06",
-    "STN_B07",
-    "C0140"
-   ],
-   "seg_time_s": [
-    60.0,
-    119.6,
-    122.1,
-    135.8,
-    120.0,
-    120.0,
-    180.0,
-    135.8
-   ],
-   "track_m": [
-    634.6,
-    1227.5,
-    1288.4,
-    1641.9,
-    1609.7,
-    2153.1,
-    2941.4,
-    1641.0
-   ],
-   "headway_peak_min": 12.0,
-   "headway_offpeak_min": 12.0,
-   "existing": false,
-   "mode": "heavy_rail",
-   "description": "Farragut West \u2013 North Takoma Park"
-  },
-  {
-   "id": "N3",
-   "name": "Rose Line",
-   "color": "#D81B60",
-   "stations": [
-    "C0180",
-    "C0238",
-    "STN_J02",
-    "C0055",
-    "C0049",
-    "C0052",
-    "C0066",
-    "C0057",
-    "STN_C06",
-    "C0038",
-    "STN_C03"
-   ],
-   "seg_time_s": [
-    145.1,
-    144.6,
-    131.6,
-    156.5,
-    136.7,
-    124.2,
-    156.3,
-    196.5,
-    149.6,
-    112.2
-   ],
-   "track_m": [
-    1882.1,
-    1869.5,
-    1531.9,
-    2175.2,
-    1665.2,
-    1342.1,
-    2169.8,
-    3207.7,
-    1997.8,
-    1055.9
-   ],
-   "headway_peak_min": 6.0,
-   "headway_offpeak_min": 10.0,
-   "existing": false,
-   "mode": "heavy_rail",
-   "description": "Cameron Villa Farms \u2013 Farragut West"
-  },
-  {
-   "id": "N4",
-   "name": "Sky Line",
-   "color": "#039BE5",
-   "stations": [
-    "STN_D03_F03",
-    "STN_D02",
-    "STN_D01",
     "STN_A01_C01",
     "STN_A02",
     "STN_A03",
@@ -873,16 +750,26 @@
     "STN_A12",
     "STN_A13",
     "STN_A14",
+    "C0009",
+    "C0091",
     "STN_A15",
-    "C0059",
-    "C0120",
-    "C0101",
-    "C0117"
+    "C0059"
    ],
    "seg_time_s": [
+    219.2,
+    155.7,
+    170.5,
+    151.6,
+    98.3,
+    180.0,
+    180.0,
     120.0,
-    60.0,
-    60.0,
+    120.0,
+    150.0,
+    120.0,
+    120.0,
+    90.0,
+    90.0,
     120.0,
     90.0,
     120.0,
@@ -896,16 +783,26 @@
     120.0,
     180.0,
     180.0,
-    240.0,
-    199.1,
-    128.1,
-    158.3,
-    246.5
+    112.9,
+    125.2,
+    169.5,
+    199.1
    ],
    "track_m": [
-    745.5,
-    696.2,
-    527.8,
+    3794.1,
+    2155.7,
+    2535.8,
+    2048.1,
+    766.7,
+    2340.8,
+    2941.4,
+    2153.1,
+    1609.7,
+    1511.2,
+    1276.8,
+    1054.0,
+    600.0,
+    537.7,
     1220.1,
     1128.4,
     1727.9,
@@ -919,66 +816,21 @@
     2339.3,
     1768.3,
     3387.3,
-    4296.5,
-    3276.7,
-    1443.3,
-    2222.3,
-    4498.9
+    1071.2,
+    1366.8,
+    2511.5,
+    3276.7
    ],
    "headway_peak_min": 4.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
-   "description": "L'Enfant Plaza \u2013 Stoneridge"
+   "description": "Smithville \u2013 Oakmont Manor"
   },
   {
-   "id": "N5",
-   "name": "Lime Line",
-   "color": "#7CB342",
-   "stations": [
-    "C0179",
-    "STN_D11",
-    "STN_D10",
-    "STN_D09",
-    "STN_D08",
-    "STN_D07",
-    "STN_D06",
-    "STN_D05",
-    "STN_D04",
-    "STN_D03_F03"
-   ],
-   "seg_time_s": [
-    174.9,
-    120.0,
-    120.0,
-    240.0,
-    120.0,
-    60.0,
-    120.0,
-    120.0,
-    60.0
-   ],
-   "track_m": [
-    2650.9,
-    1851.7,
-    1571.8,
-    3246.5,
-    1231.6,
-    1033.5,
-    887.3,
-    813.5,
-    585.2
-   ],
-   "headway_peak_min": 6.0,
-   "headway_offpeak_min": 10.0,
-   "existing": false,
-   "mode": "heavy_rail",
-   "description": "Columbia Park \u2013 L'Enfant Plaza"
-  },
-  {
-   "id": "N6",
-   "name": "Copper Line",
-   "color": "#B5651D",
+   "id": "N2",
+   "name": "Gold Line",
+   "color": "#C99A06",
    "stations": [
     "STN_D13",
     "STN_D12",
@@ -1003,9 +855,17 @@
     "STN_K03",
     "STN_K04",
     "STN_K05",
-    "STN_K06",
-    "STN_K07",
-    "STN_K08"
+    "STN_N01",
+    "STN_N02",
+    "STN_N03",
+    "STN_N04",
+    "STN_N06",
+    "STN_N07",
+    "STN_N08",
+    "STN_N09",
+    "STN_N10",
+    "STN_N11",
+    "STN_N12"
    ],
    "seg_time_s": [
     180.0,
@@ -1030,9 +890,17 @@
     60.0,
     120.0,
     240.0,
+    360.0,
+    120.0,
+    120.0,
+    120.0,
+    420.0,
+    120.0,
     180.0,
     180.0,
-    240.0
+    240.0,
+    300.0,
+    180.0
    ],
    "track_m": [
     2406.8,
@@ -1057,233 +925,262 @@
     805.3,
     799.8,
     4113.8,
-    3402.7,
-    3875.3,
-    3921.2
+    7544.1,
+    1313.7,
+    1128.3,
+    1108.0,
+    9505.4,
+    1859.0,
+    2169.1,
+    2771.8,
+    3347.9,
+    4627.2,
+    3154.5
    ],
-   "headway_peak_min": 8.0,
+   "headway_peak_min": 4.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
-   "description": "New Carrollton \u2013 Vienna"
+   "description": "New Carrollton \u2013 Ashburn"
   },
   {
-   "id": "N7",
-   "name": "Indigo Line",
-   "color": "#3949AB",
+   "id": "N3",
+   "name": "Rose Line",
+   "color": "#D81B60",
    "stations": [
-    "C0349",
-    "C0314",
-    "C0131",
-    "C0190",
-    "STN_C15",
-    "STN_C14",
-    "C0243",
-    "C0188",
-    "C0072",
-    "STN_C08",
-    "STN_C07",
-    "STN_D02",
-    "STN_F02",
-    "STN_B01_F01",
-    "STN_E01"
+    "C0270",
+    "C0150",
+    "C0234",
+    "C0238",
+    "STN_J02",
+    "STN_C13",
+    "C0026"
    ],
    "seg_time_s": [
-    156.6,
-    163.9,
-    162.8,
-    149.8,
-    60.0,
-    144.4,
-    157.4,
-    136.3,
-    170.0,
-    120.0,
-    198.9,
-    101.7,
-    60.0,
-    120.0
+    192.8,
+    137.5,
+    193.3,
+    144.6,
+    300.0,
+    117.0
    ],
    "track_m": [
-    2177.5,
-    2366.9,
-    2338.1,
-    2003.1,
-    847.0,
-    1862.4,
-    2198.3,
-    1654.0,
-    2524.1,
-    982.3,
-    3271.5,
-    832.7,
-    569.9,
-    808.7
+    3113.0,
+    1686.0,
+    3125.6,
+    1869.5,
+    6124.0,
+    1167.0
    ],
    "headway_peak_min": 6.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
-   "description": "Snowden \u2013 Mt Vernon Sq"
+   "description": "Ravensworth \u2013 Alexandria Historic District"
   },
   {
-   "id": "N8",
-   "name": "Coral Line",
-   "color": "#F4511E",
+   "id": "N4",
+   "name": "Sky Line",
+   "color": "#039BE5",
    "stations": [
-    "STN_N02",
-    "STN_N01",
-    "STN_K05",
-    "STN_K04",
-    "STN_K03",
-    "STN_K02",
-    "STN_K01",
+    "STN_B01_F01",
+    "STN_F02",
+    "STN_D04",
+    "STN_F05",
+    "STN_F06",
+    "C0061",
+    "STN_F09",
+    "STN_F10",
+    "STN_F11",
+    "C0368",
+    "C0334",
+    "C0366"
+   ],
+   "seg_time_s": [
+    60.0,
+    114.5,
+    125.5,
+    120.0,
+    164.7,
+    137.1,
+    180.0,
+    180.0,
+    154.5,
+    296.1,
+    299.6
+   ],
+   "track_m": [
+    569.9,
+    1107.3,
+    1374.4,
+    1890.7,
+    2387.4,
+    1673.6,
+    2552.1,
+    2588.0,
+    2123.0,
+    5779.9,
+    5869.7
+   ],
+   "headway_peak_min": 4.0,
+   "headway_offpeak_min": 10.0,
+   "existing": false,
+   "mode": "heavy_rail",
+   "description": "Gallery Place \u2013 Hollaway Estates"
+  },
+  {
+   "id": "N5",
+   "name": "Lime Line",
+   "color": "#7CB342",
+   "stations": [
+    "STN_J03",
+    "STN_J02",
+    "STN_C13",
+    "STN_C12",
+    "STN_C11",
+    "STN_C10",
+    "STN_C09",
+    "STN_C08",
+    "STN_C07",
+    "STN_C06",
     "STN_C05",
     "STN_C04",
     "STN_C03",
-    "STN_C02"
+    "STN_C02",
+    "STN_A01_C01",
+    "STN_D01",
+    "STN_D02",
+    "STN_D03_F03",
+    "STN_D04",
+    "STN_D05",
+    "STN_D06",
+    "STN_D07",
+    "STN_D08",
+    "STN_G01",
+    "STN_G02",
+    "STN_G03",
+    "STN_G04",
+    "STN_G05"
    ],
    "seg_time_s": [
+    300.0,
+    300.0,
     120.0,
-    360.0,
-    240.0,
+    180.0,
+    180.0,
+    120.0,
+    120.0,
+    120.0,
+    180.0,
+    120.0,
+    180.0,
+    120.0,
+    60.0,
+    120.0,
+    60.0,
+    60.0,
     120.0,
     60.0,
     120.0,
     120.0,
+    60.0,
+    120.0,
+    240.0,
     180.0,
     120.0,
-    60.0
+    150.0,
+    150.0
    ],
    "track_m": [
-    1313.7,
-    7544.1,
-    4113.8,
-    799.8,
-    805.3,
-    1071.7,
-    1647.0,
+    5807.3,
+    6124.0,
+    1111.9,
+    2448.1,
+    2522.5,
+    1222.0,
+    1160.0,
+    982.3,
+    2132.7,
+    1602.9,
     2069.2,
     939.1,
-    634.6
+    634.6,
+    661.1,
+    527.8,
+    696.2,
+    745.5,
+    585.2,
+    813.5,
+    887.3,
+    1033.5,
+    1231.6,
+    4195.3,
+    2171.1,
+    1602.7,
+    2782.2,
+    2132.1
    ],
    "headway_peak_min": 6.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
-   "description": "Tysons \u2013 McPherson Sq"
+   "description": "Franconia-Springfield \u2013 Downtown Largo"
   },
   {
-   "id": "N9",
-   "name": "Plum Line",
-   "color": "#8E24AA",
+   "id": "N6",
+   "name": "Copper Line",
+   "color": "#B5651D",
    "stations": [
-    "C0309",
-    "C0351",
-    "C0378",
-    "C0158",
-    "STN_F08",
-    "C0061",
-    "STN_F06",
-    "STN_F05",
-    "STN_D04",
-    "STN_F02"
+    "C0099",
+    "C0238",
+    "STN_J02",
+    "C0055",
+    "C0049",
+    "C0052",
+    "C0066",
+    "C0057",
+    "STN_C06",
+    "C0038",
+    "STN_C03"
    ],
    "seg_time_s": [
-    190.2,
-    157.0,
-    214.9,
-    160.5,
-    119.0,
-    164.7,
-    120.0,
-    125.5,
-    114.5
+    165.8,
+    144.6,
+    131.6,
+    156.5,
+    136.7,
+    124.2,
+    156.3,
+    196.5,
+    149.6,
+    112.2
    ],
    "track_m": [
-    3046.0,
-    2189.3,
-    3684.7,
-    2279.9,
-    1213.0,
-    2387.4,
-    1890.7,
-    1374.4,
-    1107.3
+    2416.2,
+    1869.5,
+    1531.9,
+    2175.2,
+    1665.2,
+    1342.1,
+    2169.8,
+    3207.7,
+    1997.8,
+    1055.9
    ],
    "headway_peak_min": 6.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
-   "description": "Ballard \u2013 Archives"
-  },
-  {
-   "id": "N10",
-   "name": "Slate Line",
-   "color": "#546E7A",
-   "stations": [
-    "STN_N09",
-    "STN_N08",
-    "STN_N07",
-    "STN_N06",
-    "STN_N04",
-    "C0005",
-    "C0317",
-    "C0153",
-    "C0322",
-    "C0336",
-    "C0332",
-    "C0063",
-    "STN_A04",
-    "C0022",
-    "STN_E04"
-   ],
-   "seg_time_s": [
-    180.0,
-    180.0,
-    120.0,
-    420.0,
-    114.3,
-    152.1,
-    209.3,
-    190.0,
-    154.2,
-    178.7,
-    154.3,
-    162.5,
-    115.6,
-    110.4
-   ],
-   "track_m": [
-    2771.8,
-    2169.1,
-    1859.0,
-    9505.4,
-    1104.0,
-    2062.3,
-    3539.6,
-    3040.8,
-    2117.4,
-    2748.6,
-    2118.8,
-    2330.5,
-    1134.2,
-    1015.0
-   ],
-   "headway_peak_min": 8.0,
-   "headway_offpeak_min": 10.0,
-   "existing": false,
-   "mode": "heavy_rail",
-   "description": "Innovation Center \u2013 Columbia Heights"
+   "description": "Walhaven \u2013 Farragut West"
   }
  ],
  "design": {
   "scenario": "greenfield",
   "objective": "user_benefit",
-  "algorithm": "greedy",
-  "seed": 11,
+  "algorithm": "sa",
+  "seed": 97,
   "budget_musd": 100952.41246762405,
-  "objective_value": 954.3274431082579,
-  "trips_model": 429179.2965923551
+  "objective_value": 1770.747205794958,
+  "trips_model": 464437.9380114782
  }
 }

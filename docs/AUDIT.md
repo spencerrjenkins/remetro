@@ -128,8 +128,10 @@ was not re-timed for this audit, so no v1 figure is quoted). v2 uses:
 - process-level parallelism across runs;
 - cached, typed (Parquet/Arrow) intermediates.
 
-The measured cost is ~15 ms per objective evaluation single-process and ~108
-evaluations/s across 7 workers; see [PERFORMANCE.md](PERFORMANCE.md).
+The measured cost is 17.6 ms per objective evaluation (1.2 M OD pairs, 32-station
+choice set), 15× faster than a pure-NumPy implementation of the same objective. The
+full 720,000-evaluation optimization experiment runs in 3.9 hours on one laptop; see
+[PERFORMANCE.md](PERFORMANCE.md).
 
 ## 10. What was kept
 

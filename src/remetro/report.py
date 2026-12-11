@@ -26,7 +26,7 @@ ALGO = {
     "ga": "the genetic algorithm",
     "nsga2": "NSGA-II",
 }
-_WORDS = {"10": "Ten", "25": "TwentyFive", "50": "Fifty"}
+_WORDS = {"10": "Ten", "25": "TwentyFive", "50": "Fifty", "0": "Zero", "1": "One", "2": "Two", "3": "Three"}
 
 
 def _macro(name: str) -> str:
@@ -188,25 +188,30 @@ def write_numbers(cfg: Cfg) -> dict[str, str]:
 
 
 def _abstract(d: pd.DataFrame) -> str:
+    """Headline results in the paper's framing: user benefit first, ridership second."""
     parts = []
-    exp = [n for n in d.index if str(n).startswith("expansion") and pd.notna(d.at[n, "delta_trips"])]
+    exp = [
+        n
+        for n in d.index
+        if str(n).startswith("expansion")
+        and not str(n).endswith("_tripsobj")
+        and pd.notna(d.at[n, "delta_benefit_musd_yr"])
+    ]
     if exp:
         n = max(exp, key=lambda x: float(d.at[x, "capex_p50_busd"]))
+        r = d.loc[n]
         parts.append(
-            f"The largest budget-constrained expansion (\\${d.at[n, 'capex_p50_busd']:.0f}\\,B P50) adds "
-            f"{_k(d.at[n, 'delta_trips'])} weekday trips to Metrorail with the Purple Line"
-            + (
-                f", at \\${d.at[n, 'usd_per_new_trip']:,.0f} per new trip."
-                if pd.notna(d.at[n, "usd_per_new_trip"])
-                else "."
-            )
+            f"The largest budget-constrained expansion (\\${r['capex_p50_busd']:.0f}\\,B P50) adds "
+            f"\\${r['delta_benefit_musd_yr']:,.0f}\\,M a year in user benefit and "
+            f"{_k(r['delta_trips'])} weekday trips to Metrorail with the Purple Line"
+            + (f" (user-benefit BCR {r['bcr']:.2f}, a lower bound)." if pd.notna(r.get("bcr")) else ".")
         )
     if "greenfield" in d.index and "wmata" in d.index:
         g, w = d.loc["greenfield"], d.loc["wmata"]
-        rel = g["weekday_trips"] / w["weekday_trips"] - 1
+        rel = g["user_benefit_musd_yr"] / w["user_benefit_musd_yr"] - 1
         parts.append(
-            f"A greenfield network at Metrorail's modeled replacement cost carries "
-            f"{_k(g['weekday_trips'])} weekday trips against Metrorail's {_k(w['weekday_trips'])} "
-            f"({rel * 100:+.1f}\\%)."
+            f"A network designed from scratch at Metrorail's replacement cost yields "
+            f"{rel * 100:+.1f}\\% user benefit and {_k(g['weekday_trips'])} weekday trips against "
+            f"Metrorail's {_k(w['weekday_trips'])}."
         )
     return " ".join(parts)

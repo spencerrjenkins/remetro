@@ -401,7 +401,15 @@ function renderOverview() {
       ${kpi("Operating cost", fmt.musdYr(c?.om_musd_per_year), "calibrated to NTD 2025", delta(c?.om_musd_per_year, b?.cost?.om_musd_per_year, fmt.busd, false))}
       ${
         inc
-          ? kpi("Benefit–cost ratio", fmt.two(inc.bcr), `user benefits only, vs. ${esc(prettyName(inc.comparator))}`) +
+          ? kpi(
+              "Benefit–cost ratio",
+              inc.dominates_comparator ? "Dominates" : inc.capital_sunk ? "n/a" : fmt.two(inc.bcr),
+              inc.dominates_comparator
+                ? `more benefit at lower cost than ${esc(prettyName(inc.comparator))}`
+                : inc.capital_sunk
+                  ? "committed project: capital already sunk"
+                  : `user benefits only, vs. ${esc(prettyName(inc.comparator))}`,
+            ) +
             kpi("Cost per new trip", fmt.usd(inc.usd_per_new_trip), `${fmt.k(inc.weekday_trips)} new weekday trips`)
           : ""
       }
@@ -549,7 +557,7 @@ function renderCompare() {
       y: n.incremental!.user_benefit_musd_per_year!,
       label: prettyName(n.id).replace("Expansion — ", "").replace("Metrorail + ", "+ "),
       color: CAT[i % CAT.length],
-      tip: `<b>${esc(prettyName(n.id))}</b><br>annualized cost ${fmt.musdYr(n.incremental!.annualized_cost_musd)}<br>added benefit ${fmt.musdYr(n.incremental!.user_benefit_musd_per_year)}<br>BCR ${fmt.two(n.incremental!.bcr)} · vs. ${esc(prettyName(n.incremental!.comparator))}`,
+      tip: `<b>${esc(prettyName(n.id))}</b><br>annualized cost ${fmt.musdYr(n.incremental!.annualized_cost_musd)}<br>added benefit ${fmt.musdYr(n.incremental!.user_benefit_musd_per_year)}<br>BCR ${n.incremental!.dominates_comparator ? "dominates" : fmt.two(n.incremental!.bcr)} · vs. ${esc(prettyName(n.incremental!.comparator))}`,
     }));
     $("cmpScatter").appendChild(
       figure(
@@ -866,7 +874,7 @@ async function renderValid() {
     );
   }
   if (v.runtime_fit) box.insertAdjacentHTML("beforeend", `<h3>Run-time model</h3><p class="small">Kinematic model fitted to ${v.runtime_fit.n_segments} GTFS segments: R² ${fmt.two(v.runtime_fit.r2)}, mean abs. error ${Math.round(v.runtime_fit.mae_s)} s.</p>`);
-  if (v.alignment_classifier) box.insertAdjacentHTML("beforeend", `<h3>Alignment rule</h3><p class="small">Tunnel / elevated / at-grade rule calibrated on Metrorail's built alignments; cross-validated accuracy ${fmt.pct(v.alignment_classifier.cv_accuracy ?? v.alignment_classifier.cv_balanced_accuracy, 0)}.</p>`);
+  if (v.alignment_classifier) box.insertAdjacentHTML("beforeend", `<h3>Alignment rule</h3><p class="small">Tunnel / elevated / at-grade rule calibrated on Metrorail's built alignments; 5-fold cross-validated accuracy ${fmt.pct(v.alignment_classifier.cv_accuracy_5fold ?? v.alignment_classifier.cv_accuracy, 0)} on ${v.alignment_classifier.n_segments ?? "—"} segments.</p>`);
 }
 
 function renderSensitivity(box: HTMLElement, rows: any[]) {
@@ -882,7 +890,7 @@ function renderSensitivity(box: HTMLElement, rows: any[]) {
   box.insertAdjacentHTML("beforeend", `<h3>Sensitivity</h3>`);
   box.appendChild(
     figure(
-      tornado(`Change in the ${prettyName(scen).replace("Expansion — ", "")} design's added ${measure === "weekday_trips" ? "ridership" : "user benefit"}, by assumption`, data),
+      tornado(`${prettyName(scen).replace("Expansion — ", "")} design: change in added ${measure === "weekday_trips" ? "trips" : "benefit"}`, data),
       "Each bar re-runs the model with one assumption changed (re-estimating the choice model where the assumption affects behavior) and shows how the design's gain over the committed network moves relative to the base case.",
       tableView(["Case", "Change vs. base"], data.map((d) => [d.label, `${d.pct >= 0 ? "+" : ""}${(d.pct * 100).toFixed(1)}%`])),
     ),

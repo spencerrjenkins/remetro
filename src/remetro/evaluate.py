@@ -433,10 +433,19 @@ def add_increments(rep: dict, base: dict, cfg: Cfg) -> None:
         inc["capex_musd"] = c["capex_p50_musd"]  # new works only (existing sunk)
     annual = inc["capex_musd"] * 1e6 * c["crf"] + d_om * 1e6
     inc["annualized_cost_musd"] = annual / 1e6
-    inc["usd_per_new_trip"] = annual / (d_trips * ann) if d_trips > 0 else None
+    # Ratios are only meaningful when the alternative costs more than its comparator and
+    # its capital is counted.  A committed project (capital sunk, e.g. the Purple Line
+    # under construction) would get an O&M-only "BCR"; a cheaper-and-better alternative
+    # gets a negative ratio.  Both are flagged instead of reported as ratios.
+    committed = rep.get("key") == "wmata_purple"
+    ratios_ok = annual > 0 and not committed
+    inc["capital_sunk"] = committed
+    inc["usd_per_new_trip"] = annual / (d_trips * ann) if d_trips > 0 and ratios_ok else None
     if "user_benefit_musd_per_year" in inc:
-        inc["bcr"] = inc["user_benefit_musd_per_year"] * 1e6 / annual if annual > 0 else None
-        inc["net_benefit_musd_per_year"] = inc["user_benefit_musd_per_year"] - annual / 1e6
+        b = inc["user_benefit_musd_per_year"]
+        inc["bcr"] = b * 1e6 / annual if ratios_ok else None
+        inc["net_benefit_musd_per_year"] = b - annual / 1e6
+        inc["dominates_comparator"] = bool(annual <= 0 and b > 0)
     base_ids = {ln.get("id") for ln in base.get("lines", [])}
     new = [ln for ln in rep.get("lines", []) if ln.get("id") not in base_ids]
     if new:
@@ -447,7 +456,7 @@ def add_increments(rep: dict, base: dict, cfg: Cfg) -> None:
             "project_boardings_per_weekday": pb,
             "weighted_project_boardings": pb * (1 + (w - 1) * td_share),
             "transit_dependent_weight": w,
-            "annualized_cost_per_project_boarding_usd": annual / (pb * ann) if pb > 0 else None,
+            "annualized_cost_per_project_boarding_usd": annual / (pb * ann) if pb > 0 and ratios_ok else None,
         }
     rep["incremental"] = inc
 
@@ -544,6 +553,7 @@ def _summary_row(name: str, rep: dict) -> dict:
         "user_benefit_musd_yr": rep.get("user_benefit", {}).get("musd_per_year"),
         "delta_benefit_musd_yr": rep.get("incremental", {}).get("user_benefit_musd_per_year"),
         "bcr": rep.get("incremental", {}).get("bcr"),
+        "dominates_comparator": rep.get("incremental", {}).get("dominates_comparator"),
         "cig_cost_per_project_boarding": rep.get("incremental", {})
         .get("cig", {})
         .get("annualized_cost_per_project_boarding_usd"),

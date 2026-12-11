@@ -1,5 +1,5 @@
 {
- "name": "remetro expansion_25B (alns, seed 23)",
+ "name": "remetro expansion_25B (sa, seed 131)",
  "stations": [
   {
    "id": "STN_N06",
@@ -835,41 +835,6 @@
    "kind": "purple"
   },
   {
-   "id": "C0000",
-   "name": "Edsall Park",
-   "lon": -77.1682735,
-   "lat": 38.800115699999985,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0002",
-   "name": "Leewood",
-   "lon": -77.1796922,
-   "lat": 38.79972819999998,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0004",
-   "name": "Georgetown",
-   "lon": -77.0661479,
-   "lat": 38.9039509,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0008",
-   "name": "West End",
-   "lon": -77.0564391,
-   "lat": 38.90728339999999,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0034",
-   "name": "WestEnd Alexandria",
-   "lon": -77.1345487,
-   "lat": 38.81053849999999,
-   "kind": "candidate"
-  },
-  {
    "id": "C0038",
    "name": "George Washington University",
    "lon": -77.0441925,
@@ -877,10 +842,10 @@
    "kind": "candidate"
   },
   {
-   "id": "C0044",
-   "name": "Brookville",
-   "lon": -77.1265577,
-   "lat": 38.82322189999999,
+   "id": "C0042",
+   "name": "Random Hills",
+   "lon": -77.3482232,
+   "lat": 38.8550448,
    "kind": "candidate"
   },
   {
@@ -898,10 +863,24 @@
    "kind": "candidate"
   },
   {
+   "id": "C0055",
+   "name": "Seminary Valley",
+   "lon": -77.1203796,
+   "lat": 38.8102625,
+   "kind": "candidate"
+  },
+  {
    "id": "C0057",
    "name": "Penrose",
    "lon": -77.0854088,
    "lat": 38.86371319999999,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0061",
+   "name": "Garfield Heights",
+   "lon": -76.9747544,
+   "lat": 38.851234299999994,
    "kind": "candidate"
   },
   {
@@ -912,38 +891,87 @@
    "kind": "candidate"
   },
   {
-   "id": "C0067",
-   "name": "Winter Hill",
-   "lon": -77.176341,
-   "lat": 38.880170400000004,
+   "id": "C0103",
+   "name": "Fairchester",
+   "lon": -77.3330966,
+   "lat": 38.8557595,
    "kind": "candidate"
   },
   {
-   "id": "C0079",
-   "name": "Pine Spring",
-   "lon": -77.2138015,
-   "lat": 38.874487499999994,
+   "id": "C0108",
+   "name": "Mosby Woods",
+   "lon": -77.3039688,
+   "lat": 38.8745676,
    "kind": "candidate"
   },
   {
-   "id": "C0150",
-   "name": "Monticello Forest",
-   "lon": -77.1889848,
-   "lat": 38.78753079999999,
+   "id": "C0158",
+   "name": "Deer Park Heights",
+   "lon": -76.9534616,
+   "lat": 38.83176230000001,
    "kind": "candidate"
   },
   {
-   "id": "C0223",
-   "name": "Fair Vernon",
-   "lon": -77.1979036,
-   "lat": 38.76919049999999,
+   "id": "C0184",
+   "name": "Pohick Estates",
+   "lon": -77.2054499,
+   "lat": 38.713535,
    "kind": "candidate"
   },
   {
-   "id": "C0262",
-   "name": "Donna Lee Gardens",
-   "lon": -77.1961871,
-   "lat": 38.882369699999984,
+   "id": "C0186",
+   "name": "Laurel Crest",
+   "lon": -77.228655,
+   "lat": 38.71217450000001,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0191",
+   "name": "Fairfax Circle",
+   "lon": -77.2862942,
+   "lat": 38.86921120000001,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0241",
+   "name": "Amberleigh",
+   "lon": -77.1745545,
+   "lat": 38.7522652,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0275",
+   "name": "Newberry Station",
+   "lon": -77.180461,
+   "lat": 38.73210410000001,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0309",
+   "name": "Ballard",
+   "lon": -76.8894768,
+   "lat": 38.7764089,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0315",
+   "name": "Clinton",
+   "lon": -76.8873545,
+   "lat": 38.752752,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0351",
+   "name": "Camp Springs",
+   "lon": -76.9148211,
+   "lat": 38.79295629999999,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0378",
+   "name": "Broadview",
+   "lon": -76.9252676,
+   "lat": 38.8096263,
    "kind": "candidate"
   }
  ],
@@ -1581,68 +1609,13 @@
    "name": "Teal Line",
    "color": "#00897B",
    "stations": [
-    "STN_A04",
-    "C0008",
-    "C0004",
-    "STN_C05",
-    "STN_C06",
-    "C0057",
-    "C0066",
-    "C0052",
-    "C0049",
-    "C0044",
-    "C0034",
-    "C0000",
-    "C0002",
-    "C0150",
-    "C0223"
-   ],
-   "seg_time_s": [
-    156.8,
-    108.6,
-    111.0,
-    120.0,
-    196.5,
-    156.3,
-    124.2,
-    136.7,
-    128.5,
-    136.8,
-    201.8,
-    112.2,
-    137.1,
-    161.9
-   ],
-   "track_m": [
-    2182.9,
-    977.1,
-    1028.7,
-    1602.9,
-    3207.7,
-    2169.8,
-    1342.1,
-    1665.2,
-    1451.4,
-    1667.5,
-    3345.8,
-    1054.7,
-    1674.7,
-    2314.2
-   ],
-   "headway_peak_min": 4.0,
-   "headway_offpeak_min": 10.0,
-   "existing": false,
-   "mode": "heavy_rail",
-   "description": "Woodley Park \u2013 Fair Vernon"
-  },
-  {
-   "id": "N2",
-   "name": "Gold Line",
-   "color": "#C99A06",
-   "stations": [
-    "C0079",
-    "C0262",
-    "C0067",
+    "C0042",
+    "C0103",
+    "C0108",
+    "C0191",
+    "STN_K08",
+    "STN_K07",
+    "STN_K06",
     "STN_K05",
     "STN_K04",
     "STN_K03",
@@ -1652,12 +1625,17 @@
     "STN_C04",
     "STN_C03",
     "STN_C02",
-    "STN_E01"
+    "STN_A01_C01",
+    "STN_B01_F01"
    ],
    "seg_time_s": [
-    144.7,
-    143.8,
-    146.5,
+    126.4,
+    207.1,
+    139.9,
+    134.7,
+    240.0,
+    180.0,
+    180.0,
     240.0,
     120.0,
     60.0,
@@ -1666,12 +1644,17 @@
     180.0,
     120.0,
     60.0,
-    119.6
+    120.0,
+    90.0
    ],
    "track_m": [
-    1871.0,
-    1847.6,
-    1916.6,
+    1397.5,
+    3483.2,
+    1747.6,
+    1612.6,
+    3921.2,
+    3875.3,
+    3402.7,
     4113.8,
     799.8,
     805.3,
@@ -1680,98 +1663,129 @@
     2069.2,
     939.1,
     634.6,
-    1227.5
+    661.1,
+    537.7
    ],
    "headway_peak_min": 8.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
-   "description": "Pine Spring \u2013 Mt Vernon Sq"
+   "description": "Random Hills \u2013 Gallery Place"
+  },
+  {
+   "id": "N2",
+   "name": "Gold Line",
+   "color": "#C99A06",
+   "stations": [
+    "STN_A02",
+    "STN_A01_C01",
+    "STN_D01",
+    "STN_D02",
+    "STN_D03_F03",
+    "STN_D04",
+    "STN_F05",
+    "STN_F06",
+    "C0061",
+    "STN_F08",
+    "C0158",
+    "C0378",
+    "C0351",
+    "C0309",
+    "C0315"
+   ],
+   "seg_time_s": [
+    120.0,
+    60.0,
+    60.0,
+    120.0,
+    60.0,
+    125.5,
+    120.0,
+    164.7,
+    119.0,
+    160.5,
+    214.9,
+    157.0,
+    190.2,
+    180.5
+   ],
+   "track_m": [
+    1220.1,
+    527.8,
+    696.2,
+    745.5,
+    585.2,
+    1374.4,
+    1890.7,
+    2387.4,
+    1213.0,
+    2279.9,
+    3684.7,
+    2189.3,
+    3046.0,
+    2796.3
+   ],
+   "headway_peak_min": 8.0,
+   "headway_offpeak_min": 10.0,
+   "existing": false,
+   "mode": "heavy_rail",
+   "description": "Farragut North \u2013 Clinton"
   },
   {
    "id": "N3",
    "name": "Rose Line",
    "color": "#D81B60",
    "stations": [
-    "STN_A14",
-    "STN_A13",
-    "STN_A12",
-    "STN_A11",
-    "STN_A10",
-    "STN_A09",
-    "STN_A08",
-    "STN_A07",
-    "STN_A06",
-    "STN_A05"
-   ],
-   "seg_time_s": [
-    180.0,
-    180.0,
-    120.0,
-    180.0,
-    120.0,
-    180.0,
-    120.0,
-    120.0,
-    120.0
-   ],
-   "track_m": [
-    3387.3,
-    1768.3,
-    2339.3,
-    3478.1,
-    1653.8,
-    2760.7,
-    1634.6,
-    1544.5,
-    913.1
-   ],
-   "headway_peak_min": 6.0,
-   "headway_offpeak_min": 10.0,
-   "existing": false,
-   "mode": "heavy_rail",
-   "description": "Rockville \u2013 Cleveland Park"
-  },
-  {
-   "id": "N4",
-   "name": "Sky Line",
-   "color": "#039BE5",
-   "stations": [
-    "C0034",
-    "C0044",
-    "C0049",
-    "C0052",
-    "C0066",
-    "C0057",
-    "STN_C06",
+    "STN_C03",
     "C0038",
-    "STN_C03"
+    "STN_C06",
+    "C0057",
+    "C0066",
+    "C0052",
+    "C0049",
+    "C0055",
+    "STN_J02",
+    "STN_J03",
+    "C0241",
+    "C0275",
+    "C0184",
+    "C0186"
    ],
    "seg_time_s": [
-    136.8,
-    128.5,
-    136.7,
-    124.2,
-    156.3,
-    196.5,
+    112.2,
     149.6,
-    112.2
+    196.5,
+    156.3,
+    124.2,
+    136.7,
+    156.5,
+    131.6,
+    300.0,
+    141.4,
+    166.7,
+    195.5,
+    155.5
    ],
    "track_m": [
-    1667.5,
-    1451.4,
-    1665.2,
-    1342.1,
-    2169.8,
-    3207.7,
+    1055.9,
     1997.8,
-    1055.9
+    3207.7,
+    2169.8,
+    1342.1,
+    1665.2,
+    2175.2,
+    1531.9,
+    5807.3,
+    1785.3,
+    2439.3,
+    3181.9,
+    2150.0
    ],
-   "headway_peak_min": 6.0,
+   "headway_peak_min": 4.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
-   "description": "WestEnd Alexandria \u2013 Farragut West"
+   "description": "Farragut West \u2013 Laurel Crest"
   }
  ],
  "transfer_links": [
@@ -1804,10 +1818,10 @@
  "design": {
   "scenario": "expansion_25B",
   "objective": "user_benefit",
-  "algorithm": "alns",
-  "seed": 23,
+  "algorithm": "sa",
+  "seed": 131,
   "budget_musd": 25000.0,
-  "objective_value": 1038.4909551836745,
-  "trips_model": 466566.1125515243
+  "objective_value": 1780.7516649670627,
+  "trips_model": 469419.38471278595
  }
 }

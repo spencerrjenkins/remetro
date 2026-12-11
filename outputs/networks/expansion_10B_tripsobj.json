@@ -1,5 +1,5 @@
 {
- "name": "remetro expansion_10B_tripsobj (nsga2, seed 11)",
+ "name": "remetro expansion_10B_tripsobj (nsga2, seed 37)",
  "stations": [
   {
    "id": "STN_N06",
@@ -877,6 +877,13 @@
    "kind": "candidate"
   },
   {
+   "id": "C0059",
+   "name": "Oakmont Manor",
+   "lon": -77.1892739,
+   "lat": 39.14004490000001,
+   "kind": "candidate"
+  },
+  {
    "id": "C0066",
    "name": "Green Valley",
    "lon": -77.0896831,
@@ -884,17 +891,17 @@
    "kind": "candidate"
   },
   {
-   "id": "C0223",
-   "name": "Fair Vernon",
-   "lon": -77.1979036,
-   "lat": 38.76919049999999,
+   "id": "C0093",
+   "name": "Ardmore",
+   "lon": -77.3089806,
+   "lat": 38.84860719999999,
    "kind": "candidate"
   },
   {
-   "id": "C0280",
-   "name": "Vienna Woods",
-   "lon": -77.2490864,
-   "lat": 38.88046389999999,
+   "id": "C0191",
+   "name": "Fairfax Circle",
+   "lon": -77.2862942,
+   "lat": 38.86921120000001,
    "kind": "candidate"
   }
  ],
@@ -1532,46 +1539,138 @@
    "name": "Teal Line",
    "color": "#00897B",
    "stations": [
-    "STN_C05",
-    "STN_K01",
-    "STN_K02",
-    "STN_K03",
-    "STN_K04",
-    "STN_K05",
-    "STN_K06",
-    "STN_K07",
-    "C0280"
+    "C0059",
+    "STN_A15",
+    "STN_A14",
+    "STN_A13",
+    "STN_A12",
+    "STN_A11",
+    "STN_A10",
+    "STN_A09",
+    "STN_A08",
+    "STN_A07",
+    "STN_A06",
+    "STN_A05",
+    "STN_A04",
+    "STN_A03",
+    "STN_A02",
+    "STN_A01_C01",
+    "STN_D01",
+    "STN_D02",
+    "STN_D03_F03",
+    "STN_F04"
    ],
    "seg_time_s": [
-    120.0,
-    120.0,
-    60.0,
-    120.0,
+    199.1,
     240.0,
     180.0,
     180.0,
-    151.6
+    120.0,
+    180.0,
+    120.0,
+    180.0,
+    120.0,
+    120.0,
+    120.0,
+    120.0,
+    120.0,
+    90.0,
+    120.0,
+    60.0,
+    60.0,
+    120.0,
+    120.0
    ],
    "track_m": [
-    1647.0,
-    1071.7,
-    805.3,
-    799.8,
-    4113.8,
-    3402.7,
-    3875.3,
-    2048.2
+    3276.7,
+    4296.5,
+    3387.3,
+    1768.3,
+    2339.3,
+    3478.1,
+    1653.8,
+    2760.7,
+    1634.6,
+    1544.5,
+    913.1,
+    1439.6,
+    1727.9,
+    1128.4,
+    1220.1,
+    527.8,
+    696.2,
+    745.5,
+    1246.3
    ],
-   "headway_peak_min": 6.0,
+   "headway_peak_min": 8.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
-   "description": "Rosslyn \u2013 Vienna Woods"
+   "description": "Oakmont Manor \u2013 Waterfront"
   },
   {
    "id": "N2",
    "name": "Gold Line",
    "color": "#C99A06",
+   "stations": [
+    "C0093",
+    "C0191",
+    "STN_K08",
+    "STN_K07",
+    "STN_K06",
+    "STN_K05",
+    "STN_K04",
+    "STN_K03",
+    "STN_K02",
+    "STN_K01",
+    "STN_C05",
+    "STN_C04",
+    "STN_C03",
+    "STN_C02",
+    "STN_A01_C01"
+   ],
+   "seg_time_s": [
+    196.4,
+    134.7,
+    240.0,
+    180.0,
+    180.0,
+    240.0,
+    120.0,
+    60.0,
+    120.0,
+    120.0,
+    180.0,
+    120.0,
+    60.0,
+    120.0
+   ],
+   "track_m": [
+    3206.3,
+    1612.6,
+    3921.2,
+    3875.3,
+    3402.7,
+    4113.8,
+    799.8,
+    805.3,
+    1071.7,
+    1647.0,
+    2069.2,
+    939.1,
+    634.6,
+    661.1
+   ],
+   "headway_peak_min": 8.0,
+   "headway_offpeak_min": 10.0,
+   "existing": false,
+   "mode": "heavy_rail",
+   "description": "Ardmore \u2013 Metro Center"
+  },
+  {
+   "id": "N3",
+   "name": "Rose Line",
+   "color": "#D81B60",
    "stations": [
     "C0034",
     "C0044",
@@ -1603,40 +1702,11 @@
     1997.8,
     1055.9
    ],
-   "headway_peak_min": 6.0,
+   "headway_peak_min": 4.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
    "description": "WestEnd Alexandria \u2013 Farragut West"
-  },
-  {
-   "id": "N3",
-   "name": "Rose Line",
-   "color": "#D81B60",
-   "stations": [
-    "STN_C12",
-    "STN_C13",
-    "STN_J02",
-    "STN_J03",
-    "C0223"
-   ],
-   "seg_time_s": [
-    120.0,
-    300.0,
-    300.0,
-    179.9
-   ],
-   "track_m": [
-    1111.9,
-    6124.0,
-    5807.3,
-    2779.7
-   ],
-   "headway_peak_min": 8.0,
-   "headway_offpeak_min": 10.0,
-   "existing": false,
-   "mode": "heavy_rail",
-   "description": "Braddock Rd \u2013 Fair Vernon"
   }
  ],
  "transfer_links": [
@@ -1670,9 +1740,9 @@
   "scenario": "expansion_10B",
   "objective": "trips",
   "algorithm": "nsga2",
-  "seed": 11,
+  "seed": 37,
   "budget_musd": 10000.0,
-  "objective_value": 454080.02141584846,
-  "trips_model": 454080.02141584846
+  "objective_value": 457899.9192804513,
+  "trips_model": 457899.9192804513
  }
 }

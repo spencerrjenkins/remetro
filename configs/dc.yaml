@@ -78,7 +78,7 @@ access:
   k_active: 32                # station choice set: the k cheapest-access ACTIVE stations at each zone end.
                               # 32 (= k_universe) keeps all, so GC is exactly monotone in added service.
                               # Smaller k raises transfers toward the observed 0.30/trip but makes added
-                              # service LOSE riders (adding the Purple Line: -5.9k trips at k=2); see
+                              # service LOSE riders (adding the Purple Line: -3.7k trips at k=2); see
                               # outputs/validation/choice_set_selection.csv and docs/VALIDATION.md §4.
                               # Sensitivity: k=2.
 
@@ -159,7 +159,7 @@ choice:
   tld_n_eff: 0
 
 economics:
-  discount_rate: 0.07               # USDOT BCA guidance (OMB A-94 1992, reinstated by M-25-23); 3.1% as sensitivity
+  discount_rate: 0.07               # USDOT BCA guidance (OMB A-94 1992, reinstated by M-25-23); at 3.1% BCRs rise ~1.3-1.5× (VALIDATION §8)
   asset_life_years: 50
   annualization_factor: 300         # weekday-equivalent days per year (ASSUMPTION; NTD ratio)
   value_of_time_usd_per_hour: 20.10 # USDOT BCA Guidance 2026, Table A-2: personal travel (commuting), 2024$

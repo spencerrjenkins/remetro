@@ -42,6 +42,10 @@ export interface Incremental {
   user_benefit_musd_per_year?: number;
   net_benefit_musd_per_year?: number;
   bcr?: number | null;
+  /** cheaper than the comparator and more beneficial: ratios are undefined, the alternative dominates */
+  dominates_comparator?: boolean;
+  /** committed project (capital already spent or contracted): no BCR is reported */
+  capital_sunk?: boolean;
   transit_dependent_trips?: number;
   cig?: {
     project_boardings_per_weekday: number;
@@ -258,11 +262,20 @@ export const fmt = {
   int: (x?: number | null) => (!ok(x) ? "—" : nf0.format(x)),
   one: (x?: number | null) => (!ok(x) ? "—" : nf1.format(x)),
   two: (x?: number | null) => (!ok(x) ? "—" : x.toFixed(2)),
-  k: (x?: number | null) => (!ok(x) ? "—" : Math.abs(x) >= 1e6 ? `${nf1.format(x / 1e6)}M` : Math.abs(x) >= 1e4 ? `${nf0.format(x / 1e3)}k` : nf0.format(x)),
+  k: (x?: number | null) =>
+    !ok(x)
+      ? "—"
+      : Math.abs(x) >= 1e6
+        ? `${nf1.format(x / 1e6)}M`
+        : Math.abs(x) >= 1e4
+          ? `${nf0.format(x / 1e3)}k`
+          : x !== 0 && Math.abs(x) < 1
+            ? String(Number(x.toPrecision(2)))
+            : nf0.format(x),
   pct: (x?: number | null, d = 1) => (!ok(x) ? "—" : `${(x * 100).toFixed(d)}%`),
   busd: (musd?: number | null) => (!ok(musd) ? "—" : Math.abs(musd) >= 1000 ? `$${nf1.format(musd / 1000)}B` : `$${nf0.format(musd)}M`),
   musdYr: (musd?: number | null) => (!ok(musd) ? "—" : `${fmt.busd(musd)}/yr`),
-  usd: (x?: number | null) => (!ok(x) ? "—" : `$${nf1.format(x)}`),
+  usd: (x?: number | null) => (!ok(x) ? "—" : `$${(Math.abs(x) >= 100 ? nf0 : nf1).format(x)}`),
   min: (s: number) => `${Math.round(s / 60)} min`,
 };
 

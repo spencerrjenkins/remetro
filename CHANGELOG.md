@@ -32,8 +32,13 @@ provenance (`data/legacy/`).
   user-benefit-only benefit–cost ratio, FTA CIG–style project measures and a greedy
   **construction-phasing** sequence for every expansion design.
 - O&M vehicle revenue hours calibrated so that today's network reproduces NTD 2025.
-- Feeder (bus or park-and-ride) access range chosen by profile likelihood (40 km;
-  15 km left outer-suburban commuters without a rail option).
+- Feeder (bus or park-and-ride) access range chosen by held-out-county
+  log-likelihood (40 km; 15 km left outer-suburban commuters without a rail option).
+- External check against MTA's Purple Line ridership forecast, documenting that new
+  crosstown and transfer-feeding lines are undervalued (`docs/VALIDATION.md` §7).
+- Cost ratios are not reported for committed projects (capital sunk); an alternative
+  that is both cheaper and more beneficial is flagged as dominating its comparator
+  instead of receiving a negative ratio.
 - **Validation against observed station-to-station trips** (WMATA, October 2015),
   which locates the transfer under-prediction in the model's trip-length
   distribution rather than the network. A trip-length-calibrated model is carried as a
@@ -48,15 +53,20 @@ provenance (`data/legacy/`).
 - **Benchmarks:** the same algorithm code is run on the Mandl and Mumford UTRP
   instances and reported as gaps to the best published solutions.
 - Hypervolume of each Pareto front and an unconstrained-ceiling reference value.
+- MMAS repairs an infeasible constructed solution before evaluation, so every
+  algorithm returns a feasible route set on every benchmark instance (regression
+  test included).
 - Scenarios: budget-constrained expansion ($10B/$25B/$50B) and a greenfield redesign
   at the modeled replacement cost of Metrorail.
 - Hard constraints with Deb's feasibility rules: budget, track capacity, line
   geometry.
 
 ### Performance
-- The objective is evaluated by a fused Numba kernel (about 15 ms per evaluation)
-  instead of v1's Python loops over KDE grids, and runs in parallel across
-  processes. See `docs/PERFORMANCE.md`.
+- The objective is evaluated by a fused Numba kernel (17.6 ms per evaluation over
+  1.2 M OD pairs, 15× faster than the NumPy reference) instead of v1's Python loops
+  over KDE grids, and runs in parallel across processes. The full 720,000-evaluation
+  experiment runs in 3.9 hours on a laptop. The web map library is lazy-loaded. See
+  `docs/PERFORMANCE.md`.
 
 ### Outputs
 - Rebuilt web app (Vite, TypeScript, MapLibre): network A/B comparison, trip
@@ -70,3 +80,9 @@ provenance (`data/legacy/`).
   vitest suite.
 - GTFS export of every designed network, figures and LaTeX tables, and a sensitivity
   analysis over every flagged assumption.
+- The paper builds without errors from generated numbers; cost-estimate
+  classification now cites AACE 98R-18 (road and rail infrastructure) rather than
+  18R-97 (process industries).
+
+### Packaging
+- `jinja2` declared as a dependency (pandas needs it to write the LaTeX tables).

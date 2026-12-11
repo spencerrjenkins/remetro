@@ -64,13 +64,44 @@ pairs were never used in estimation. This test found three things.
 **Direction of the resulting bias:** the objective over-rewards short, central service and
 under-rewards long radial lines. The sensitivity case shows whether design rankings survive this.
 
+## What the full run showed
+
+The complete experiment (360 optimization runs, 17 sensitivity cases, 175 benchmark
+runs) adds four findings a reviewer would ask about.
+
+1. **The search is competent, and the algorithm question matters less than it seemed.**
+   On the standard route-design benchmarks, greedy construction, simulated annealing
+   and ALNS come within 1–9% of the best published solutions using 10,000 evaluations.
+   On the DC problem the leading three algorithms are within 1% of each other.
+   MMAS and NSGA-II do no better than random search on the benchmarks. v1 put much of
+   its effort into the ant colony and the genetic algorithm; the evidence says that
+   effort belongs in the demand model instead. This is the clearest answer to "time
+   spent on strictly worse algorithms": the population methods are not strictly worse
+   on DC, but they are not where the scientific value lies.
+2. **A redesign beats Metrorail, robustly.** A network designed from scratch at
+   Metrorail's replacement cost gives 6.8% more user benefit, at about $114M/yr lower
+   operating cost. The advantage is 5–11% in every sensitivity case. This is the
+   project's original question, and it now has a defensible answer.
+3. **Expansions are ranked robustly but valued conservatively.** Design rankings hold
+   (Spearman ρ ≥ 0.96 in 15 of 16 cases). User-benefit BCRs are 0.03–0.06. Two
+   independent checks say those levels are far too low. The trip-length-calibrated
+   model raises gains by up to 45%. The model gives the committed Purple Line 7% of
+   MTA's ridership forecast, because it under-represents transfers and has no bus
+   alternative (`VALIDATION.md` §7). The BCRs are therefore lower bounds and should
+   not be read as "rail expansion does not pay."
+4. **The best expansion captures a modest share of the available gain.** The $50B
+   design achieves 23% of the gain of an unconstrained network containing all 559 pool
+   lines; the $10B design achieves 11%. Diminishing returns per dollar are steep after
+   the first two or three lines (see the phasing curves).
+
 ## Remaining gaps relative to the state of the art
 
 These are documented limitations, not hidden ones. Each is a natural next step.
 
 | Gap | State of the art | Effect on conclusions |
 |---|---|---|
-| Binary logit without auto/bus level of service | Multinomial or nested logit with skims for every mode (STOPS; MWCOG Gen3 model) | Trip-length bias described above |
+| Binary logit without auto/bus level of service | Multinomial or nested logit with skims for every mode (STOPS; MWCOG Gen3 model) | Trip-length bias described above; crosstown lines undervalued (Purple Line at 7% of its forecast) |
+| Transfers under-represented (0.017 vs 0.30–0.36 per trip) | Path choice with explicit transfer and access-mode alternatives | Transfer-feeding lines undervalued; this is the largest known bias in absolute benefit |
 | No common-lines frequency aggregation | Spiess–Florian optimal strategies or frequency-based assignment | Parallel services on shared track add no benefit, so the optimizer has no incentive to interline |
 | All-or-nothing, uncapacitated assignment | Capacity-constrained or crowding-aware assignment | Peak v/c is reported but does not feed back into choice |
 | Commute demand only, one system-wide scale | Purpose-segmented demand (CTPP 2017–21 flows, household surveys) | Off-peak and non-work patterns are approximated |

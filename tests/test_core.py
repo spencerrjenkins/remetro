@@ -426,7 +426,12 @@ def test_increments_bcr_and_cig_measures():
         "transit_dependent_trips": 300.0,
         "user_benefit": {"musd_per_year": 80.0},
         "lines": [{"id": "A", "boardings": 1100.0}, {"id": "N1", "boardings": 600.0}],
-        "cost": {"om_musd_per_year": 15.0, "capex_p50_musd": 100.0, "crf": 0.1, "capex_full_replacement_musd": 0},
+        "cost": {
+            "om_musd_per_year": 15.0,
+            "capex_p50_musd": 100.0,
+            "crf": 0.1,
+            "capex_full_replacement_musd": 0,
+        },
     }
     add_increments(rep, base, C(cfg))
     inc = rep["incremental"]
@@ -438,6 +443,19 @@ def test_increments_bcr_and_cig_measures():
     # only the new line counts as the project; TD share 300/1500 = 0.2 → weight 1 + 0.2
     assert inc["cig"]["project_boardings_per_weekday"] == 600
     assert inc["cig"]["weighted_project_boardings"] == pytest.approx(600 * 1.2)
+    assert inc["dominates_comparator"] is False
+
+    # A greenfield system cheaper than the comparator's replacement value and with more
+    # benefit dominates it: no negative "ratios" are reported.
+    base["cost"]["capex_full_replacement_musd"] = 1000.0
+    g = dict(
+        rep, key="greenfield", cost=dict(rep["cost"], capex_full_replacement_musd=900.0, om_musd_per_year=9.0)
+    )
+    add_increments(g, base, C(cfg))
+    gi = g["incremental"]
+    assert gi["annualized_cost_musd"] < 0 and gi["dominates_comparator"] is True
+    assert gi["bcr"] is None and gi["usd_per_new_trip"] is None
+    assert gi["cig"]["annualized_cost_per_project_boarding_usd"] is None
 
 
 def test_od_aliases_cover_every_renamed_station():

@@ -150,9 +150,9 @@ def fig_pareto() -> None:
                 d["value"] - fronts[k]["do_minimum_value"],
                 where="post",
                 color=CAT[i],
-                label=k.split("_")[1] + " budget",
+                label="$" + k.split("_")[1] + " budget",
             )
-    axes[0].set_title("Expansion: added user benefit vs capital cost")
+    axes[0].set_title("Expansions: added benefit by new capital cost")
     axes[0].set_xlabel("New capital cost P50 ($B, 2025)")
     axes[0].set_ylabel("Added user benefit ($M/yr)")
     axes[0].legend(fontsize=7)
@@ -175,7 +175,7 @@ def fig_pareto() -> None:
                     label="WMATA today",
                 )
         axes[1].legend(fontsize=7)
-    axes[1].set_title("Greenfield: user benefit vs replacement cost")
+    axes[1].set_title("Greenfield: benefit by system cost")
     axes[1].set_xlabel("Capital cost P50 ($B, 2025)")
     axes[1].set_ylabel("User benefit ($M/yr)")
     fig.tight_layout()
@@ -320,6 +320,10 @@ def fig_lorenz() -> None:
     _save(fig, "lorenz")
 
 
+def _num(dp: int):
+    return lambda x: "—" if pd.isna(x) else f"{x:,.{dp}f}"
+
+
 def tables() -> None:
     s = paths.OUTPUTS / "evaluation" / "summary.csv"
     if not s.exists():
@@ -346,10 +350,13 @@ def tables() -> None:
     out = paths.OUTPUTS / "tables"
     out.mkdir(parents=True, exist_ok=True)
     t.to_csv(out / "networks.csv", index=False)
+    fmt = {c: _num(0) for c in t.columns}
+    fmt.update({cols["transfers_per_trip"]: _num(3), cols["bcr"]: _num(3)})
+    fmt.update({cols[c]: _num(1) for c in ("capex_p50_busd", "capex_p80_busd")})
+    fmt[cols["below_sufficiency_45_all"]] = lambda x: "—" if pd.isna(x) else f"{x * 100:.1f}\\%"
+    fmt[cols["network"]] = str
     (out / "networks.tex").write_text(
-        t.to_latex(
-            index=False, float_format=lambda x: f"{x:,.1f}" if abs(x) < 100 else f"{x:,.0f}", escape=True
-        )
+        t.to_latex(index=False, formatters={k: v for k, v in fmt.items() if k in t}, escape=True, na_rep="—")
     )
     c = paths.OUTPUTS / "optimization" / "comparison.json"
     if c.exists():
@@ -376,7 +383,13 @@ def tables() -> None:
         (out / "algorithms.tex").write_text(
             t2.to_latex(
                 index=False,
-                float_format=lambda x: f"{x:,.3f}" if abs(x) < 10 else f"{x:,.0f}",
+                formatters={
+                    "Median benefit $M/yr": _num(0),
+                    "IQR": _num(1),
+                    "Best": _num(0),
+                    "Â12 (best vs this)": _num(2),
+                    "p (Holm)": lambda x: "—" if pd.isna(x) else ("<0.001" if x < 1e-3 else f"{x:.3f}"),
+                },
                 escape=True,
                 na_rep="—",
             )

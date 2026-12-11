@@ -180,7 +180,7 @@ The NYU Transit Costs Project [@goldwyn2023] built a database of more than 900 r
 
 FTA's Capital Cost Database [@fta_ccd] holds as-built costs for 65 federally funded U.S. projects in FTA's Standard Cost Categories. FTA itself says it is for *order-of-magnitude conceptual* estimates.
 
-*Estimate classes.* The AACE classification [@aace18r97] formalizes this: an estimate made at concept-screening maturity (Class 5) carries a very wide accuracy range. It should be presented as a range, not a point.
+*Estimate classes.* The AACE classification [@aace98r18] formalizes this: an estimate made at concept-screening maturity (Class 5) carries a very wide accuracy range. It should be presented as a range, not a point.
 
 **Implications for v2.**
 1. Build a documented unit-cost table: tunnel (bored vs. cut-and-cover), elevated, at-grade, and reuse of existing rail right-of-way, plus stations by type. Draw it from the FTA Capital Cost Database and the Transit Costs Project data, filtered to U.S. heavy-rail projects. Escalate every number to a common base year with a stated index, and record its source project IDs.
@@ -242,7 +242,7 @@ LODES is a *partially synthetic* dataset [@onthemap_v8]. Its residence side is g
 5. **Measure catchments on the walk network.** Use OSM with distance decay, and test sensitivity to the threshold [@guerra2012; @elgeneidy2014; @boeing2025].
 6. **Make accessibility the primary benefit.** Compute transit access to jobs with r5py on baseline and synthetic GTFS over a departure-time window. Report median and percentile access [@conway2017; @conway2018; @fink2022r5py; @owen2015].
 7. **Replace the station-catchment Gini with person-based equity measures.** Report access changes by income and car-ownership group, person-weighted Lorenz curves, Gini and Palma ratios, and the share of people below a sufficiency threshold [@pereira2017; @lucas2016; @delbosc2011; @cobham2016; @camporeale2017].
-8. **Make cost probabilistic and documented.** Use unit rates from the FTA Capital Cost Database and the Transit Costs Project with base year and escalation stated. Add reference-class uplifts at P50 and P80 instead of ×1.4, and label results AACE Class 5 [@fta_ccd; @goldwyn2023; @flyvbjerg2002; @flyvbjerg2008rcf; @aace18r97].
+8. **Make cost probabilistic and documented.** Use unit rates from the FTA Capital Cost Database and the Transit Costs Project with base year and escalation stated. Add reference-class uplifts at P50 and P80 instead of ×1.4, and label results AACE Class 5 [@fta_ccd; @goldwyn2023; @flyvbjerg2002; @flyvbjerg2008rcf; @aace98r18].
 9. **Model operations kinematically.** Base run times on acceleration, speed and dwell, base headways on demand, and check capacity per TCQSM. Generate synthetic GTFS for each candidate [@vuchic2007; @vuchic1968; @tcqsm2013].
 10. **Use a metric CRS everywhere.** Use EPSG:32618 or geodesic computation; never measure in Web Mercator [@battersby2014].
 11. **Drop the methods with no transport justification.** Remove POI-density demand, Subway-restaurant seed points, Louvain contraction, and untrained "GNN" scoring. Keep the Gabriel graph only as a candidate-link generator [@gabriel1969; @traag2019].
