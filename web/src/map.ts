@@ -6,6 +6,15 @@ import { hideTip, showTip } from "./charts";
 
 const STYLE = { light: "https://tiles.openfreemap.org/styles/positron", dark: "https://tiles.openfreemap.org/styles/dark" };
 const EMPTY: GeoJSON.FeatureCollection = { type: "FeatureCollection", features: [] };
+// Fallback when the basemap server is unreachable: a plain background, so the network,
+// zones and stations (all served from the local bundle) still render.
+const blankStyle = (t: "light" | "dark") => ({
+  version: 8 as const,
+  sources: {},
+  layers: [{ id: "bg", type: "background" as const, paint: { "background-color": t === "dark" ? "#0b0b0b" : "#f3f4f6" } }],
+});
+
+
 
 // single-hue sequential ramp (blue 100→700) and a blue↔red diverging ramp with gray midpoint
 const SEQ = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"];
@@ -240,5 +249,26 @@ export function createMap(container: string, theme: "light" | "dark"): Promise<M
       map.setStyle(STYLE[t]);
     },
   };
-  return new Promise((res) => map.once("load", () => res(api)));
+  // Never hang on an unreachable basemap: after an error or 8 s without a style, fall back.
+  let styled = false;
+  let fellBack = false;
+  const fallback = () => {
+    if (styled || fellBack) return;
+    fellBack = true;
+    console.warn("basemap unavailable; using a plain background");
+    map.setStyle(blankStyle(theme));
+    document.getElementById(container)?.dispatchEvent(new CustomEvent("basemap-fallback"));
+  };
+  map.on("error", (e) => {
+    if (!styled) fallback();
+    else console.warn("map:", e?.error?.message ?? e);
+  });
+  const timer = setTimeout(fallback, 8000);
+  return new Promise((res) =>
+    map.once("load", () => {
+      styled = true;
+      clearTimeout(timer);
+      res(api);
+    }),
+  );
 }

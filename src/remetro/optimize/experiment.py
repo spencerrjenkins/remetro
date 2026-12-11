@@ -286,6 +286,7 @@ def _export_best(cfg: Cfg, runs: pd.DataFrame, specs: list[dict], primary: str, 
     plus each scenario's pooled Pareto front under the primary objective.  Designs found under
     the alternative objective are exported as ``<scenario>_tripsobj`` (objective sensitivity)."""
     from ..naming import name_network
+    from .indicators import ceiling, hypervolume_2d
 
     U = Universe(cfg)
     params = ChoiceParams.load()
@@ -333,7 +334,28 @@ def _export_best(cfg: Cfg, runs: pd.DataFrame, specs: list[dict], primary: str, 
                 if v > best_v:
                     front.append({"value": v, "capex_musd": c, "trips": t})
                     best_v = v
-            fronts[spec["name"]] = front
+            # Reference corner: the do-minimum network's value and the capital budget.
+            base = P.evaluate([])
+            ref_v, ref_c = float(base.value), float(P.budget_musd)
+            per_seed = [
+                hypervolume_2d(
+                    [(v, c) for v, c, _ in (json.loads(fr) if isinstance(fr, str) else fr)], ref_v, ref_c
+                )
+                for fr in g.loc[g["algorithm"] == "nsga2", "front"]
+            ]
+            ceil = ceiling(P)
+            fronts[spec["name"]] = {
+                "points": front,
+                "reference": {"value": ref_v, "capex_musd": ref_c},
+                "hypervolume": hypervolume_2d([(p["value"], p["capex_musd"]) for p in front], ref_v, ref_c),
+                "hypervolume_nsga2_per_seed": per_seed,
+                "do_minimum_value": ref_v,
+                "best_value": float(row["value"]),
+                "ceiling": ceil,
+                "share_of_ceiling_gain": (float(row["value"]) - ref_v) / (ceil["value"] - ref_v)
+                if ceil["value"] > ref_v
+                else None,
+            }
     (paths.OUTPUTS / "optimization" / "pareto.json").write_text(
         json.dumps({"_objective": primary} | fronts, indent=1)
     )

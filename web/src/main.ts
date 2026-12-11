@@ -1,13 +1,15 @@
 import "./style.css";
-import { announce, esc, fmt, load, loadNetwork, type Meta, type Network, type Universe } from "./data";
-import { lineChart, loadProfile, scatterLog, stripChart, tableView } from "./charts";
-import { createMap, type MapApi, type ZoneLayer } from "./map";
+import { announce, DataError, esc, fmt, load, loadMeta, loadNetwork, weightedCdf, type Meta, type NetIndex, type Network, type Universe } from "./data";
+import { barChart, figure, lineChart, loadProfile, scatter, scatterLog, stripChart, tableView, tornado } from "./charts";
+import type { MapApi, ZoneLayer } from "./map";
 import { Router } from "./router";
 import { Sketch } from "./sketch";
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const CAT = ["var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)", "var(--s5)", "var(--s6)", "var(--s7)", "var(--s8)"];
-const ALGO: Record<string, string> = { random: "Random", greedy: "Greedy", sa: "Sim. annealing", mmas: "MAX–MIN ant", ga: "Genetic", nsga2: "NSGA-II" };
+const ALGO: Record<string, string> = { random: "Random", greedy: "Greedy", sa: "Sim. annealing", alns: "ALNS", mmas: "MAX–MIN ant", ga: "Genetic", nsga2: "NSGA-II" };
+const TABS = ["overview", "compare", "lines", "trip", "sketch", "opt", "valid", "about"];
+const GROUPS: Record<string, string> = { all: "All residents", low_income: "Low-income", minority: "People of color", zero_vehicle_hh: "Zero-vehicle households" };
 
 interface State {
   meta: Meta;
@@ -22,32 +24,114 @@ interface State {
 let S: State;
 let M: MapApi;
 let sketch: Sketch;
+let loadToken = 0; // guards against out-of-order network loads
+
+// ------------------------------------------------------------ resilience helpers
+function toast(msg: string, retry?: () => void) {
+  const t = $("toast");
+  t.innerHTML = `${esc(msg)}${retry ? `<button type="button">Retry</button>` : ""}`;
+  t.hidden = false;
+  t.querySelector("button")?.addEventListener("click", () => {
+    t.hidden = true;
+    retry?.();
+  });
+  clearTimeout((toast as any)._t);
+  (toast as any)._t = setTimeout(() => (t.hidden = true), 8000);
+}
+
+const skeleton = () => `<div class="skeleton" aria-hidden="true"><i></i><i></i><i></i></div>`;
+
+function errorCard(el: HTMLElement, e: unknown, retry?: () => void) {
+  console.error(e);
+  const msg = e instanceof Error ? e.message : String(e);
+  el.innerHTML = `<div class="error-card" role="alert"><h2>Something went wrong here</h2><p class="small">${esc(msg)}</p>${
+    e instanceof DataError ? `<p class="small muted">The data bundle may be incomplete. Rebuild it with <code>remetro export</code>.</p>` : ""
+  }${retry ? `<button class="btn" type="button">Try again</button>` : ""}</div>`;
+  el.querySelector("button")?.addEventListener("click", () => retry?.());
+}
+
+/** A no-op map so the panel keeps working when WebGL or MapLibre is unavailable. */
+function nullMap(): MapApi {
+  const noop = () => {};
+  return {
+    map: { resize: noop } as any,
+    showNetwork: noop, setZones: noop, setCandidates: noop, setSketch: noop, setIsochrone: noop,
+    highlightLine: noop, flyToStation: noop, onStationClick: noop, onCandidateClick: noop, setTheme: noop,
+  };
+}
+
+/** True when the browser can create a WebGL context (MapLibre needs one). */
+function webglAvailable(): boolean {
+  try {
+    const c = document.createElement("canvas");
+    return Boolean(c.getContext("webgl2") || c.getContext("webgl"));
+  } catch {
+    return false;
+  }
+}
+
+async function initMap(theme: "light" | "dark"): Promise<MapApi> {
+  const notice = $("mapNotice");
+  if (!webglAvailable()) {
+    notice.hidden = false;
+    notice.className = "map-notice fatal";
+    notice.innerHTML = `<div><b>The map needs WebGL, which this browser has turned off.</b><br><span class="small muted">Every chart and table in the panel still works.</span></div>`;
+    return nullMap();
+  }
+  $("map").addEventListener("basemap-fallback", () => {
+    notice.hidden = false;
+    notice.textContent = "Basemap tiles could not be loaded; showing the network on a plain background.";
+  });
+  try {
+    // MapLibre is most of the bundle: load it as its own chunk so the panel is not blocked
+    const { createMap } = await import("./map");
+    return await createMap("map", theme);
+  } catch (e) {
+    console.error(e);
+    notice.hidden = false;
+    notice.className = "map-notice fatal";
+    notice.textContent = "The map could not start. The panel still works.";
+    return nullMap();
+  }
+}
 
 // --------------------------------------------------------------------- boot
 async function boot() {
   const saved = localStorage.getItem("remetro-theme") as "light" | "dark" | null;
   const theme = saved ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   if (saved) document.documentElement.dataset.theme = saved;
-  const [meta, mapApi] = await Promise.all([load<Meta>("meta.json"), createMap("map", theme)]);
+  $("pane-overview").innerHTML = skeleton();
+  const [meta, mapApi] = await Promise.all([loadMeta(), initMap(theme)]);
   M = mapApi;
   const params = new URLSearchParams(location.hash.slice(1));
   const ids = meta.networks.map((n) => n.id);
-  const preferred = ["greenfield", "expansion_25B", "wmata_purple", "wmata"].find((x) => ids.includes(x)) ?? ids[0];
-  const aId = params.get("a") && ids.includes(params.get("a")!) ? params.get("a")! : preferred;
-  const bId = params.get("b") && ids.includes(params.get("b")!) ? params.get("b")! : aId === "wmata" ? null : "wmata";
-  const [a, b] = await Promise.all([loadNetwork(aId), bId ? loadNetwork(bId) : Promise.resolve(null)]);
-  S = { meta, a, b, zones: null, universe: null, tab: params.get("tab") ?? "overview", tripFrom: null, tripTo: null };
+  const preferred = ["expansion_25B", "greenfield", "wmata_purple", "wmata"].find((x) => ids.includes(x)) ?? ids[0];
+  const aId = ids.includes(params.get("a") ?? "") ? params.get("a")! : preferred;
+  const bWanted = params.has("b") ? params.get("b")! : defaultComparator(aId, ids);
+  const bId = bWanted && ids.includes(bWanted) && bWanted !== aId ? bWanted : null;
+  const [a, b] = await Promise.all([loadNetwork(aId), bId ? loadNetwork(bId).catch(() => null) : Promise.resolve(null)]);
+  const tab = TABS.includes(params.get("tab") ?? "") ? params.get("tab")! : "overview";
+  S = { meta, a, b, zones: null, universe: null, tab, tripFrom: null, tripTo: null };
   fillPickers();
   sketch = new Sketch(M, () => S.universe, renderSketch);
   wire();
   M.showNetwork(a, b);
   selectTab(S.tab, false);
-  render();
-  load<GeoJSON.FeatureCollection>("zones.geojson").then((z) => {
-    S.zones = z;
-    applyZones();
-  });
+  load<GeoJSON.FeatureCollection>("zones.geojson")
+    .then((z) => {
+      if (!z || !Array.isArray(z.features)) throw new DataError("not a FeatureCollection", "zones.geojson");
+      S.zones = z;
+      applyZones();
+      if (S.tab === "overview") renderPane("overview");
+    })
+    .catch((e) => toast(`Neighborhood layer unavailable: ${e.message ?? e}`));
   layoutHeaderVar();
+}
+
+/** The do-minimum each design is measured against (mirrors evaluate.comparator). */
+function defaultComparator(id: string, ids: string[]): string | null {
+  const c = id === "wmata" ? null : id === "wmata_purple" || id.startsWith("greenfield") ? "wmata" : "wmata_purple";
+  return c && ids.includes(c) ? c : null;
 }
 
 function fillPickers() {
@@ -57,7 +141,7 @@ function fillPickers() {
     Object.entries(groups)
       .map(([k, label]) => {
         const ns = S.meta.networks.filter((n) => n.kind === k);
-        return ns.length ? `<optgroup label="${label}">${ns.map((n) => `<option value="${n.id}">${esc(prettyName(n.id))}</option>`).join("")}</optgroup>` : "";
+        return ns.length ? `<optgroup label="${label}">${ns.map((n) => `<option value="${esc(n.id)}">${esc(prettyName(n.id))}</option>`).join("")}</optgroup>` : "";
       })
       .join("");
   $<HTMLSelectElement>("netA").innerHTML = opts(false);
@@ -69,41 +153,79 @@ function fillPickers() {
 function prettyName(id: string): string {
   if (id === "wmata") return "Metrorail today";
   if (id === "wmata_purple") return "Metrorail + Purple Line (2027)";
-  if (id === "greenfield") return "Greenfield redesign (same budget)";
-  const m = id.match(/^expansion_(\d+)B$/);
-  if (m) return `Expansion — $${m[1]}B budget`;
+  const sfx = id.endsWith("_tripsobj") ? " (ridership objective)" : "";
+  const core = id.replace(/_tripsobj$/, "");
+  if (core === "greenfield") return `Greenfield redesign${sfx}`;
+  const m = core.match(/^expansion_(\d+)B$/);
+  if (m) return `Expansion — $${m[1]}B budget${sfx}`;
   return id;
 }
 
 function syncHash() {
-  const p = new URLSearchParams({ a: S.a.name, ...(S.b ? { b: S.b.name } : {}), tab: S.tab });
+  const p = new URLSearchParams({ a: S.a.name, b: S.b?.name ?? "", tab: S.tab });
   history.replaceState(null, "", `#${p}`);
+}
+
+async function setNetworks(aId: string, bId: string | null) {
+  const token = ++loadToken;
+  const panel = $("panel");
+  panel.setAttribute("aria-busy", "true");
+  try {
+    const [a, b] = await Promise.all([loadNetwork(aId), bId ? loadNetwork(bId) : Promise.resolve(null)]);
+    if (token !== loadToken) return; // a newer selection superseded this one
+    const changedA = a.name !== S.a.name;
+    S.a = a;
+    S.b = b;
+    if (changedA) {
+      S.tripFrom = S.tripTo = null;
+      M.setIsochrone(null);
+    }
+    $<HTMLSelectElement>("netA").value = a.name;
+    $<HTMLSelectElement>("netB").value = b?.name ?? "";
+    M.showNetwork(S.a, S.b);
+    applyZones();
+    render();
+    announce(b ? `Showing ${prettyName(a.name)} compared with ${prettyName(b.name)}` : `Showing ${prettyName(a.name)}`);
+  } catch (e) {
+    if (token !== loadToken) return;
+    $<HTMLSelectElement>("netA").value = S.a.name;
+    $<HTMLSelectElement>("netB").value = S.b?.name ?? "";
+    toast(`Could not load that network: ${(e as Error).message}`, () => setNetworks(aId, bId));
+  } finally {
+    if (token === loadToken) panel.removeAttribute("aria-busy");
+  }
 }
 
 // -------------------------------------------------------------------- wiring
 function wire() {
-  $<HTMLSelectElement>("netA").addEventListener("change", async (e) => {
-    S.a = await loadNetwork((e.target as HTMLSelectElement).value);
-    S.tripFrom = S.tripTo = null;
-    M.setIsochrone(null);
-    M.showNetwork(S.a, S.b);
-    applyZones();
-    render();
-    announce(`Showing ${prettyName(S.a.name)}`);
-  });
-  $<HTMLSelectElement>("netB").addEventListener("change", async (e) => {
+  $<HTMLSelectElement>("netA").addEventListener("change", (e) => {
     const v = (e.target as HTMLSelectElement).value;
-    S.b = v ? await loadNetwork(v) : null;
-    M.showNetwork(S.a, S.b);
-    applyZones();
-    render();
-    announce(v ? `Comparing with ${prettyName(v)}` : "Comparison cleared");
+    const b = S.b?.name === v ? null : S.b?.name ?? null;
+    setNetworks(v, b);
+  });
+  $<HTMLSelectElement>("netB").addEventListener("change", (e) => {
+    const v = (e.target as HTMLSelectElement).value;
+    setNetworks(S.a.name, v && v !== S.a.name ? v : null);
+  });
+  window.addEventListener("hashchange", () => {
+    const p = new URLSearchParams(location.hash.slice(1));
+    const ids = S.meta.networks.map((n) => n.id);
+    const a = p.get("a");
+    const b = p.get("b") || null;
+    if (a && ids.includes(a) && (a !== S.a.name || b !== (S.b?.name ?? null))) setNetworks(a, b && ids.includes(b) ? b : null);
+    const t = p.get("tab");
+    if (t && TABS.includes(t) && t !== S.tab) selectTab(t);
   });
   $<HTMLSelectElement>("zoneLayer").addEventListener("change", applyZones);
   $<HTMLInputElement>("showCandidates").addEventListener("change", async (e) => {
-    const on = (e.target as HTMLInputElement).checked;
-    if (on && !S.universe) S.universe = await load<Universe>("universe.json");
-    M.setCandidates(on ? S.universe : null);
+    const box = e.target as HTMLInputElement;
+    try {
+      if (box.checked && !S.universe) S.universe = await load<Universe>("universe.json");
+      M.setCandidates(box.checked ? S.universe : null);
+    } catch (err) {
+      box.checked = false;
+      toast(`Candidate stations unavailable: ${(err as Error).message}`);
+    }
   });
   $("theme").addEventListener("click", () => {
     const cur = document.documentElement.dataset.theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
@@ -162,7 +284,11 @@ function wire() {
     if (dy > 0 && panel.classList.contains("expanded")) panel.classList.remove("expanded");
     handle.setAttribute("aria-expanded", String(panel.classList.contains("expanded")));
   });
-  window.addEventListener("resize", layoutHeaderVar);
+  let rz = 0;
+  window.addEventListener("resize", () => {
+    cancelAnimationFrame(rz);
+    rz = requestAnimationFrame(layoutHeaderVar);
+  });
 }
 
 function layoutHeaderVar() {
@@ -171,6 +297,7 @@ function layoutHeaderVar() {
 }
 
 function selectTab(tab: string, focusPanel = false) {
+  if (!TABS.includes(tab)) tab = "overview";
   S.tab = tab;
   document.querySelectorAll<HTMLButtonElement>('[role="tab"]').forEach((t) => {
     const on = t.id === `tab-${tab}`;
@@ -180,12 +307,14 @@ function selectTab(tab: string, focusPanel = false) {
   document.querySelectorAll<HTMLElement>('[role="tabpanel"]').forEach((p) => (p.hidden = p.id !== `pane-${tab}`));
   sketch.setActive(tab === "sketch");
   if (tab === "sketch" && !S.universe) {
-    load<Universe>("universe.json").then((u) => {
-      S.universe = u;
-      M.setCandidates(u);
-      $<HTMLInputElement>("showCandidates").checked = true;
-      renderSketch();
-    });
+    load<Universe>("universe.json")
+      .then((u) => {
+        S.universe = u;
+        M.setCandidates(u);
+        $<HTMLInputElement>("showCandidates").checked = true;
+        renderSketch();
+      })
+      .catch((e) => errorCard($("pane-sketch"), e, () => selectTab("sketch")));
   }
   if (tab !== "trip") M.setIsochrone(null);
   renderPane(tab);
@@ -204,8 +333,17 @@ function render() {
   renderPane(S.tab);
 }
 
+/** Error boundary: one failing pane never takes the app down. */
 function renderPane(tab: string) {
-  ({ overview: renderOverview, lines: renderLines, trip: renderTrip, sketch: renderSketch, opt: renderOpt, valid: renderValid, about: renderAbout } as Record<string, () => void>)[tab]?.();
+  const fn = ({ overview: renderOverview, compare: renderCompare, lines: renderLines, trip: renderTrip, sketch: renderSketch, opt: renderOpt, valid: renderValid, about: renderAbout } as Record<string, () => void | Promise<void>>)[tab];
+  const el = $(`pane-${tab}`);
+  if (!fn || !el) return;
+  try {
+    const r = fn();
+    if (r instanceof Promise) r.catch((e) => errorCard(el, e, () => renderPane(tab)));
+  } catch (e) {
+    errorCard(el, e, () => renderPane(tab));
+  }
 }
 
 // ------------------------------------------------------------------ overview
@@ -218,8 +356,26 @@ function delta(a?: number | null, b?: number | null, f: (x: number) => string = 
   return `<span class="delta ${good ? "up" : "down"}" aria-label="${up ? "up" : "down"} ${f(Math.abs(d))} versus comparison">${up ? "▲" : "▼"} ${f(Math.abs(d))}</span>`;
 }
 
-function kpi(label: string, value: string, sub = "", d = ""): string {
-  return `<div class="kpi"><div class="label">${label}</div><div class="value">${value}</div><div class="sub">${sub} ${d}</div></div>`;
+function kpi(label: string, value: string, sub = "", d = "", cls = ""): string {
+  return `<div class="kpi ${cls}"><div class="label">${label}</div><div class="value">${value}</div><div class="sub">${sub} ${d}</div></div>`;
+}
+
+/** Per-zone 45-minute job access for one network with population weights by group. */
+function zoneAccess(netId: string): { acc: number[]; w: Record<string, number[]> } | null {
+  if (!S.zones) return null;
+  const key = `acc45_${netId}`;
+  const feats = S.zones.features.filter((f) => f.properties && Number.isFinite(f.properties[key]));
+  if (!feats.length) return null;
+  const p = (f: GeoJSON.Feature, k: string) => Number(f.properties![k]) || 0;
+  return {
+    acc: feats.map((f) => p(f, key)),
+    w: {
+      all: feats.map((f) => p(f, "pop")),
+      low_income: feats.map((f) => p(f, "pop") * p(f, "low_inc")),
+      minority: feats.map((f) => p(f, "pop") * p(f, "minority")),
+      zero_vehicle_hh: feats.map((f) => p(f, "pop") * p(f, "zero_veh")),
+    },
+  };
 }
 
 function renderOverview() {
@@ -231,24 +387,32 @@ function renderOverview() {
   const design = S.a.design;
   const inc = a.incremental;
   const ci = a.weekday_trips_ci90;
+  const ub = a.user_benefit;
+  const suff = acc.sufficiency_jobs as number | undefined;
   const el = $("pane-overview");
+  const objective = design?.objective === "trips" ? "weekday ridership" : "annual user benefit";
   el.innerHTML = `
     <h2>${esc(prettyName(S.a.name))}</h2>
-    <p class="muted small">${design ? `Optimized by <b>${esc(ALGO[design.algorithm] ?? design.algorithm)}</b> (seed ${design.seed}) under a ${fmt.busd(design.budget_musd)} capital budget.` : esc(S.a.title)}${S.b ? ` Compared with <b>${esc(prettyName(S.b.name))}</b>.` : ""}</p>
+    <p class="muted small">${design ? `Found by <b>${esc(ALGO[design.algorithm] ?? design.algorithm)}</b> (seed ${design.seed}), maximizing ${objective} within a ${fmt.busd(design.budget_musd)} capital budget.` : esc(S.a.title)}${S.b ? ` Compared with <b>${esc(prettyName(S.b.name))}</b>.` : ""}</p>
     <div class="kpis">
       ${kpi("Weekday trips", fmt.k(a.weekday_trips), ci ? `90% CI ${fmt.k(ci[0])}–${fmt.k(ci[1])}` : "", delta(a.weekday_trips, b?.weekday_trips))}
-      ${kpi(inc && !S.a.name.startsWith("greenfield") ? "New capital cost (P50)" : "Capital cost (P50)", fmt.busd(c?.capex_p50_musd), c?.capex_mc ? `P80 ${fmt.busd(c.capex_mc.raw.p80)}` : "", "")}
-      ${kpi("Route length", `${fmt.int(c?.route_km)} km`, `${a.n_lines} lines · ${a.n_stations} stations`, delta(c?.route_km, b?.cost?.route_km, (x) => `${fmt.int(x)} km`))}
+      ${kpi("User benefit", fmt.musdYr(ub?.musd_per_year), "consumer surplus vs. no rail", delta(ub?.musd_per_year, b?.user_benefit?.musd_per_year, fmt.busd))}
+      ${kpi(inc && !S.a.name.startsWith("greenfield") ? "New capital cost (P50)" : "Capital cost (P50)", fmt.busd(c?.capex_p50_musd), c?.capex_mc ? `P80 ${fmt.busd(c.capex_mc.raw.p80)}` : "")}
+      ${kpi("Operating cost", fmt.musdYr(c?.om_musd_per_year), "calibrated to NTD 2025", delta(c?.om_musd_per_year, b?.cost?.om_musd_per_year, fmt.busd, false))}
+      ${
+        inc
+          ? kpi("Benefit–cost ratio", fmt.two(inc.bcr), `user benefits only, vs. ${esc(prettyName(inc.comparator))}`) +
+            kpi("Cost per new trip", fmt.usd(inc.usd_per_new_trip), `${fmt.k(inc.weekday_trips)} new weekday trips`)
+          : ""
+      }
       ${kpi("Jobs within 45 min", fmt.k(acc.jobs_45min?.all), "avg. resident, rail + walk", delta(acc.jobs_45min?.all, bacc.jobs_45min?.all))}
-      ${kpi("…for low-income residents", fmt.k(acc.jobs_45min?.low_income), "below 200% poverty line", delta(acc.jobs_45min?.low_income, bacc.jobs_45min?.low_income))}
-      ${kpi("Transfers per trip", fmt.one(a.transfers_per_trip), "", delta(a.transfers_per_trip, b?.transfers_per_trip, (x) => x.toFixed(2), false))}
-      ${kpi("Operating cost", fmt.busd(c?.om_musd_per_year), "per year (NTD unit cost)", delta(c?.om_musd_per_year, b?.cost?.om_musd_per_year, fmt.busd, false))}
-      ${kpi("Cost per trip", fmt.usd(c?.usd_per_trip_full_cost), "whole system at replacement cost, annualized, + O&M", delta(c?.usd_per_trip_full_cost, b?.cost?.usd_per_trip_full_cost, fmt.usd, false))}
-      ${inc ? kpi("Cost per new trip", inc.usd_per_new_trip ? fmt.usd(inc.usd_per_new_trip) : "—", `${fmt.k(inc.weekday_trips)} trips vs ${esc(prettyName(inc.comparator))}`, "") : ""}
+      ${kpi("Transfers per trip", fmt.two(a.transfers_per_trip), "model (see Validation)", delta(a.transfers_per_trip, b?.transfers_per_trip, (x) => x.toFixed(2), false))}
     </div>
+    ${inc?.bcr != null && inc.bcr < 1 ? `<div class="callout">A benefit–cost ratio below 1 here counts <b>user benefits only</b> (time and cost savings to riders). It omits decongestion, emissions, safety, reliability and agglomeration benefits, which a full USDOT benefit–cost analysis would add. Use it to rank designs, not as a funding verdict.</div>` : ""}
+    <div id="ovCharts"></div>
     <h3>Who gains access</h3>
     <table><thead><tr><th>Group</th><th class="num">Jobs ≤ 30 min</th><th class="num">≤ 45 min</th><th class="num">≤ 60 min</th></tr></thead><tbody>
-      ${["all", "low_income", "minority", "zero_vehicle_hh"].map((g) => `<tr><td>${{ all: "All residents", low_income: "Low-income", minority: "People of color", zero_vehicle_hh: "Zero-vehicle households" }[g]}</td>${[30, 45, 60].map((t) => `<td class="num">${fmt.k(acc[`jobs_${t}min`]?.[g])}</td>`).join("")}</tr>`).join("")}
+      ${Object.keys(GROUPS).map((g) => `<tr><td>${GROUPS[g]}</td>${[30, 45, 60].map((t) => `<td class="num">${fmt.k(acc[`jobs_${t}min`]?.[g])}</td>`).join("")}</tr>`).join("")}
     </tbody></table>
     <p class="small muted">Palma ratio (top 10% ÷ bottom 40% of residents by job access, 45 min): <b>${fmt.one(acc.palma_45min)}</b>${bacc.palma_45min ? ` vs ${fmt.one(bacc.palma_45min)}` : ""}. Lower is more equal.</p>
     <h3>Coverage (800 m of a station)</h3>
@@ -256,11 +420,160 @@ function renderOverview() {
       ${kpi("Residents", fmt.pct(a.coverage?.pop_share), fmt.k(a.coverage?.pop), delta(a.coverage?.pop_share, b?.coverage?.pop_share, (x) => fmt.pct(x)))}
       ${kpi("Jobs", fmt.pct(a.coverage?.jobs_share), fmt.k(a.coverage?.jobs), delta(a.coverage?.jobs_share, b?.coverage?.jobs_share, (x) => fmt.pct(x)))}
     </div>
-    ${c?.km_by_align ? `<h3>Alignment & cost</h3><table><tbody>${Object.entries(c.km_by_align).map(([k, v]) => `<tr><td>${{ tunnel: "Tunnel", elevated: "Elevated", at_grade: "At grade" }[k] ?? k}</td><td class="num">${fmt.one(v)} km</td></tr>`).join("")}
+    ${inc?.cig ? `<h3>Federal New Starts–style measures</h3><table><tbody>
+      <tr><td>Weekday boardings on the new lines</td><td class="num">${fmt.k(inc.cig.project_boardings_per_weekday)}</td></tr>
+      <tr><td>…with transit-dependent riders counted ×${inc.cig.transit_dependent_weight}</td><td class="num">${fmt.k(inc.cig.weighted_project_boardings)}</td></tr>
+      <tr><td>Annualized cost per project boarding</td><td class="num">${fmt.usd(inc.cig.annualized_cost_per_project_boarding_usd)}</td></tr>
+    </tbody></table><p class="small muted">These follow the definitions of FTA's Capital Investment Grants mobility and cost-effectiveness measures. They are not FTA ratings: boardings are an upper bound on linked trips.</p>` : ""}
+    ${c?.km_by_align ? `<h3>Fleet & cost</h3><table><tbody>
       <tr><td>Fleet</td><td class="num">${fmt.int(c.trains)} trains · ${fmt.int(c.cars)} cars</td></tr>
-      ${c.capex_mc ? `<tr><td>With optimism-bias uplift (P50)</td><td class="num">${fmt.busd(c.capex_mc.with_optimism_bias_p50)}</td></tr>` : ""}</tbody></table>` : ""}
+      ${c.capex_mc ? `<tr><td>With optimism-bias uplift (P50)</td><td class="num">${fmt.busd(c.capex_mc.with_optimism_bias_p50)}</td></tr>` : ""}
+      ${c.capex_full_replacement_musd ? `<tr><td>Whole system at replacement cost</td><td class="num">${fmt.busd(c.capex_full_replacement_musd)}</td></tr>` : ""}
+      ${c.usd_per_trip_full_cost ? `<tr><td>Cost per trip (whole system, annualized + O&M)</td><td class="num">${fmt.usd(c.usd_per_trip_full_cost)}</td></tr>` : ""}</tbody></table>` : ""}
     <div class="callout">Ridership is modeled weekday station entries from a mode-choice model calibrated to ACS commuting and scaled to WMATA's FY2025 average weekday (438,000). Costs are AACE Class 5 concept estimates (−50%/+100%). See the <a href="#" data-tab="valid">Validation</a> and <a href="#" data-tab="about">About</a> tabs.</div>`;
   el.querySelectorAll<HTMLAnchorElement>("[data-tab]").forEach((x) => x.addEventListener("click", (e) => (e.preventDefault(), selectTab(x.dataset.tab!))));
+  const box = $("ovCharts");
+
+  // phasing: which line to build first
+  const ph = a.phasing;
+  if (ph && ph.length > 1) {
+    const b0 = ph[0].benefit_musd_yr;
+    const c0 = ph[0].capex_musd;
+    const pts: [number, number][] = ph.map((s) => [(s.capex_musd - c0) / 1000, s.benefit_musd_yr - b0]);
+    const names = new Map(S.a.lines.map((l) => [l.id, l.name]));
+    box.appendChild(
+      figure(
+        lineChart("Added user benefit as lines are built in sequence", [{ name: "Cumulative", color: CAT[0], pts }], "cumulative new capital ($B)", "added benefit ($M/yr)", {
+          step: true,
+          yfmt: (v) => fmt.int(v),
+          xfmt: (v) => fmt.one(v),
+        }),
+        `Each step adds the line with the most added annual user benefit per dollar of capital, starting from ${esc(prettyName(a.incremental?.comparator ?? "the committed network"))}. A steep first step means an early, partial build captures much of the design's value.`,
+        tableView(
+          ["Stage", "Line", "Cumulative capital", "Added benefit ($M/yr)", "Weekday trips"],
+          ph.map((s) => [String(s.stage), s.line ? names.get(s.line) ?? s.line : "committed network", fmt.busd(s.capex_musd - c0), fmt.int(s.benefit_musd_yr - b0), Math.round(s.weekday_trips)]),
+        ),
+      ),
+    );
+  }
+
+  // access distribution (population-weighted CDF of jobs reachable in 45 min)
+  const za = zoneAccess(S.a.name);
+  if (za) {
+    const zb = S.b ? zoneAccess(S.b.name) : null;
+    const hi = Math.max(...za.acc, ...(zb?.acc ?? [])) || 1;
+    const xs = Array.from({ length: 80 }, (_, i) => Math.pow(10, 3 + (Math.log10(hi) - 3) * (i / 79)));
+    const cdfA = weightedCdf(za.acc, za.w.all, xs);
+    const series = [{ name: prettyName(S.a.name), color: CAT[0], pts: xs.map((x, i) => [x, cdfA[i]] as [number, number]) }];
+    if (zb) {
+      const cdfB = weightedCdf(zb.acc, zb.w.all, xs);
+      series.push({ name: prettyName(S.b!.name), color: CAT[1], pts: xs.map((x, i) => [x, cdfB[i]] as [number, number]) });
+    }
+    box.appendChild(
+      figure(
+        lineChart("Share of residents reaching at most N jobs within 45 minutes", series, "jobs reachable in 45 min", "share of residents", {
+          xlog: true,
+          yr: [0, 1],
+          yfmt: (v) => fmt.pct(v, 0),
+          xfmt: fmt.k,
+        }),
+        `A curve further right means more residents reach more jobs. ${suff ? `The sufficiency standard used below is ${fmt.k(suff)} jobs.` : ""}`,
+      ),
+    );
+  }
+
+  // sufficiency: share of each group below the access standard
+  const sa = acc.share_below_sufficiency_45min as Record<string, number> | undefined;
+  if (sa) {
+    const sb = bacc.share_below_sufficiency_45min as Record<string, number> | undefined;
+    const groups = Object.keys(GROUPS).filter((g) => g in sa);
+    const series = [{ name: prettyName(S.a.name), color: CAT[0] }, ...(sb ? [{ name: prettyName(S.b!.name), color: CAT[1] }] : [])];
+    box.appendChild(
+      figure(
+        barChart(
+          `Residents below ${fmt.k(suff)} jobs in 45 minutes, by group`,
+          groups.map((g) => ({ label: GROUPS[g], values: [sa[g], ...(sb ? [sb[g] ?? null] : [])] })),
+          series,
+          { vfmt: (v) => fmt.pct(v, 0) },
+        ),
+        "Sufficiency view of equity: the share of each group that falls short of a minimum access standard (lower is better). The standard is a normative choice; the 30- and 60-minute versions are in the evaluation files.",
+        tableView(["Group", ...series.map((s) => s.name)], groups.map((g) => [GROUPS[g], fmt.pct(sa[g]), ...(sb ? [fmt.pct(sb[g])] : [])])),
+      ),
+    );
+  }
+
+  // capital by alignment
+  if (c?.km_by_align) {
+    const lab: Record<string, string> = { tunnel: "Tunnel", elevated: "Elevated", at_grade: "At grade" };
+    const rows = Object.entries(c.km_by_align).map(([k, v]) => ({ label: lab[k] ?? k, values: [v] }));
+    box.appendChild(figure(barChart("Route length by alignment type", rows, [{ name: "km", color: CAT[0] }], { vfmt: (v) => `${fmt.one(v)} km` }), "Tunnels cost several times more per km than elevated or at-grade track, so the alignment mix drives the capital cost."));
+  }
+}
+
+// ------------------------------------------------------------------- compare
+function renderCompare() {
+  const el = $("pane-compare");
+  const nets = S.meta.networks.filter((n) => !n.id.endsWith("_tripsobj"));
+  const alt = S.meta.networks.filter((n) => n.id.endsWith("_tripsobj"));
+  el.innerHTML = `<h2>All networks side by side</h2>
+    <p class="muted small">Every network evaluated with the same model. Expansion designs are measured against the committed network (Metrorail + Purple Line); greenfield redesigns against Metrorail today.</p>
+    <div class="seg" role="group" aria-label="Measure"><button type="button" data-m="benefit" aria-pressed="true">User benefit</button><button type="button" data-m="trips" aria-pressed="false">Weekday trips</button><button type="button" data-m="access" aria-pressed="false">Job access</button></div>
+    <div id="cmpBars"></div><div id="cmpScatter"></div><div id="cmpAlt"></div>`;
+  const measures: Record<string, { label: string; get: (n: NetIndex) => number | null | undefined; f: (v: number) => string }> = {
+    benefit: { label: "Annual user benefit ($M/yr)", get: (n) => n.user_benefit_musd_yr, f: (v) => fmt.busd(v) },
+    trips: { label: "Weekday trips", get: (n) => n.weekday_trips, f: fmt.k },
+    access: { label: "Jobs reachable in 45 min (avg. resident)", get: (n) => n.jobs_45_all, f: fmt.k },
+  };
+  const draw = (m: string) => {
+    const ms = measures[m];
+    const rows = nets.map((n) => ({ label: prettyName(n.id), values: [ms.get(n) ?? null], note: n.incremental?.comparator ? `vs. ${prettyName(n.incremental.comparator)}: ${n.incremental.weekday_trips >= 0 ? "+" : ""}${fmt.k(n.incremental.weekday_trips)} trips` : undefined }));
+    const box = $("cmpBars");
+    box.innerHTML = "";
+    box.appendChild(
+      figure(
+        barChart(`${ms.label}, by network`, rows, [{ name: ms.label, color: CAT[0] }], { vfmt: ms.f, highlight: prettyName(S.a.name) }),
+        "The network shown on the map is in bold.",
+        tableView(["Network", ms.label], nets.map((n) => [prettyName(n.id), ms.f(ms.get(n) ?? NaN)])),
+      ),
+    );
+    el.querySelectorAll<HTMLButtonElement>(".seg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.m === m)));
+  };
+  el.querySelectorAll<HTMLButtonElement>(".seg button").forEach((b) => b.addEventListener("click", () => draw(b.dataset.m!)));
+  draw("benefit");
+
+  // added benefit vs added cost (the value-for-money view)
+  const inc = nets.filter((n) => n.incremental && Number.isFinite(n.incremental.user_benefit_musd_per_year ?? NaN));
+  if (inc.length) {
+    const pts = inc.map((n, i) => ({
+      x: n.incremental!.annualized_cost_musd,
+      y: n.incremental!.user_benefit_musd_per_year!,
+      label: prettyName(n.id).replace("Expansion — ", "").replace("Metrorail + ", "+ "),
+      color: CAT[i % CAT.length],
+      tip: `<b>${esc(prettyName(n.id))}</b><br>annualized cost ${fmt.musdYr(n.incremental!.annualized_cost_musd)}<br>added benefit ${fmt.musdYr(n.incremental!.user_benefit_musd_per_year)}<br>BCR ${fmt.two(n.incremental!.bcr)} · vs. ${esc(prettyName(n.incremental!.comparator))}`,
+    }));
+    $("cmpScatter").appendChild(
+      figure(
+        scatter("Added annual user benefit vs. added annualized cost", pts, "annualized capital + O&M ($M/yr)", "added user benefit ($M/yr)", { xfmt: (v) => fmt.int(v), yfmt: (v) => fmt.int(v), diagonal: true }),
+        "Each point compares a network with its do-minimum. Points above the dashed line have user benefits exceeding costs (BCR > 1); user benefits only.",
+        tableView(
+          ["Network", "Added cost ($M/yr)", "Added benefit ($M/yr)", "BCR", "New weekday trips", "$/new trip"],
+          inc.map((n) => [prettyName(n.id), fmt.int(n.incremental!.annualized_cost_musd), fmt.int(n.incremental!.user_benefit_musd_per_year), fmt.two(n.incremental!.bcr), Math.round(n.incremental!.weekday_trips), fmt.usd(n.incremental!.usd_per_new_trip)]),
+        ),
+      ),
+    );
+  }
+  if (alt.length) {
+    const pairs = alt
+      .map((n) => ({ alt: n, main: nets.find((m) => m.id === n.id.replace(/_tripsobj$/, "")) }))
+      .filter((p) => p.main);
+    $("cmpAlt").innerHTML = `<h3>Does the objective matter?</h3><p class="small muted">The same scenarios re-optimized to maximize weekday ridership instead of user benefit (objective sensitivity).</p>
+      <table><thead><tr><th>Scenario</th><th class="num">Benefit-optimized</th><th class="num">Ridership-optimized</th></tr></thead><tbody>${pairs
+        .map(
+          (p) =>
+            `<tr><td>${esc(prettyName(p.main!.id))}</td><td class="num">${fmt.k(p.main!.weekday_trips)} trips<br><span class="muted">${fmt.musdYr(p.main!.user_benefit_musd_yr)}</span></td><td class="num">${fmt.k(p.alt.weekday_trips)} trips<br><span class="muted">${fmt.musdYr(p.alt.user_benefit_musd_yr)}</span></td></tr>`,
+        )
+        .join("")}</tbody></table>`;
+  }
 }
 
 // --------------------------------------------------------------------- lines
@@ -268,7 +581,16 @@ function renderLines() {
   const el = $("pane-lines");
   const names = new Map(S.a.stations.map((s) => [s.id, s.name]));
   const lines = [...S.a.lines].sort((x, y) => Number(x.existing) - Number(y.existing) || y.boardings - x.boardings);
-  el.innerHTML = `<h2>Lines</h2><p class="muted small">Select a line to see its peak-hour load profile and stations. New lines are listed first.</p><div id="lineList"></div>`;
+  el.innerHTML = `<h2>Lines</h2><div id="lineChart"></div><p class="muted small">Select a line to see its peak-hour load profile and stations. New lines are listed first.</p><div id="lineList"></div>`;
+  if (lines.length) {
+    const byB = [...S.a.lines].sort((x, y) => y.boardings - x.boardings);
+    $("lineChart").appendChild(
+      figure(
+        barChart("Weekday boardings by line", byB.map((l) => ({ label: l.name, values: [l.boardings], note: `${l.existing ? "existing" : "new"} · ${fmt.one(l.km)} km` })), [{ name: "Boardings", color: CAT[0] }]),
+        "Boardings include transfers, so they sum to more than station entries.",
+      ),
+    );
+  }
   const list = $("lineList");
   for (const ln of lines) {
     const vc = ln.max_vc ?? 0;
@@ -292,11 +614,11 @@ function renderLines() {
       if (open && !detail.childElementCount) {
         const nm = ln.stations.map((s) => names.get(s) ?? s);
         const share = S.meta.assumptions.peak_hour_share ?? 0.12;
-        if (ln.seg_load) {
+        if (ln.seg_load && ln.peak_hour_capacity > 0) {
           const pk = ln.seg_load.map((r) => r.map((v) => v * share));
           detail.appendChild(loadProfile(`${ln.name}: peak-hour load by segment`, nm, pk, ln.peak_hour_capacity, ln.color));
           detail.insertAdjacentHTML("beforeend", `<p class="chart-caption">Peak-hour riders per segment in each direction (bars) against the line's capacity (dashed, ${fmt.int(ln.peak_hour_capacity)} per hour per direction). Peak v/c ${fmt.pct(vc, 0)}.</p>`);
-          detail.appendChild(tableView(["Segment", "Outbound", "Inbound"], nm.slice(0, -1).map((n, i) => [`${n} → ${nm[i + 1]}`, Math.round(pk[0][i]), Math.round(pk[1][i])])));
+          detail.appendChild(tableView(["Segment", "Outbound", "Inbound"], nm.slice(0, -1).map((n, i) => [`${n} → ${nm[i + 1]}`, Math.round(pk[0][i] ?? 0), Math.round(pk[1][i] ?? 0)])));
         }
         detail.insertAdjacentHTML("beforeend", `<h3>Stations</h3><ol class="small">${nm.map((n, i) => `<li>${esc(n)} <span class="muted">${fmt.k(S.a.stations.find((s) => s.id === ln.stations[i])?.entries)} entries</span></li>`).join("")}</ol>`);
       }
@@ -325,9 +647,13 @@ function renderTrip() {
     <div id="tripOut" aria-live="polite"></div>`;
   const byName = (v: string) => st.find((s) => s.name.toLowerCase() === v.trim().toLowerCase())?.id ?? null;
   const go = () => {
-    S.tripFrom = byName($<HTMLInputElement>("tripFrom").value);
-    S.tripTo = byName($<HTMLInputElement>("tripTo").value);
+    const fromTxt = $<HTMLInputElement>("tripFrom").value;
+    const toTxt = $<HTMLInputElement>("tripTo").value;
+    S.tripFrom = byName(fromTxt);
+    S.tripTo = byName(toTxt);
     showTrip();
+    const bad = [fromTxt && !S.tripFrom ? fromTxt : "", toTxt && !S.tripTo ? toTxt : ""].filter(Boolean);
+    if (bad.length) $("tripOut").insertAdjacentHTML("afterbegin", `<p class="small" role="alert">No station named “${esc(bad[0])}” on this network. Pick one from the list.</p>`);
   };
   $("tripGo").addEventListener("click", go);
   $("tripSwap").addEventListener("click", () => {
@@ -345,8 +671,8 @@ function showTrip() {
   if (S.tripFrom) {
     const times = router.timesFrom(S.tripFrom);
     M.setIsochrone(times);
-    const s = S.a.stations.find((x) => x.id === S.tripFrom)!;
-    if (!S.tripTo) M.flyToStation(s.lon, s.lat);
+    const s = S.a.stations.find((x) => x.id === S.tripFrom);
+    if (s && !S.tripTo) M.flyToStation(s.lon, s.lat);
     const reach = [15, 30, 45].map((t) => [...times.values()].filter((v) => v <= t).length - 1);
     out.innerHTML = `<p class="small">Stations reachable from <b>${esc(nm(S.tripFrom))}</b>: ${reach.map((r, i) => `<b>${r}</b> within ${[15, 30, 45][i]} min`).join(", ")}. Map colors show travel time.</p>`;
   } else {
@@ -382,60 +708,76 @@ function renderSketch() {
 // ---------------------------------------------------------------- optimization
 async function renderOpt() {
   const el = $("pane-opt");
-  el.innerHTML = `<p class="muted">Loading…</p>`;
+  el.innerHTML = skeleton();
   const opt = await load<any>("optimization.json").catch(() => null);
   if (!opt?.runs?.length) {
     el.innerHTML = `<h2>Algorithms</h2><p>No optimization results in this bundle.</p>`;
     return;
   }
-  el.innerHTML = `<h2>How the designs were found</h2><p class="muted small">Every algorithm searched the same candidate route pool with the same budget of model evaluations and the same random seeds. Dots are independent runs; bars are medians. Differences are tested with Friedman and Holm-corrected Wilcoxon tests.</p><label class="picker"><span>Scenario</span><select id="optScen"></select></label><div id="optBody"></div>`;
-  const scen = [...new Set(opt.runs.map((r: any) => r.scenario))] as string[];
+  const primary: string = opt.comparison?._objective ?? opt.pareto?._objective ?? "user_benefit";
+  const isBenefit = primary !== "trips";
+  const unit = isBenefit ? "annual user benefit ($M/yr)" : "weekday trips";
+  const vf = (v: number) => (isBenefit ? `${fmt.busd(v)}/yr` : `${fmt.int(v)} trips`);
+  const runsAll = opt.runs.filter((r: any) => (r.objective ?? primary) === primary);
+  el.innerHTML = `<h2>How the designs were found</h2><p class="muted small">Seven algorithms searched the same candidate route pool with the same budget of model evaluations and the same random seeds, maximizing ${esc(unit)} within the capital budget. Dots are independent runs; bars are medians. Differences are tested with Friedman and Holm-corrected Wilcoxon tests.</p><label class="picker"><span>Scenario</span><select id="optScen"></select></label><div id="optBody"></div>`;
+  const scen = [...new Set(runsAll.map((r: any) => r.scenario))] as string[];
   const sel = $<HTMLSelectElement>("optScen");
-  sel.innerHTML = scen.map((s) => `<option value="${s}">${esc(prettyName(s))}</option>`).join("");
+  sel.innerHTML = scen.map((s) => `<option value="${esc(s)}">${esc(prettyName(s))}</option>`).join("");
   sel.value = scen.includes(S.a.name) ? S.a.name : scen[0];
   const draw = () => {
     const sc = sel.value;
     const body = $("optBody");
     body.innerHTML = "";
-    const runs = opt.runs.filter((r: any) => r.scenario === sc);
+    const runs = runsAll.filter((r: any) => r.scenario === sc && r.feasible !== false);
     const algos = Object.keys(ALGO).filter((a) => runs.some((r: any) => r.algorithm === a));
-    body.appendChild(stripChart("Best design found per run", algos.map((a) => ({ label: ALGO[a], values: runs.filter((r: any) => r.algorithm === a).map((r: any) => r.trips) })), "weekday trips"));
+    body.appendChild(stripChart("Best design found per run", algos.map((a) => ({ label: ALGO[a], values: runs.filter((r: any) => r.algorithm === a).map((r: any) => r.value ?? r.trips) })), unit, vf));
     const cmp = opt.comparison?.[sc];
-    if (cmp) {
+    if (cmp?.summary) {
       const pw = Object.fromEntries((cmp.pairwise_vs_best ?? []).map((p: any) => [p.vs, p]));
       body.insertAdjacentHTML(
         "beforeend",
         `<p class="chart-caption">Best median: <b>${esc(ALGO[cmp.best_algorithm] ?? cmp.best_algorithm)}</b>. ${cmp.friedman ? `Friedman χ² = ${cmp.friedman.statistic.toFixed(1)}, p = ${cmp.friedman.p.toPrecision(2)}.` : ""} n = ${cmp.n_seeds} seeds.</p>
-        <table><thead><tr><th>Algorithm</th><th class="num">Median trips</th><th class="num">IQR</th><th class="num">Â₁₂</th><th class="num">p (Holm)</th></tr></thead><tbody>${algos
+        <table><thead><tr><th>Algorithm</th><th class="num">Median</th><th class="num">IQR</th><th class="num">Â₁₂</th><th class="num">p (Holm)</th></tr></thead><tbody>${algos
           .map((a) => {
             const s = cmp.summary[a];
             const p = pw[a];
             return `<tr><td>${ALGO[a]}</td><td class="num">${fmt.int(s?.median)}</td><td class="num">${fmt.int(s ? s.q3 - s.q1 : null)}</td><td class="num">${p ? p.A12.toFixed(2) : "—"}</td><td class="num">${p ? p.p_holm.toPrecision(2) : "best"}</td></tr>`;
           })
-          .join("")}</tbody></table><p class="small muted">Â₁₂ = probability the best algorithm beats this one in a random pair of runs (0.5 = no difference).</p>`,
+          .join("")}</tbody></table><p class="small muted">Â₁₂ = probability that the best algorithm beats this one in a random pair of runs (0.5 = no difference).</p>`,
       );
     }
+    const nmax = Math.max(...runs.map((r: any) => r.n_evals ?? 0), 1);
+    const grid = Array.from({ length: 60 }, (_, k) => Math.round(1 + (k / 59) * (nmax - 1)));
     const series = algos.map((a, i) => {
-      const curves = runs.filter((r: any) => r.algorithm === a).map((r: any) => r.curve.filter((p: number[]) => p[1] === p[1]));
-      const grid = Array.from({ length: 60 }, (_, k) => Math.round(1 + (k / 59) * (Math.max(...runs.map((r: any) => r.n_evals)) - 1)));
+      const curves = runs.filter((r: any) => r.algorithm === a).map((r: any) => (r.curve ?? []).filter((p: number[]) => p[1] === p[1]));
       const pts: [number, number][] = [];
       for (const g of grid) {
-        const vals = curves.map((c: number[][]) => {
-          let v = NaN;
-          for (const p of c) if (p[0] <= g) v = p[1];
-          return v;
-        }).filter((v: number) => !isNaN(v)).sort((x: number, y: number) => x - y);
+        const vals = curves
+          .map((c: number[][]) => {
+            let v = NaN;
+            for (const p of c) if (p[0] <= g) v = p[1];
+            return v;
+          })
+          .filter((v: number) => !isNaN(v))
+          .sort((x: number, y: number) => x - y);
         if (vals.length) pts.push([g, vals[Math.floor(vals.length / 2)]]);
       }
       return { name: ALGO[a], color: CAT[i], pts };
     });
-    body.appendChild(lineChart("Convergence (median best-so-far)", series, "evaluations", "weekday trips"));
-    const front = opt.pareto?.[sc];
+    body.appendChild(figure(lineChart("Convergence (median best-so-far)", series, "evaluations", unit, { yfmt: (v) => fmt.int(v) }), "Median over seeds of the best feasible design found so far."));
+    const pf = opt.pareto?.[sc];
+    const front = Array.isArray(pf) ? pf : pf?.points;
     if (front?.length) {
-      const base = S.meta.networks.find((n) => n.id === "wmata");
-      const marker = sc === "greenfield" && base?.capex_p50_musd ? { x: base.capex_p50_musd / 1000, y: base.weekday_trips ?? 0, label: "Metrorail today" } : undefined;
-      body.appendChild(lineChart("Trade-off: ridership vs capital cost (Pareto front)", [{ name: "Pareto front", color: CAT[0], pts: front.map((p: any) => [p.capex_musd / 1000, p.trips]) }], "capital cost P50 ($B)", "weekday trips", { step: true, marker }));
-      body.appendChild(tableView(["Capex ($B)", "Weekday trips", "Low-wage trips"], front.map((p: any) => [(p.capex_musd / 1000).toFixed(1), Math.round(p.trips), Math.round(p.low_wage_trips)])));
+      const pts: [number, number][] = front.map((p: any) => [p.capex_musd / 1000, p.value ?? p.trips]);
+      body.appendChild(
+        figure(
+          lineChart(`Trade-off: ${unit} vs. capital cost (Pareto front)`, [{ name: "Pareto front", color: CAT[0], pts }], "capital cost P50 ($B)", unit, { step: true, yfmt: (v) => fmt.int(v), xfmt: (v) => fmt.one(v) }),
+          pf?.hypervolume != null
+            ? `Hypervolume ${fmt.int(pf.hypervolume)} ($M/yr × $M) against the do-minimum (${fmt.int(pf.do_minimum_value)}) and the budget. The best design captures ${fmt.pct(pf.share_of_ceiling_gain, 0)} of the gain of an unconstrained network containing every candidate line (${fmt.int(pf.ceiling?.value)}), a reference point, not a proven bound.`
+            : "Pooled non-dominated designs from all runs.",
+          tableView(["Capital ($B)", unit, "Weekday trips"], front.map((p: any) => [(p.capex_musd / 1000).toFixed(1), fmt.int(p.value ?? p.trips), Math.round(p.trips)])),
+        ),
+      );
     }
   };
   sel.addEventListener("change", draw);
@@ -443,50 +785,136 @@ async function renderOpt() {
 }
 
 // -------------------------------------------------------------------- validation
+const SENS_LABEL: Record<string, string> = {};
 async function renderValid() {
   const el = $("pane-valid");
+  el.innerHTML = skeleton();
   const v = await load<any>("validation.json").catch(() => ({}));
-  const f = S.meta.model.fit;
+  const f = S.meta.model.fit ?? {};
   const sv = f.station_validation?.excluding_airports ?? f.station_validation?.all ?? f.station_validation;
+  const od = v.od_2015;
   el.innerHTML = `<h2>How well does the model fit?</h2>
-    <p class="muted small">The mode-choice model is estimated on ACS 2020–24 tract commuting (Metrorail share) and checked on data it never saw: station entries and held-out counties.</p>
+    <p class="muted small">The mode-choice model is estimated on ACS 2020–24 tract commuting (Metrorail share) and checked against data it was not fitted to: held-out counties, station entries and WMATA's observed station-to-station trips.</p>
     <div class="kpis">
-      ${kpi("Tract fit (weighted R²)", fmt.one(f.weighted_r2_in_sample), "in sample")}
-      ${kpi("Held-out counties R²", fmt.one(f.weighted_r2_leave_one_county_out), "leave-one-county-out")}
-      ${sv ? kpi("Station entries, Pearson r", sv.pearson_r?.toFixed(2) ?? "—", `${sv.n_stations} stations, airports excluded`) : ""}
+      ${kpi("Tract fit (weighted R²)", fmt.two(f.weighted_r2_in_sample), "in sample")}
+      ${kpi("Held-out counties R²", fmt.two(f.weighted_r2_leave_one_county_out), "leave-one-county-out")}
+      ${sv ? kpi("Station entries, Pearson r", fmt.two(sv.pearson_r), `${sv.n_stations} stations, airports excluded`) : ""}
       ${sv ? kpi("Median station error", fmt.pct(sv.median_abs_pct_error, 0), `${fmt.pct(sv.share_within_50pct, 0)} within ±50%`) : ""}
+      ${od ? kpi("Station-pair flows, r", fmt.two(od.pair_share_pearson_r), `${fmt.int(od.n_pairs)} pairs, WMATA Oct 2015`) : ""}
+      ${od ? kpi("Trip-time distribution overlap", fmt.pct(od.trip_time?.coincidence_ratio, 0), "coincidence ratio (100% = identical)") : ""}
+      ${od ? kpi("Transfers per trip", fmt.two(od.transfers_per_trip_model), `observed OD on same network: ${fmt.two(od.transfers_per_trip_observed_od_on_model_network)}`, "", "wide") : ""}
     </div><div id="valCharts"></div>
     <h3>Estimated coefficients</h3>
-    <table><thead><tr><th>Term</th><th class="num">β</th><th class="num">bootstrap s.e.</th></tr></thead><tbody>${Object.entries(S.meta.model.beta).map(([k, b]) => `<tr><td>${esc(k)}</td><td class="num">${b.toFixed(3)}</td><td class="num">${(S.meta.model.beta_sd[k] ?? 0).toFixed(3)}</td></tr>`).join("")}</tbody></table>
-    <p class="small muted">Value of in-vehicle time implied relative to the access/wait weights is fixed by design (walk & wait ×2, 10-min transfer penalty); β<sub>gc</sub> converts generalized minutes into utility.</p>`;
+    <table><thead><tr><th>Term</th><th class="num">β</th><th class="num">bootstrap s.e.</th></tr></thead><tbody>${Object.entries(S.meta.model.beta)
+      .map(([k, b]) => `<tr><td>${esc(k)}</td><td class="num">${Number(b).toFixed(3)}</td><td class="num">${Number(S.meta.model.beta_sd[k] ?? 0).toFixed(3)}</td></tr>`)
+      .join("")}</tbody></table>
+    <p class="small muted">Walk and wait minutes are weighted ×2 and each transfer adds a 10-minute penalty (literature values); β<sub>gc</sub> converts generalized minutes into utility.</p>`;
   const box = $("valCharts");
   if (v.station_entries?.length) {
-    box.appendChild(scatterLog("Station entries: modeled vs observed", v.station_entries.map((r: any) => ({ x: r.modeled, y: r.observed, label: r.station })), "modeled", "observed (WMATA)"));
-    box.insertAdjacentHTML("beforeend", `<p class="chart-caption">Each dot is a Metrorail station; dashed line = perfect agreement. Under-predicted stations are mostly federal/military worksites and airports, which commute data under-represent (see docs/VALIDATION.md).</p>`);
-    box.appendChild(tableView(["Station", "Observed", "Modeled"], v.station_entries.map((r: any) => [r.station, Math.round(r.observed), Math.round(r.modeled)])));
+    const rows = v.station_entries.filter((r: any) => r.observed > 0 && (r.modelled ?? r.modeled) > 0);
+    box.appendChild(
+      figure(
+        scatterLog("Station entries: modeled vs. observed", rows.map((r: any) => ({ x: r.modelled ?? r.modeled, y: r.observed, label: r.station })), "modeled", "observed (WMATA)"),
+        "Each dot is a Metrorail station; the dashed line is perfect agreement. Under-predicted stations are mostly federal/military worksites and airports, which commute data under-represent.",
+        tableView(["Station", "Observed", "Modeled"], rows.map((r: any) => [r.station, Math.round(r.observed), Math.round(r.modelled ?? r.modeled)])),
+      ),
+    );
   }
-  if (v.runtime_fit) box.insertAdjacentHTML("beforeend", `<h3>Run-time model</h3><p class="small">Kinematic model fitted to ${v.runtime_fit.n_segments} GTFS segments: R² ${v.runtime_fit.r2?.toFixed(2)}, mean abs. error ${Math.round(v.runtime_fit.mae_s)} s.</p>`);
+  if (od?.bands?.length) {
+    box.appendChild(
+      figure(
+        barChart("Share of rail trips by station-to-station travel time", od.bands.map((b: any) => ({ label: b.label, values: [b.observed, b.model] })), [
+          { name: "Observed (WMATA 2015)", color: CAT[0] },
+          { name: "Model", color: CAT[1] },
+        ], { vfmt: (x) => fmt.pct(x, 0) }),
+        `Observed tap-in/tap-out pairs (October 2015 average weekday) vs. the model's station-to-station demand on the same network, both as shares. Mean rail time: observed ${fmt.one(od.trip_time?.mean_min_observed)} min, model ${fmt.one(od.trip_time?.mean_min_model)} min.`,
+        tableView(["Travel time", "Observed", "Model"], od.bands.map((b: any) => [b.label, fmt.pct(b.observed), fmt.pct(b.model)])),
+      ),
+    );
+  }
+  if (od?.top_pairs?.length) {
+    const tp = od.top_pairs.slice(0, 150).filter((p: any) => p.observed_share > 0 && p.model_share > 0);
+    box.appendChild(
+      figure(
+        scatterLog("Busiest station pairs: model vs. observed share", tp.map((p: any) => ({ x: p.model_share * 1e4, y: p.observed_share * 1e4, label: `${p.station_a} ↔ ${p.station_b}` })), "model (per 10,000 trips)", "observed (per 10,000 trips)"),
+        "The 150 busiest observed station pairs (both directions combined). Pairs were never used in estimation.",
+      ),
+    );
+  }
+  if (v.choice_set?.length) {
+    box.insertAdjacentHTML(
+      "beforeend",
+      `<h3>Station choice set</h3><p class="small muted">How many nearby stations each neighborhood may use. Smaller sets reproduce transfers better but make adding a line <i>lose</i> riders, a sign of model artefacts; the model keeps 32.</p>
+      <table><thead><tr><th class="num">Stations</th><th class="num">Station r</th><th class="num">Transfers / trip</th><th class="num">Δ trips adding Purple Line</th></tr></thead><tbody>${v.choice_set
+        .map((r: any) => `<tr><td class="num">${r.k_active}</td><td class="num">${fmt.two(r.station_pearson_r)}</td><td class="num">${fmt.two(r.transfers_per_trip)}</td><td class="num">${r.delta_trips_adding_purple_line >= 0 ? "+" : ""}${fmt.int(r.delta_trips_adding_purple_line)}</td></tr>`)
+        .join("")}</tbody></table>`,
+    );
+  }
+  if (v.sensitivity?.length) renderSensitivity(box, v.sensitivity);
+  if (v.benchmarks?.length) {
+    const rows = v.benchmarks.filter((r: any) => Number.isFinite(r.gap_pct));
+    const insts = [...new Set(rows.map((r: any) => r.instance))] as string[];
+    const algos = Object.keys(ALGO).filter((a) => rows.some((r: any) => r.algorithm === a));
+    const best = insts.map((i) => rows.filter((r: any) => r.instance === i).sort((x: any, y: any) => x.gap_pct - y.gap_pct)[0]);
+    box.insertAdjacentHTML("beforeend", `<h3>Optimizer benchmark</h3>`);
+    box.appendChild(
+      figure(
+        barChart("Gap to best published solution, best algorithm per instance", best.map((r: any) => ({ label: r.instance, values: [r.gap_pct / 100], note: `${ALGO[r.algorithm] ?? r.algorithm}: mean ${fmt.two(r.cp_mean)} min vs. best known ${fmt.two(r.best_known_cp)}` })), [{ name: "gap", color: CAT[0] }], { vfmt: (x) => fmt.pct(x, 1) }),
+        "Standard route-network benchmarks (Mandl 1979; Mumford 2013), passenger cost C<sub>p</sub> (mean travel time + 5 min per transfer). The same algorithm code runs here and on the DC problem; gaps show how close it gets to the best published routes.",
+        tableView(["Instance", ...algos.map((a) => ALGO[a])], insts.map((i) => [i, ...algos.map((a) => fmt.pct((rows.find((r: any) => r.instance === i && r.algorithm === a)?.gap_pct ?? NaN) / 100, 1))])),
+      ),
+    );
+  }
+  if (v.runtime_fit) box.insertAdjacentHTML("beforeend", `<h3>Run-time model</h3><p class="small">Kinematic model fitted to ${v.runtime_fit.n_segments} GTFS segments: R² ${fmt.two(v.runtime_fit.r2)}, mean abs. error ${Math.round(v.runtime_fit.mae_s)} s.</p>`);
   if (v.alignment_classifier) box.insertAdjacentHTML("beforeend", `<h3>Alignment rule</h3><p class="small">Tunnel / elevated / at-grade rule calibrated on Metrorail's built alignments; cross-validated accuracy ${fmt.pct(v.alignment_classifier.cv_accuracy ?? v.alignment_classifier.cv_balanced_accuracy, 0)}.</p>`);
+}
+
+function renderSensitivity(box: HTMLElement, rows: any[]) {
+  const measure = rows.some((r) => r.user_benefit_musd_yr != null) ? "user_benefit_musd_yr" : "weekday_trips";
+  const scen = ["expansion_25B", "expansion_10B", "expansion_50B"].find((n) => rows.some((r) => r.network === n));
+  if (!scen) return;
+  const val = (c: string, n: string) => rows.find((r) => r.case === c && r.network === n)?.[measure];
+  const gain = (c: string) => val(c, scen) - val(c, "wmata_purple");
+  const g0 = gain("base");
+  if (!Number.isFinite(g0) || g0 === 0) return;
+  const cases = [...new Set(rows.map((r) => r.case))].filter((c) => c !== "base") as string[];
+  const data = cases.map((c) => ({ label: SENS_LABEL[c] ?? c.replace(/_/g, " "), pct: gain(c) / g0 - 1, tip: `gain ${fmt.int(gain(c))} vs. base ${fmt.int(g0)}` })).filter((d) => Number.isFinite(d.pct));
+  box.insertAdjacentHTML("beforeend", `<h3>Sensitivity</h3>`);
+  box.appendChild(
+    figure(
+      tornado(`Change in the ${prettyName(scen).replace("Expansion — ", "")} design's added ${measure === "weekday_trips" ? "ridership" : "user benefit"}, by assumption`, data),
+      "Each bar re-runs the model with one assumption changed (re-estimating the choice model where the assumption affects behavior) and shows how the design's gain over the committed network moves relative to the base case.",
+      tableView(["Case", "Change vs. base"], data.map((d) => [d.label, `${d.pct >= 0 ? "+" : ""}${(d.pct * 100).toFixed(1)}%`])),
+    ),
+  );
 }
 
 // ------------------------------------------------------------------------ about
 function renderAbout() {
   const m = S.meta;
   $("pane-about").innerHTML = `<h2>About remetro</h2>
-    <p>remetro designs and evaluates rail networks for the Washington region from open data. Designs are produced by six optimization algorithms competing on equal terms, then evaluated with one consistent model chain: commute demand (LEHD LODES 2024) → generalized travel cost over the network → a mode-choice model calibrated to Census commuting → assignment, crowding, job access, equity and cost.</p>
+    <p>remetro designs and evaluates rail networks for the Washington region from open data. Designs come from seven optimization algorithms competing on equal terms (benchmarked on standard route-network instances), then are evaluated with one consistent model chain: commute demand (LEHD LODES 2024) → generalized travel cost over the network → a mode-choice model calibrated to Census commuting → assignment, crowding, user benefit, job access, equity and cost.</p>
     <h3>Read this before quoting a number</h3>
     <ul class="small">
       <li>These are <b>sketch-planning</b> results, not a forecast for a funded project. Capital costs are AACE Class 5 (−50%/+100%).</li>
       <li>The model represents weekday commuting; non-work and airport trips enter only through one system-wide scale factor.</li>
-      <li>Hypothetical lines assume WMATA-like heavy rail, 6-minute peak headways unless optimized otherwise, and Metrorail-calibrated run times.</li>
+      <li>Benefit–cost ratios count user benefits only; see the Overview note.</li>
+      <li>Hypothetical lines assume WMATA-like heavy rail with Metrorail-calibrated run times; parallel services on shared track are not credited with combined frequency.</li>
       <li>Every assumption, with its source or sensitivity test, is listed in docs/METHODS.md and docs/VALIDATION.md.</li>
     </ul>
     <h3>Data sources</h3>
-    <table><tbody>${m.sources.slice(0, 40).map((s) => `<tr><td class="small">${esc(s.description)}</td><td class="small">${esc(s.license ?? "")}</td></tr>`).join("")}</tbody></table>
+    <table><tbody>${m.sources.slice(0, 60).map((s) => `<tr><td class="small">${esc(s.description ?? "")}</td><td class="small">${esc(s.license ?? "")}</td></tr>`).join("")}</tbody></table>
     <p class="small muted">Bundle generated ${esc(m.generated_utc)}. Basemap © OpenStreetMap contributors, OpenFreeMap.</p>`;
 }
 
+window.addEventListener("unhandledrejection", (e) => {
+  console.error(e.reason);
+  toast(`Unexpected error: ${e.reason?.message ?? e.reason}`);
+});
+
 boot().catch((e) => {
   console.error(e);
-  $("pane-overview").innerHTML = `<h2>Could not load data</h2><p>${esc(String(e))}</p><p class="small">Run <code>remetro export</code> to build the data bundle.</p>`;
+  const el = $("pane-overview");
+  errorCard(el, e, () => location.reload());
+  el.insertAdjacentHTML("beforeend", `<p class="small">If you are running locally, build the data bundle with <code>remetro export</code> and reload.</p>`);
 });

@@ -166,3 +166,25 @@ details.table-view summary { cursor: pointer; font-size: 12px; color: var(--acce
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 @media (forced-colors: active) { .bar > i, .swatch { forced-color-adjust: none; } }
+
+/* ---------- robustness: loading, errors, notices ---------- */
+.skeleton { display: grid; gap: 10px; }
+.skeleton i { display: block; height: 14px; border-radius: 6px; background: linear-gradient(90deg, var(--surface-2), var(--grid), var(--surface-2)); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; }
+.skeleton i:nth-child(2) { width: 80%; } .skeleton i:nth-child(3) { width: 60%; height: 80px; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.error-card { border: 1px solid color-mix(in srgb, var(--bad) 45%, transparent); background: color-mix(in srgb, var(--bad) 8%, var(--surface)); border-radius: 10px; padding: 12px; }
+.error-card h2 { color: var(--bad); }
+.error-card code { font-size: 12px; }
+.panel[aria-busy="true"] .panes { opacity: .55; transition: opacity .15s; }
+.map-notice { position: absolute; bottom: 36px; left: 12px; right: 12px; max-width: 420px; background: var(--surface); border: 1px solid var(--hair); box-shadow: var(--shadow); border-radius: 10px; padding: 8px 12px; font-size: 12.5px; z-index: 3; }
+.map-notice.fatal { inset: 0; max-width: none; border-radius: 0; display: grid; place-items: center; text-align: center; padding: 24px; background: var(--surface-2); }
+.toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 60; background: var(--ink); color: var(--surface); border-radius: 10px; padding: 8px 14px; font-size: 13px; box-shadow: var(--shadow); max-width: min(560px, 92vw); }
+.toast button { margin-left: 10px; background: none; border: 0; color: inherit; text-decoration: underline; cursor: pointer; }
+
+/* ---------- figures ---------- */
+figure.fig { margin: 14px 0 6px; }
+.seg { display: inline-flex; border: 1px solid var(--hair); border-radius: 8px; overflow: hidden; margin: 6px 0; }
+.seg button { border: 0; background: var(--surface-2); padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer; color: var(--ink-2); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.kpi.wide { grid-column: 1 / -1; }
+.note { font-size: 12px; color: var(--ink-2); border-top: 1px dashed var(--hair); padding-top: 6px; margin-top: 8px; }

@@ -1,0 +1,18 @@
+{
+ "source": "WMATA PlanItMetro OD, October 2015 average weekday (Internet Archive)",
+ "n_stations": 91,
+ "n_pairs": 4095,
+ "pair_share_pearson_r": 0.5817380086558924,
+ "pair_share_spearman_rho": 0.3702728686532699,
+ "top20_observed_pairs_share_of_trips": 0.061811054492041405,
+ "top20_model_share_of_same_pairs": 0.08185802337194367,
+ "station_share_pearson_r": 0.8010978934767068,
+ "trip_time": {
+  "coincidence_ratio": 0.5866702486315389,
+  "mean_min_observed": 25.038436387649565,
+  "mean_min_model": 16.569941981679477
+ },
+ "transfers_per_trip_observed_od_on_model_network": 0.35996115841374926,
+ "transfers_per_trip_model": 0.016649273081209122,
+ "note": "pattern comparison on shares; 2015 vs 2024 demand; see module docstring"
+}

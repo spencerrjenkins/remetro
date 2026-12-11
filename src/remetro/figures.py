@@ -24,6 +24,7 @@ ALGO_LABEL = {
     "random": "Random",
     "greedy": "Greedy",
     "sa": "Sim. annealing",
+    "alns": "ALNS",
     "mmas": "MAX–MIN ant",
     "ga": "Genetic",
     "nsga2": "NSGA-II",
@@ -67,8 +68,18 @@ def _save(fig, name: str) -> None:
     plt.close(fig)
 
 
+def _primary(runs: pd.DataFrame) -> pd.DataFrame:
+    """Phase-1 runs (primary objective) only; phase 2 is the objective sensitivity."""
+    if "objective" not in runs:
+        return runs
+    counts = runs["objective"].value_counts()
+    return runs[runs["objective"] == counts.index[0]]
+
+
 def fig_algorithms(runs: pd.DataFrame) -> None:
     import matplotlib.pyplot as plt
+
+    runs = _primary(runs)
 
     scen = sorted(runs["scenario"].unique(), key=lambda s: (s == "greenfield", s))
     algos = [a for a in ALGO_LABEL if a in runs["algorithm"].unique()]
@@ -76,17 +87,15 @@ def fig_algorithms(runs: pd.DataFrame) -> None:
     axes = np.atleast_1d(axes)
     for ax, sc in zip(axes, scen):
         g = runs[runs["scenario"] == sc]
-        base = g["trips"].min()
         for i, a in enumerate(algos):
-            v = g.loc[g["algorithm"] == a, "trips"].to_numpy() / 1000
+            v = g.loc[(g["algorithm"] == a) & g["feasible"], "value"].to_numpy()
             ax.plot([i] * len(v), v, "o", ms=4, color=CAT[0], alpha=0.75, mec="white", mew=0.6)
             if len(v):
                 ax.hlines(np.median(v), i - 0.3, i + 0.3, color=INK, lw=1.5)
         ax.set_xticks(range(len(algos)), [ALGO_LABEL[a] for a in algos], rotation=45, ha="right")
         ax.set_title(sc.replace("_", " "))
         ax.grid(axis="x", visible=False)
-        del base
-    axes[0].set_ylabel("Weekday trips (thousands)")
+    axes[0].set_ylabel("Annual user benefit ($M/yr)")
     fig.suptitle(
         "Best design per run (dots = seeds, bar = median)", x=0.01, ha="left", fontsize=10, color=INK
     )
@@ -96,6 +105,8 @@ def fig_algorithms(runs: pd.DataFrame) -> None:
 
 def fig_convergence(runs: pd.DataFrame, budget: int) -> None:
     import matplotlib.pyplot as plt
+
+    runs = _primary(runs)
 
     scen = sorted(runs["scenario"].unique(), key=lambda s: (s == "greenfield", s))
     algos = [a for a in ALGO_LABEL if a in runs["algorithm"].unique()]
@@ -113,12 +124,10 @@ def fig_convergence(runs: pd.DataFrame, budget: int) -> None:
                 e, t = np.array(c).T
                 curves.append(np.interp(grid, e, t, left=np.nan))
             if curves:
-                ax.plot(
-                    grid, np.nanmedian(np.array(curves), 0) / 1000, color=CAT[i], lw=1.6, label=ALGO_LABEL[a]
-                )
+                ax.plot(grid, np.nanmedian(np.array(curves), 0), color=CAT[i], lw=1.6, label=ALGO_LABEL[a])
         ax.set_title(sc.replace("_", " "))
         ax.set_xlabel("Evaluations")
-    axes[0].set_ylabel("Best weekday trips (thousands)")
+    axes[0].set_ylabel("Best user benefit ($M/yr)")
     axes[-1].legend(loc="lower right", fontsize=7)
     fig.tight_layout()
     _save(fig, "convergence")
@@ -130,47 +139,45 @@ def fig_pareto() -> None:
     f = paths.OUTPUTS / "optimization" / "pareto.json"
     if not f.exists():
         return
-    fronts = json.loads(f.read_text())
+    fronts = {k: v for k, v in json.loads(f.read_text()).items() if not k.startswith("_")}
     fig, axes = plt.subplots(1, 2, figsize=(7, 2.8))
-    exp = [k for k in fronts if k.startswith("expansion")]
-    for i, k in enumerate(sorted(exp, key=lambda s: float(s.split("_")[1][:-1]))):
-        d = pd.DataFrame(fronts[k])
+    exp = sorted((k for k in fronts if k.startswith("expansion")), key=lambda s: float(s.split("_")[1][:-1]))
+    for i, k in enumerate(exp):
+        d = pd.DataFrame(fronts[k]["points"])
         if len(d):
             axes[0].step(
                 d["capex_musd"] / 1000,
-                d["trips"] / 1000,
+                d["value"] - fronts[k]["do_minimum_value"],
                 where="post",
                 color=CAT[i],
                 label=k.split("_")[1] + " budget",
             )
-    axes[0].set_title("Expansion: trips vs capital cost")
-    axes[0].set_xlabel("Capital cost P50 ($B, 2025)")
-    axes[0].set_ylabel("Weekday trips (thousands)")
+    axes[0].set_title("Expansion: added user benefit vs capital cost")
+    axes[0].set_xlabel("New capital cost P50 ($B, 2025)")
+    axes[0].set_ylabel("Added user benefit ($M/yr)")
     axes[0].legend(fontsize=7)
     if "greenfield" in fronts:
-        d = pd.DataFrame(fronts["greenfield"])
-        axes[1].step(d["capex_musd"] / 1000, d["trips"] / 1000, where="post", color=CAT[0])
+        d = pd.DataFrame(fronts["greenfield"]["points"])
+        axes[1].step(
+            d["capex_musd"] / 1000, d["value"], where="post", color=CAT[0], label="Greenfield designs"
+        )
         ev = paths.OUTPUTS / "evaluation" / "wmata.json"
         if ev.exists():
             w = json.loads(ev.read_text())
-            axes[1].plot(
-                w["cost"]["capex_p50_musd"] / 1000,
-                w["weekday_trips"] / 1000,
-                "s",
-                color=CAT[1],
-                ms=7,
-                mec="white",
-            )
-            axes[1].annotate(
-                "WMATA today",
-                (w["cost"]["capex_p50_musd"] / 1000, w["weekday_trips"] / 1000),
-                xytext=(6, -10),
-                textcoords="offset points",
-                fontsize=8,
-                color=INK,
-            )
-    axes[1].set_title("Greenfield: trips vs replacement cost")
+            if "user_benefit" in w:
+                axes[1].plot(
+                    w["cost"]["capex_full_replacement_musd"] / 1000,
+                    w["user_benefit"]["musd_per_year"],
+                    "s",
+                    color=CAT[1],
+                    ms=7,
+                    mec="white",
+                    label="WMATA today",
+                )
+        axes[1].legend(fontsize=7)
+    axes[1].set_title("Greenfield: user benefit vs replacement cost")
     axes[1].set_xlabel("Capital cost P50 ($B, 2025)")
+    axes[1].set_ylabel("User benefit ($M/yr)")
     fig.tight_layout()
     _save(fig, "pareto")
 
@@ -331,6 +338,9 @@ def tables() -> None:
         "usd_per_trip_full_cost": "$/trip (full cost)",
         "delta_trips": "Δ trips",
         "usd_per_new_trip": "$/new trip",
+        "delta_benefit_musd_yr": "Δ benefit $M/yr",
+        "bcr": "BCR (user benefits)",
+        "below_sufficiency_45_all": "Below 100k jobs@45",
     }
     t = d[[c for c in cols if c in d]].rename(columns=cols)
     out = paths.OUTPUTS / "tables"
@@ -346,13 +356,15 @@ def tables() -> None:
         cmp = json.loads(c.read_text())
         rows = []
         for sc, r in cmp.items():
+            if sc.startswith("_"):
+                continue
             pw = {p["vs"]: p for p in r.get("pairwise_vs_best", [])}
             for a, sm in r["summary"].items():
                 rows.append(
                     {
                         "Scenario": sc,
                         "Algorithm": ALGO_LABEL.get(a, a),
-                        "Median trips": sm["median"],
+                        "Median benefit $M/yr": sm["median"],
                         "IQR": sm["q3"] - sm["q1"],
                         "Best": sm["best"],
                         "Â12 (best vs this)": pw.get(a, {}).get("A12"),

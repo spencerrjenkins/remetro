@@ -102,7 +102,7 @@ is 0.80; 5-fold CV accuracy is 0.77. Water crossings (TIGER AREAWATER polygons
 
 ### 3.4 Access (`network/candidates.build_access`)
 
-For each zone end, the 32 nearest universe stations within 15 km are stored, sorted
+For each zone end, the 32 cheapest universe stations within 40 km are stored, sorted
 by generalized access cost:
 
 - **walk:** crow-fly distance × 1.30 circuity at 4.8 km/h, up to 2 km, weighted ×2;
@@ -110,12 +110,18 @@ by generalized access cost:
   at the home end (park-and-ride or bus) or 18 min at the work end (bus only).
   These penalties are **ASSUMPTION**s.
 
+The 40 km feeder range was chosen by profile likelihood: the logit was re-estimated
+on ACS tract shares for ranges of 15, 25, 40 and 60 km (`choice.feeder_profile`,
+`outputs/validation/feeder_profile.csv`). The 15 km range used earlier left
+outer-suburban park-and-ride commuters with no rail option at all; 25 and 60 km are
+sensitivity cases.
+
 When a network is evaluated, the tables are compacted to its active stations
 (`skim.compact`). Every active station in the 32-station neighborhood is kept
 (`access.k_active` = 32), so generalized cost is exactly monotone in added service
 (tested). Smaller choice sets were tested and rejected because they make added
-service lose riders. The resulting under-prediction of transfers (0.008 per trip
-vs. 0.30 observed) is a documented limitation (VALIDATION.md §4), and k = 2 is a
+service lose riders. The resulting under-prediction of transfers (0.017 per trip
+vs. 0.30 observed) is a documented limitation (VALIDATION.md §4–5), and k = 2 is a
 sensitivity case.
 
 ### 3.5 Generalized cost (`network/skim.py`)
@@ -188,8 +194,44 @@ and 60 min.
 - Inequality is reported as the Palma ratio (top 10% / bottom 40% of residents by
   access) and Lorenz curves.
 
+**Sufficiency.** The share of each group whose 45-minute job access falls below a
+minimum standard (`equity.sufficiency_jobs`, default 100,000 jobs, a normative
+**ASSUMPTION** reported at every time threshold). This complements the Palma ratio,
+which measures spread, with a measure of shortfall (Martens, Singer & Cohen-Zada 2022;
+Ryan & Martens 2023).
+
 **Coverage.** Residents, jobs, low-income residents and zero-vehicle households
 within 800 m (crow-fly) of a station.
+
+**User benefit.** Consumer surplus relative to "no rail", from the logit logsum
+(de Jong et al. 2007): for each OD pair, ln(1 + e^V) / |β_gc| generalized minutes per
+trip. This is scaled by κ, converted to hours, and valued at the USDOT value of
+travel time for commuting ($20.10/h, 2024 $) over 300 weekday-equivalents per year.
+The change against a comparator is the project's user benefit.
+
+**Comparators.** Expansions are compared with Metrorail + Purple Line. Greenfield
+designs and the Purple Line itself are compared with Metrorail today.
+
+**Benefit–cost ratio.** Δ user benefit / (new capital × CRF + ΔO&M). This counts
+**user benefits only**. Decongestion, emissions, safety, reliability and
+agglomeration are omitted, so it is a lower bound on a full USDOT BCA and is used to
+rank designs, not to judge fundability.
+
+**FTA CIG–style measures.** These follow the definitions of the Capital Investment
+Grants mobility and cost-effectiveness measures:
+- weekday boardings on the new lines;
+- the same with transit-dependent riders weighted ×2, using the zero-vehicle share
+  of modeled riders;
+- annualized cost per project boarding.
+
+Boardings over-count linked trips that ride two new lines, so these are indicative
+only, not FTA ratings.
+
+**Phasing.** For each expansion design, a greedy build order. Starting from the
+committed network, add next the line with the largest added user benefit per dollar
+of capital. The cumulative curve shows how much of a design's value an early,
+partial build captures. Construction durations and annual budget profiles are
+ignored (cf. Canca et al. 2019).
 
 ## 6. Cost (`cost.py`, `reference.py`)
 
@@ -225,7 +267,10 @@ The optimism-bias uplift (+44.7%, the mean rail cost overrun in Flyvbjerg, Holm 
 Buhl 2002) is reported separately and never enters the optimizer.
 
 **Operations and maintenance.** Annual car revenue-hours × $438.12 (NTD 2025, WMATA
-heavy rail). Service hours: 6 peak + 13 off-peak hours per weekday, 255 weekdays,
+heavy rail). Modeled revenue-hours assume 8-car trains at all hours, which
+overstates WMATA's NTD-reported total by 16%. They are therefore scaled by 0.860,
+so that today's network reproduces its NTD vehicle revenue-hours and operating cost
+($1.79 B). Service hours: 6 peak + 13 off-peak hours per weekday, 255 weekdays,
 and 110 weekend days of 18 h (**ASSUMPTION**).
 
 **Cost-effectiveness.** (Capital × capital-recovery factor + O&M) / annual trips.
@@ -251,8 +296,18 @@ with a peak headway in {4, 6, 8, 10, 12} min.
 
 Infeasible solutions are handled with Deb's feasibility rules.
 
-**Objective.** Maximize modeled weekday trips. NSGA-II jointly maximizes trips and
-minimizes capital cost. Low-wage trips are recorded for every evaluated solution.
+**Objective.** Maximize annual **user benefit** (§5) subject to the constraints.
+Ridership is a proxy that rewards slow detours collecting riders without saving them
+time; welfare is the standard appraisal basis (FTA CIG, USDOT BCA). NSGA-II jointly
+maximizes benefit and minimizes capital cost. For every evaluated solution, weekday
+trips, low-wage trips, transit-dependent trips and O&M are also recorded.
+
+Phase 2 re-optimizes each scenario to maximize **weekday trips**, using that
+scenario's best phase-1 algorithm with 6 seeds. This objective-sensitivity run shows
+how much the choice of objective changes the designs.
+
+Benefit net of O&M was tested and rejected as the objective. Modeled user benefit
+per commute trip is below rail O&M per trip, so "build nothing" wins.
 
 **Scenarios:**
 
@@ -272,6 +327,12 @@ or truncate lines beyond the pool.
 - **Greedy:** best marginal trips per $ over 40 sampled lines per step; then local
   search.
 - **Simulated annealing:** relative temperature 0.05 → 0.0005, geometric cooling.
+- **Adaptive large neighborhood search** (Ropke & Pisinger 2006):
+  - destroy operators: remove a random line, the line with the least benefit, or the
+    most expensive line;
+  - repair operators: random, greedy-best-of-sample and cheapest feasible;
+  - operator weights adapt every 25 iterations (scores 33/9/13, reaction 0.1);
+  - acceptance as in SA.
 - **MAX–MIN Ant System:** 10 ants, α = 1, β = 2, ρ = 0.1, τ ∈ [τ_min, τ_max],
   iteration- and global-best deposit.
 - **Genetic algorithm:** population 30, Mumford crossover, p_c = 0.9, p_m = 0.5,
@@ -292,8 +353,23 @@ or truncate lines beyond the pool.
 - Wilcoxon signed-rank tests against the best algorithm, Holm-corrected;
 - Vargha–Delaney Â12 effect sizes.
 
-**Pareto fronts.** Non-dominated (trips, capital cost) among all evaluated
-solutions of all runs, per scenario.
+**Pareto fronts and indicators.** Non-dominated (benefit, capital cost) among all
+evaluated solutions of all runs, per scenario.
+- **Hypervolume** (Zitzler et al. 2003) is computed against a fixed reference corner:
+  the do-minimum network's benefit and the budget.
+- **Unconstrained ceiling:** the benefit of a network containing every pool line at a
+  4-minute headway, ignoring the budget. The best design's share of the gain to this
+  ceiling shows how much budget-constrained designs capture. It is a reference value,
+  not a proven bound, because station choice sets make the objective only
+  approximately monotone.
+
+**Benchmarks (`benchmarks/utrp.py`).** To show that the algorithms are competent,
+the same code runs, through a `UTRPProblem` adapter, on the standard urban transit
+routing instances: Mandl (1979) and Mumford0–3 (Mumford 2013). The objective is
+passenger cost C_p = mean travel time + 5 min per transfer, with the instances'
+route-count and length limits. Each run gets 10,000 evaluations and 5 seeds. Results
+are reported as gaps to the best published C_p. The evaluator reproduces Mumford's
+6-route Mandl solution exactly (C_p 10.27, 95.4% of demand direct; unit test).
 
 ## 8. Software and performance
 

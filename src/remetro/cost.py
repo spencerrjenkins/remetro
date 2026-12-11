@@ -15,7 +15,9 @@ reported ~$190B networks with no uncertainty.  Here:
   class); a Monte Carlo propagates them and an optimism-bias uplift (Flyvbjerg 2004,
   rail: +40% at P50, +57% at P80 of the reference forecast-to-outturn distribution)
   is reported separately so the raw and bias-adjusted numbers are both visible.
-* O&M = annual train-hours × cars × cost per vehicle revenue hour (NTD, WMATA HR).
+* O&M = annual train-hours × cars × cost per vehicle revenue hour (NTD, WMATA HR),
+  with vehicle revenue hours scaled so the existing WMATA network reproduces its
+  NTD-reported VRH (the uncalibrated fleet model overstates it by ~16%).
 
 The optimizers need only the fast deterministic P50 (``CostModel.capex``); the
 Monte Carlo is run for the final reported networks.
@@ -123,6 +125,26 @@ class CostModel:
         self.edge_cost = self.km * self.unit_km[self.align_code] + self.water_km * wp
         if self.sunk:
             self.edge_cost[self.existing_edge] = 0.0
+        self.vrh_factor = self._vrh_factor()
+
+    def _vrh_factor(self) -> float:
+        """Scale on modeled VRH that matches the existing network to NTD (cached per universe)."""
+        cached = getattr(self.U, "_vrh_factor", None)
+        if cached is not None:
+            return cached
+        target = self.p.get("vrh_target_existing_network")
+        f = paths.PROCESSED / "networks" / "wmata.json"
+        factor = 1.0
+        if target and f.exists():
+            import json
+
+            net = self.U.compile_json(json.loads(f.read_text()))
+            self.vrh_factor = 1.0
+            raw = self.fleet(net)[1]
+            factor = float(target) / raw if raw > 0 else 1.0
+            log.info("O&M calibration: modeled VRH %.0f vs NTD %.0f → factor %.3f", raw, target, factor)
+        self.U._vrh_factor = factor
+        return factor
 
     # ---------------------------------------------------------------- structure
     def edges_of(self, net) -> np.ndarray:
@@ -167,7 +189,7 @@ class CostModel:
             vrh += p["cars_per_train"] * (
                 train_hours_day * sh["weekdays"] + train_hours_we * sh["weekend_days"]
             )
-        return trains, vrh
+        return trains, vrh * getattr(self, "vrh_factor", 1.0)
 
     # ---------------------------------------------------------------- fast path
     def capex(self, net) -> float:

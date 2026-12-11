@@ -109,6 +109,10 @@ def unit_costs() -> dict:
     return {"per_km_musd": out, "reference_projects": used}
 
 
+def _ntd_wmata(ops: dict) -> dict:
+    return ops.get("ntd_wmata_heavy_rail", {}).get("report_year_2025", {})
+
+
 def build_reference_params(force: bool = False) -> None:
     cp = paths.REFERENCE / "cost_params.yaml"
     ct = paths.REFERENCE / "calibration_targets.yaml"
@@ -145,6 +149,10 @@ def build_reference_params(force: bool = False) -> None:
         # reported adjustment, never inside the optimizer.
         "optimism_bias": {"p50": 0.447, "p80": 0.447 * 1.4},
         "om_usd_per_vehicle_revenue_hour": vrh_cost or 438.12,
+        # The fleet model assumes 8-car trains at all hours; WMATA runs mixed consists and
+        # thinner off-peak service.  CostModel scales modeled VRH so that the existing
+        # network reproduces this NTD total (report year 2025).
+        "vrh_target_existing_network": _ntd_wmata(ops).get("vehicle_revenue_hours"),
         "service_hours": {
             "weekday_peak": 6,
             "weekday_offpeak": 13,

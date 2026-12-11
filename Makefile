@@ -2,7 +2,7 @@
 PY ?= python
 CFG ?= configs/dc.yaml
 
-.PHONY: install data model optimize evaluate export web paper all quick test lint bench clean-outputs
+.PHONY: install data model optimize benchmark evaluate export web paper all quick test lint bench clean-outputs
 
 install:            ## create the environment (uv recommended)
 	uv venv --python 3.12 && uv pip install -e ".[dev]"
@@ -23,6 +23,9 @@ model:              ## estimate and validate the mode-choice model
 optimize:           ## all scenarios × algorithms × seeds (≈1 h on 8 cores)
 	$(PY) -m remetro optimize --config $(CFG)
 
+benchmark:          ## optimizers on the Mandl / Mumford UTRP instances (validation against the literature)
+	$(PY) -m remetro benchmark --config $(CFG)
+
 evaluate:           ## evaluate designs with uncertainty, then the sensitivity analysis
 	$(PY) -m remetro evaluate --config $(CFG)
 	$(PY) -m remetro sensitivity --config $(CFG)
@@ -36,7 +39,7 @@ web:                ## build the static site into web/dist
 paper:              ## build paper/main.pdf (numbers come from outputs/tables/numbers.tex)
 	cd paper && pdflatex -interaction=nonstopmode main.tex && bibtex main && pdflatex -interaction=nonstopmode main.tex && pdflatex -interaction=nonstopmode main.tex
 
-all: data model optimize evaluate export web paper
+all: data model optimize benchmark evaluate export web paper
 
 quick:              ## smoke test of the downstream pipeline (minutes)
 	$(PY) -m remetro optimize --quick --config $(CFG)

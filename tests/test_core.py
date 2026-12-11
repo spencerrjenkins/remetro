@@ -289,19 +289,20 @@ def test_palma():
 def test_deb_feasibility_rules():
     from remetro.optimize.problem import Problem, Result
 
-    feas_lo = Result(100.0, 1.0, 0.0, True, 0.0)
-    feas_hi = Result(200.0, 1.0, 0.0, True, 0.0)
-    inf_small = Result(999.0, 1.0, 0.0, False, 0.1)
-    inf_big = Result(999.0, 1.0, 0.0, False, 0.5)
+    feas_lo = Result(100.0, 1.0, 0.0, True, 0.0, value=100.0)
+    feas_hi = Result(200.0, 1.0, 0.0, True, 0.0, value=200.0)
+    inf_small = Result(999.0, 1.0, 0.0, False, 0.1, value=999.0)
+    inf_big = Result(999.0, 1.0, 0.0, False, 0.5, value=999.0)
     assert Problem.better(feas_lo, inf_small)  # any feasible beats any infeasible
     assert not Problem.better(inf_small, feas_lo)
-    assert Problem.better(feas_hi, feas_lo)  # feasible: more trips wins
+    assert Problem.better(feas_hi, feas_lo)  # feasible: higher objective value wins
     assert Problem.better(inf_small, inf_big)  # infeasible: smaller violation wins
 
 
 def test_evaluation_budget_is_hard_and_cache_is_free():
     from types import SimpleNamespace
 
+    from remetro.model import Objective
     from remetro.optimize.problem import BudgetExhausted, Problem
 
     calls = []
@@ -311,11 +312,15 @@ def test_evaluation_budget_is_hard_and_cache_is_free():
         n_evals=0,
         key=lambda sol: tuple(sol),
         U=SimpleNamespace(
-            compile=lambda lines: lines, trips_fast=lambda net, p: (calls.append(1) or 1.0, 0.0)
+            compile=lambda lines: lines,
+            objective_fast=lambda net, p: calls.append(1) or Objective(1.0, 0.0, 1.0, 0.0),
         ),
         to_lines=lambda sol: sol,
         params=None,
-        cost=SimpleNamespace(capex=lambda net: 5.0),
+        cost=SimpleNamespace(capex=lambda net: 5.0, om_musd=lambda net: 1.0),
+        objective="user_benefit",
+        usd_per_hour=20.0,
+        days=300.0,
         budget_musd=10.0,
         tph_violation=lambda sol: 0.0,
         tph_cap=30.0,
@@ -328,3 +333,125 @@ def test_evaluation_budget_is_hard_and_cache_is_free():
     assert stub.n_evals == 2 and len(calls) == 2
     with pytest.raises(BudgetExhausted):
         Problem.evaluate(stub, ["c"])
+
+
+# ------------------------------------------------------------------ UTRP benchmark
+def _published_mandl_routes(title: str) -> list:
+    from remetro.benchmarks.utrp import DATA
+    from remetro.optimize.problem import Line
+
+    lines = (DATA / "mandl" / "literature_solutions.txt").read_text().splitlines()
+    i = lines.index(title)
+    k = int(lines[i + 1])
+    return [Line(tuple(int(x) - 1 for x in r.split("-"))) for r in lines[i + 2 : i + 2 + k]]
+
+
+def test_utrp_evaluator_reproduces_published_mandl_solution():
+    """Mumford (2013) reports C_p = 10.27 min and d0 = 95.38% for her best-passenger
+    6-route Mandl network; our evaluator must reproduce both."""
+    from remetro.benchmarks.utrp import UTRPProblem
+
+    P = UTRPProblem.from_name("mandl")
+    sol = _published_mandl_routes("Mumford (2013) 6 best passenger")
+    r = P.evaluate(sol)
+    assert r.feasible
+    assert r.trips == pytest.approx(10.27, abs=0.005)
+    assert P.transfer_shares(sol)["d0"] == pytest.approx(0.9538, abs=0.001)
+
+
+def test_utrp_infeasible_when_routes_missing():
+    from remetro.benchmarks.utrp import UTRPProblem
+
+    P = UTRPProblem.from_name("mandl")
+    sol = _published_mandl_routes("Mumford (2013) 6 best passenger")[:3]
+    r = P.evaluate(sol)
+    assert not r.feasible and r.violation >= 3
+
+
+# ------------------------------------------------------ indicators (v2.0 additions)
+def test_hypervolume_2d_matches_hand_computation():
+    from remetro.optimize.indicators import hypervolume_2d, nondominated
+
+    pts = [(10, 2), (15, 5), (12, 6), (5, 1)]  # (12, 6) is dominated by (15, 5)
+    assert nondominated(np.array(pts, float)).tolist() == [[5, 1], [10, 2], [15, 5]]
+    # ref (0, 10): strips [1,2)*5 + [2,5)*10 + [5,10)*15 = 5 + 30 + 75
+    assert hypervolume_2d(pts, 0, 10) == pytest.approx(110)
+    assert hypervolume_2d([(1, 20)], 0, 10) == 0.0  # beyond the budget
+    assert hypervolume_2d([], 0, 10) == 0.0
+
+
+def test_tld_moment_gradient_matches_finite_differences():
+    """The trip-length moment's analytic gradient (choice.Estimator._tld) is exact."""
+    from remetro.choice import Estimator
+
+    rng = np.random.default_rng(1)
+    n, k = 400, 5
+    est = Estimator.__new__(Estimator)
+    est.X = np.column_stack([np.ones(n), rng.uniform(5, 60, n), rng.normal(size=(n, k - 2))])
+    est.f = rng.uniform(1, 10, n)
+    est.access = np.ones(n, bool)
+    est.set_tld(rng.integers(-1, 4, n), np.array([0.1, 0.3, 0.4, 0.2]), 1000.0)
+    beta = np.array([0.2, -0.05, 0.3, -0.2, 0.1])
+
+    def ll(b):
+        v = est.X @ b
+        return est._tld(1 / (1 + np.exp(-v)))
+
+    _, g = ll(beta)
+    eps = 1e-6
+    num = [(ll(beta + eps * e)[0] - ll(beta - eps * e)[0]) / (2 * eps) for e in np.eye(k)]
+    assert g == pytest.approx(num, rel=1e-4, abs=1e-6)
+
+
+def test_increments_bcr_and_cig_measures():
+    from remetro.evaluate import add_increments
+
+    cfg = {"economics": {"annualization_factor": 300, "cig_transit_dependent_weight": 2.0}}
+
+    class C(dict):
+        def get(self, k, d=None):
+            return dict.get(self, k, d)
+
+    base = {
+        "key": "base",
+        "weekday_trips": 1000.0,
+        "transit_dependent_trips": 100.0,
+        "user_benefit": {"musd_per_year": 50.0},
+        "lines": [{"id": "A", "boardings": 1000.0}],
+        "cost": {"om_musd_per_year": 10.0, "capex_full_replacement_musd": 0.0},
+    }
+    rep = {
+        "key": "expansion_x",
+        "weekday_trips": 1500.0,
+        "transit_dependent_trips": 300.0,
+        "user_benefit": {"musd_per_year": 80.0},
+        "lines": [{"id": "A", "boardings": 1100.0}, {"id": "N1", "boardings": 600.0}],
+        "cost": {"om_musd_per_year": 15.0, "capex_p50_musd": 100.0, "crf": 0.1, "capex_full_replacement_musd": 0},
+    }
+    add_increments(rep, base, C(cfg))
+    inc = rep["incremental"]
+    annual = 100 * 0.1 + 5  # M$/yr
+    assert inc["annualized_cost_musd"] == pytest.approx(annual)
+    assert inc["user_benefit_musd_per_year"] == pytest.approx(30)
+    assert inc["bcr"] == pytest.approx(30 / annual)
+    assert inc["usd_per_new_trip"] == pytest.approx(annual * 1e6 / (500 * 300))
+    # only the new line counts as the project; TD share 300/1500 = 0.2 → weight 1 + 0.2
+    assert inc["cig"]["project_boardings_per_weekday"] == 600
+    assert inc["cig"]["weighted_project_boardings"] == pytest.approx(600 * 1.2)
+
+
+def test_od_aliases_cover_every_renamed_station():
+    from remetro.odvalidation import ALIASES
+
+    assert ALIASES["White Flint"] == "North Bethesda"
+    assert ALIASES["Prince George's Plaza"] == "Hyattsville Crossing"
+    assert len(set(ALIASES.values())) == len(ALIASES)  # one-to-one
+
+
+@pytest.mark.parametrize("algo", ["random", "greedy", "sa", "alns", "mmas", "ga", "nsga2"])
+def test_every_algorithm_finds_a_feasible_utrp_route_set(algo):
+    """Regression: MMAS once never repaired its constructions and returned no feasible set."""
+    from remetro.benchmarks.utrp import _bench_task
+
+    r = _bench_task("mumford0", algo, 11, 600)
+    assert r["feasible"] and np.isfinite(r["cp"])

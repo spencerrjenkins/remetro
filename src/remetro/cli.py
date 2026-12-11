@@ -26,6 +26,7 @@ STAGES = [
     "optimize",  # run all algorithms × seeds × scenarios
     "evaluate",  # full evaluation + uncertainty of selected networks
     "sensitivity",  # re-estimate and re-evaluate under every flagged assumption
+    "benchmark",  # the same optimizers on the Mandl / Mumford UTRP benchmark instances
     "export",  # web bundle, GTFS export, tables, figures
 ]
 
@@ -77,6 +78,10 @@ def _run(stage: str, cfg, force: bool, args) -> None:
         from .sensitivity import run_sensitivity
 
         run_sensitivity(cfg, force=force)
+    elif stage == "benchmark":
+        from .benchmarks.utrp import run_benchmarks
+
+        run_benchmarks(cfg, force=force, workers=args.workers or None, quick=args.quick)
     elif stage == "export":
         from .export import export_all
 

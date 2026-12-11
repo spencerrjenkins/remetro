@@ -1,4 +1,7 @@
-// Data contracts for the static bundle written by `remetro export` (src/remetro/export.py).
+// Data contracts for the static bundle written by `remetro export` (src/remetro/export.py),
+// plus resilient loading (timeouts, retries, no cached failures) and runtime validation:
+// the bundle is produced by another program and may be stale, partial or hand-edited, so
+// every file is checked before the UI trusts it.
 
 export interface Station {
   id: string;
@@ -29,17 +32,41 @@ export interface Line {
   seg_load: number[][] | null;
 }
 
+export interface Incremental {
+  comparator: string;
+  weekday_trips: number;
+  capex_musd: number;
+  om_musd_per_year: number;
+  annualized_cost_musd: number;
+  usd_per_new_trip: number | null;
+  user_benefit_musd_per_year?: number;
+  net_benefit_musd_per_year?: number;
+  bcr?: number | null;
+  transit_dependent_trips?: number;
+  cig?: {
+    project_boardings_per_weekday: number;
+    weighted_project_boardings: number;
+    transit_dependent_weight: number;
+    annualized_cost_per_project_boarding_usd: number | null;
+  };
+}
+
+export interface PhaseStage {
+  stage: number;
+  line: string | null;
+  name?: string;
+  benefit_musd_yr: number;
+  capex_musd: number;
+  weekday_trips: number;
+}
+
 export interface Summary {
   weekday_trips?: number;
   weekday_trips_ci90?: [number, number];
-  incremental?: {
-    comparator: string;
-    weekday_trips: number;
-    capex_musd: number;
-    om_musd_per_year: number;
-    annualized_cost_musd: number;
-    usd_per_new_trip: number | null;
-  };
+  user_benefit?: { surplus_hours_per_weekday: number; musd_per_year: number; value_of_time_usd_per_hour: number };
+  transit_dependent_trips?: number;
+  incremental?: Incremental;
+  phasing?: PhaseStage[];
   transfers_per_trip?: number;
   rail_commute_share?: number;
   low_wage_share_of_rail_commuters?: number;
@@ -65,7 +92,7 @@ export interface Summary {
 export interface Network {
   name: string;
   title: string;
-  design: { scenario: string; algorithm: string; seed: number; budget_musd: number } | null;
+  design: { scenario: string; objective?: string; algorithm: string; seed: number; budget_musd: number; objective_value?: number } | null;
   stations: Station[];
   lines: Line[];
   transfer_links: { a: string; b: string; walk_m: number }[];
@@ -79,6 +106,11 @@ export interface NetIndex {
   weekday_trips: number | null;
   capex_p50_musd: number | null;
   route_km: number | null;
+  user_benefit_musd_yr?: number | null;
+  capex_full_replacement_musd?: number | null;
+  om_musd_yr?: number | null;
+  jobs_45_all?: number | null;
+  incremental?: Incremental | null;
 }
 
 export interface Meta {
@@ -97,43 +129,165 @@ export interface Universe {
   water_premium_musd_per_km: number;
 }
 
+// ------------------------------------------------------------------ validation
+export class DataError extends Error {
+  constructor(
+    message: string,
+    readonly file: string,
+  ) {
+    super(`${file}: ${message}`);
+    this.name = "DataError";
+  }
+}
+
+const isObj = (x: unknown): x is Record<string, any> => typeof x === "object" && x !== null && !Array.isArray(x);
+const num = (x: unknown): number | null => (typeof x === "number" && Number.isFinite(x) ? x : null);
+const str = (x: unknown, d = ""): string => (typeof x === "string" ? x : x == null ? d : String(x));
+
+/** Check and normalize meta.json. Throws DataError when the bundle is unusable. */
+export function validateMeta(x: unknown, file = "meta.json"): Meta {
+  if (!isObj(x)) throw new DataError("not a JSON object", file);
+  if (!Array.isArray(x.networks) || x.networks.length === 0) throw new DataError("lists no networks", file);
+  const networks = x.networks.filter((n: any) => isObj(n) && typeof n.id === "string" && /^[\w-]+$/.test(n.id));
+  if (!networks.length) throw new DataError("no network has a valid id", file);
+  const model = isObj(x.model) ? x.model : {};
+  return {
+    generated_utc: str(x.generated_utc, "unknown"),
+    region: isObj(x.region) ? { id: str(x.region.id), name: str(x.region.name, str(x.region.id)) } : { id: "", name: "" },
+    networks: networks.map((n: any) => ({ ...n, kind: ["baseline", "expansion", "greenfield"].includes(n.kind) ? n.kind : "expansion" })),
+    model: { beta: isObj(model.beta) ? model.beta : {}, beta_sd: isObj(model.beta_sd) ? model.beta_sd : {}, scale_trips: num(model.scale_trips) ?? 1, fit: isObj(model.fit) ? model.fit : {} },
+    assumptions: isObj(x.assumptions) ? x.assumptions : {},
+    sources: Array.isArray(x.sources) ? (x.sources.filter(isObj) as Meta["sources"]) : [],
+  };
+}
+
+/** Check and normalize one network bundle; drops malformed stations/lines instead of crashing. */
+export function validateNetwork(x: unknown, file: string): Network {
+  if (!isObj(x)) throw new DataError("not a JSON object", file);
+  if (!Array.isArray(x.stations) || !Array.isArray(x.lines)) throw new DataError("missing stations or lines", file);
+  const stations: Station[] = x.stations
+    .filter((s: any) => isObj(s) && typeof s.id === "string" && num(s.lon) != null && num(s.lat) != null)
+    .map((s: any) => ({ id: s.id, name: str(s.name, s.id), lon: s.lon, lat: s.lat, kind: str(s.kind, "existing"), entries: num(s.entries) ?? 0 }));
+  const ids = new Set(stations.map((s) => s.id));
+  const lines: Line[] = x.lines
+    .filter((l: any) => isObj(l) && Array.isArray(l.stations) && l.stations.length >= 2 && l.stations.every((s: any) => ids.has(s)))
+    .map((l: any) => ({
+      ...l,
+      id: str(l.id),
+      name: str(l.name, str(l.id)),
+      description: str(l.description),
+      color: /^#[0-9a-f]{3,8}$/i.test(l.color ?? "") ? l.color : "#666666",
+      existing: Boolean(l.existing),
+      coords: Array.isArray(l.coords) ? l.coords.filter((c: any) => Array.isArray(c) && num(c[0]) != null && num(c[1]) != null) : [],
+      seg_time_s: Array.isArray(l.seg_time_s) ? l.seg_time_s.map((t: any) => num(t) ?? 120) : [],
+      km: num(l.km) ?? 0,
+      headway_peak_min: num(l.headway_peak_min),
+      headway_offpeak_min: num(l.headway_offpeak_min),
+      boardings: num(l.boardings) ?? 0,
+      peak_hour_max_load: num(l.peak_hour_max_load) ?? 0,
+      peak_hour_capacity: num(l.peak_hour_capacity) ?? 0,
+      max_vc: num(l.max_vc),
+      seg_load: Array.isArray(l.seg_load) && l.seg_load.length === 2 ? l.seg_load : null,
+    }));
+  if (!stations.length) throw new DataError("has no valid stations", file);
+  return {
+    name: str(x.name),
+    title: str(x.title, str(x.name)),
+    design: isObj(x.design) ? (x.design as Network["design"]) : null,
+    stations,
+    lines,
+    transfer_links: Array.isArray(x.transfer_links) ? x.transfer_links.filter((t: any) => isObj(t) && ids.has(t.a) && ids.has(t.b)) : [],
+    summary: isObj(x.summary) ? x.summary : {},
+  };
+}
+
+// ---------------------------------------------------------------------- loading
 const base = `${import.meta.env.BASE_URL}data/`;
 const cache = new Map<string, Promise<any>>();
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-export function load<T>(path: string): Promise<T> {
+async function fetchJson(path: string, { timeoutMs = 20000, retries = 2 } = {}): Promise<unknown> {
+  let last: unknown;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), timeoutMs);
+    try {
+      const r = await fetch(base + path, { signal: ctl.signal });
+      if (r.status === 404) throw new DataError("not found in the data bundle (run `remetro export`)", path);
+      if (!r.ok) throw new DataError(`HTTP ${r.status}`, path);
+      const text = await r.text();
+      try {
+        return JSON.parse(text);
+      } catch {
+        throw new DataError("is not valid JSON", path);
+      }
+    } catch (e) {
+      last = e;
+      // 404 and malformed files will not fix themselves; retry only transient failures
+      if (e instanceof DataError && !/HTTP 5\d\d/.test(e.message)) throw e;
+      if (attempt < retries) await sleep(400 * 2 ** attempt);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  if (last instanceof DOMException && last.name === "AbortError") throw new DataError("timed out", path);
+  throw last instanceof Error ? last : new DataError(String(last), path);
+}
+
+/** Load (and cache) a bundle file. Failed loads are evicted so a retry refetches. */
+export function load<T>(path: string, validate?: (x: unknown, file: string) => T): Promise<T> {
   if (!cache.has(path)) {
-    cache.set(
-      path,
-      fetch(base + path).then((r) => {
-        if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`);
-        return r.json();
-      }),
-    );
+    const p = fetchJson(path).then((x) => (validate ? validate(x, path) : (x as T)));
+    p.catch(() => cache.delete(path));
+    cache.set(path, p);
   }
   return cache.get(path)!;
 }
 
-export const loadNetwork = (id: string) => load<Network>(`networks/${id}.json`);
+export const loadMeta = () => load<Meta>("meta.json", validateMeta);
+export const loadNetwork = (id: string) => {
+  if (!/^[\w-]+$/.test(id)) return Promise.reject(new DataError("invalid network id", id));
+  return load<Network>(`networks/${id}.json`, validateNetwork);
+};
 
 // ------------------------------------------------------------------ formatting
 const nf0 = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
 const nf1 = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
+const ok = (x?: number | null): x is number => x != null && Number.isFinite(x);
 export const fmt = {
-  int: (x?: number | null) => (x == null || !isFinite(x) ? "—" : nf0.format(x)),
-  one: (x?: number | null) => (x == null || !isFinite(x) ? "—" : nf1.format(x)),
-  k: (x?: number | null) => (x == null || !isFinite(x) ? "—" : x >= 1e6 ? `${nf1.format(x / 1e6)}M` : x >= 1e4 ? `${nf0.format(x / 1e3)}k` : nf0.format(x)),
-  pct: (x?: number | null, d = 1) => (x == null || !isFinite(x) ? "—" : `${(x * 100).toFixed(d)}%`),
-  busd: (musd?: number | null) => (musd == null || !isFinite(musd) ? "—" : musd >= 1000 ? `$${nf1.format(musd / 1000)}B` : `$${nf0.format(musd)}M`),
-  usd: (x?: number | null) => (x == null || !isFinite(x) ? "—" : `$${nf1.format(x)}`),
+  int: (x?: number | null) => (!ok(x) ? "—" : nf0.format(x)),
+  one: (x?: number | null) => (!ok(x) ? "—" : nf1.format(x)),
+  two: (x?: number | null) => (!ok(x) ? "—" : x.toFixed(2)),
+  k: (x?: number | null) => (!ok(x) ? "—" : Math.abs(x) >= 1e6 ? `${nf1.format(x / 1e6)}M` : Math.abs(x) >= 1e4 ? `${nf0.format(x / 1e3)}k` : nf0.format(x)),
+  pct: (x?: number | null, d = 1) => (!ok(x) ? "—" : `${(x * 100).toFixed(d)}%`),
+  busd: (musd?: number | null) => (!ok(musd) ? "—" : Math.abs(musd) >= 1000 ? `$${nf1.format(musd / 1000)}B` : `$${nf0.format(musd)}M`),
+  musdYr: (musd?: number | null) => (!ok(musd) ? "—" : `${fmt.busd(musd)}/yr`),
+  usd: (x?: number | null) => (!ok(x) ? "—" : `$${nf1.format(x)}`),
   min: (s: number) => `${Math.round(s / 60)} min`,
 };
 
 export function esc(s: string): string {
-  return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+  return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 }
 
 export function announce(msg: string): void {
-  const el = document.getElementById("live")!;
+  const el = document.getElementById("live");
+  if (!el) return;
   el.textContent = "";
   requestAnimationFrame(() => (el.textContent = msg));
+}
+
+/** Population-weighted empirical CDF: share of residents with value ≤ x, sampled at `xs`. */
+export function weightedCdf(values: number[], weights: number[], xs: number[]): number[] {
+  const idx = values.map((_, i) => i).filter((i) => Number.isFinite(values[i]) && weights[i] > 0);
+  idx.sort((a, b) => values[a] - values[b]);
+  const tot = idx.reduce((s, i) => s + weights[i], 0) || 1;
+  const out: number[] = [];
+  let j = 0;
+  let acc = 0;
+  for (const x of xs) {
+    while (j < idx.length && values[idx[j]] <= x) acc += weights[idx[j++]];
+    out.push(acc / tot);
+  }
+  return out;
 }

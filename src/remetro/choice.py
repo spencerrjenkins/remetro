@@ -45,6 +45,7 @@ class Estimator:
         t_of_od = tr_idx[U.o]
         keep_t = pd.Index(tr_codes).isin(tracts.index[tracts["commuters"] > 0])
         m = keep_t[t_of_od]
+        self.mask = m  # OD rows of the universe used here
         self.t = t_of_od[m]
         self.f = U.flow[m]
         self.X = U.X[m].copy()
@@ -66,6 +67,41 @@ class Estimator:
         pt = np.bincount(self.t, self.f * P, self.nT) / np.maximum(self.F, EPS)
         return P, pt
 
+    def set_tld(self, band: np.ndarray, q: np.ndarray, n_eff: float) -> None:
+        """Add an observed trip-time-band distribution as a second calibration moment.
+
+        ``band`` gives each OD row its rail-time band (−1 = not comparable), ``q`` the
+        observed band shares and ``n_eff`` the effective sample size of that evidence.
+        The moment enters as a multinomial log-likelihood Σ_b n_eff·q_b·log m_b(β), where
+        m_b is the model's rail-trip share in band b — the standard trip-length-distribution
+        check of travel-model practice turned into an estimating equation.
+        """
+        self.tld_band, self.tld_q, self.tld_n = band, np.asarray(q, float), float(n_eff)
+
+    def _tld(self, P: np.ndarray) -> tuple[float, np.ndarray]:
+        b = self.tld_band
+        ok = b >= 0
+        nb = len(self.tld_q)
+        fp = self.f * P
+        Sb = np.bincount(b[ok], fp[ok], nb)
+        S = Sb.sum()
+        m = np.maximum(Sb / max(S, EPS), EPS)
+        ll = self.tld_n * float(np.sum(self.tld_q * np.log(m)))
+        # d m_b/dβ = (dS_b − m_b dS)/S with dS_b = Σ_{od∈b} f P (1−P) x
+        g_od = (fp * (1 - P))[ok, None] * self.X[ok]
+        dSb = np.stack([np.bincount(b[ok], g_od[:, k], nb) for k in range(self.X.shape[1])], 1)
+        dS = dSb.sum(0)
+        dm = (dSb - m[:, None] * dS[None, :]) / max(S, EPS)
+        grad = self.tld_n * ((self.tld_q / m)[:, None] * dm).sum(0)
+        return ll, grad
+
+    def tld_shares(self, beta: np.ndarray) -> np.ndarray:
+        P, _ = self.probs(beta)
+        b = self.tld_band
+        ok = b >= 0
+        s = np.bincount(b[ok], (self.f * P)[ok], len(self.tld_q))
+        return s / s.sum()
+
     def nll(self, beta: np.ndarray, w: np.ndarray | None = None) -> tuple[float, np.ndarray]:
         w = self.valid.astype(float) if w is None else w * self.valid
         P, pt = self.probs(beta)
@@ -80,7 +116,12 @@ class Estimator:
         )
         grad = -(dl_dp[:, None] * dp).sum(0)
         scale = max(w.sum(), 1.0)
-        return -ll.sum() / scale, grad / scale
+        total = -ll.sum()
+        if getattr(self, "tld_n", 0.0) > 0:
+            lt, gt = self._tld(P)
+            total -= lt
+            grad = grad - gt
+        return total / scale, grad / scale
 
     def fit(self, w: np.ndarray | None = None, x0: np.ndarray | None = None) -> np.ndarray:
         x0 = np.array([0.0, -0.05, 0.3, 2.0, 0.3]) if x0 is None else x0
@@ -167,6 +208,10 @@ def calibrate(cfg: Cfg, force: bool = False, n_boot: int = 200) -> None:
     res["fit"]["station_validation"] = validate_stations(U, base)
     res["fit"]["transfers"] = validate_transfers(U, base, ChoiceParams(beta, scale))
     choice_set_selection(cfg)
+    feeder_profile(cfg)
+    from .odvalidation import validate_od
+
+    res["fit"]["od_2015"] = validate_od(cfg)
     pd.DataFrame(
         {
             "tract": est.tract_codes[v],
@@ -198,6 +243,53 @@ def validate_transfers(U: Universe, base: dict, params) -> dict:
         "observed_transfers_per_trip": float(t["value"] - 1) if t else None,
         "source": "NTD 2025 unlinked trips / WMATA FY2025 entries" if t else None,
     }
+
+
+def feeder_profile(cfg: Cfg, kms: tuple[float, ...] = (15.0, 25.0, 40.0, 60.0)) -> pd.DataFrame:
+    """Profile likelihood of the feeder (bus / park-and-ride) access range.
+
+    For each maximum feeder distance the access tables are rebuilt, the logit is
+    re-estimated on ACS tract shares and the mean negative log-likelihood per tract is
+    recorded; ``access.feeder_max_km`` is chosen from this table (configs/dc.yaml).
+    """
+    from .network.candidates import compute_access
+
+    st = pd.read_parquet(paths.PROCESSED / "universe" / "stations.parquet")
+    base = json.loads((paths.PROCESSED / "networks" / "wmata.json").read_text())
+    tracts = pd.read_parquet(paths.PROCESSED / "tract_modes.parquet")
+    rows = []
+    for km in kms:
+        c = cfg.override("access.feeder_max_km", float(km))
+        U = Universe(c, access=compute_access(c, st, int(c.access.get("k_universe", 32))))
+        est = Estimator(U, U.od_gc(U.compile_json(base)), tracts)
+        beta = est.fit()
+        # out of sample: leave-one-county-out likelihood and share R² (the selection criterion)
+        v = est.valid
+        cv = np.full(est.nT, np.nan)
+        for cty in np.unique(est.county[v]):
+            sel = est.county == cty
+            cv[sel] = est.predict_shares(est.fit((~sel).astype(float), beta))[sel]
+        pc = np.clip(cv[v], EPS, 1 - EPS)
+        y, n = est.y[v], est.n[v]
+        obs = y / n
+        rows.append(
+            {
+                "feeder_max_km": km,
+                "mean_nll_per_tract": est.nll(beta)[0],
+                "loco_mean_nll_per_tract": float(-np.mean(y * np.log(pc) + (n - y) * np.log1p(-pc))),
+                "loco_weighted_r2": float(
+                    1 - np.sum(n * (obs - cv[v]) ** 2) / np.sum(n * (obs - np.average(obs, weights=n)) ** 2)
+                ),
+                "beta_gc": float(beta[1]),
+                "share_commuters_with_rail_access": float(
+                    U.flow[np.isfinite(U.od_gc(U.compile_json(base)))].sum() / U.flow.sum()
+                ),
+            }
+        )
+        log.info("feeder profile: %s", rows[-1])
+    df = pd.DataFrame(rows)
+    df.to_csv(paths.OUTPUTS / "validation" / "feeder_profile.csv", index=False)
+    return df
 
 
 def choice_set_selection(cfg: Cfg, ks: tuple[int, ...] = (1, 2, 3, 4, 32)) -> pd.DataFrame:

@@ -301,6 +301,11 @@ def export_all(cfg: Cfg, force: bool = False) -> None:
                 "weekday_trips": s.get("weekday_trips"),
                 "capex_p50_musd": s.get("cost", {}).get("capex_p50_musd"),
                 "route_km": s.get("cost", {}).get("route_km"),
+                "user_benefit_musd_yr": s.get("user_benefit", {}).get("musd_per_year"),
+                "capex_full_replacement_musd": s.get("cost", {}).get("capex_full_replacement_musd"),
+                "om_musd_yr": s.get("cost", {}).get("om_musd_per_year"),
+                "jobs_45_all": s.get("accessibility", {}).get("jobs_45min", {}).get("all"),
+                "incremental": s.get("incremental"),
             }
         )
         gz = paths.OUTPUTS / "gtfs"
@@ -331,9 +336,32 @@ def export_all(cfg: Cfg, force: bool = False) -> None:
         p = paths.OUTPUTS / "validation" / f
         if p.exists():
             val[f.removesuffix(".json")] = json.loads(p.read_text())
-    sv = paths.OUTPUTS / "validation" / "station_entries.csv"
+    vdir = paths.OUTPUTS / "validation"
+    sv = vdir / "station_entries.csv"
     if sv.exists():
         val["station_entries"] = pd.read_csv(sv).to_dict("records")
+    if (vdir / "od_2015.json").exists():
+        val["od_2015"] = json.loads((vdir / "od_2015.json").read_text())
+        pairs = pd.read_csv(vdir / "od_2015_pairs.csv")
+        bands = [0, 10, 15, 20, 30, 40, 60, 1e9]
+        pairs["band"] = pd.cut(pairs["rail_time_min"], bands, labels=False, right=True)
+        g = pairs.groupby("band")[["observed_share", "model_share"]].sum()
+        val["od_2015"]["bands"] = [
+            {
+                "label": (f"{bands[i]}–{bands[i + 1]:.0f} min" if bands[i + 1] < 1e8 else f"{bands[i]}+ min"),
+                "observed": float(g["observed_share"].get(i, 0.0)),
+                "model": float(g["model_share"].get(i, 0.0)),
+            }
+            for i in range(len(bands) - 1)
+        ]
+        val["od_2015"]["top_pairs"] = pairs.head(200).round(6).to_dict("records")
+    if (vdir / "choice_set_selection.csv").exists():
+        val["choice_set"] = pd.read_csv(vdir / "choice_set_selection.csv").to_dict("records")
+    if (vdir / "sensitivity.csv").exists():
+        val["sensitivity"] = pd.read_csv(vdir / "sensitivity.csv").to_dict("records")
+    bdir = paths.OUTPUTS / "benchmarks"
+    if (bdir / "utrp_summary.csv").exists():
+        val["benchmarks"] = pd.read_csv(bdir / "utrp_summary.csv").to_dict("records")
     (web / "validation.json").write_text(json.dumps(val, separators=(",", ":"), default=float))
     choice = json.loads((paths.PROCESSED / "choice_params.json").read_text())
     meta = {

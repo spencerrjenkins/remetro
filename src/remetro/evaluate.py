@@ -55,31 +55,21 @@ class Assignment:
     transfers: float
     gc: np.ndarray
     p: np.ndarray
+    act: np.ndarray | None = None  # active universe stations (rows/cols of od)
+    od: np.ndarray | None = None  # station-to-station daily trips (home end → work end)
 
 
-def assign(U: Universe, net: CompiledNetwork, params: ChoiceParams) -> Assignment:
-    act, T = station_skim(net, U.w)
-    A = len(act)
+def load_matrix(
+    U: Universe, net: CompiledNetwork, act: np.ndarray, M: np.ndarray
+) -> tuple[np.ndarray, np.ndarray, list[np.ndarray]]:
+    """All-or-nothing load of an active-station OD matrix onto the network.
+
+    Shortest-path trees on the same graph used for the skim; destination demand is
+    accumulated up each tree (reverse Dijkstra order).  Returns per-station boardings
+    (first boardings and transfers), per-line boardings and per-line segment loads.
+    """
     S = U.S
-    if A == 0:
-        z = np.zeros(S)
-        return Assignment(z, z, z, np.zeros(0), [], 0.0, 0.0, np.full(len(U.o), INF), np.zeros(len(U.o)))
-    orig, dest = U.access_for(act)
-    ZS, karg = zone_to_station_arg(orig, act, T, S)
-    gc, epos = od_cost_arg(ZS, dest, act, S, U.o, U.d)
-    p = U.rail_prob(gc, params.beta)
-    dem = U.flow * p * params.scale_trips
-    ok = epos >= 0
-    k = karg[U.o[ok], epos[ok]].astype(np.int64)
-    a_univ = orig.idx[U.o[ok], k]
-    pos = np.full(S, -1)
-    pos[act] = np.arange(A)
-    apos = pos[a_univ]
-    M = np.bincount(apos * A + epos[ok], dem[ok], A * A).reshape(A, A)
-    np.fill_diagonal(M, 0.0)
-
-    # shortest-path trees on the same graph used for the skim; accumulate destination
-    # demand up each tree (reverse Dijkstra order) to get flows on every graph edge
+    A = len(act)
     G, _ = _graph(net, U.w, generalized=True)
     D, P = dijkstra(G, directed=True, indices=act, return_predecessors=True)
     node_st, node_line, node_pos = net.node_meta()
@@ -112,6 +102,31 @@ def assign(U: Universe, net: CompiledNetwork, params: ChoiceParams) -> Assignmen
                     seg_load[ln][0, a] += f
                 else:
                     seg_load[ln][1, b] += f
+    return boardings, line_board, seg_load
+
+
+def assign(U: Universe, net: CompiledNetwork, params: ChoiceParams) -> Assignment:
+    act, T = station_skim(net, U.w)
+    A = len(act)
+    S = U.S
+    if A == 0:
+        z = np.zeros(S)
+        return Assignment(z, z, z, np.zeros(0), [], 0.0, 0.0, np.full(len(U.o), INF), np.zeros(len(U.o)))
+    orig, dest = U.access_for(act)
+    ZS, karg = zone_to_station_arg(orig, act, T, S)
+    gc, epos = od_cost_arg(ZS, dest, act, S, U.o, U.d)
+    p = U.rail_prob(gc, params.beta)
+    dem = U.flow * p * params.scale_trips
+    ok = epos >= 0
+    k = karg[U.o[ok], epos[ok]].astype(np.int64)
+    a_univ = orig.idx[U.o[ok], k]
+    pos = np.full(S, -1)
+    pos[act] = np.arange(A)
+    apos = pos[a_univ]
+    M = np.bincount(apos * A + epos[ok], dem[ok], A * A).reshape(A, A)
+    np.fill_diagonal(M, 0.0)
+
+    boardings, line_board, seg_load = load_matrix(U, net, act, M)
     # M is home→work, scaled to daily entries; return trips enter at the work end, so
     # station entries are the mean of both ends (the scale factor absorbs trip-chaining).
     entries = np.zeros(S)
@@ -120,7 +135,7 @@ def assign(U: Universe, net: CompiledNetwork, params: ChoiceParams) -> Assignmen
     exits[act] = entries[act]
     trips = float(M.sum())
     return Assignment(
-        entries, exits, boardings, line_board, seg_load, trips, float(line_board.sum() - trips), gc, p
+        entries, exits, boardings, line_board, seg_load, trips, float(line_board.sum() - trips), gc, p, act, M
     )
 
 
@@ -178,7 +193,15 @@ def palma(values: np.ndarray, weights: np.ndarray) -> float:
 
 
 def accessibility(U: Universe, net: CompiledNetwork) -> dict:
+    """Cumulative-opportunity access per zone, group averages, Palma ratio and sufficiency.
+
+    Sufficiency (Martens et al. 2022; Ryan & Martens 2023) asks what share of each group
+    falls *below* a minimum access standard, rather than how access is spread.  The
+    standard (``equity.sufficiency_jobs``, default 100,000 jobs) is a normative choice
+    and is reported at every time threshold so readers can apply their own.
+    """
     z = U.zones
+    suff = float(U.cfg.get("equity", {}).get("sufficiency_jobs", 100_000))
     orig = np.where(z["design_area"].to_numpy())[0]
     rail = door_to_door_time(U, net, orig)
     jobs = z["jobs"].to_numpy(float)
@@ -206,6 +229,10 @@ def accessibility(U: Universe, net: CompiledNetwork) -> dict:
         }
         out[f"palma_{th}min"] = palma(acc, pop)
         out[f"share_pop_reaching_100k_jobs_{th}min"] = float(pop[acc >= 1e5].sum() / pop.sum())
+        out[f"share_below_sufficiency_{th}min"] = {
+            g: float(w[acc < suff].sum() / w.sum()) for g, w in groups.items() if w.sum() > 0
+        }
+    out["sufficiency_jobs"] = suff
     out["zones"] = z["bg"].to_numpy()[orig].tolist()
     return out
 
@@ -275,6 +302,18 @@ def evaluate_network(
         "lines": lines,
         "coverage": coverage(U, net),
     }
+    # Welfare: logit logsum consumer surplus relative to 'no rail' (de Jong et al. 2007),
+    # valued at the USDOT value of travel time; the optimizers' primary objective.
+    econ = cfg.get("economics", {})
+    ob = U.objective_fast(net, params)
+    vot = float(econ.get("value_of_time_usd_per_hour", 20.10))
+    days = float(econ.get("annualization_factor", 300))
+    rep["user_benefit"] = {
+        "surplus_hours_per_weekday": ob.surplus_hours,
+        "musd_per_year": ob.surplus_hours * vot * days / 1e6,
+        "value_of_time_usd_per_hour": vot,
+    }
+    rep["transit_dependent_trips"] = ob.td_trips
     if draws is not None:
         tr = np.array([float(U.flow @ U.rail_prob(asg.gc, b)) * params.scale_trips for b in draws])
         rep["weekday_trips_ci90"] = [float(np.percentile(tr, 5)), float(np.percentile(tr, 95))]
@@ -303,6 +342,57 @@ def evaluate_network(
     return rep
 
 
+def phasing(U: Universe, net_json: dict, params: ChoiceParams, cost: CostModel) -> list[dict]:
+    """Greedy construction sequence for a design's new lines.
+
+    Starting from the committed network (lines flagged ``existing``), add at each stage
+    the new line with the largest increase in annual user benefit per dollar of capital
+    (ties and non-positive gains fall back to the cheapest line).  Each stage reports
+    the cumulative network, so the curve shows how much of the full design's benefit an
+    early, partial build captures.  Greedy ratio sequencing is a heuristic for the
+    multi-period problem (cf. Canca et al. 2019; Wei et al. 2020); it ignores
+    construction durations and annual budget profiles.
+    """
+    econ = U.cfg.get("economics", {})
+    k = (
+        float(econ.get("value_of_time_usd_per_hour", 20.10))
+        * float(econ.get("annualization_factor", 300))
+        / 1e6
+    )
+    lines = net_json["lines"]
+    built = [ln for ln in lines if ln.get("existing")]
+    todo = [ln for ln in lines if not ln.get("existing")]
+
+    def score(ls: list[dict]) -> tuple[float, float, float]:
+        net = U.compile_json({"lines": ls})
+        ob = U.objective_fast(net, params)
+        return ob.surplus_hours * k, cost.capex(net), ob.trips
+
+    b0, c0, t0 = score(built)
+    stages = [{"stage": 0, "line": None, "benefit_musd_yr": b0, "capex_musd": c0, "weekday_trips": t0}]
+    while todo:
+        best = None
+        for i, ln in enumerate(todo):
+            b, c, t = score(built + [ln])
+            ratio = (b - b0) / max(c - c0, 1.0)
+            if best is None or ratio > best[0]:
+                best = (ratio, i, b, c, t)
+        _, i, b0, c0, t0 = best
+        ln = todo.pop(i)
+        built.append(ln)
+        stages.append(
+            {
+                "stage": len(stages),
+                "line": ln.get("id"),
+                "name": ln.get("name", ""),
+                "benefit_musd_yr": b0,
+                "capex_musd": c0,
+                "weekday_trips": t0,
+            }
+        )
+    return stages
+
+
 def comparator(name: str) -> str | None:
     """The network a design is measured against (its 'do-minimum')."""
     if name == "wmata":
@@ -313,12 +403,29 @@ def comparator(name: str) -> str | None:
 
 
 def add_increments(rep: dict, base: dict, cfg: Cfg) -> None:
-    """Incremental trips, O&M and cost per new trip against the comparator."""
-    ann = cfg.get("economics", {}).get("annualization_factor", 300)
+    """Incremental trips, benefits and costs against the comparator ('do-minimum').
+
+    * ``user_benefit_musd_per_year`` — change in logsum consumer surplus.
+    * ``bcr`` — annual user benefit / (annualized capital + ΔO&M).  User benefits only:
+      no crowding relief, reliability, emissions, safety or agglomeration terms, so it is
+      a *partial* BCR, conservative relative to a full USDOT BCA.
+    * FTA Capital Investment Grants style measures (FTA CIG Policy Guidance): project
+      boardings on the new lines (an upper bound on linked trips on the project, since a
+      trip that rides two new lines is counted twice), the same with transit-dependent
+      riders weighted ``cig_transit_dependent_weight`` (default 2), and annualized cost per
+      project boarding.  These mimic the measures' definitions; they are not FTA ratings.
+    """
+    econ = cfg.get("economics", {})
+    ann = econ.get("annualization_factor", 300)
     c, cb = rep["cost"], base["cost"]
     d_trips = rep["weekday_trips"] - base["weekday_trips"]
     d_om = c["om_musd_per_year"] - cb["om_musd_per_year"]
     inc = {"comparator": base.get("key"), "weekday_trips": d_trips, "om_musd_per_year": d_om}
+    if "user_benefit" in rep and "user_benefit" in base:
+        inc["user_benefit_musd_per_year"] = (
+            rep["user_benefit"]["musd_per_year"] - base["user_benefit"]["musd_per_year"]
+        )
+        inc["transit_dependent_trips"] = rep["transit_dependent_trips"] - base["transit_dependent_trips"]
     if rep.get("key", "").startswith("greenfield"):
         # a replacement system: compare whole-system costs at replacement value
         inc["capex_musd"] = c["capex_full_replacement_musd"] - cb["capex_full_replacement_musd"]
@@ -327,6 +434,21 @@ def add_increments(rep: dict, base: dict, cfg: Cfg) -> None:
     annual = inc["capex_musd"] * 1e6 * c["crf"] + d_om * 1e6
     inc["annualized_cost_musd"] = annual / 1e6
     inc["usd_per_new_trip"] = annual / (d_trips * ann) if d_trips > 0 else None
+    if "user_benefit_musd_per_year" in inc:
+        inc["bcr"] = inc["user_benefit_musd_per_year"] * 1e6 / annual if annual > 0 else None
+        inc["net_benefit_musd_per_year"] = inc["user_benefit_musd_per_year"] - annual / 1e6
+    base_ids = {ln.get("id") for ln in base.get("lines", [])}
+    new = [ln for ln in rep.get("lines", []) if ln.get("id") not in base_ids]
+    if new:
+        w = float(econ.get("cig_transit_dependent_weight", 2.0))
+        pb = sum(ln["boardings"] for ln in new)
+        td_share = rep["transit_dependent_trips"] / rep["weekday_trips"] if rep.get("weekday_trips") else 0.0
+        inc["cig"] = {
+            "project_boardings_per_weekday": pb,
+            "weighted_project_boardings": pb * (1 + (w - 1) * td_share),
+            "transit_dependent_weight": w,
+            "annualized_cost_per_project_boarding_usd": annual / (pb * ann) if pb > 0 else None,
+        }
     rep["incremental"] = inc
 
 
@@ -362,6 +484,8 @@ def evaluate_all(cfg: Cfg, force: bool = False, draws: int = 200) -> None:
         cm = CostModel(U, sunk_existing=not greenfield)
         rep = evaluate_network(U, nets[name], params, cost=cm, draws=boot)
         rep["key"] = name
+        if name.startswith("expansion"):
+            rep["phasing"] = phasing(U, nets[name], params, cm)
         access_rows[name] = rep.pop("_access_per_zone")
         zones = rep.pop("_access_zones")
         reps[name] = rep
@@ -417,6 +541,14 @@ def _summary_row(name: str, rep: dict) -> dict:
         "delta_trips": rep.get("incremental", {}).get("weekday_trips"),
         "delta_capex_busd": (rep.get("incremental", {}).get("capex_musd") or np.nan) / 1000,
         "usd_per_new_trip": rep.get("incremental", {}).get("usd_per_new_trip"),
+        "user_benefit_musd_yr": rep.get("user_benefit", {}).get("musd_per_year"),
+        "delta_benefit_musd_yr": rep.get("incremental", {}).get("user_benefit_musd_per_year"),
+        "bcr": rep.get("incremental", {}).get("bcr"),
+        "cig_cost_per_project_boarding": rep.get("incremental", {})
+        .get("cig", {})
+        .get("annualized_cost_per_project_boarding_usd"),
+        "below_sufficiency_45_all": a.get("share_below_sufficiency_45min", {}).get("all"),
+        "below_sufficiency_45_low_income": a.get("share_below_sufficiency_45min", {}).get("low_income"),
         "max_vc": max((ln["max_vc"] or 0) for ln in rep["lines"]) if rep["lines"] else None,
     }
 

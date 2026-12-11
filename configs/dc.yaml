@@ -67,7 +67,10 @@ access:
   walk_max_km: 2.0            # beyond this, walking access probability is negligible (El-Geneidy et al. 2014)
   feeder_speed_kmh: 25.0      # door-to-station speed by bus feeder / drive incl. circuity (ASSUMPTION)
   feeder_circuity: 1.25
-  feeder_max_km: 15.0
+  feeder_max_km: 40.0         # chosen by held-out-county log-likelihood (a proper scoring rule):
+                              # 15 km 336, 25 km 311, 40 km 300, 60 km 298 per tract.  Held-out share R²
+                              # falls instead (0.56 → 0.46); 15/25/60 km are sensitivity cases
+                              # (docs/VALIDATION.md §3).  15 km left 38% of commuters with no rail option.
   feeder_ivt_weight: 1.5      # feeder (bus/drive) minute vs rail in-vehicle minute (Wardman 2004: bus IVT 1.2-1.6×)
   feeder_penalty_origin_min: 12.0  # park-and-ride / bus wait at the home end (ASSUMPTION; sensitivity)
   feeder_penalty_dest_min: 18.0    # bus only at the work end: wait + walk to stop (ASSUMPTION; sensitivity)
@@ -143,6 +146,18 @@ scenarios:
     max_line_km: 70                 # admits WMATA's longest line (Silver, 69.8 km) for a fair comparison
     max_stations_per_line: 40
 algorithms: [random, greedy, sa, alns, mmas, ga, nsga2]
+
+# Standard UTRP instances (data/benchmarks/utrp): validates the optimizers against published results.
+benchmark:
+  instances: [mandl, mumford0, mumford1, mumford2, mumford3]
+  evaluations: 10000                # per run; published methods often use 10^5-10^6 (reported as such)
+  seeds: [11, 23, 37, 51, 73]
+choice:
+  # Effective sample size of the observed trip-time distribution (WMATA OD, Oct 2015) as a
+  # second calibration moment.  0 = estimate on ACS tract shares only (primary model);
+  # the sensitivity case "trip_length_calibrated" uses 200,000 (docs/VALIDATION.md §5).
+  tld_n_eff: 0
+
 economics:
   discount_rate: 0.07               # USDOT BCA guidance (OMB A-94 1992, reinstated by M-25-23); 3.1% as sensitivity
   asset_life_years: 50

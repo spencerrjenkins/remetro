@@ -96,22 +96,22 @@ function hover(target: SVGElement, html: () => string): void {
   target.addEventListener("blur", hideTip);
 }
 
-export function tableView(headers: string[], rows: (string | number)[][]): HTMLDetailsElement {
+export function tableView(headers: string[], rows: (string | number | null)[][]): HTMLDetailsElement {
   const d = document.createElement("details");
   d.className = "table-view";
   d.innerHTML = `<summary>Show as table</summary><table><thead><tr>${headers.map((h, i) => `<th${i ? ' class="num"' : ""}>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows
-    .map((r) => `<tr>${r.map((c, i) => `<td${i ? ' class="num"' : ""}>${typeof c === "number" ? fmt.int(c) : esc(c)}</td>`).join("")}</tr>`)
+    .map((r) => `<tr>${r.map((c, i) => `<td${i ? ' class="num"' : ""}>${typeof c === "number" ? fmt.int(c) : c == null ? "—" : esc(c)}</td>`).join("")}</tr>`)
     .join("")}</tbody></table>`;
   return d;
 }
 
 // ------------------------------------------------------------ strip (dot) chart
-export function stripChart(title: string, groups: { label: string; values: number[] }[], ylab: string): SVGSVGElement {
+export function stripChart(title: string, groups: { label: string; values: number[] }[], ylab: string, vfmt: (v: number) => string = (v) => `${fmt.int(v)} weekday trips`): SVGSVGElement {
   const all = groups.flatMap((g) => g.values);
   const lo = Math.min(...all);
   const hi = Math.max(...all);
   const pad = (hi - lo) * 0.1 || hi * 0.02;
-  const f = frame({ title, xr: [-0.5, groups.length - 0.5], yr: [lo - pad, hi + pad], ylab, categorical: groups.map((g) => g.label) });
+  const f = frame({ title, xr: [-0.5, groups.length - 0.5], yr: [lo - pad, hi + pad], ylab, categorical: groups.map((g) => g.label), yfmt: (v) => fmt.k(v) });
   groups.forEach((g, i) => {
     const cx = f.x(i);
     const lab = el("text", { x: cx, y: f.H - f.m.b + 12, "text-anchor": "end", transform: `rotate(-35 ${cx} ${f.H - f.m.b + 12})` }, f.svg);
@@ -121,25 +121,31 @@ export function stripChart(title: string, groups: { label: string; values: numbe
     if (g.values.length) el("line", { x1: cx - 14, x2: cx + 14, y1: f.y(med), y2: f.y(med), stroke: "var(--ink)", "stroke-width": 2, "stroke-linecap": "round" }, f.svg);
     g.values.forEach((v, j) => {
       const c = el("circle", { cx: cx + (j - (g.values.length - 1) / 2) * 4, cy: f.y(v), r: 4, fill: "var(--s1)", stroke: "var(--surface)", "stroke-width": 2, tabindex: 0 }, f.svg);
-      hover(c, () => `<b>${esc(g.label)}</b><br>${fmt.int(v)} weekday trips<br><span class="muted">median ${fmt.int(med)}</span>`);
+      hover(c, () => `<b>${esc(g.label)}</b><br>${vfmt(v)}<br><span class="muted">median ${vfmt(med)}</span>`);
     });
   });
   return f.svg;
 }
 
 // ----------------------------------------------------------------- line chart
-export function lineChart(title: string, series: { name: string; color: string; pts: [number, number][] }[], xlab: string, ylab: string, opts: { step?: boolean; marker?: { x: number; y: number; label: string } } = {}): SVGSVGElement {
+export function lineChart(
+  title: string,
+  series: { name: string; color: string; pts: [number, number][]; dash?: string }[],
+  xlab: string,
+  ylab: string,
+  opts: { step?: boolean; marker?: { x: number; y: number; label: string }; yfmt?: (v: number) => string; xfmt?: (v: number) => string; yr?: [number, number]; xlog?: boolean } = {},
+): SVGSVGElement {
   const xs = series.flatMap((s) => s.pts.map((p) => p[0])).concat(opts.marker ? [opts.marker.x] : []);
   const ys = series.flatMap((s) => s.pts.map((p) => p[1])).concat(opts.marker ? [opts.marker.y] : []);
   const ylo = Math.min(...ys);
   const yhi = Math.max(...ys);
   const pad = (yhi - ylo) * 0.08 || yhi * 0.02;
-  const f = frame({ title, xr: [Math.min(...xs), Math.max(...xs)], yr: [ylo - pad, yhi + pad], xlab, ylab });
+  const f = frame({ title, xr: [Math.min(...xs), Math.max(...xs)], yr: opts.yr ?? [ylo - pad, yhi + pad], xlab, ylab, yfmt: opts.yfmt, xfmt: opts.xfmt, logx: opts.xlog });
   for (const s of series) {
     if (!s.pts.length) continue;
     let d = `M${f.x(s.pts[0][0])},${f.y(s.pts[0][1])}`;
     for (let i = 1; i < s.pts.length; i++) d += opts.step ? `H${f.x(s.pts[i][0])}V${f.y(s.pts[i][1])}` : `L${f.x(s.pts[i][0])},${f.y(s.pts[i][1])}`;
-    el("path", { d, fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, f.svg);
+    el("path", { d, fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round", ...(s.dash ? { "stroke-dasharray": s.dash } : {}) }, f.svg);
     if (opts.step) for (const p of s.pts) el("circle", { cx: f.x(p[0]), cy: f.y(p[1]), r: 2.5, fill: s.color }, f.svg);
   }
   if (opts.marker) {
@@ -171,7 +177,7 @@ export function lineChart(title: string, series: { name: string; color: string; 
       let pt: [number, number] | null = null;
       for (const p of s.pts) if (!pt || Math.abs(f.x(p[0]) - px) < Math.abs(f.x(pt[0]) - px)) pt = p;
       if (pt) {
-        rows.push(`<span style="color:${s.color}">■</span> ${esc(s.name)}: <b>${fmt.int(pt[1])}</b>`);
+        rows.push(`<span style="color:${s.color}">■</span> ${esc(s.name)}: <b>${(opts.yfmt ?? fmt.int)(pt[1])}</b>`);
         best = pt;
       }
     }
@@ -179,7 +185,7 @@ export function lineChart(title: string, series: { name: string; color: string; 
     vline.setAttribute("x1", String(f.x(best[0])));
     vline.setAttribute("x2", String(f.x(best[0])));
     vline.setAttribute("visibility", "visible");
-    showTip(`<b>${esc(xlab)} ${fmt.k(best[0])}</b><br>${rows.join("<br>")}`, e.clientX, e.clientY);
+    showTip(`<b>${esc(xlab)} ${(opts.xfmt ?? fmt.k)(best[0])}</b><br>${rows.join("<br>")}`, e.clientX, e.clientY);
   });
   hit.addEventListener("pointerleave", () => {
     vline.setAttribute("visibility", "hidden");
@@ -222,4 +228,147 @@ export function loadProfile(title: string, names: string[], load: number[][], ca
   el("text", { x: f.m.l + 4, y: f.m.t + 10 }, f.svg).textContent = `↑ toward ${names[names.length - 1]}`;
   el("text", { x: f.m.l + 4, y: f.H - f.m.b - 4 }, f.svg).textContent = `↓ toward ${names[0]}`;
   return f.svg;
+}
+
+// ------------------------------------------------------ horizontal bar chart
+/** Horizontal bars, one row per category; one or two series (grouped, with a legend).
+ *  Bars start at zero (or at the most negative value) and carry a 2px surface gap. */
+export function barChart(
+  title: string,
+  rows: { label: string; values: (number | null)[]; note?: string }[],
+  series: { name: string; color: string }[],
+  opts: { vfmt?: (v: number) => string; xlab?: string; highlight?: string; refLine?: { v: number; label: string } } = {},
+): SVGSVGElement {
+  const vfmt = opts.vfmt ?? fmt.k;
+  const vals = rows.flatMap((r) => r.values).filter((v): v is number => v != null && Number.isFinite(v));
+  const lo = Math.min(0, ...vals, opts.refLine?.v ?? 0);
+  const hi = Math.max(0, ...vals, opts.refLine?.v ?? 0) || 1;
+  const nS = series.length;
+  const band = nS > 1 ? 30 : 22;
+  const labW = Math.min(150, 12 + Math.max(...rows.map((r) => r.label.length)) * 6.2);
+  const legendH = nS > 1 ? 18 : 0;
+  const W = 400;
+  const H = 34 + legendH + rows.length * band + 26;
+  const m = { l: labW, r: 52, t: 26 + legendH, b: 26 };
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart", role: "img", "aria-label": title });
+  el("title", {}, svg).textContent = title;
+  el("text", { x: 0, y: 14, class: "title" }, svg).textContent = title;
+  const x = (v: number) => m.l + ((v - lo) / (hi - lo || 1)) * (W - m.l - m.r);
+  for (const v of niceTicks(lo, hi, 4)) {
+    el("line", { x1: x(v), x2: x(v), y1: m.t - 4, y2: H - m.b, class: "gridline" }, svg);
+    el("text", { x: x(v), y: H - m.b + 14, "text-anchor": "middle" }, svg).textContent = vfmt(v);
+  }
+  if (opts.xlab) el("text", { x: (m.l + W - m.r) / 2, y: H - 2, "text-anchor": "middle" }, svg).textContent = opts.xlab;
+  if (nS > 1) {
+    let lx = m.l;
+    for (const s of series) {
+      el("rect", { x: lx, y: 22, width: 10, height: 10, rx: 2, fill: s.color }, svg);
+      el("text", { x: lx + 14, y: 31 }, svg).textContent = s.name;
+      lx += 26 + s.name.length * 6;
+    }
+  }
+  const bh = nS > 1 ? 10 : 12;
+  rows.forEach((r, i) => {
+    const y0 = m.t + i * band + 4;
+    const t = el("text", { x: m.l - 8, y: y0 + (nS * (bh + 2)) / 2 + 3, "text-anchor": "end" }, svg);
+    t.textContent = r.label;
+    if (opts.highlight && r.label === opts.highlight) t.setAttribute("style", "fill:var(--ink);font-weight:600");
+    r.values.forEach((v, j) => {
+      if (v == null || !Number.isFinite(v)) return;
+      const xa = x(Math.min(0, v));
+      const xb = x(Math.max(0, v));
+      const y = y0 + j * (bh + 2);
+      const rect = el("rect", { x: xa, y, width: Math.max(1, xb - xa), height: bh, rx: 3, fill: series[j].color, stroke: "var(--surface)", "stroke-width": 1, tabindex: 0 }, svg);
+      hover(rect, () => `<b>${esc(r.label)}</b>${nS > 1 ? ` · ${esc(series[j].name)}` : ""}<br>${vfmt(v)}${r.note ? `<br><span class="muted">${esc(r.note)}</span>` : ""}`);
+      if (nS === 1) el("text", { x: v >= 0 ? xb + 4 : xa - 4, y: y + bh - 2, "text-anchor": v >= 0 ? "start" : "end", fill: "var(--ink)" }, svg).textContent = vfmt(v);
+    });
+  });
+  el("line", { x1: x(0), x2: x(0), y1: m.t - 4, y2: H - m.b, class: "axis" }, svg);
+  if (opts.refLine) {
+    const rx = x(opts.refLine.v);
+    el("line", { x1: rx, x2: rx, y1: m.t - 6, y2: H - m.b, stroke: "var(--ink-2)", "stroke-dasharray": "4 3" }, svg);
+    el("text", { x: rx + 3, y: m.t - 8, fill: "var(--ink)" }, svg).textContent = opts.refLine.label;
+  }
+  return svg;
+}
+
+// ------------------------------------------------------------- linear scatter
+/** Labeled scatter on linear axes (e.g. cost vs benefit for every network). */
+export function scatter(
+  title: string,
+  pts: { x: number; y: number; label: string; color?: string; shape?: "circle" | "square"; tip?: string }[],
+  xlab: string,
+  ylab: string,
+  opts: { xfmt?: (v: number) => string; yfmt?: (v: number) => string; labels?: boolean; diagonal?: boolean } = {},
+): SVGSVGElement {
+  const xs = pts.map((p) => p.x);
+  const ys = pts.map((p) => p.y);
+  const px = (Math.max(...xs) - Math.min(...xs)) * 0.08 || 1;
+  const py = (Math.max(...ys) - Math.min(...ys)) * 0.1 || 1;
+  const xr: [number, number] = [Math.min(0, Math.min(...xs) - px), Math.max(...xs) + px];
+  const yr: [number, number] = [Math.min(0, Math.min(...ys) - py), Math.max(...ys) + py];
+  const f = frame({ title, xr, yr, xlab, ylab, xfmt: opts.xfmt, yfmt: opts.yfmt, H: 260 });
+  if (opts.diagonal) {
+    const a = Math.max(xr[0], yr[0]);
+    const b = Math.min(xr[1], yr[1]);
+    el("line", { x1: f.x(a), y1: f.y(a), x2: f.x(b), y2: f.y(b), stroke: "var(--axis)", "stroke-dasharray": "4 3" }, f.svg);
+  }
+  for (const p of pts) {
+    const color = p.color ?? "var(--s1)";
+    const mk =
+      p.shape === "square"
+        ? el("rect", { x: f.x(p.x) - 5, y: f.y(p.y) - 5, width: 10, height: 10, rx: 2, fill: color, stroke: "var(--surface)", "stroke-width": 2, tabindex: 0 }, f.svg)
+        : el("circle", { cx: f.x(p.x), cy: f.y(p.y), r: 5, fill: color, stroke: "var(--surface)", "stroke-width": 2, tabindex: 0 }, f.svg);
+    hover(mk, () => p.tip ?? `<b>${esc(p.label)}</b><br>${esc(xlab)}: ${(opts.xfmt ?? fmt.k)(p.x)}<br>${esc(ylab)}: ${(opts.yfmt ?? fmt.k)(p.y)}`);
+    if (opts.labels !== false) {
+      const right = f.x(p.x) < f.W * 0.7;
+      el("text", { x: f.x(p.x) + (right ? 8 : -8), y: f.y(p.y) + 4, "text-anchor": right ? "start" : "end", fill: "var(--ink)" }, f.svg).textContent = p.label;
+    }
+  }
+  return f.svg;
+}
+
+// -------------------------------------------------------------------- tornado
+/** Percent change of one measure across sensitivity cases, sorted by magnitude.
+ *  Diverging encoding: increases blue, decreases red, around a gray zero line. */
+export function tornado(title: string, rows: { label: string; pct: number; tip?: string }[]): SVGSVGElement {
+  const sorted = [...rows].filter((r) => Number.isFinite(r.pct)).sort((a, b) => Math.abs(b.pct) - Math.abs(a.pct));
+  const mx = Math.max(0.05, ...sorted.map((r) => Math.abs(r.pct)));
+  const W = 400;
+  const band = 20;
+  const labW = Math.min(170, 12 + Math.max(...sorted.map((r) => r.label.length), 6) * 6);
+  const H = 40 + sorted.length * band + 24;
+  const m = { l: labW, r: 44, t: 30, b: 24 };
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart", role: "img", "aria-label": title });
+  el("title", {}, svg).textContent = title;
+  el("text", { x: 0, y: 14, class: "title" }, svg).textContent = title;
+  const x = (v: number) => m.l + ((v + mx) / (2 * mx)) * (W - m.l - m.r);
+  for (const v of niceTicks(-mx, mx, 4)) {
+    el("line", { x1: x(v), x2: x(v), y1: m.t - 4, y2: H - m.b, class: "gridline" }, svg);
+    el("text", { x: x(v), y: H - m.b + 14, "text-anchor": "middle" }, svg).textContent = `${v > 0 ? "+" : ""}${Math.round(v * 100)}%`;
+  }
+  sorted.forEach((r, i) => {
+    const y = m.t + i * band + 3;
+    el("text", { x: m.l - 8, y: y + 11, "text-anchor": "end" }, svg).textContent = r.label;
+    const xa = x(Math.min(0, r.pct));
+    const xb = x(Math.max(0, r.pct));
+    const rect = el("rect", { x: xa, y, width: Math.max(1, xb - xa), height: 14, rx: 3, fill: r.pct >= 0 ? "var(--s1)" : "var(--s8)", tabindex: 0 }, svg);
+    hover(rect, () => `<b>${esc(r.label)}</b><br>${r.pct >= 0 ? "+" : ""}${(r.pct * 100).toFixed(1)}% vs. base case${r.tip ? `<br><span class="muted">${esc(r.tip)}</span>` : ""}`);
+    el("text", { x: r.pct >= 0 ? xb + 4 : xa - 4, y: y + 11, "text-anchor": r.pct >= 0 ? "start" : "end", fill: "var(--ink)" }, svg).textContent = `${r.pct >= 0 ? "+" : ""}${(r.pct * 100).toFixed(0)}%`;
+  });
+  el("line", { x1: x(0), x2: x(0), y1: m.t - 6, y2: H - m.b, stroke: "var(--ink-2)", "stroke-width": 1.2 }, svg);
+  return svg;
+}
+
+/** Wrap a chart with a caption and a table view in one figure element. */
+export function figure(chart: SVGSVGElement, caption: string, table?: HTMLDetailsElement): HTMLElement {
+  const fig = document.createElement("figure");
+  fig.className = "fig";
+  fig.appendChild(chart);
+  const cap = document.createElement("figcaption");
+  cap.className = "chart-caption";
+  cap.innerHTML = caption;
+  fig.appendChild(cap);
+  if (table) fig.appendChild(table);
+  return fig;
 }

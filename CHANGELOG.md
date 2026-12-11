@@ -25,12 +25,29 @@ provenance (`data/legacy/`).
 - Kinematic run-time model fitted to GTFS segment times.
 - Capital cost from a US reference class, split by alignment with P50/P80 and
   optimism bias; O&M cost from NTD. Discounting follows OMB A-94 and USDOT.
-- Accessibility (jobs within 30/45/60 min) and equity (Palma ratio, by group).
+- Accessibility (jobs within 30/45/60 min) and equity (Palma ratio, by group), plus
+  a **sufficiency** measure: the share of each group below a minimum access standard
+  (Martens et al. 2022).
+- **User benefit** (logsum consumer surplus valued at the USDOT value of time), a
+  user-benefit-only benefit–cost ratio, FTA CIG–style project measures and a greedy
+  **construction-phasing** sequence for every expansion design.
+- O&M vehicle revenue hours calibrated so that today's network reproduces NTD 2025.
+- Feeder (bus or park-and-ride) access range chosen by profile likelihood (40 km;
+  15 km left outer-suburban commuters without a rail option).
+- **Validation against observed station-to-station trips** (WMATA, October 2015),
+  which locates the transfer under-prediction in the model's trip-length
+  distribution rather than the network. A trip-length-calibrated model is carried as a
+  sensitivity case.
 
 ### Optimization
-- Six algorithms: random search, greedy, SA, MMAS, GA and NSGA-II. They share an
-  evaluation budget, route pool and seeds, and are compared with Friedman,
+- Seven algorithms: random search, greedy, SA, **ALNS**, MMAS, GA and NSGA-II. They
+  share an evaluation budget, route pool and seeds, and are compared with Friedman,
   Holm–Wilcoxon and Vargha–Delaney Â12 tests.
+- Primary objective: annual user benefit; weekday ridership is re-run as an
+  objective-sensitivity case.
+- **Benchmarks:** the same algorithm code is run on the Mandl and Mumford UTRP
+  instances and reported as gaps to the best published solutions.
+- Hypervolume of each Pareto front and an unconstrained-ceiling reference value.
 - Scenarios: budget-constrained expansion ($10B/$25B/$50B) and a greenfield redesign
   at the modeled replacement cost of Metrorail.
 - Hard constraints with Deb's feasibility rules: budget, track capacity, line
@@ -44,6 +61,12 @@ provenance (`data/legacy/`).
 ### Outputs
 - Rebuilt web app (Vite, TypeScript, MapLibre): network A/B comparison, trip
   planner, isochrones, line sketcher, algorithm and validation dashboards, light
-  and dark themes, mobile layout, WCAG-oriented.
+  and dark themes, mobile layout, WCAG-oriented. Data visualizations: scenario
+  comparison, benefit-vs-cost, phasing curve, access distribution, sufficiency by
+  group, boardings by line, observed-vs-modeled trip lengths and station pairs,
+  sensitivity tornado and benchmark gaps, each with tooltips and a table view.
+- Robustness: runtime validation of every data file, retries with timeouts, per-panel
+  error boundaries, stale-load guards, a map fallback without WebGL or basemap, and a
+  vitest suite.
 - GTFS export of every designed network, figures and LaTeX tables, and a sensitivity
   analysis over every flagged assumption.

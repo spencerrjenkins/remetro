@@ -29,6 +29,7 @@
     <main class="layout">
       <section class="map-wrap" aria-label="Map">
         <div id="map" role="application" aria-label="Interactive map of the selected rail network"></div>
+        <div id="mapNotice" class="map-notice" role="status" hidden></div>
         <div class="map-controls" role="group" aria-label="Map layers">
           <label class="picker compact"><span>Background layer</span>
             <select id="zoneLayer">
@@ -50,6 +51,7 @@
         <button class="sheet-handle" id="sheetHandle" type="button" aria-label="Expand or collapse the results panel" aria-expanded="false"><span></span></button>
         <nav class="tabs" role="tablist" aria-label="Panel sections">
           <button role="tab" id="tab-overview" aria-controls="pane-overview" aria-selected="true">Overview</button>
+          <button role="tab" id="tab-compare" aria-controls="pane-compare" aria-selected="false" tabindex="-1">Compare</button>
           <button role="tab" id="tab-lines" aria-controls="pane-lines" aria-selected="false" tabindex="-1">Lines</button>
           <button role="tab" id="tab-trip" aria-controls="pane-trip" aria-selected="false" tabindex="-1">Trip</button>
           <button role="tab" id="tab-sketch" aria-controls="pane-sketch" aria-selected="false" tabindex="-1">Sketch</button>
@@ -59,6 +61,7 @@
         </nav>
         <div class="panes">
           <section role="tabpanel" id="pane-overview" aria-labelledby="tab-overview"></section>
+          <section role="tabpanel" id="pane-compare" aria-labelledby="tab-compare" hidden></section>
           <section role="tabpanel" id="pane-lines" aria-labelledby="tab-lines" hidden></section>
           <section role="tabpanel" id="pane-trip" aria-labelledby="tab-trip" hidden></section>
           <section role="tabpanel" id="pane-sketch" aria-labelledby="tab-sketch" hidden></section>
@@ -69,6 +72,7 @@
       </aside>
     </main>
     <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+    <div id="toast" class="toast" role="alert" hidden></div>
     <div id="live" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

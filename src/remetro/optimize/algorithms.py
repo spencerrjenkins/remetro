@@ -61,6 +61,7 @@ class Tracker:
         self.best_r: Result | None = None
         self.curve: list[tuple[int, float]] = []
         self.seen: list[tuple[list[Line], Result]] = []
+        self.stale = 0
         self.best_r = P.evaluate([])
 
     def _record(self, sol, r: Result) -> None:
@@ -77,7 +78,14 @@ class Tracker:
         return self.used >= self.budget
 
     def eval(self, sol: list[Line]) -> Result:
-        return self.P.evaluate(sol)
+        n0 = self.P.n_evals
+        r = self.P.evaluate(sol)
+        # Cache hits are free; an algorithm that only revisits known solutions would never
+        # exhaust its budget, so end the run after a long streak of them.
+        self.stale = 0 if self.P.n_evals > n0 else self.stale + 1
+        if self.stale > 20 * self.budget:
+            raise BudgetExhausted
+        return r
 
     def pareto(self) -> list[tuple[list[Line], Result]]:
         """Non-dominated (trips ↑, capex ↓) among all evaluated solutions within 2× budget."""
@@ -317,7 +325,7 @@ def mmas(
                 avail[j] = False
                 cand = sol + [Line(P.pool[j], float(rng.choice(HEADWAYS)))]
                 rc = T.eval(cand)
-                if rc.feasible:
+                if rc.feasible or (not r.feasible and P.better(rc, r)):  # Deb: less violation
                     sol, r = cand, rc
                 elif rc.capex > P.budget_musd:
                     # budget reached: stop with probability ∝ how full the budget is
@@ -325,6 +333,14 @@ def mmas(
                         break
                 if T.done():
                     break
+            if not r.feasible and not T.done():
+                # same structural repair every other algorithm applies to its candidates
+                # (UTRP: route count and node coverage).  Never triggers on the DC problem,
+                # where construction only accepts feasible additions from a feasible start.
+                cand = P.repair(sol, rng)
+                rc = T.eval(cand)
+                if P.better(rc, r):
+                    sol, r = cand, rc
             if it_r is None or P.better(r, it_r):
                 it_best, it_r = sol, r
         if it_best is None:

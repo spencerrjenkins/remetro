@@ -60,6 +60,10 @@ def _cases(cfg: Cfg) -> list[dict]:
         {"case": "worksite_supplement_incl_low_conf", "supplement": "low"},
         {"case": "scale_target=FY2019 (610k)", "scale_target": 610_000},
         {"case": "station_choice_set_k=2", "cfg": {"access.k_active": 2}},
+        {"case": "trip_length_calibrated", "cfg": {"choice.tld_n_eff": 200_000}},
+        {"case": "feeder_max_km=15", "access": {"feeder_max_km": 15.0}},
+        {"case": "feeder_max_km=25", "access": {"feeder_max_km": 25.0}},
+        {"case": "feeder_max_km=60", "access": {"feeder_max_km": 60.0}},
         {"case": "unit_costs=P80", "cost": "p80"},
     ]
 
@@ -113,6 +117,9 @@ def run_sensitivity(cfg: Cfg, force: bool = False) -> pd.DataFrame:
     st = pd.read_parquet(paths.PROCESSED / "universe" / "stations.parquet")
     target = (_wmata_reference() or {}).get("weekday_entries", 1.0)
     base_params = ChoiceParams.load()
+    econ = cfg.get("economics", {})
+    vot = float(econ.get("value_of_time_usd_per_hour", 20.10))
+    days = float(econ.get("annualization_factor", 300))
     rows = []
     for case in _cases(cfg):
         t0 = time.perf_counter()
@@ -135,6 +142,12 @@ def run_sensitivity(cfg: Cfg, force: bool = False) -> pd.DataFrame:
         if behavioral:
             gc = U.od_gc(U.compile_json(nets["wmata"]))
             est = Estimator(U, gc, tracts)
+            n_eff = float(c.get("choice", {}).get("tld_n_eff", 0) or 0)
+            if n_eff > 0:  # trip-length-calibrated variant (docs/VALIDATION.md §5)
+                from .odvalidation import tld_moment
+
+                band, q = tld_moment(U, U.compile_json(nets["wmata"]))
+                est.set_tld(band[est.mask], q, n_eff)
             beta = est.fit(x0=base_params.beta.copy())
             kappa = target / float(U.flow @ U.rail_prob(gc, beta))
             params = ChoiceParams(beta, kappa)
@@ -153,7 +166,8 @@ def run_sensitivity(cfg: Cfg, force: bool = False) -> pd.DataFrame:
                         v["p50"] = v["p80"]
         for name, nj in nets.items():
             net = U.compile_json(nj)
-            trips, low = U.trips_fast(net, params)
+            ob = U.objective_fast(net, params)
+            trips, low = ob.trips, ob.low_wage
             greenfield = name in ("wmata",) or name.startswith("greenfield")
             capex = CostModel(U, cp, sunk_existing=not greenfield).capex(net)
             rows.append(
@@ -162,6 +176,7 @@ def run_sensitivity(cfg: Cfg, force: bool = False) -> pd.DataFrame:
                     "network": name,
                     "weekday_trips": trips,
                     "low_wage_trips": low,
+                    "user_benefit_musd_yr": ob.surplus_hours * vot * days / 1e6,
                     "capex_musd": capex,
                     "beta_gc": float(params.beta[1]),
                     "kappa": params.scale_trips,
@@ -181,22 +196,27 @@ def run_sensitivity(cfg: Cfg, force: bool = False) -> pd.DataFrame:
 
 
 def summarize(df: pd.DataFrame) -> dict:
-    """Robustness of conclusions: design ranking and gains vs baseline, per case."""
-    base = df[df["case"] == "base"].set_index("network")["weekday_trips"]
+    """Robustness of conclusions per case: design ranking and gains over the comparator,
+    for both the primary measure (annual user benefit) and weekday trips."""
     res = {}
+    measures = [m for m in ("user_benefit_musd_yr", "weekday_trips") if m in df]
     for case, g in df.groupby("case", sort=False):
-        t = g.set_index("network")["weekday_trips"]
-        r = {
-            "spearman_rank_vs_base": float(stats.spearmanr(base.reindex(t.index), t).statistic)
-            if len(t) > 2
-            else None
-        }
-        if "wmata_purple" in t:
-            for n in t.index:
-                if n.startswith("expansion"):
-                    r[f"{n}_gain"] = float(t[n] - t["wmata_purple"])
-                    r[f"{n}_gain_base"] = float(base.get(n, np.nan) - base.get("wmata_purple", np.nan))
-        if "greenfield" in t and "wmata" in t:
-            r["greenfield_over_wmata"] = float(t["greenfield"] / t["wmata"])
+        r: dict = {}
+        for m in measures:
+            base = df[df["case"] == "base"].set_index("network")[m]
+            t = g.set_index("network")[m]
+            tag = "benefit" if m.startswith("user") else "trips"
+            r[f"spearman_rank_vs_base_{tag}"] = (
+                float(stats.spearmanr(base.reindex(t.index), t).statistic) if len(t) > 2 else None
+            )
+            if "wmata_purple" in t:
+                for n in t.index:
+                    if n.startswith("expansion"):
+                        r[f"{n}_{tag}_gain"] = float(t[n] - t["wmata_purple"])
+                        r[f"{n}_{tag}_gain_base"] = float(
+                            base.get(n, np.nan) - base.get("wmata_purple", np.nan)
+                        )
+            if "greenfield" in t and "wmata" in t:
+                r[f"greenfield_over_wmata_{tag}"] = float(t["greenfield"] / t["wmata"])
         res[case] = r
     return res

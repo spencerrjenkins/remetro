@@ -114,10 +114,13 @@ docs/             audit of v1, methods, validation, data, literature review, ada
 This is a **sketch-planning** model, not an investment-grade forecast. It models
 commuting only, assigns routes all-or-nothing without crowding feedback, holds
 land use fixed, and represents bus and commuter rail only as access modes. Capital
-costs are AACE Class 5 concept estimates. The model under-predicts transfers
-(VALIDATION.md §4). Treat the results as a comparison of designs under stated
+costs are AACE Class 5 concept estimates. Checked against WMATA's observed
+station-to-station trips, the modeled rail trips are too short and transfers are
+under-predicted; the cause is a binary logit without competing-mode level of service
+(VALIDATION.md §4–5). Benefit–cost ratios count user benefits only. Treat the results as a comparison of designs under stated
 assumptions; the sensitivity analysis shows which conclusions survive changes to
-those assumptions.
+those assumptions. `docs/SCIENTIFIC_ASSESSMENT.md` places the approach against the
+current state of the art.
 
 ## License and citation
 

@@ -6,9 +6,10 @@
   "description": "Interactive explorer for remetro transit network designs",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vitest run && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
   "license": "MIT",
   "dependencies": {
@@ -16,8 +17,10 @@
   },
   "devDependencies": {
     "@types/geojson": "^7946.0.16",
+    "jsdom": "^26.1.0",
     "typescript": "^5.9.3",
-    "vite": "^7.3.8"
+    "vite": "^7.3.8",
+    "vitest": "^3.2.7"
   },
   "engines": {
     "node": ">=20.19"
