@@ -120,7 +120,9 @@ def detect_distance_unit(track_raw: np.ndarray, crow_m: np.ndarray) -> str:
     return min(UNITS, key=lambda u: abs(np.log(r * UNITS[u] / 1.1)))
 
 
-def _shape_distances(z: zipfile.ZipFile, st: pd.DataFrame, xy: pd.DataFrame, trips: pd.DataFrame) -> pd.Series:
+def _shape_distances(
+    z: zipfile.ZipFile, st: pd.DataFrame, xy: pd.DataFrame, trips: pd.DataFrame
+) -> pd.Series:
     """Distance along the trip's shape (m) of every stop time, by monotone projection of
     the stop onto the shape polyline.  Used when shape_dist_traveled is missing."""
     from ..geo import transformer
@@ -193,7 +195,10 @@ def _mode_of(r: pd.Series, sysdef: dict) -> str:
 
 def _line_name(r: pd.Series, sysdef: dict) -> str:
     tmpl = sysdef.get("line_name", "{route_long_name} Line")
-    vals = {k: ("" if pd.isna(r.get(k)) else str(r.get(k))) for k in ("route_id", "route_short_name", "route_long_name")}
+    vals = {
+        k: ("" if pd.isna(r.get(k)) else str(r.get(k)))
+        for k in ("route_id", "route_short_name", "route_long_name")
+    }
     name = tmpl.format(**vals).strip()
     for pat, rep in (sysdef.get("line_name_replace") or {}).items():
         name = re.sub(pat, rep, name)
@@ -218,7 +223,9 @@ def parse_system(cfg: Cfg, sysdef: dict) -> tuple[dict, pd.DataFrame]:
     if "direction_id" not in trips:
         trips["direction_id"] = "0"
     trips["direction_id"] = trips["direction_id"].fillna("0").str.strip()
-    parent = stops.set_index("stop_id")["parent_station"] if "parent_station" in stops else pd.Series(dtype=str)
+    parent = (
+        stops.set_index("stop_id")["parent_station"] if "parent_station" in stops else pd.Series(dtype=str)
+    )
     parent = parent.fillna("")
     st = _read(z, "stop_times.txt")
     st = st[st["trip_id"].isin(set(trips["trip_id"]))].copy()
@@ -232,7 +239,9 @@ def parse_system(cfg: Cfg, sysdef: dict) -> tuple[dict, pd.DataFrame]:
 
     # Track distance along each trip (m)
     unit = sysdef.get("distance_unit", "auto")
-    sdt = pd.to_numeric(st.get("shape_dist_traveled"), errors="coerce") if "shape_dist_traveled" in st else None
+    sdt = (
+        pd.to_numeric(st.get("shape_dist_traveled"), errors="coerce") if "shape_dist_traveled" in st else None
+    )
     have_sdt = sdt is not None and sdt.notna().mean() > 0.9
     if have_sdt:
         if unit == "auto":
@@ -364,7 +373,12 @@ def parse_system(cfg: Cfg, sysdef: dict) -> tuple[dict, pd.DataFrame]:
     for sid, r in sxy.iterrows():
         pid = f"{prefix}{sid}"
         if pid in used:
-            s = {"id": pid, "name": str(r["stop_name"]).strip(), "lon": float(r["stop_lon"]), "lat": float(r["stop_lat"])}
+            s = {
+                "id": pid,
+                "name": str(r["stop_name"]).strip(),
+                "lon": float(r["stop_lon"]),
+                "lat": float(r["stop_lat"]),
+            }
             if prefix or len(cfg["networks"]["existing"]["systems"]) > 1:
                 s["system"] = sysdef["id"]
             stns.append(s)
@@ -372,7 +386,9 @@ def parse_system(cfg: Cfg, sysdef: dict) -> tuple[dict, pd.DataFrame]:
         seg_tab[c] = prefix + seg_tab[c].astype(str)
     seg_tab["system"] = sysdef["id"]
     mode_of_route = {f"{prefix}{r}": _mode_of(route_meta.loc[r], sysdef) for r in route_meta.index}
-    seg_tab["mode"] = [mode_of_route.get(f"{prefix}{r.split(',')[0]}", sysdef.get("mode")) for r in seg_tab["routes"]]
+    seg_tab["mode"] = [
+        mode_of_route.get(f"{prefix}{r.split(',')[0]}", sysdef.get("mode")) for r in seg_tab["routes"]
+    ]
     net = {
         "name": f"{sysdef.get('name', sysdef['id'])} (GTFS {day})",
         "gtfs_service_date": day,
@@ -382,7 +398,11 @@ def parse_system(cfg: Cfg, sysdef: dict) -> tuple[dict, pd.DataFrame]:
     }
     log.info(
         "%s: %d stations, %d lines, GTFS day %s, distances from %s",
-        sysdef["id"], len(stns), len(lines), day, dist_source,
+        sysdef["id"],
+        len(stns),
+        len(lines),
+        day,
+        dist_source,
     )
     return net, seg_tab
 
@@ -418,7 +438,9 @@ def _common_name(a: str, b: str) -> str:
                 parts.append(x)
             else:
                 pre = re.sub(r"[-\s]*[NSEW]B?$|[-\s]*(North|South|East|West)bound$", "", x)
-                parts.append(pre if pre == re.sub(r"[-\s]*[NSEW]B?$|[-\s]*(North|South|East|West)bound$", "", y) else x)
+                parts.append(
+                    pre if pre == re.sub(r"[-\s]*[NSEW]B?$|[-\s]*(North|South|East|West)bound$", "", y) else x
+                )
         return " ".join(parts)
     return a
 
@@ -520,11 +542,19 @@ def apply_extension(cfg: Cfg, net: dict, proj: dict) -> dict:
     names, lon, lat, chain = _project_stations(cfg, proj)
     pre = proj.get("id_prefix", f"{proj['id']}_")
     new = [
-        {"id": f"{pre}{i:02d}", "name": n, "lon": float(x), "lat": float(y), "system": proj.get("system", proj["id"])}
+        {
+            "id": f"{pre}{i:02d}",
+            "name": n,
+            "lon": float(x),
+            "lat": float(y),
+            "system": proj.get("system", proj["id"]),
+        }
         for i, (n, x, y) in enumerate(zip(names, lon, lat))
     ]
     term = proj["from_station"]
-    st0 = next(s for s in net["stations"] if s["id"] == term)
+    st0 = next((s for s in net["stations"] if s["id"] == term), None)
+    if st0 is None:
+        raise ValueError(f"project {proj['id']}: from_station {term} is not a station of the network")
     first = haversine_m(st0["lon"], st0["lat"], new[0]["lon"], new[0]["lat"]) * float(
         proj.get("circuity", _fitted_circuity())
     )

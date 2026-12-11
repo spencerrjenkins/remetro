@@ -70,6 +70,7 @@ def aliases(sp: dict) -> dict:
     f = sp.get("aliases_file")
     return (yaml.safe_load(paths.resolve(f).read_text()) or {}) if f else {}
 
+
 def fetch_wmata_od_2015(force: bool = False) -> None:
     """Washington only: download WMATA's October 2015 OD archive and write the
     average-weekday pair table (data/reference/dc/wmata_od_2015_10_avg_weekday.csv)."""
@@ -101,7 +102,11 @@ def fetch_wmata_od_2015(force: bool = False) -> None:
 
 def observed_matrix(sp: dict, stations: pd.DataFrame, act: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """Observed OD on the active-station index and a mask of the stations it covers."""
-    oc, dc, vc = sp.get("origin_col", "origin"), sp.get("destination_col", "destination"), sp.get("value_col", "trips")
+    oc, dc, vc = (
+        sp.get("origin_col", "origin"),
+        sp.get("destination_col", "destination"),
+        sp.get("value_col", "trips"),
+    )
     od = pd.read_csv(paths.resolve(sp["file"]))
     od[oc], od[dc] = od[oc].astype(str).str.strip(), od[dc].astype(str).str.strip()
     pos = {int(s): k for k, s in enumerate(act)}
@@ -183,9 +188,9 @@ def _coincidence(t: np.ndarray, w1: np.ndarray, w2: np.ndarray, width: float = 5
 
 
 def validate_od(cfg: Cfg) -> dict:
+    from .config import existing_key
     from .evaluate import assign, load_matrix
     from .model import ChoiceParams, Universe
-    from .config import existing_key
     from .network.skim import station_skim
 
     sp = spec(cfg)
@@ -241,7 +246,9 @@ def validate_od(cfg: Cfg) -> dict:
         "transfers_per_trip_observed_od_on_model_network": obs_transfers,
         "transfers_per_trip_model": float(a.transfers / a.trips),
         "observed_trips_covered": float(Obs.sum()),
-        "note": " ".join(str(sp.get("note", "pattern comparison on shares; see remetro.odvalidation")).split()),
+        "note": " ".join(
+            str(sp.get("note", "pattern comparison on shares; see remetro.odvalidation")).split()
+        ),
     }
     (out / "od_observed.json").write_text(json.dumps(res, indent=1))
     log.info("OD validation: %s", json.dumps(res))

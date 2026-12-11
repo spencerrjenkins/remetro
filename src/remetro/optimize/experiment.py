@@ -210,6 +210,7 @@ def _run_tasks(cfg: Cfg, tasks: list, budget: int, workers: int, rows: list, run
         futs = {ex.submit(_task, s, a, sd, budget, ob): (s["name"], a, sd, ob) for s, a, sd, ob in tasks}
         for i, f in enumerate(as_completed(futs), 1):
             r = f.result()
+            r["budget"] = budget
             rows.append(r)
             log.info(
                 "[%d/%d] %s %-5s %-6s seed %3d: value %.1f, %.0f trips, $%.1fB, %d lines (%.0fs)",
@@ -246,6 +247,9 @@ def run_experiments(cfg: Cfg, force: bool = False, workers: int | None = None, q
     done = pd.read_parquet(runs_f) if runs_f.exists() and not force else pd.DataFrame()
     if len(done) and "objective" not in done:
         done = pd.DataFrame()  # pre-objective cache format
+    if len(done) and "budget" in done:
+        # runs made with another evaluation budget (e.g. --quick) are not reused
+        done = done[done["budget"].isna() | (done["budget"] == budget)]
     have = (
         set(zip(done["scenario"], done["algorithm"], done["seed"], done["objective"])) if len(done) else set()
     )

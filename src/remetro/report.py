@@ -194,7 +194,15 @@ def _abstract(d: pd.DataFrame, cfg: Cfg) -> str:
     ek, ck = existing_key(cfg), committed_key(cfg)
     metro = cfg.region.get("metro_name", "the existing system")
     nets = cfg["networks"]
-    base_name = (nets.get("committed") or {}).get("name") if ck != ek else None
+    projects = [p["name"] for p in (nets.get("committed") or {}).get("projects", [])] if ck != ek else []
+    base_name = (
+        f"{metro} with the "
+        + ", ".join(projects[:-1])
+        + (" and the " if len(projects) > 1 else "")
+        + projects[-1]
+        if projects
+        else None
+    )
     parts = []
     exp = [
         n

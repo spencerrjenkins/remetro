@@ -1,8 +1,33 @@
 {
- "generated_utc": "2026-12-11T06:03:23+00:00",
+ "generated_utc": "2026-12-11T19:21:05+00:00",
  "region": {
   "id": "dc",
-  "name": "Washington, DC metropolitan core"
+  "name": "Washington, DC metropolitan core",
+  "metro_name": "Metrorail",
+  "center": [
+   -77.041695675,
+   38.90106503
+  ],
+  "bounds": [
+   [
+    -77.49143447,
+    38.76650549
+   ],
+   [
+    -76.84465397,
+    39.11992667
+   ]
+  ],
+  "validation_labels": {
+   "od": "WMATA PlanItMetro OD, October 2015 average weekday (Internet Archive)",
+   "station_counts": [
+    "WMATA ridership portal, average weekday entries (snapshot 2026-12-10)"
+   ]
+  }
+ },
+ "roles": {
+  "existing": "wmata",
+  "committed": "wmata_purple"
  },
  "networks": [
   {
@@ -389,16 +414,6 @@
  },
  "sources": [
   {
-   "description": "v1 input: data/neighborhoods/Arlington_Neighborhoods_Program_Areas.geojson",
-   "license": "see v1 data_manifest / originating open-data portal",
-   "url": "v1 project file data/neighborhoods/Arlington_Neighborhoods_Program_Areas.geojson"
-  },
-  {
-   "description": "bus stops compacted from v1",
-   "license": "agency open data",
-   "url": "v1 bus stop layers (WMATA, Ride On, MTA, TheBus, VA statewide)"
-  },
-  {
    "description": "ACS table shells (line definitions)",
    "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/documentation/ACS20245YR_Table_Shells.txt"
@@ -449,6 +464,16 @@
    "url": "https://files.mobilitydatabase.org/mdb-1847/latest.zip"
   },
   {
+   "description": "OpenStreetMap extract: corridors",
+   "license": "ODbL 1.0 (\u00a9 OpenStreetMap contributors)",
+   "url": "https://overpass-api.de/api/interpreter (query: [out:json][timeout:900];(way[\"railway\"~\"^(rail|subway|light_rail)$\"](38.3,-78.05,39.75,-76.35);way[\"highway\"~\"^(motorway|trunk)$\"](38.3,-78.05,39.75,-76.35););out geom tags;)"
+  },
+  {
+   "description": "LEHD LODES8 2024 CA: OD, workplace in state, residence out of state",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_aux_JT01_2024.csv.gz"
+  },
+  {
    "description": "LEHD LODES8 2024 DC: OD, workplace in state, residence out of state",
    "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
    "url": "https://lehd.ces.census.gov/data/lodes/LODES8/dc/od/dc_od_aux_JT01_2024.csv.gz"
@@ -464,9 +489,119 @@
    "url": "https://lehd.ces.census.gov/data/lodes/LODES8/va/od/va_od_aux_JT01_2024.csv.gz"
   },
   {
-   "description": "OpenStreetMap extract: corridors",
-   "license": "ODbL 1.0 (\u00a9 OpenStreetMap contributors)",
-   "url": "https://overpass-api.de/api/interpreter (query: [out:json][timeout:900];(way[\"railway\"~\"^(rail|subway|light_rail)$\"](38.3,-78.05,39.75,-76.35);way[\"highway\"~\"^(motorway|trunk)$\"](38.3,-78.05,39.75,-76.35););out geom tags;)"
+   "description": "TIGER area hydrography county 06001",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06001_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06009",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06009_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06013",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06013_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06017",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06017_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06033",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06033_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06041",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06041_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06045",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06045_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06047",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06047_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06053",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06053_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06055",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06055_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06061",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06061_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06067",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06067_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06069",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06069_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06075",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06075_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06077",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06077_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06081",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06081_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06085",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06085_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06087",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06087_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06095",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06095_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06097",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06097_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06099",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06099_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06109",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06109_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06113",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06113_areawater.zip"
   },
   {
    "description": "TIGER area hydrography county 11001",
@@ -559,6 +694,21 @@
    "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51685_areawater.zip"
   },
   {
+   "description": "Cartographic boundary bg (CA) 2024",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_06_bg_500k.zip"
+  },
+  {
+   "description": "Cartographic boundary place (CA) 2024",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_06_place_500k.zip"
+  },
+  {
+   "description": "Cartographic boundary tract (CA) 2024",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_06_tract_500k.zip"
+  },
+  {
    "description": "Cartographic boundary bg (DC) 2024",
    "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
    "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_11_bg_500k.zip"
@@ -607,6 +757,11 @@
    "description": "Cartographic boundary counties 2024",
    "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
    "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_500k.zip"
+  },
+  {
+   "description": "2020 Census blocks with POP20 (CA)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_06_tabblock20.zip"
   },
   {
    "description": "2020 Census blocks with POP20 (DC), cpg component (from v1 project)",
@@ -682,6 +837,16 @@
    "description": "2020 Census blocks with POP20 (VA), shx component (from v1 project)",
    "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
    "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_51_tabblock20.zip"
+  },
+  {
+   "description": "v1 input: data/neighborhoods/Arlington_Neighborhoods_Program_Areas.geojson",
+   "license": "see v1 data_manifest / originating open-data portal",
+   "url": "v1 project file data/neighborhoods/Arlington_Neighborhoods_Program_Areas.geojson"
+  },
+  {
+   "description": "bus stops compacted from v1",
+   "license": "agency open data",
+   "url": "v1 bus stop layers (WMATA, Ride On, MTA, TheBus, VA statewide)"
   }
  ]
 }

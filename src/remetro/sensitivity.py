@@ -128,7 +128,9 @@ def run_sensitivity(cfg: Cfg, force: bool = False) -> pd.DataFrame:
     if out.exists() and not force:
         return pd.read_csv(out)
     nets = _networks()
-    tracts = pd.read_parquet(paths.PROCESSED / "tract_modes.parquet")
+    from .choice import rail_tracts
+
+    tracts = rail_tracts(cfg)
     st = pd.read_parquet(paths.PROCESSED / "universe" / "stations.parquet")
     ek = existing_key(cfg)
     target = (ridership_reference() or {}).get("weekday_entries", 1.0)
@@ -155,8 +157,10 @@ def run_sensitivity(cfg: Cfg, force: bool = False) -> pd.DataFrame:
         access = compute_access(c, st, int(c.access.get("k_universe", 32))) if "access" in case else None
         U = Universe(c, w, access=access, od=od, zones=zones)
         behavioral = any(k in case for k in ("access", "weights", "supplement", "cfg"))
-        if behavioral and "choice.tld_n_eff" in case.get("cfg", {}) and not (
-            (c.get("validation") or {}).get("od")
+        if (
+            behavioral
+            and "choice.tld_n_eff" in case.get("cfg", {})
+            and not ((c.get("validation") or {}).get("od"))
         ):
             log.info("sensitivity %s skipped: no observed OD for the trip-length moment", case["case"])
             continue
@@ -178,6 +182,7 @@ def run_sensitivity(cfg: Cfg, force: bool = False) -> pd.DataFrame:
                 params.scale_trips *= case["scale_target"] / target
         cp = load_params()
         if case.get("cost") == "p80":
+
             def _p80(node):
                 if isinstance(node, dict):
                     if "p50" in node and "p80" in node:
@@ -185,7 +190,13 @@ def run_sensitivity(cfg: Cfg, force: bool = False) -> pd.DataFrame:
                     for v in node.values():
                         _p80(v)
 
-            for grp in ("per_km_musd", "water_premium_musd_per_km", "car_musd", "per_km_musd_by_mode", "modes"):
+            for grp in (
+                "per_km_musd",
+                "water_premium_musd_per_km",
+                "car_musd",
+                "per_km_musd_by_mode",
+                "modes",
+            ):
                 if grp in cp:
                     _p80(cp[grp])
         for name, nj in nets.items():

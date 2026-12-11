@@ -206,15 +206,43 @@ export function lineChart(
 }
 
 // --------------------------------------------------------------- log scatter
-export function scatterLog(title: string, pts: { x: number; y: number; label: string }[], xlab: string, ylab: string): SVGSVGElement {
+export function scatterLog(
+  title: string,
+  pts: { x: number; y: number; label: string; color?: string; group?: string }[],
+  xlab: string,
+  ylab: string,
+  legend: { name: string; color: string }[] = [],
+): SVGSVGElement {
   const v = pts.flatMap((p) => [p.x, p.y]).filter((z) => z > 0);
   const lo = Math.pow(10, Math.floor(Math.log10(Math.min(...v))));
   const hi = Math.pow(10, Math.ceil(Math.log10(Math.max(...v))));
   const f = frame({ title, xr: [lo, hi], yr: [lo, hi], xlab, ylab, logx: true, logy: true, H: 280 });
   el("line", { x1: f.x(lo), y1: f.y(lo), x2: f.x(hi), y2: f.y(hi), stroke: "var(--axis)", "stroke-dasharray": "4 3" }, f.svg);
   for (const p of pts) {
-    const c = el("circle", { cx: f.x(Math.max(p.x, lo)), cy: f.y(Math.max(p.y, lo)), r: 4, fill: "var(--s1)", "fill-opacity": 0.85, stroke: "var(--surface)", "stroke-width": 1.5, tabindex: 0 }, f.svg);
-    hover(c, () => `<b>${esc(p.label)}</b><br>observed ${fmt.int(p.y)}<br>modeled ${fmt.int(p.x)}<br>ratio ${(p.x / p.y).toFixed(2)}`);
+    const c = el("circle", { cx: f.x(Math.max(p.x, lo)), cy: f.y(Math.max(p.y, lo)), r: 4, fill: p.color ?? "var(--s1)", "fill-opacity": 0.85, stroke: "var(--surface)", "stroke-width": 1.5, tabindex: 0 }, f.svg);
+    hover(c, () => `<b>${esc(p.label)}</b>${p.group ? ` <span class="muted">${esc(p.group)}</span>` : ""}<br>observed ${fmt.int(p.y)}<br>modeled ${fmt.int(p.x)}<br>ratio ${(p.x / p.y).toFixed(2)}`);
+  }
+  if (legend.length > 1) {
+    // legend row above the title, wrapping like lineChart's (names always listed, never color alone)
+    const pos: { x: number; row: number }[] = [];
+    let lx = 0;
+    let row = 0;
+    for (const s of legend) {
+      const w = 24 + s.name.length * 6.6;
+      if (lx > 0 && lx + w > f.W) {
+        lx = 0;
+        row++;
+      }
+      pos.push({ x: lx, row });
+      lx += w;
+    }
+    const top = 16 * (row + 1);
+    f.svg.setAttribute("viewBox", `0 -${top} ${f.W} ${f.H + top}`);
+    legend.forEach((s, j) => {
+      const ly = -top + 8 + pos[j].row * 16;
+      el("circle", { cx: pos[j].x + 5, cy: ly - 3, r: 4, fill: s.color }, f.svg);
+      el("text", { x: pos[j].x + 13, y: ly }, f.svg).textContent = s.name;
+    });
   }
   return f.svg;
 }

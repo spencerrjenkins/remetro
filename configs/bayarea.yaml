@@ -54,12 +54,19 @@ data:
     muni: https://files.mobilitydatabase.org/mdb-2886/latest.zip
     vta: https://files.mobilitydatabase.org/mdb-57/latest.zip
     smart: https://files.mobilitydatabase.org/mdb-3222/latest.zip
+    # rail outside the network definition (calibration.out_of_network_rail)
+    amtrak: https://files.mobilitydatabase.org/mdb-11/latest.zip
+    ace: https://files.mobilitydatabase.org/mdb-2684/latest.zip
+    sacrt: https://files.mobilitydatabase.org/mdb-3621/latest.zip
   gtfs_licenses:
     bart: BART developer license (mirrored by MobilityData Mobility Database)
     caltrain: Caltrain open GTFS (mirrored by MobilityData Mobility Database)
     muni: SFMTA Transit Data License Agreement (mirrored by MobilityData Mobility Database)
     vta: VTA open GTFS (mirrored by MobilityData Mobility Database)
     smart: SMART open GTFS via 511 SF Bay (mirrored by MobilityData Mobility Database)
+    amtrak: Amtrak public GTFS (mirrored by MobilityData Mobility Database)
+    ace: ACE open GTFS (mirrored by MobilityData Mobility Database)
+    sacrt: SacRT open GTFS (mirrored by MobilityData Mobility Database)
   worksite_supplement: null         # docs/regions/bayarea.md §3: no large LODES-omitted worksite near rail
 
 # Existing metro = all rail transit in the nine counties except Amtrak, ACE and heritage
@@ -154,6 +161,17 @@ calibration:
   # Riders of BART answer "subway or elevated rail" (12), of Caltrain and SMART "commuter
   # rail" (13), of Muni Metro and VTA "light rail, streetcar or trolley" (14).
   acs_rail_lines: [12, 13, 14]
+  # The ACS categories count rail of *any* operator.  Amtrak (Capitol Corridor, San
+  # Joaquins), ACE and Sacramento RT light rail are outside the network, yet their riders
+  # answer 12-14 too (Sacramento: 3,242 light-rail commuters; San Joaquin: 1,093 commuter
+  # rail).  Left in, the estimator can only explain them by ever-longer feeder trips to
+  # BART: the feeder-range profile then runs to the top of its grid (60 km) with
+  # beta_gc halved and leave-one-county-out R2 falling from 0.44 to 0.31.  Rule: tracts
+  # whose nearest rail station (crow-fly from the workers' centroid) belongs to an
+  # out-of-network service are not used in estimation.
+  out_of_network_rail:
+    feeds: [amtrak, ace, sacrt]
+    route_types: [0, 1, 2]
 
 alignment:
   truth_railway: [subway]                           # BART is tagged railway=subway in OSM

@@ -56,6 +56,7 @@ button, select, input { font: inherit; color: inherit; }
 .brand-sub { color: var(--ink-2); font-size: 13px; }
 .pickers { display: flex; gap: 10px; margin-left: auto; min-width: 0; }
 .picker { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.picker[hidden] { display: none; }
 .picker > span { font-size: 11px; color: var(--ink-2); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
 select { appearance: none; background: var(--surface-2) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%23888'/></svg>") no-repeat right 10px center; border: 1px solid var(--hair); border-radius: 8px; padding: 6px 28px 6px 10px; max-width: 260px; min-height: 34px; }
 .picker.compact select { max-width: 230px; }

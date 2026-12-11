@@ -1,4 +1,0 @@
-# Scratch regression region (not committed): Washington rebuilt by the current code.
-inherit: dc.yaml
-region:
-  id: dcregress

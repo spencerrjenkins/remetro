@@ -171,12 +171,20 @@ class CostModel:
             self.vrh_factor = {}
             raw = self.fleet_by_group(net)
             for g, (_, v) in raw.items():
-                target = self.gparam(g, "vrh_target_existing_network") if g != "default" else self.p.get(
-                    "vrh_target_existing_network"
+                target = (
+                    self.gparam(g, "vrh_target_existing_network")
+                    if g != "default"
+                    else self.p.get("vrh_target_existing_network")
                 )
                 if target and v > 0:
                     factor[g] = float(target) / v
-                    log.info("O&M calibration [%s]: modeled VRH %.0f vs NTD %.0f → factor %.3f", g, v, target, factor[g])
+                    log.info(
+                        "O&M calibration [%s]: modeled VRH %.0f vs NTD %.0f → factor %.3f",
+                        g,
+                        v,
+                        target,
+                        factor[g],
+                    )
         self.U._vrh_factor = factor
         return factor
 
@@ -262,9 +270,13 @@ class CostModel:
 
     def om_musd(self, net) -> float:
         """Annual operating and maintenance cost (M$/yr) of the whole network."""
-        return sum(
-            v * self.gparam(g, "om_usd_per_vehicle_revenue_hour") for g, (_, v) in self.fleet_by_group(net).items()
-        ) / 1e6
+        return (
+            sum(
+                v * self.gparam(g, "om_usd_per_vehicle_revenue_hour")
+                for g, (_, v) in self.fleet_by_group(net).items()
+            )
+            / 1e6
+        )
 
     def _new_line_fraction(self, net, group: str | None = None) -> float:
         ex = getattr(net, "existing", None) or [False] * len(net.lines)
@@ -286,7 +298,10 @@ class CostModel:
         vrh = sum(v for _, v in fb.values())
         cars = int(
             round(
-                sum(t * self.gparam(g, "cars_per_train") * (1 + self.gparam(g, "spare_ratio")) for g, (t, _) in fb.items())
+                sum(
+                    t * self.gparam(g, "cars_per_train") * (1 + self.gparam(g, "spare_ratio"))
+                    for g, (t, _) in fb.items()
+                )
             )
         )
         return CostBreakdown(

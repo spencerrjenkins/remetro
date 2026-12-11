@@ -5,12 +5,18 @@
 - **Every download** is fetched by `remetro fetch` and recorded in
   `data/manifest.lock.json`: URL, SHA-256, size, retrieval time, license and a
   description. `remetro verify` re-hashes the local files against it.
-- **Raw downloads** (`data/raw/`, ~830 MB) are git-ignored and can be re-fetched.
-- **Compact processed tables** (`data/processed/`, ~7 MB) and **sourced reference
+- **Layout by region.** National downloads shared by every region (LODES, ACS, TIGER)
+  sit in `data/raw/{lodes,acs,tiger}/`. Region-specific data have their own folders:
+  `data/raw/<region>/` (GTFS, OSM), `data/reference/<region>/` (ridership, operations,
+  validation counts, committed projects), `data/processed/<region>/` and
+  `outputs/<region>/`. Method-wide reference tables (the capital-cost reference class,
+  the NTD extract) stay in `data/reference/`.
+- **Raw downloads** (`data/raw/`) are git-ignored and can be re-fetched.
+- **Compact processed tables** (`data/processed/<region>/`) and **sourced reference
   tables** (`data/reference/`) are committed, so the model runs from a clean
   checkout without downloading anything.
 
-## Primary sources
+## Primary sources: Washington, DC
 
 | Source | Vintage | Used for | License |
 |---|---|---|---|
@@ -29,7 +35,26 @@
 Full parameter tables, with quotes, page numbers and confidence ratings, are in
 `data/reference/README.md`, `operations_reference.yaml` and `data_sources.yaml`.
 
-## Legacy inputs carried forward from v1 (`data/legacy/`)
+## Primary sources: San Francisco Bay Area
+
+National sources (LODES8 2024 for California, ACS 2020–24, TIGER 2024) are as for
+Washington. Region-specific:
+
+| Source | Vintage | Used for | License |
+|---|---|---|---|
+| GTFS (Mobility Database mirrors): BART mdb-53, Caltrain mdb-54, SFMTA Muni mdb-2886, VTA mdb-57, SMART mdb-3222 | current feeds (service day 2026-08-11 for BART) | Existing network (5 systems, 267 stations, 20 lines) | Agency licenses (BART developer license, SFMTA TDLA, open GTFS) |
+| GTFS: Amtrak mdb-11, ACE mdb-2684, SacRT mdb-3621 | current | Stations of rail *outside* the network definition (estimation-tract rule) | Agency open data |
+| BART hourly OD files (afcweb.bart.gov), 2025 | 2025 | Station entries and station-to-station OD (out-of-sample validation) | BART open data |
+| Caltrain Annual Ridership Report FY2025 (Table 3) | FY2025 | Station boardings (validation) | Public agency report |
+| VTA light-rail APC boardings, October 2025 | Oct 2025 | Station boardings (validation) | Public agency data |
+| Agency ridership reports (BART, Caltrain, SFMTA, VTA, SMART) and NTD 2024–25 profiles | FY2025 | Ridership target (318,950 weekday); O&M per vehicle revenue hour, vehicle revenue hours by mode | Public |
+| OpenStreetMap via Overpass | 2026-12 | Alignment truth (BART `subway`, eBART `light_rail`, OAC `funicular`), corridors, place names | ODbL 1.0 |
+
+Every figure with its quote and URL: `data/reference/bayarea/operations_reference.yaml`,
+`README_station_and_od_data.md`, `planning_context.md` and
+`committed_projects_research.yaml`.
+
+## Legacy inputs carried forward from v1 (`data/reference/dc/legacy/`)
 
 These v1 inputs came from open-data portals whose endpoints have since changed, so
 they cannot be re-downloaded reproducibly. They are kept with their original source
@@ -52,8 +77,10 @@ carried forward.
 
 1. **LODES coverage.** LODES omits uniformed military, some defense and
    intelligence employers, and the legislative branch. The sourced supplement
-   (`federal_worksites_supplement.csv`) covers the largest sites; smaller ones
-   remain missing. See `data/reference/LODES_FEDERAL_COVERAGE.md`.
+   (`federal_worksites_supplement.csv`) covers the largest Washington sites; smaller
+   ones remain missing. See `data/reference/dc/LODES_FEDERAL_COVERAGE.md`. In the Bay
+   Area the one large omission, Travis AFB (about 7,500 active duty), is more than
+   10 km from any network station, so no supplement is used there.
 2. **LODES geography.** Workplaces are geocoded to an establishment's reported
    address, which can be a headquarters rather than the actual worksite. Noise
    infusion protects confidentiality at block level; aggregating to block groups

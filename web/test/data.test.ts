@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { DataError, esc, fmt, load, validateMeta, validateNetwork, weightedCdf } from "../src/data";
+import { currentRegion, DataError, esc, fmt, load, pickRegion, regionFromHash, resolveRoles, setRegion, validateMeta, validateNetwork, validateRegions, weightedCdf } from "../src/data";
 
 const net = {
   name: "n",
@@ -46,6 +46,73 @@ describe("validateMeta", () => {
     expect(m.networks[0].kind).toBe("expansion");
     expect(m.model.scale_trips).toBe(1);
   });
+  it("fills region and roles for legacy DC bundles", () => {
+    const m = validateMeta({
+      region: { id: "dc", name: "Washington" },
+      networks: [{ id: "wmata", kind: "baseline" }, { id: "wmata_purple", kind: "baseline" }, { id: "greenfield", kind: "greenfield" }],
+    });
+    expect(m.region.metro_name).toBe("Metrorail");
+    expect(m.region.center).toBeNull();
+    expect(m.region.bounds).toBeNull();
+    expect(m.region.validation_labels).toEqual({ od: null, station_counts: [] });
+    expect(m.roles).toEqual({ existing: "wmata", committed: "wmata_purple" });
+  });
+  it("reads the new region fields and roles", () => {
+    const m = validateMeta({
+      region: {
+        id: "bayarea", name: "Bay Area", metro_name: "Bay Area rail", center: [-122.2, 37.7], bounds: [[-122.5, 37.2], [-121.8, 38.0]],
+        validation_labels: { od: null, station_counts: ["BART entries", "Caltrain boardings"] },
+      },
+      roles: { existing: "bayrail", committed: "bayrail_committed" },
+      networks: [{ id: "bayrail", kind: "baseline" }, { id: "bayrail_committed", kind: "baseline" }],
+    });
+    expect(m.region.center).toEqual([-122.2, 37.7]);
+    expect(m.region.bounds).toEqual([[-122.5, 37.2], [-121.8, 38.0]]);
+    expect(m.region.validation_labels.station_counts).toHaveLength(2);
+    expect(m.roles).toEqual({ existing: "bayrail", committed: "bayrail_committed" });
+  });
+  it("rejects malformed map views", () => {
+    const m = validateMeta({ region: { id: "x", center: [500, 1], bounds: [[1, 2], [0, 1]] }, networks: [{ id: "a" }] });
+    expect(m.region.center).toBeNull();
+    expect(m.region.bounds).toBeNull();
+    expect(m.region.metro_name).toBe("Metro");
+  });
+});
+
+describe("resolveRoles", () => {
+  const nets = [{ id: "rail", kind: "baseline" }, { id: "rail_plus", kind: "baseline" }, { id: "expansion_10B", kind: "expansion" }];
+  it("falls back to the baseline networks in order", () => {
+    expect(resolveRoles(undefined, nets, "x")).toEqual({ existing: "rail", committed: "rail_plus" });
+    expect(resolveRoles(undefined, nets.slice(0, 1), "x")).toEqual({ existing: "rail", committed: "rail" });
+  });
+  it("ignores roles naming unknown networks", () => {
+    expect(resolveRoles({ existing: "nope", committed: "rail" }, nets, "x")).toEqual({ existing: "rail", committed: "rail_plus" });
+    expect(resolveRoles({ existing: "rail", committed: "nope" }, nets, "x")).toEqual({ existing: "rail", committed: "rail" });
+  });
+});
+
+describe("regions", () => {
+  it("falls back to a single DC region when the index is missing or broken", () => {
+    for (const x of [null, {}, { regions: [] }, { regions: [{ id: "../x" }] }]) {
+      const r = validateRegions(x);
+      expect(r.default).toBe("dc");
+      expect(r.regions.map((g) => g.id)).toEqual(["dc"]);
+    }
+  });
+  it("keeps a valid default or uses the first region", () => {
+    const idx = { default: "nope", regions: [{ id: "bayarea", name: "Bay Area" }, { id: "dc" }] };
+    expect(validateRegions(idx).default).toBe("bayarea");
+    expect(validateRegions({ ...idx, default: "dc" }).default).toBe("dc");
+  });
+  it("picks the URL's region when listed", () => {
+    const idx = validateRegions({ default: "dc", regions: [{ id: "dc" }, { id: "bayarea" }] });
+    expect(regionFromHash("#region=bayarea&a=x")).toBe("bayarea");
+    expect(regionFromHash("#a=x")).toBeNull();
+    expect(regionFromHash("#region=../etc")).toBeNull();
+    expect(pickRegion(idx, "bayarea")).toBe("bayarea");
+    expect(pickRegion(idx, "mars")).toBe("dc");
+    expect(pickRegion(idx, null)).toBe("dc");
+  });
 });
 
 describe("formatting", () => {
@@ -75,7 +142,18 @@ describe("weightedCdf", () => {
 });
 
 describe("load", () => {
-  afterEach(() => vi.unstubAllGlobals());
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    setRegion("dc");
+  });
+  it("reads from the current region's folder", async () => {
+    const f = vi.fn().mockImplementation(async () => new Response("{}", { status: 200 }));
+    vi.stubGlobal("fetch", f);
+    setRegion("bayarea");
+    expect(currentRegion()).toBe("bayarea");
+    await load("where.json");
+    expect(String(f.mock.calls[0][0])).toMatch(/data\/bayarea\/where\.json$/);
+  });
   it("does not cache failures, so a retry refetches", async () => {
     const f = vi
       .fn()

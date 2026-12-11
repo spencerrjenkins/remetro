@@ -1,8 +1,10 @@
 # Validation
 
 Every model component is checked against data it was **not** fitted to, where
-such data exist. All numbers below are reproduced by `make model evaluate` and
-stored in `outputs/validation/`.
+such data exist. The numbers below are for the **Washington** case study; they are
+reproduced by `make model evaluate REGION=dc` and stored in `outputs/dc/validation/`.
+The same checks for the Bay Area, and a side-by-side comparison, are in
+[TRANSFERABILITY.md](TRANSFERABILITY.md) §5 and [regions/bayarea.md](regions/bayarea.md).
 
 ## 1. Run-time model (`runtime_fit.json`)
 
@@ -138,7 +140,7 @@ service loses riders would steer the optimizer away from stations near existing
 lines. Monotonicity in added service was therefore treated as a hard requirement,
 and k = 32 is used. k = 2 is a sensitivity case (§8).
 
-## 5. Observed station-to-station trips (`od_2015.json`, `od_2015_pairs.csv`)
+## 5. Observed station-to-station trips (`od_observed.json`, `od_observed_pairs.csv`)
 
 WMATA's fare-card OD table for October 2015 is no longer published, so it was
 recovered from the Internet Archive (`odvalidation.py`). Station pairs were never

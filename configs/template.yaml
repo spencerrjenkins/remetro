@@ -1,29 +1,53 @@
-# Template for a new region.  Copy to configs/<region>.yaml, fill in the region and data
-# sections, and run `make all CFG=configs/<region>.yaml`.  Everything not stated here is
-# inherited from dc.yaml (behavioral weights, run-time defaults, optimizer settings) —
-# review each inherited value for your context (docs/ADAPTING.md lists which ones matter).
-inherit: dc.yaml
+# Template for a new region.  Copy to configs/<region>.yaml, fill in every section
+# below, and run `make all REGION=<region>`.  Everything not stated here is the
+# method's default (configs/defaults.yaml).  docs/ADAPTING.md walks through each item
+# and the checks to run; configs/bayarea.yaml is a complete multi-operator example and
+# configs/dc.yaml a single-operator one with a committed new line.
+inherit: defaults.yaml
 
 region:
-  id: myregion
+  id: myregion                    # folder name under data/processed, data/reference, outputs
   name: My Region
-  crs_metric: "EPSG:269xx"        # a metric CRS (UTM zone) covering the region — never Web Mercator
+  metro_name: My Metro            # how the existing rail network is called in reports and the app
+  crs_metric: "EPSG:269xx"        # a metric CRS (UTM zone) covering the region; never Web Mercator
   design_counties:                # 5-digit county FIPS where new lines may be built
     "00000": Example County
-  ring_counties: {}               # commute-shed counties (trips only, no new infrastructure)
-  states: {"00": xx}              # state FIPS → lower-case postal code (LODES file prefix)
+  ring_counties: {}               # commute shed: run `remetro commute-shed` and copy its rule_ring
+  states: {"00": xx}              # state FIPS -> lower-case postal code (LODES file prefix)
   restricted_zones: []            # [{name, lon, lat, radius_m}] security perimeters, if any
 
 data:
-  gtfs:
-    # the existing rapid-transit system to evaluate and extend (Mobility Database mirror URL)
-    wmata_rail: https://files.mobilitydatabase.org/mdb-XXXX/latest.zip
+  gtfs:                           # one feed per operator (Mobility Database mirror URLs)
+    metro: https://files.mobilitydatabase.org/mdb-XXXX/latest.zip
+  gtfs_licenses:
+    metro: Agency open GTFS (mirrored by MobilityData Mobility Database)
+  worksite_supplement: null       # CSV of large worksites LODES omits (military, see DATA.md)
 
-scenarios:
-  expansion:
-    base_network: wmata           # name of the baseline network JSON built by `remetro baseline`
-    budgets_busd: [5, 10, 20]
-  greenfield:
-    baseline_network: wmata
-    max_line_km: 60
-    max_stations_per_line: 40
+networks:
+  existing:
+    key: mymetro                  # file name of the existing network: networks/mymetro.json
+    systems:                      # every rail system in the network definition
+      - id: metro
+        feed: metro
+        route_types: [1]          # GTFS route types to take (0 tram/LR, 1 subway, 2 rail)
+        routes_exclude: null      # regex on "route_id | short_name | long_name"
+        mode: heavy_rail          # heavy_rail | light_rail | commuter_rail | people_mover
+        id_prefix: M_             # station/line id prefix (needed when there are several systems)
+        line_name: "{route_long_name} Line"
+  committed:                      # under construction / fully funded; omit if none
+    key: mymetro_committed
+    name: My Metro + committed projects
+    projects: []                  # kind new_line (stations + alignment) or extension (see bayarea.yaml)
+
+calibration:
+  acs_rail_lines: [12]            # B08301 lines that match the network: 12 subway, 13 commuter rail, 14 light rail
+  # out_of_network_rail:          # rail inside the ACS categories but outside the network
+  #   feeds: [amtrak]             # (fetched via data.gtfs); tracts nearest to it are not used in estimation
+  #   route_types: [0, 1, 2]
+
+validation:                       # out-of-sample data (optional, strongly recommended)
+  station_counts: []              # list of {file, name_col | id_col, value_col, system, measure, label}
+  od: null                        # {file, origin_col, destination_col, value_col, aliases_file | id_prefix, label}
+
+sensitivity:
+  scale_target_alt: null          # {label, value}: an alternative ridership target (e.g. pre-pandemic)

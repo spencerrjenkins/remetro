@@ -37,7 +37,9 @@ def test_baseline_reproduces_calibration_target(U, P):
     import yaml
 
     net = json.loads((paths.PROCESSED / "networks" / "wmata.json").read_text())
-    target = yaml.safe_load((paths.REFERENCE / "calibration_targets.yaml").read_text())["rail_weekday"]["weekday_entries"]
+    target = yaml.safe_load((paths.REFERENCE / "calibration_targets.yaml").read_text())["rail_weekday"][
+        "weekday_entries"
+    ]
     trips, _ = U.trips_fast(U.compile_json(net), P)
     assert trips == pytest.approx(target, rel=1e-3)
 

@@ -1,7 +1,7 @@
 import "./style.css";
-import { announce, DataError, esc, fmt, load, loadMeta, loadNetwork, weightedCdf, type Meta, type NetIndex, type Network, type Universe } from "./data";
+import { announce, currentRegion, DataError, esc, fmt, initRegion, load, loadMeta, loadNetwork, regionFromHash, weightedCdf, type Meta, type NetIndex, type Network, type RegionIndex, type Roles, type Universe } from "./data";
 import { barChart, figure, lineChart, loadProfile, scatter, scatterLog, stripChart, tableView, tornado } from "./charts";
-import type { MapApi, ZoneLayer } from "./map";
+import type { MapApi, MapView, ZoneLayer } from "./map";
 import { Router } from "./router";
 import { Sketch } from "./sketch";
 
@@ -25,6 +25,7 @@ let S: State;
 let M: MapApi;
 let sketch: Sketch;
 let loadToken = 0; // guards against out-of-order network loads
+let regions: RegionIndex = { default: "dc", regions: [] };
 
 // ------------------------------------------------------------ resilience helpers
 function toast(msg: string, retry?: () => void) {
@@ -70,7 +71,7 @@ function webglAvailable(): boolean {
   }
 }
 
-async function initMap(theme: "light" | "dark"): Promise<MapApi> {
+async function initMap(theme: "light" | "dark", view: MapView): Promise<MapApi> {
   const notice = $("mapNotice");
   if (!webglAvailable()) {
     notice.hidden = false;
@@ -85,7 +86,7 @@ async function initMap(theme: "light" | "dark"): Promise<MapApi> {
   try {
     // MapLibre is most of the bundle: load it as its own chunk so the panel is not blocked
     const { createMap } = await import("./map");
-    return await createMap("map", theme);
+    return await createMap("map", theme, view);
   } catch (e) {
     console.error(e);
     notice.hidden = false;
@@ -101,13 +102,19 @@ async function boot() {
   const theme = saved ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   if (saved) document.documentElement.dataset.theme = saved;
   $("pane-overview").innerHTML = skeleton();
-  const [meta, mapApi] = await Promise.all([loadMeta(), initMap(theme)]);
-  M = mapApi;
+  const { index, region } = await initRegion();
+  regions = index;
+  fillRegionPicker(region);
+  showRegionName(index.regions.find((r) => r.id === region)?.name ?? "");
+  const meta = await loadMeta();
+  showRegionName(meta.region.name);
+  M = await initMap(theme, { center: meta.region.center, bounds: meta.region.bounds });
   const params = new URLSearchParams(location.hash.slice(1));
   const ids = meta.networks.map((n) => n.id);
-  const preferred = ["expansion_25B", "greenfield", "wmata_purple", "wmata"].find((x) => ids.includes(x)) ?? ids[0];
+  const { existing, committed } = meta.roles;
+  const preferred = ["expansion_25B", "greenfield", committed, existing].find((x) => ids.includes(x)) ?? ids[0];
   const aId = ids.includes(params.get("a") ?? "") ? params.get("a")! : preferred;
-  const bWanted = params.has("b") ? params.get("b")! : defaultComparator(aId, ids);
+  const bWanted = params.has("b") ? params.get("b")! : defaultComparator(aId, ids, meta.roles);
   const bId = bWanted && ids.includes(bWanted) && bWanted !== aId ? bWanted : null;
   const [a, b] = await Promise.all([loadNetwork(aId), bId ? loadNetwork(bId).catch(() => null) : Promise.resolve(null)]);
   const tab = TABS.includes(params.get("tab") ?? "") ? params.get("tab")! : "overview";
@@ -129,9 +136,32 @@ async function boot() {
 }
 
 /** The do-minimum each design is measured against (mirrors evaluate.comparator). */
-function defaultComparator(id: string, ids: string[]): string | null {
-  const c = id === "wmata" ? null : id === "wmata_purple" || id.startsWith("greenfield") ? "wmata" : "wmata_purple";
-  return c && ids.includes(c) ? c : null;
+function defaultComparator(id: string, ids: string[], roles: Roles): string | null {
+  const c = id === roles.existing ? null : id === roles.committed || id.startsWith("greenfield") ? roles.existing : roles.committed;
+  return c && c !== id && ids.includes(c) ? c : null;
+}
+
+/** Header region selector, shown only when the bundle has more than one region. */
+function fillRegionPicker(region: string) {
+  const wrap = $("regionPicker");
+  const sel = $<HTMLSelectElement>("region");
+  if (!wrap || !sel || regions.regions.length < 2) return;
+  sel.innerHTML = regions.regions.map((r) => `<option value="${esc(r.id)}">${esc(r.name)}</option>`).join("");
+  sel.value = region;
+  wrap.hidden = false;
+  sel.addEventListener("change", () => {
+    // network ids differ between regions: start the new region from its defaults
+    const p = new URLSearchParams({ region: sel.value });
+    if (S?.tab) p.set("tab", S.tab);
+    history.replaceState(null, "", `#${p}`);
+    location.reload();
+  });
+}
+
+function showRegionName(name: string) {
+  const sub = document.querySelector(".brand-sub");
+  if (sub && name) sub.textContent = name;
+  if (name) document.title = `remetro — ${name}`;
 }
 
 function fillPickers() {
@@ -151,8 +181,9 @@ function fillPickers() {
 }
 
 function prettyName(id: string): string {
-  if (id === "wmata") return "Metrorail today";
-  if (id === "wmata_purple") return "Metrorail + Purple Line (2027)";
+  const { roles, region, networks } = S.meta;
+  if (id === roles.existing) return `${region.metro_name} today`;
+  if (id === roles.committed) return networks.find((n) => n.id === id)?.title || `${region.metro_name} + committed projects`;
   const sfx = id.endsWith("_tripsobj") ? " (ridership objective)" : "";
   const core = id.replace(/_tripsobj$/, "");
   if (core === "greenfield") return `Greenfield redesign${sfx}`;
@@ -162,7 +193,10 @@ function prettyName(id: string): string {
 }
 
 function syncHash() {
-  const p = new URLSearchParams({ a: S.a.name, b: S.b?.name ?? "", tab: S.tab });
+  const p = new URLSearchParams(regions.regions.length > 1 ? { region: currentRegion() } : {});
+  p.set("a", S.a.name);
+  p.set("b", S.b?.name ?? "");
+  p.set("tab", S.tab);
   history.replaceState(null, "", `#${p}`);
 }
 
@@ -208,6 +242,9 @@ function wire() {
     setNetworks(S.a.name, v && v !== S.a.name ? v : null);
   });
   window.addEventListener("hashchange", () => {
+    // another region: its bundle, networks and map view all differ, so start over
+    const wanted = regionFromHash();
+    if (wanted && wanted !== currentRegion() && regions.regions.some((r) => r.id === wanted)) return location.reload();
     const p = new URLSearchParams(location.hash.slice(1));
     const ids = S.meta.networks.map((n) => n.id);
     const a = p.get("a");
@@ -438,7 +475,16 @@ function renderOverview() {
       ${c.capex_mc ? `<tr><td>With optimism-bias uplift (P50)</td><td class="num">${fmt.busd(c.capex_mc.with_optimism_bias_p50)}</td></tr>` : ""}
       ${c.capex_full_replacement_musd ? `<tr><td>Whole system at replacement cost</td><td class="num">${fmt.busd(c.capex_full_replacement_musd)}</td></tr>` : ""}
       ${c.usd_per_trip_full_cost ? `<tr><td>Cost per trip (whole system, annualized + O&M)</td><td class="num">${fmt.usd(c.usd_per_trip_full_cost)}</td></tr>` : ""}</tbody></table>` : ""}
-    <div class="callout">Ridership is modeled weekday station entries from a mode-choice model calibrated to ACS commuting and scaled to WMATA's FY2025 average weekday (438,000). Costs are AACE Class 5 concept estimates (−50%/+100%). See the <a href="#" data-tab="valid">Validation</a> and <a href="#" data-tab="about">About</a> tabs.</div>`;
+    <div class="callout">Ridership is modeled weekday station entries from a mode-choice model calibrated to ACS commuting and scaled to the observed average weekday ridership of the existing ${esc(S.meta.region.metro_name)} system<span id="scaleNote"></span>. Costs are AACE Class 5 concept estimates (−50%/+100%). See the <a href="#" data-tab="valid">Validation</a> and <a href="#" data-tab="about">About</a> tabs.</div>`;
+  // the scale target lives in validation.json (choice_model.scale_source); fill it in when available
+  load<any>("validation.json")
+    .then((v) => {
+      const src = v?.choice_model?.scale_source;
+      const n = Number(src?.weekday_entries);
+      const note = document.getElementById("scaleNote");
+      if (note && Number.isFinite(n) && n > 0) note.textContent = ` (${fmt.int(n)}${src.period ? `, ${src.period}` : ""})`;
+    })
+    .catch(() => {});
   el.querySelectorAll<HTMLAnchorElement>("[data-tab]").forEach((x) => x.addEventListener("click", (e) => (e.preventDefault(), selectTab(x.dataset.tab!))));
   const box = $("ovCharts");
 
@@ -524,7 +570,11 @@ function renderCompare() {
   const nets = S.meta.networks.filter((n) => !n.id.endsWith("_tripsobj"));
   const alt = S.meta.networks.filter((n) => n.id.endsWith("_tripsobj"));
   el.innerHTML = `<h2>All networks side by side</h2>
-    <p class="muted small">Every network evaluated with the same model. Expansion designs are measured against the committed network (Metrorail + Purple Line); greenfield redesigns against Metrorail today.</p>
+    <p class="muted small">Every network evaluated with the same model. ${
+      S.meta.roles.committed !== S.meta.roles.existing
+        ? `Expansion designs are measured against the committed network (${esc(prettyName(S.meta.roles.committed))}); greenfield redesigns against ${esc(prettyName(S.meta.roles.existing))}.`
+        : `Expansion designs and greenfield redesigns are measured against ${esc(prettyName(S.meta.roles.existing))}.`
+    }</p>
     <div class="seg" role="group" aria-label="Measure"><button type="button" data-m="benefit" aria-pressed="true">User benefit</button><button type="button" data-m="trips" aria-pressed="false">Weekday trips</button><button type="button" data-m="access" aria-pressed="false">Job access</button></div>
     <div id="cmpBars"></div><div id="cmpScatter"></div><div id="cmpAlt"></div>`;
   const measures: Record<string, { label: string; get: (n: NetIndex) => number | null | undefined; f: (v: number) => string }> = {
@@ -555,7 +605,7 @@ function renderCompare() {
     const pts = inc.map((n, i) => ({
       x: n.incremental!.annualized_cost_musd,
       y: n.incremental!.user_benefit_musd_per_year!,
-      label: prettyName(n.id).replace("Expansion — ", "").replace("Metrorail + ", "+ "),
+      label: n.id === S.meta.roles.committed && n.id !== S.meta.roles.existing ? "Committed projects" : prettyName(n.id).replace("Expansion — ", ""),
       color: CAT[i % CAT.length],
       tip: `<b>${esc(prettyName(n.id))}</b><br>annualized cost ${fmt.musdYr(n.incremental!.annualized_cost_musd)}<br>added benefit ${fmt.musdYr(n.incremental!.user_benefit_musd_per_year)}<br>BCR ${n.incremental!.dominates_comparator ? "dominates" : fmt.two(n.incremental!.bcr)} · vs. ${esc(prettyName(n.incremental!.comparator))}`,
     }));
@@ -793,22 +843,33 @@ async function renderOpt() {
 }
 
 // -------------------------------------------------------------------- validation
+/** Legend-sized name of an observed-count source: the config label up to its first parenthesis/comma. */
+function shortSource(s: string): string {
+  const t = s.split(/[(,;]/)[0].trim();
+  return t.length > 42 ? `${t.slice(0, 40)}…` : t || s;
+}
 const SENS_LABEL: Record<string, string> = {};
 async function renderValid() {
   const el = $("pane-valid");
   el.innerHTML = skeleton();
   const v = await load<any>("validation.json").catch(() => ({}));
   const f = S.meta.model.fit ?? {};
-  const sv = f.station_validation?.excluding_airports ?? f.station_validation?.all ?? f.station_validation;
-  const od = v.od_2015;
+  const svx = f.station_validation?.excluding_pattern ?? f.station_validation?.excluding_airports;
+  const sv = svx ?? f.station_validation?.all ?? f.station_validation;
+  const od = v.od_observed ?? v.od_2015;
+  const region = S.meta.region;
+  const odLabel: string = od ? region.validation_labels.od ?? od.source ?? "observed station-to-station trips" : "";
+  const entryRows: any[] = Array.isArray(v.station_entries) ? v.station_entries : [];
+  const measures = new Set(entryRows.map((r) => r.measure ?? "entries"));
+  const countWord = measures.size === 1 && measures.has("boardings") ? "boardings" : measures.size > 1 ? "counts" : "entries";
   el.innerHTML = `<h2>How well does the model fit?</h2>
-    <p class="muted small">The mode-choice model is estimated on ACS 2020–24 tract commuting (Metrorail share) and checked against data it was not fitted to: held-out counties, station entries and WMATA's observed station-to-station trips.</p>
+    <p class="muted small">The mode-choice model is estimated on ACS 2020–24 tract commuting (${esc(region.metro_name)} share) and checked against data it was not fitted to: held-out counties, observed station ${countWord}${od ? " and observed station-to-station trips" : ""}.</p>
     <div class="kpis">
       ${kpi("Tract fit (weighted R²)", fmt.two(f.weighted_r2_in_sample), "in sample")}
       ${kpi("Held-out counties R²", fmt.two(f.weighted_r2_leave_one_county_out), "leave-one-county-out")}
-      ${sv ? kpi("Station entries, Pearson r", fmt.two(sv.pearson_r), `${sv.n_stations} stations, airports excluded`) : ""}
+      ${sv ? kpi(`Station ${countWord}, Pearson r`, fmt.two(sv.pearson_r), `${sv.n_stations} stations${svx ? ", airports excluded" : ""}`) : ""}
       ${sv ? kpi("Median station error", fmt.pct(sv.median_abs_pct_error, 0), `${fmt.pct(sv.share_within_50pct, 0)} within ±50%`) : ""}
-      ${od ? kpi("Station-pair flows, r", fmt.two(od.pair_share_pearson_r), `${fmt.int(od.n_pairs)} pairs, WMATA Oct 2015`) : ""}
+      ${od ? kpi("Station-pair flows, r", fmt.two(od.pair_share_pearson_r), `${fmt.int(od.n_pairs)} observed pairs`) : ""}
       ${od ? kpi("Trip-time distribution overlap", fmt.pct(od.trip_time?.coincidence_ratio, 0), "coincidence ratio (100% = identical)") : ""}
       ${od ? kpi("Transfers per trip", fmt.two(od.transfers_per_trip_model), `observed OD on same network: ${fmt.two(od.transfers_per_trip_observed_od_on_model_network)}`, "", "wide") : ""}
     </div><div id="valCharts"></div>
@@ -818,13 +879,41 @@ async function renderValid() {
       .join("")}</tbody></table>
     <p class="small muted">Walk and wait minutes are weighted ×2 and each transfer adds a 10-minute penalty (literature values); β<sub>gc</sub> converts generalized minutes into utility.</p>`;
   const box = $("valCharts");
-  if (v.station_entries?.length) {
-    const rows = v.station_entries.filter((r: any) => r.observed > 0 && (r.modelled ?? r.modeled) > 0);
+  if (entryRows.length) {
+    const rows = entryRows.filter((r: any) => r.observed > 0 && (r.modelled ?? r.modeled) > 0);
+    // one colour per observed source (e.g. BART entries, Caltrain boardings) when there are several
+    const groupOf = (r: any): string => String(r.source ?? r.system ?? "");
+    const groups = [...new Set(rows.map(groupOf))].filter(Boolean);
+    const multi = groups.length > 1;
+    const labels = region.validation_labels.station_counts;
+    const groupName = (g: string, i: number): string => {
+      const r = rows.find((x: any) => groupOf(x) === g);
+      // the source column is already the config label; fall back to the system id
+      return g || labels[i] || String(r?.system ?? "observed");
+    };
+    const color = (g: string) => CAT[Math.max(0, groups.indexOf(g)) % CAT.length];
+    const legend = multi ? groups.map((g, i) => ({ name: shortSource(groupName(g, i)), color: color(g) })) : [];
+    const sourceText = multi ? "" : groups[0] || labels[0] || "";
     box.appendChild(
       figure(
-        scatterLog("Station entries: modeled vs. observed", rows.map((r: any) => ({ x: r.modelled ?? r.modeled, y: r.observed, label: r.station })), "modeled", "observed (WMATA)"),
-        "Each dot is a Metrorail station; the dashed line is perfect agreement. Under-predicted stations are mostly federal/military worksites and airports, which commute data under-represent.",
-        tableView(["Station", "Observed", "Modeled"], rows.map((r: any) => [r.station, Math.round(r.observed), Math.round(r.modelled ?? r.modeled)])),
+        scatterLog(
+          `Station ${countWord}: modeled vs. observed`,
+          rows.map((r: any) => ({ x: r.modelled ?? r.modeled, y: r.observed, label: r.station, ...(multi ? { color: color(groupOf(r)), group: shortSource(groupOf(r)) } : {}) })),
+          "modeled",
+          "observed",
+          legend,
+        ),
+        `Each dot is a station; the dashed line is perfect agreement.${sourceText ? ` Observed: ${esc(sourceText)}.` : ""}${
+          multi ? ` Colors show the observed source: ${groups.map((g, i) => esc(groupName(g, i))).join("; ")}. Boardings include transfers between lines; entries count each trip once.` : ""
+        }${
+          region.id === "dc"
+            ? " Under-predicted stations are mostly federal/military worksites and airports, which commute data under-represent."
+            : " Stations serving airports, large special-purpose worksites or non-commute trips are under-represented by commute data and tend to be under-predicted."
+        }`,
+        tableView(
+          multi ? ["Station", "Source", "Observed", "Modeled"] : ["Station", "Observed", "Modeled"],
+          rows.map((r: any) => [r.station, ...(multi ? [shortSource(groupOf(r))] : []), Math.round(r.observed), Math.round(r.modelled ?? r.modeled)]),
+        ),
       ),
     );
   }
@@ -832,10 +921,10 @@ async function renderValid() {
     box.appendChild(
       figure(
         barChart("Share of rail trips by station-to-station travel time", od.bands.map((b: any) => ({ label: b.label, values: [b.observed, b.model] })), [
-          { name: "Observed (WMATA 2015)", color: CAT[0] },
+          { name: "Observed", color: CAT[0] },
           { name: "Model", color: CAT[1] },
         ], { vfmt: (x) => fmt.pct(x, 0) }),
-        `Observed tap-in/tap-out pairs (October 2015 average weekday) vs. the model's station-to-station demand on the same network, both as shares. Mean rail time: observed ${fmt.one(od.trip_time?.mean_min_observed)} min, model ${fmt.one(od.trip_time?.mean_min_model)} min.`,
+        `Observed station-to-station trips (${esc(odLabel)}) vs. the model's station-to-station demand on the same network, both as shares. Mean rail time: observed ${fmt.one(od.trip_time?.mean_min_observed)} min, model ${fmt.one(od.trip_time?.mean_min_model)} min.${od.note ? ` ${esc(String(od.note))}.` : ""}`,
         tableView(["Travel time", "Observed", "Model"], od.bands.map((b: any) => [b.label, fmt.pct(b.observed), fmt.pct(b.model)])),
       ),
     );
@@ -850,11 +939,19 @@ async function renderValid() {
     );
   }
   if (v.choice_set?.length) {
+    const dAdd = (r: any): number | null => {
+      const x = r.delta_trips_adding_committed ?? r.delta_trips_adding_purple_line;
+      return typeof x === "number" && Number.isFinite(x) ? x : null;
+    };
+    const showAdd = v.choice_set.some((r: any) => dAdd(r) != null);
     box.insertAdjacentHTML(
       "beforeend",
       `<h3>Station choice set</h3><p class="small muted">How many nearby stations each neighborhood may use. Smaller sets reproduce transfers better but make adding a line <i>lose</i> riders, a sign of model artefacts; the model keeps 32.</p>
-      <table><thead><tr><th class="num">Stations</th><th class="num">Station r</th><th class="num">Transfers / trip</th><th class="num">Δ trips adding Purple Line</th></tr></thead><tbody>${v.choice_set
-        .map((r: any) => `<tr><td class="num">${r.k_active}</td><td class="num">${fmt.two(r.station_pearson_r)}</td><td class="num">${fmt.two(r.transfers_per_trip)}</td><td class="num">${r.delta_trips_adding_purple_line >= 0 ? "+" : ""}${fmt.int(r.delta_trips_adding_purple_line)}</td></tr>`)
+      <table><thead><tr><th class="num">Stations</th><th class="num">Station r</th><th class="num">Transfers / trip</th>${showAdd ? `<th class="num">Δ trips adding committed projects</th>` : ""}</tr></thead><tbody>${v.choice_set
+        .map((r: any) => {
+          const d = dAdd(r);
+          return `<tr><td class="num">${r.k_active}</td><td class="num">${fmt.two(r.station_pearson_r)}</td><td class="num">${fmt.two(r.transfers_per_trip)}</td>${showAdd ? `<td class="num">${d == null ? "—" : `${d >= 0 ? "+" : ""}${fmt.int(d)}`}</td>` : ""}</tr>`;
+        })
         .join("")}</tbody></table>`,
     );
   }
@@ -868,13 +965,13 @@ async function renderValid() {
     box.appendChild(
       figure(
         barChart("Gap to best published solution, best algorithm per instance", best.map((r: any) => ({ label: r.instance, values: [r.gap_pct / 100], note: `${ALGO[r.algorithm] ?? r.algorithm}: mean ${fmt.two(r.cp_mean)} min vs. best known ${fmt.two(r.best_known_cp)}` })), [{ name: "gap", color: CAT[0] }], { vfmt: (x) => fmt.pct(x, 1) }),
-        "Standard route-network benchmarks (Mandl 1979; Mumford 2013), passenger cost C<sub>p</sub> (mean travel time + 5 min per transfer). The same algorithm code runs here and on the DC problem; gaps show how close it gets to the best published routes.",
+        "Standard route-network benchmarks (Mandl 1979; Mumford 2013), passenger cost C<sub>p</sub> (mean travel time + 5 min per transfer). The same algorithm code runs here and on this region's problem; gaps show how close it gets to the best published routes.",
         tableView(["Instance", ...algos.map((a) => ALGO[a])], insts.map((i) => [i, ...algos.map((a) => fmt.pct((rows.find((r: any) => r.instance === i && r.algorithm === a)?.gap_pct ?? NaN) / 100, 1))])),
       ),
     );
   }
   if (v.runtime_fit) box.insertAdjacentHTML("beforeend", `<h3>Run-time model</h3><p class="small">Kinematic model fitted to ${v.runtime_fit.n_segments} GTFS segments: R² ${fmt.two(v.runtime_fit.r2)}, mean abs. error ${Math.round(v.runtime_fit.mae_s)} s.</p>`);
-  if (v.alignment_classifier) box.insertAdjacentHTML("beforeend", `<h3>Alignment rule</h3><p class="small">Tunnel / elevated / at-grade rule calibrated on Metrorail's built alignments; 5-fold cross-validated accuracy ${fmt.pct(v.alignment_classifier.cv_accuracy_5fold ?? v.alignment_classifier.cv_accuracy, 0)} on ${v.alignment_classifier.n_segments ?? "—"} segments.</p>`);
+  if (v.alignment_classifier) box.insertAdjacentHTML("beforeend", `<h3>Alignment rule</h3><p class="small">Tunnel / elevated / at-grade rule calibrated on the existing design-mode network's built alignments; 5-fold cross-validated accuracy ${fmt.pct(v.alignment_classifier.cv_accuracy_5fold ?? v.alignment_classifier.cv_accuracy, 0)} on ${v.alignment_classifier.n_segments ?? "—"} segments.</p>`);
 }
 
 function renderSensitivity(box: HTMLElement, rows: any[]) {
@@ -882,7 +979,7 @@ function renderSensitivity(box: HTMLElement, rows: any[]) {
   const scen = ["expansion_25B", "expansion_10B", "expansion_50B"].find((n) => rows.some((r) => r.network === n));
   if (!scen) return;
   const val = (c: string, n: string) => rows.find((r) => r.case === c && r.network === n)?.[measure];
-  const gain = (c: string) => val(c, scen) - val(c, "wmata_purple");
+  const gain = (c: string) => val(c, scen) - val(c, S.meta.roles.committed);
   const g0 = gain("base");
   if (!Number.isFinite(g0) || g0 === 0) return;
   const cases = [...new Set(rows.map((r) => r.case))].filter((c) => c !== "base") as string[];
@@ -901,13 +998,13 @@ function renderSensitivity(box: HTMLElement, rows: any[]) {
 function renderAbout() {
   const m = S.meta;
   $("pane-about").innerHTML = `<h2>About remetro</h2>
-    <p>remetro designs and evaluates rail networks for the Washington region from open data. Designs come from seven optimization algorithms competing on equal terms (benchmarked on standard route-network instances), then are evaluated with one consistent model chain: commute demand (LEHD LODES 2024) → generalized travel cost over the network → a mode-choice model calibrated to Census commuting → assignment, crowding, user benefit, job access, equity and cost.</p>
+    <p>remetro designs and evaluates rail networks for ${esc(m.region.name || "this region")} from open data. Designs come from seven optimization algorithms competing on equal terms (benchmarked on standard route-network instances), then are evaluated with one consistent model chain: commute demand (LEHD LODES 2024) → generalized travel cost over the network → a mode-choice model calibrated to Census commuting → assignment, crowding, user benefit, job access, equity and cost.</p>
     <h3>Read this before quoting a number</h3>
     <ul class="small">
       <li>These are <b>sketch-planning</b> results, not a forecast for a funded project. Capital costs are AACE Class 5 (−50%/+100%).</li>
       <li>The model represents weekday commuting; non-work and airport trips enter only through one system-wide scale factor.</li>
       <li>Benefit–cost ratios count user benefits only; see the Overview note.</li>
-      <li>Hypothetical lines assume WMATA-like heavy rail with Metrorail-calibrated run times; parallel services on shared track are not credited with combined frequency.</li>
+      <li>Hypothetical lines assume heavy rail with run times calibrated to the existing heavy-rail network; parallel services on shared track are not credited with combined frequency.</li>
       <li>Every assumption, with its source or sensitivity test, is listed in docs/METHODS.md and docs/VALIDATION.md.</li>
     </ul>
     <h3>Data sources</h3>

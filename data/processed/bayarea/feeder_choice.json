@@ -1,37 +1,37 @@
 {
- "feeder_max_km": 60.0,
+ "feeder_max_km": 25.0,
  "rule": "smallest LOCO NLL within 1% of best",
  "profile": [
   {
    "feeder_max_km": 15.0,
-   "mean_nll_per_tract": 222.01077970327842,
-   "loco_mean_nll_per_tract": 224.6514490146716,
-   "loco_weighted_r2": 0.4398044041546637,
-   "beta_gc": -0.04831138575903779,
+   "mean_nll_per_tract": 241.48742178815723,
+   "loco_mean_nll_per_tract": 248.19158900782745,
+   "loco_weighted_r2": 0.3413359667888486,
+   "beta_gc": -0.05271612781977187,
    "share_commuters_with_rail_access": 0.5134539490234356
   },
   {
    "feeder_max_km": 25.0,
-   "mean_nll_per_tract": 219.32088244687097,
-   "loco_mean_nll_per_tract": 221.65332046574372,
-   "loco_weighted_r2": 0.43769625994885597,
-   "beta_gc": -0.04425957260379094,
+   "mean_nll_per_tract": 239.15868737875277,
+   "loco_mean_nll_per_tract": 245.31297287211942,
+   "loco_weighted_r2": 0.3365770481230762,
+   "beta_gc": -0.0491946062018412,
    "share_commuters_with_rail_access": 0.5360983708831846
   },
   {
    "feeder_max_km": 40.0,
-   "mean_nll_per_tract": 218.1153200785175,
-   "loco_mean_nll_per_tract": 220.53216393463146,
-   "loco_weighted_r2": 0.41569097872299177,
-   "beta_gc": -0.03941133225183554,
+   "mean_nll_per_tract": 238.66256804525332,
+   "loco_mean_nll_per_tract": 244.7075219316977,
+   "loco_weighted_r2": 0.3325525866631669,
+   "beta_gc": -0.04786178647613378,
    "share_commuters_with_rail_access": 0.5639907827609455
   },
   {
    "feeder_max_km": 60.0,
-   "mean_nll_per_tract": 212.87673722836655,
-   "loco_mean_nll_per_tract": 217.23177671365104,
-   "loco_weighted_r2": 0.3148912478414836,
-   "beta_gc": -0.021966168902152687,
+   "mean_nll_per_tract": 238.468751765061,
+   "loco_mean_nll_per_tract": 244.49979352615463,
+   "loco_weighted_r2": 0.32867648678510086,
+   "beta_gc": -0.04696387646532764,
    "share_commuters_with_rail_access": 0.6013693033739522
   }
  ]

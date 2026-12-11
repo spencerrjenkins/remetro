@@ -437,7 +437,11 @@ def add_increments(rep: dict, base: dict, cfg: Cfg) -> None:
     # gets a negative ratio.  Both are flagged instead of reported as ratios.
     from .config import committed_key, existing_key
 
-    committed = rep.get("key") == committed_key(cfg) and committed_key(cfg) != existing_key(cfg)
+    committed = (
+        cfg.get("networks") is not None
+        and rep.get("key") == committed_key(cfg)
+        and committed_key(cfg) != existing_key(cfg)
+    )
     ratios_ok = annual > 0 and not committed
     inc["capital_sunk"] = committed
     inc["usd_per_new_trip"] = annual / (d_trips * ann) if d_trips > 0 and ratios_ok else None

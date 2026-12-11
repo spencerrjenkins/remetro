@@ -1,0 +1,10 @@
+{
+ "default": "dc",
+ "regions": [
+  {
+   "id": "dc",
+   "name": "Washington, DC metropolitan core",
+   "metro_name": "Metrorail"
+  }
+ ]
+}

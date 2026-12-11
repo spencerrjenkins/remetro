@@ -36,13 +36,22 @@ export interface MapApi {
   setTheme(t: "light" | "dark"): void;
 }
 
-export function createMap(container: string, theme: "light" | "dark"): Promise<MapApi> {
+/** Initial view of the region: its bounds (preferred) or centre; DC core when neither is known. */
+export interface MapView {
+  center?: [number, number] | null;
+  bounds?: [[number, number], [number, number]] | null;
+}
+const DEFAULT_CENTER: [number, number] = [-77.03, 38.9];
+const DEFAULT_ZOOM = 10.2;
+
+export function createMap(container: string, theme: "light" | "dark", view: MapView = {}): Promise<MapApi> {
   const map = new maplibregl.Map({
     container,
     style: STYLE[theme],
-    center: [-77.03, 38.9],
-    zoom: 10.2,
-    minZoom: 8,
+    center: view.center ?? DEFAULT_CENTER,
+    zoom: DEFAULT_ZOOM,
+    ...(view.bounds ? { bounds: view.bounds, fitBoundsOptions: { padding: 40, maxZoom: 12 } } : {}),
+    minZoom: 7,
     maxZoom: 17,
     attributionControl: { compact: true },
     cooperativeGestures: false,

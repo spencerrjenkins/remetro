@@ -1,0 +1,20 @@
+{
+ "source": "BART average weekday station-to-station trips, 2025 (fare gates; afcweb.bart.gov)",
+ "system": "bart",
+ "n_stations": 50,
+ "n_pairs": 1225,
+ "pair_share_pearson_r": 0.7517282971339254,
+ "pair_share_spearman_rho": 0.7904321021664255,
+ "top20_observed_pairs_share_of_trips": 0.15050524819886724,
+ "top20_model_share_of_same_pairs": 0.204176195168225,
+ "station_share_pearson_r": 0.8602673880046636,
+ "trip_time": {
+  "coincidence_ratio": 0.8489739766612968,
+  "mean_min_observed": 35.32207683578044,
+  "mean_min_model": 33.449180216626985
+ },
+ "transfers_per_trip_observed_od_on_model_network": 0.04235800080354191,
+ "transfers_per_trip_model": 0.031158631016460856,
+ "observed_trips_covered": 174517.396,
+ "note": "BART-only pattern on shares. Observed trips are BART fare-gate pairs: a trip that starts on Caltrain or Muni enters at its BART transfer station; modeled trips are compared on station pairs where both modeled ends are BART stations."
+}

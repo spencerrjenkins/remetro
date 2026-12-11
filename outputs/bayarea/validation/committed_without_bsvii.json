@@ -1,0 +1,31 @@
+{
+ "existing": {
+  "weekday_trips": 318950.00001658563,
+  "user_benefit_musd_yr": 826.4509129528238
+ },
+ "committed": {
+  "weekday_trips": 322412.47275115806,
+  "user_benefit_musd_yr": 834.6282519393969
+ },
+ "committed_without_bsvii": {
+  "weekday_trips": 319331.07811080705,
+  "user_benefit_musd_yr": 827.2479670782662
+ },
+ "bsvii_increment": {
+  "weekday_trips": 3081.3946403510054,
+  "user_benefit_musd_yr": 7.38028486113069
+ },
+ "bsvii_station_entries": {
+  "BSVII_00": 1208.6244586179876,
+  "BSVII_01": 1413.1263130480443,
+  "BSVII_02": 542.1216551582152,
+  "BSVII_03": 535.4969854943209
+ },
+ "bsvii_entries_total": 3699.369412318568,
+ "bsvii_boardings_total": 5556.72364569857,
+ "fta_reference": {
+  "daily_linked_trips_2019_current_year": 14200,
+  "daily_linked_trips_2040": 32900,
+  "source": "FTA, BART Silicon Valley Phase II Risk Assessment (draft, Feb 2024), https://www.transit.dot.gov/sites/fta.dot.gov/files/2024-07/BART-Silicon-Valley-Phase-II-Project-Risk-Assesment.pdf"
+ }
+}

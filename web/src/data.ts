@@ -117,9 +117,27 @@ export interface NetIndex {
   incremental?: Incremental | null;
 }
 
+export interface RegionInfo {
+  id: string;
+  name: string;
+  /** name of the region's existing rail system, e.g. "Metrorail" or "BART" */
+  metro_name: string;
+  center: [number, number] | null;
+  bounds: [[number, number], [number, number]] | null;
+  validation_labels: { od: string | null; station_counts: string[] };
+}
+
+export interface Roles {
+  /** network key of the existing system */
+  existing: string;
+  /** network key of the existing system plus committed projects (may equal `existing`) */
+  committed: string;
+}
+
 export interface Meta {
   generated_utc: string;
-  region: { id: string; name: string };
+  region: RegionInfo;
+  roles: Roles;
   networks: NetIndex[];
   model: { beta: Record<string, number>; beta_sd: Record<string, number>; scale_trips: number; fit: Record<string, any> };
   assumptions: Record<string, number>;
@@ -148,6 +166,44 @@ const isObj = (x: unknown): x is Record<string, any> => typeof x === "object" &&
 const num = (x: unknown): number | null => (typeof x === "number" && Number.isFinite(x) ? x : null);
 const str = (x: unknown, d = ""): string => (typeof x === "string" ? x : x == null ? d : String(x));
 
+const lonLat = (x: unknown): [number, number] | null =>
+  Array.isArray(x) && x.length === 2 && num(x[0]) != null && num(x[1]) != null && Math.abs(x[0]) <= 180 && Math.abs(x[1]) <= 90 ? [x[0], x[1]] : null;
+
+/** Lenient region block: older bundles carry only {id, name}. */
+export function validateRegion(x: unknown): RegionInfo {
+  const r = isObj(x) ? x : {};
+  const id = str(r.id);
+  const sw = Array.isArray(r.bounds) ? lonLat(r.bounds[0]) : null;
+  const ne = Array.isArray(r.bounds) ? lonLat(r.bounds[1]) : null;
+  const vl = isObj(r.validation_labels) ? r.validation_labels : {};
+  return {
+    id,
+    name: str(r.name, id),
+    // legacy DC bundles predate metro_name
+    metro_name: str(r.metro_name, id === "dc" ? "Metrorail" : "Metro") || "Metro",
+    center: lonLat(r.center),
+    bounds: sw && ne && sw[0] <= ne[0] && sw[1] <= ne[1] ? [sw, ne] : null,
+    validation_labels: {
+      od: typeof vl.od === "string" && vl.od ? vl.od : null,
+      station_counts: Array.isArray(vl.station_counts) ? vl.station_counts.filter((s: unknown): s is string => typeof s === "string" && s !== "") : [],
+    },
+  };
+}
+
+/** Which networks are the existing and committed systems. Falls back for bundles without `roles`. */
+export function resolveRoles(x: unknown, networks: { id: string; kind: string }[], regionId = ""): Roles {
+  const ids = networks.map((n) => n.id);
+  const r = isObj(x) ? x : {};
+  if (typeof r.existing === "string" && ids.includes(r.existing)) {
+    return { existing: r.existing, committed: typeof r.committed === "string" && ids.includes(r.committed) ? r.committed : r.existing };
+  }
+  // legacy DC bundles (written before roles existed)
+  if ((regionId === "dc" || regionId === "") && ids.includes("wmata")) return { existing: "wmata", committed: ids.includes("wmata_purple") ? "wmata_purple" : "wmata" };
+  const base = networks.filter((n) => n.kind === "baseline").map((n) => n.id);
+  const existing = base[0] ?? ids[0];
+  return { existing, committed: base[1] ?? existing };
+}
+
 /** Check and normalize meta.json. Throws DataError when the bundle is unusable. */
 export function validateMeta(x: unknown, file = "meta.json"): Meta {
   if (!isObj(x)) throw new DataError("not a JSON object", file);
@@ -155,10 +211,13 @@ export function validateMeta(x: unknown, file = "meta.json"): Meta {
   const networks = x.networks.filter((n: any) => isObj(n) && typeof n.id === "string" && /^[\w-]+$/.test(n.id));
   if (!networks.length) throw new DataError("no network has a valid id", file);
   const model = isObj(x.model) ? x.model : {};
+  const region = validateRegion(x.region);
+  const nets: NetIndex[] = networks.map((n: any) => ({ ...n, kind: ["baseline", "expansion", "greenfield"].includes(n.kind) ? n.kind : "expansion" }));
   return {
     generated_utc: str(x.generated_utc, "unknown"),
-    region: isObj(x.region) ? { id: str(x.region.id), name: str(x.region.name, str(x.region.id)) } : { id: "", name: "" },
-    networks: networks.map((n: any) => ({ ...n, kind: ["baseline", "expansion", "greenfield"].includes(n.kind) ? n.kind : "expansion" })),
+    region,
+    roles: resolveRoles(x.roles, nets, region.id),
+    networks: nets,
     model: { beta: isObj(model.beta) ? model.beta : {}, beta_sd: isObj(model.beta_sd) ? model.beta_sd : {}, scale_trips: num(model.scale_trips) ?? 1, fit: isObj(model.fit) ? model.fit : {} },
     assumptions: isObj(x.assumptions) ? x.assumptions : {},
     sources: Array.isArray(x.sources) ? (x.sources.filter(isObj) as Meta["sources"]) : [],
@@ -205,8 +264,68 @@ export function validateNetwork(x: unknown, file: string): Network {
   };
 }
 
-// ---------------------------------------------------------------------- loading
-const base = `${import.meta.env.BASE_URL}data/`;
+// ---------------------------------------------------------------------- regions
+export interface RegionEntry {
+  id: string;
+  name: string;
+  metro_name: string | null;
+}
+export interface RegionIndex {
+  default: string;
+  regions: RegionEntry[];
+}
+
+const FALLBACK_REGIONS: RegionIndex = { default: "dc", regions: [{ id: "dc", name: "Washington, DC", metro_name: "Metrorail" }] };
+const REGION_ID = /^[\w-]+$/;
+
+/** Check and normalize regions.json; anything unusable falls back to the single DC region. */
+export function validateRegions(x: unknown): RegionIndex {
+  if (!isObj(x) || !Array.isArray(x.regions)) return FALLBACK_REGIONS;
+  const regions: RegionEntry[] = x.regions
+    .filter((r: any) => isObj(r) && typeof r.id === "string" && REGION_ID.test(r.id))
+    .map((r: any) => ({ id: r.id, name: str(r.name, r.id), metro_name: typeof r.metro_name === "string" ? r.metro_name : null }));
+  if (!regions.length) return FALLBACK_REGIONS;
+  const def = typeof x.default === "string" && regions.some((r) => r.id === x.default) ? x.default : regions[0].id;
+  return { default: def, regions };
+}
+
+/** Region requested in the URL hash (`#region=bayarea&a=...`), if any. */
+export function regionFromHash(hash: string = typeof location !== "undefined" ? location.hash : ""): string | null {
+  const r = new URLSearchParams(hash.replace(/^#/, "")).get("region");
+  return r && REGION_ID.test(r) ? r : null;
+}
+
+/** Pick the region to show: the URL's, if listed, else the index default. */
+export function pickRegion(index: RegionIndex, requested: string | null): string {
+  return requested && index.regions.some((r) => r.id === requested) ? requested : index.default;
+}
+
+const root = `${import.meta.env.BASE_URL}data/`;
+let region = FALLBACK_REGIONS.default;
+/** Region whose bundle `load` reads from. */
+export const currentRegion = () => region;
+/** Switch the bundle that `load` reads from (clears the cache). */
+export function setRegion(id: string): void {
+  if (!REGION_ID.test(id)) throw new DataError("invalid region id", id);
+  if (id !== region) cache.clear();
+  region = id;
+}
+
+/** Read regions.json (optional: a missing or broken index means the single DC region),
+ *  select the region named in the URL hash or the default, and point `load` at it. */
+export async function initRegion(): Promise<{ index: RegionIndex; region: string }> {
+  let index = FALLBACK_REGIONS;
+  try {
+    const r = await fetch(`${root}regions.json`);
+    if (r.ok) index = validateRegions(JSON.parse(await r.text()));
+  } catch {
+    // no index: single-region bundle
+  }
+  const id = pickRegion(index, regionFromHash());
+  setRegion(id);
+  return { index, region: id };
+}
+
 const cache = new Map<string, Promise<any>>();
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -216,7 +335,7 @@ async function fetchJson(path: string, { timeoutMs = 20000, retries = 2 } = {}):
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), timeoutMs);
     try {
-      const r = await fetch(base + path, { signal: ctl.signal });
+      const r = await fetch(`${root}${region}/${path}`, { signal: ctl.signal });
       if (r.status === 404) throw new DataError("not found in the data bundle (run `remetro export`)", path);
       if (!r.ok) throw new DataError(`HTTP ${r.status}`, path);
       const text = await r.text();
@@ -240,12 +359,13 @@ async function fetchJson(path: string, { timeoutMs = 20000, retries = 2 } = {}):
 
 /** Load (and cache) a bundle file. Failed loads are evicted so a retry refetches. */
 export function load<T>(path: string, validate?: (x: unknown, file: string) => T): Promise<T> {
-  if (!cache.has(path)) {
+  const key = `${region}/${path}`;
+  if (!cache.has(key)) {
     const p = fetchJson(path).then((x) => (validate ? validate(x, path) : (x as T)));
-    p.catch(() => cache.delete(path));
-    cache.set(path, p);
+    p.catch(() => cache.delete(key));
+    cache.set(key, p);
   }
-  return cache.get(path)!;
+  return cache.get(key)!;
 }
 
 export const loadMeta = () => load<Meta>("meta.json", validateMeta);

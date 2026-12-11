@@ -287,12 +287,14 @@ def express_overlays(edges: pd.DataFrame, design_mode: str) -> np.ndarray:
     if ex.empty:
         return ov
     S = int(max(edges["u"].max(), edges["v"].max())) + 1
-    for mode, g in ex.groupby("mode"):
+    for _mode, g in ex.groupby("mode"):
         idx = g.index.to_numpy()
         u, v, w = g["u"].to_numpy(), g["v"].to_numpy(), g["track_m"].to_numpy()
         for k, i in enumerate(idx):
             keep = np.arange(len(idx)) != k
-            G = csr_matrix((np.r_[w[keep], w[keep]], (np.r_[u[keep], v[keep]], np.r_[v[keep], u[keep]])), shape=(S, S))
+            G = csr_matrix(
+                (np.r_[w[keep], w[keep]], (np.r_[u[keep], v[keep]], np.r_[v[keep], u[keep]])), shape=(S, S)
+            )
             d = dijkstra(G, indices=int(u[k]), limit=1.2 * w[k])[int(v[k])]
             ov[i] = bool(np.isfinite(d) and d <= 1.2 * w[k])
     return ov

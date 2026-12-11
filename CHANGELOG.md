@@ -1,5 +1,47 @@
 # Changelog
 
+## 2.1.0 — multi-region method; San Francisco Bay Area case study
+
+The pipeline no longer assumes Washington. A region is one config file that inherits
+the method's defaults; every stage refers to network *roles* (existing, committed),
+not to an operator. The Bay Area (nine counties, five rail operators) was added as the
+transferability test. See `docs/TRANSFERABILITY.md`.
+
+### Structure
+- `configs/defaults.yaml` holds method parameters; `configs/dc.yaml`,
+  `configs/bayarea.yaml` and `configs/template.yaml` inherit it.
+- Region-namespaced data and outputs: `data/raw/<region>/`, `data/reference/<region>/`,
+  `data/processed/<region>/`, `outputs/<region>/`, `web/public/data/<region>/`.
+  National downloads and the cost reference class stay shared.
+- CLI `--region <id>`; `make … REGION=<id>`; new `remetro commute-shed`.
+- The web app reads `regions.json`, has a region selector, takes its map view from the
+  bundle, and labels networks by role.
+
+### Method changes (Washington's processed data reproduce byte for byte)
+- Generic multi-operator GTFS parser:
+  - route selection by type and pattern;
+  - per-route modes;
+  - representative weekday from calendar and calendar_dates;
+  - `shape_dist_traveled` unit detection, with a shape-projection fallback;
+  - directional route merging;
+  - routes without peak service dropped.
+- Committed projects as new lines or as extensions of existing lines.
+- Mode-aware costs, fleet and O&M (heavy rail, light rail, commuter rail, people
+  mover). Express patterns over existing track are not costed twice.
+- Rules replacing Washington constants:
+  - maximum candidate edge (the longest existing hop);
+  - feeder range (profile rule);
+  - greenfield maximum line length;
+  - commute shed;
+  - track sharing only within a mode.
+- ACS rail categories chosen per region. Tracts nearest to out-of-network rail are
+  excluded from estimation.
+- Generic, config-driven validation:
+  - station counts by name or id, entries or boardings, several sources;
+  - observed OD.
+- Optimizer runs are cached per evaluation budget (a `--quick` run is no longer reused
+  by a full run).
+
 ## 2.0.0 — complete rewrite
 
 A from-scratch reimplementation following the audit in `docs/AUDIT.md`. Nothing

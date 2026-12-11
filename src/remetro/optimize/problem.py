@@ -264,7 +264,10 @@ class Problem:
             G = csr_matrix(
                 (
                     np.r_[(w * pen)[ok], (w * pen)[ok]],
-                    (np.r_[e["u"].to_numpy()[ok], e["v"].to_numpy()[ok]], np.r_[e["v"].to_numpy()[ok], e["u"].to_numpy()[ok]]),
+                    (
+                        np.r_[e["u"].to_numpy()[ok], e["v"].to_numpy()[ok]],
+                        np.r_[e["v"].to_numpy()[ok], e["u"].to_numpy()[ok]],
+                    ),
                 ),
                 shape=(S, S),
             )

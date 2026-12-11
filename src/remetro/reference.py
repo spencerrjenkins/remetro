@@ -70,8 +70,12 @@ def _class_of(r) -> str | None:
     return None
 
 
-REF_MODE = {"heavy_rail": "heavy_rail", "light_rail": "light_rail", "commuter_rail": "commuter",
-            "people_mover": "people_mover"}
+REF_MODE = {
+    "heavy_rail": "heavy_rail",
+    "light_rail": "light_rail",
+    "commuter_rail": "commuter",
+    "people_mover": "people_mover",
+}
 
 
 def unit_costs(mode: str = "heavy_rail") -> dict:
@@ -177,9 +181,13 @@ def build_reference_params(cfg=None, force: bool = False) -> None:
         by_mode, detail = {}, {}
         for m in modes:
             u = unit_costs(m)["per_km_musd"]
-            by_mode[m] = {c: ({"p50": u[c]["p50"], "p80": u[c]["p80"]} if c in u else dict(params["per_km_musd"][c]))
-                          for c in ("tunnel", "elevated", "at_grade")}
-            detail[m] = {c: (u[c] if c in u else "design-mode value (class has <2 projects)") for c in by_mode[m]}
+            by_mode[m] = {
+                c: ({"p50": u[c]["p50"], "p80": u[c]["p80"]} if c in u else dict(params["per_km_musd"][c]))
+                for c in ("tunnel", "elevated", "at_grade")
+            }
+            detail[m] = {
+                c: (u[c] if c in u else "design-mode value (class has <2 projects)") for c in by_mode[m]
+            }
         params["per_km_musd_by_mode"] = by_mode
         params["per_km_by_mode_detail"] = detail
     cp.write_text(yaml.safe_dump(params, sort_keys=False, allow_unicode=True))

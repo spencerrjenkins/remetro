@@ -214,9 +214,16 @@ def fig_validation(cfg: Cfg) -> None:
     if s.exists():
         d = pd.read_csv(s)
         ax = axes[1]
-        for i, (src, g) in enumerate(d.groupby(d.get("source", pd.Series("", index=d.index)), sort=False)):
+        for i, (_src, g) in enumerate(d.groupby(d.get("source", pd.Series("", index=d.index)), sort=False)):
             ax.loglog(
-                g["modeled"], g["observed"], "o", ms=4, color=CAT[i % len(CAT)], alpha=0.8, mec="white", mew=0.5,
+                g["modeled"],
+                g["observed"],
+                "o",
+                ms=4,
+                color=CAT[i % len(CAT)],
+                alpha=0.8,
+                mec="white",
+                mew=0.5,
                 label=(str(g["system"].iloc[0]) if "system" in g and g["system"].notna().any() else None),
             )
         if d.get("source", pd.Series([""])).nunique() > 1:

@@ -13,8 +13,8 @@ Web bundle (web/public/data/<region>/), all plain JSON so the app is a static si
 from __future__ import annotations
 
 import json
-import re
 import logging
+import re
 import zipfile
 from datetime import UTC, datetime
 
@@ -421,9 +421,9 @@ def _region_meta(cfg: Cfg, nets: dict[str, dict]) -> dict:
             "od": ((cfg.get("validation") or {}).get("od") or {}).get("label"),
             "station_counts": [
                 s.get("label")
-                for s in (
-                    lambda v: v if isinstance(v, list) else ([v] if v else [])
-                )((cfg.get("validation") or {}).get("station_counts"))
+                for s in (lambda v: v if isinstance(v, list) else ([v] if v else []))(
+                    (cfg.get("validation") or {}).get("station_counts")
+                )
             ],
         },
     }
@@ -437,7 +437,9 @@ def _write_region_index() -> None:
         if m.exists():
             r = json.loads(m.read_text()).get("region", {})
             regs.append({"id": d.name, "name": r.get("name", d.name), "metro_name": r.get("metro_name")})
-    (paths.WEB_DATA_ROOT / "regions.json").write_text(json.dumps({"default": paths.DEFAULT_REGION, "regions": regs}, indent=1))
+    (paths.WEB_DATA_ROOT / "regions.json").write_text(
+        json.dumps({"default": paths.DEFAULT_REGION, "regions": regs}, indent=1)
+    )
 
 
 def _sources() -> list[dict]:

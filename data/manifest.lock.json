@@ -56,6 +56,22 @@
    "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
    "description": "ACS 2020-2024 5-year C17002: Ratio of income to poverty level (all U.S. geographies)"
   },
+  "data/raw/bayarea/gtfs/ace.zip": {
+   "url": "https://files.mobilitydatabase.org/mdb-2684/latest.zip",
+   "sha256": "2ab27930a69218f918ce15550c4803253fa6ee32acfc86d759977f8f57c9af51",
+   "bytes": 21322,
+   "retrieved_utc": "2026-12-11T19:04:39Z",
+   "license": "ACE open GTFS (mirrored by MobilityData Mobility Database)",
+   "description": "GTFS static feed: ace"
+  },
+  "data/raw/bayarea/gtfs/amtrak.zip": {
+   "url": "https://files.mobilitydatabase.org/mdb-11/latest.zip",
+   "sha256": "cb0b63a41bb1e0837e220ba56e9ddad6b21bd8f1bcc3114c885fb8aa095590b0",
+   "bytes": 18696537,
+   "retrieved_utc": "2026-12-11T19:04:39Z",
+   "license": "Amtrak public GTFS (mirrored by MobilityData Mobility Database)",
+   "description": "GTFS static feed: amtrak"
+  },
   "data/raw/bayarea/gtfs/bart.zip": {
    "url": "https://files.mobilitydatabase.org/mdb-53/latest.zip",
    "sha256": "4615d50a164acc8e6e99fee42b74ffd9663e9db40aa9cdb7c556d62a9beefd05",
@@ -79,6 +95,14 @@
    "retrieved_utc": "2026-12-11T18:43:10Z",
    "license": "SFMTA Transit Data License Agreement (mirrored by MobilityData Mobility Database)",
    "description": "GTFS static feed: muni"
+  },
+  "data/raw/bayarea/gtfs/sacrt.zip": {
+   "url": "https://files.mobilitydatabase.org/mdb-3621/latest.zip",
+   "sha256": "46ea2ee24b05d055abd339c252433843e7b509a411d747cad613c06c0dc82870",
+   "bytes": 2661261,
+   "retrieved_utc": "2026-12-11T19:04:40Z",
+   "license": "SacRT open GTFS (mirrored by MobilityData Mobility Database)",
+   "description": "GTFS static feed: sacrt"
   },
   "data/raw/bayarea/gtfs/smart.zip": {
    "url": "https://files.mobilitydatabase.org/mdb-3222/latest.zip",

@@ -1,0 +1,128 @@
+{
+ "beta": {
+  "asc": -6.305101827285395,
+  "gc": -0.0491946062018412,
+  "ln_dist": 1.6749730593382166,
+  "zero_veh": 2.062180993501991,
+  "ln_jobdens_d": 0.9252423688455559
+ },
+ "beta_boot_sd": {
+  "asc": 0.32765155407299995,
+  "gc": 0.004112059545982856,
+  "ln_dist": 0.13860749758721466,
+  "zero_veh": 0.2937320901522256,
+  "ln_jobdens_d": 0.04942936302760279
+ },
+ "scale_trips": 2.6784591506609865,
+ "scale_source": {
+  "weekday_entries": 318950,
+  "period": "FY2025 (Jul 2024 - Jun 2025), all five systems",
+  "source_url": "see weekday_ridership (this file)",
+  "definition": "Sum of system-level weekday counts.  BART and Caltrain count a trip once within the system; Muni Metro and VTA count boardings (a change between their own lines counts twice); a trip using two systems is counted on each.  So this OVERSTATES linked rail trips by the inter-system and intra-Muni/VTA transfer share (MTC: <10% of all transit riders change operators, buses included).  Treated as an upper bound; the scale factor only sets levels, not rankings (docs/regions/bayarea.md \u00a75).",
+  "sensitivity": {
+   "fy2019_sum": 665935,
+   "linked_minus_10pct": 287055
+  }
+ },
+ "modeled_rail_commuters_baseline": 119079.65813900501,
+ "fit": {
+  "n_tracts": 1656,
+  "mean_nll": 239.15868737875277,
+  "weighted_r2_in_sample": 0.49091540930270583,
+  "weighted_r2_leave_one_county_out": 0.3365770481230762,
+  "dispersion": 56.0868944146857,
+  "share_obs_in_unserved_tracts": 0.004274364356018133,
+  "observed_metro_share_total": 0.03855941097518433,
+  "predicted_metro_share_total": 0.03811842312544061,
+  "station_validation": {
+   "source": "BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files); Caltrain average weekday boardings FY2025 (Annual Ridership Report, Table 3); VTA light rail weekday boardings, October 2025 (APC; planning use only)",
+   "all": {
+    "n_stations": 137,
+    "observed_total": 223931.7,
+    "modeled_total": 264312.37796522566,
+    "pearson_r": 0.8524116858637423,
+    "spearman_rho": 0.8393596789083257,
+    "r2_log": 0.3665368472341124,
+    "median_abs_pct_error": 0.5716486890775013,
+    "share_within_50pct": 0.44525547445255476
+   },
+   "excluding_pattern": {
+    "n_stations": 135,
+    "observed_total": 218677.1,
+    "modeled_total": 262494.2195746059,
+    "pearson_r": 0.857275798335544,
+    "spearman_rho": 0.8449562114848354,
+    "r2_log": 0.3943923847705997,
+    "median_abs_pct_error": 0.5610905311758201,
+    "share_within_50pct": 0.45185185185185184
+   },
+   "excluding_airports": {
+    "n_stations": 135,
+    "observed_total": 218677.1,
+    "modeled_total": 262494.2195746059,
+    "pearson_r": 0.857275798335544,
+    "spearman_rho": 0.8449562114848354,
+    "r2_log": 0.3943923847705997,
+    "median_abs_pct_error": 0.5610905311758201,
+    "share_within_50pct": 0.45185185185185184
+   },
+   "by_source": {
+    "BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)": {
+     "n_stations": 50,
+     "observed_total": 176283.80000000005,
+     "modeled_total": 206674.2267429849,
+     "pearson_r": 0.8412298770580758,
+     "spearman_rho": 0.7452100840336134,
+     "r2_log": -0.4022590460199671,
+     "median_abs_pct_error": 0.3721630176707792,
+     "share_within_50pct": 0.68
+    },
+    "Caltrain average weekday boardings FY2025 (Annual Ridership Report, Table 3)": {
+     "n_stations": 28,
+     "observed_total": 32407.0,
+     "modeled_total": 49688.80271125393,
+     "pearson_r": 0.5652886231841138,
+     "spearman_rho": 0.8784893267651889,
+     "r2_log": 0.4964400292458523,
+     "median_abs_pct_error": 0.7471595848566659,
+     "share_within_50pct": 0.32142857142857145
+    },
+    "VTA light rail weekday boardings, October 2025 (APC; planning use only)": {
+     "n_stations": 59,
+     "observed_total": 15240.899999999998,
+     "modeled_total": 7949.348510986901,
+     "pearson_r": 0.0735424404336485,
+     "spearman_rho": 0.4144481137980601,
+     "r2_log": -2.5835484799964097,
+     "median_abs_pct_error": 0.679333471104026,
+     "share_within_50pct": 0.3050847457627119
+    }
+   }
+  },
+  "transfers": {
+   "modeled_transfers_per_trip": 0.031158631016460856,
+   "observed_transfers_per_trip": null,
+   "source": null
+  },
+  "od_observed": {
+   "source": "BART average weekday station-to-station trips, 2025 (fare gates; afcweb.bart.gov)",
+   "system": "bart",
+   "n_stations": 50,
+   "n_pairs": 1225,
+   "pair_share_pearson_r": 0.7517282971339254,
+   "pair_share_spearman_rho": 0.7904321021664255,
+   "top20_observed_pairs_share_of_trips": 0.15050524819886724,
+   "top20_model_share_of_same_pairs": 0.204176195168225,
+   "station_share_pearson_r": 0.8602673880046636,
+   "trip_time": {
+    "coincidence_ratio": 0.8489739766612968,
+    "mean_min_observed": 35.32207683578044,
+    "mean_min_model": 33.449180216626985
+   },
+   "transfers_per_trip_observed_od_on_model_network": 0.04235800080354191,
+   "transfers_per_trip_model": 0.031158631016460856,
+   "observed_trips_covered": 174517.396,
+   "note": "BART-only pattern on shares. Observed trips are BART fare-gate pairs: a trip that starts on Caltrain or Muni enters at its BART transfer station; modeled trips are compared on station pairs where both modeled ends are BART stations."
+  }
+ }
+}

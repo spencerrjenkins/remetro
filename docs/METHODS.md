@@ -43,18 +43,35 @@ and each one is covered by a sensitivity test in VALIDATION.md.
 
 ### 3.1 Baselines (`network/baseline.py`)
 
-- **Metrorail:** built from WMATA GTFS on a representative Tue–Thu service day.
-  - For each route, the line pattern is the longest stop pattern used by ≥10% of
-    direction-0 trips.
-  - Segment times are medians of scheduled run + dwell times. Track lengths come
-    from `shape_dist_traveled`.
+The region config names two networks by role (`networks.existing`, `networks.committed`);
+every later stage refers to the roles, never to an operator.
+
+- **Existing network:** the union of one or more GTFS *systems* (one per operator),
+  each selected by GTFS route type plus optional include/exclude regular expressions on
+  route id and names (e.g. Muni's heritage F and E lines are excluded by pattern). Each
+  system carries a mode (heavy_rail, light_rail, commuter_rail, people_mover), and a
+  route can override it (BART's Oakland Airport Connector is a people mover).
+  - Service day: the Tue–Thu date with the most scheduled trips, from `calendar.txt`
+    and `calendar_dates.txt` together (some feeds use only exceptions).
+  - For each route, the line pattern is the longest stop pattern used by at least 10%
+    of its trips. Consecutive calls at the same station are collapsed. Routes published
+    once per direction (BART) are merged when one pattern is the other reversed.
+  - Segment times are medians of scheduled run + dwell times. Track lengths come from
+    `shape_dist_traveled`, whose unit is detected per feed (the unit putting the median
+    track/crow-fly ratio nearest 1.1: WMATA and Muni publish miles, VTA kilometres,
+    Caltrain and SMART metres). Without it, stops are projected monotonically onto the
+    trip's shape; without shapes, track = crow-fly × 1.1.
   - Headways are counted at the pattern's middle station: AM peak 07–09, midday
-    10–15.
-- **Purple Line** (committed light rail, opening 2027): stations are ordered along
-  the alignment; run times use the kinematic model with light-rail parameters
-  (vmax 72 km/h, a = 1.0 m/s², dwell 25 s, padding 1.25; **ASSUMPTION**); headways
-  are 7.5 / 10 min.
-- **Transfer links:** walking links join stations of different systems within 400 m.
+    10–15. Routes with no peak service (weekend-only, event) are dropped.
+- **Committed network:** the existing network plus projects that are under
+  construction or fully funded. A project is either a **new line** (stations from a
+  GeoJSON or an inline list, ordered along an alignment if given; Washington's Purple
+  Line) or an **extension** of existing lines beyond a terminal (BART Silicon Valley
+  Phase II, VTA's Eastridge extension, SMART to Healdsburg). Run times use the kinematic
+  model: the design mode's fit (`fitted`), another mode's fit (`fitted:light_rail`), or
+  stated parameters (Purple Line: vmax 72 km/h, a = 1.0 m/s², dwell 25 s, padding 1.25;
+  **ASSUMPTION**).
+- **Transfer links:** walking links join stations within 400 m.
 
 ### 3.2 Run-time model (`network/runtime.py`)
 
@@ -112,7 +129,7 @@ by generalized access cost:
 
 The 40 km feeder range was chosen by profile likelihood: the logit was re-estimated
 on ACS tract shares for ranges of 15, 25, 40 and 60 km (`choice.feeder_profile`,
-`outputs/validation/feeder_profile.csv`). The 15 km range used earlier left
+`outputs/<region>/validation/feeder_profile.csv`). The 15 km range used earlier left
 outer-suburban park-and-ride commuters with no rail option at all; 25 and 60 km are
 sensitivity cases.
 
@@ -152,8 +169,13 @@ V = β₀ + β_gc·GC(o,d) + β_dist·ln dist(o,d) + β_zv·ZeroVehShare(o) + β
 
 - If no rail path exists (GC = ∞), P = 0. GC is the only network-dependent term.
 - **Estimation:** maximum likelihood on ACS tract counts of commuters whose usual
-  mode is "subway or elevated rail" (B08301_012), out of all commuters (total minus
-  work-from-home), for 1,557 tracts. Each tract's predicted share is the
+  mode is one of the B08301 rail categories that match the network
+  (`calibration.acs_rail_lines`: Washington 12 "subway or elevated rail"; Bay Area 12,
+  13 "long-distance train or commuter rail" and 14 "light rail, streetcar or trolley"),
+  out of all commuters (total minus work-from-home); Washington 1,557 tracts. The ACS
+  records the mode, not the operator: tracts whose nearest rail station belongs to a
+  service outside the network (`calibration.out_of_network_rail`, e.g. Amtrak, ACE and
+  Sacramento light rail around the Bay Area) are left out of estimation. Each tract's predicted share is the
   LODES-flow-weighted mean of its OD probabilities, and y_t ~ Bin(n_t, p_t).
   - The likelihood is minimized with an analytic gradient (L-BFGS-B); the gradient
     is checked by finite differences in the tests.
@@ -163,9 +185,13 @@ V = β₀ + β_gc·GC(o,d) + β_dist·ln dist(o,d) + β_zv·ZeroVehShare(o) + β
 - **Validation:**
   - leave-one-county-out cross-validation (18 folds);
   - station entries from WMATA's ridership portal, which play no role in estimation.
+- **Feeder range:** the maximum park-and-ride / feeder access distance is chosen by a
+  rule (`access.feeder_max_km: auto`): the shortest range in the profile
+  (15/25/40/60 km) whose leave-one-county-out NLL is within 1% of the best.
 - **Scale:** modeled rail commuters → weekday station entries via a single factor
-  κ, calibrated so the Metrorail baseline reproduces FY2025 average weekday trips
-  (438,000; WMATA FY25 Service Excellence Report). κ absorbs return trips, non-work
+  κ, calibrated so the existing network reproduces the region's observed average
+  weekday ridership (`model_targets` in `data/reference/<region>/operations_reference.yaml`;
+  Washington: 438,000, WMATA FY25 Service Excellence Report). κ absorbs return trips, non-work
   trips and hybrid work.
 
 ## 5. Assignment, crowding, accessibility, equity (`evaluate.py`)

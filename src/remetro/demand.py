@@ -37,9 +37,9 @@ def read_lodes_od(cfg: Cfg) -> pd.DataFrame:
                 dtype={"w_geocode": str, "h_geocode": str},
                 chunksize=2_000_000,
             ):
-                keep = ch["w_geocode"].str.slice(0, 5).isin(counties) & ch["h_geocode"].str.slice(
-                    0, 5
-                ).isin(counties)
+                keep = ch["w_geocode"].str.slice(0, 5).isin(counties) & ch["h_geocode"].str.slice(0, 5).isin(
+                    counties
+                )
                 chunks.append(ch[keep])
             df = pd.concat(chunks, ignore_index=True)
             df["part"] = part
@@ -187,7 +187,9 @@ def commute_shed(cfg: Cfg, min_share: float = 0.10, min_workers: int = 5000) -> 
         for part in ("main", "aux"):
             f = paths.RAW / "lodes" / f"{abbr}_od_{part}_{jt}_{y}.csv.gz"
             for ch in pd.read_csv(
-                f, usecols=["w_geocode", "h_geocode", "S000"], dtype={"w_geocode": str, "h_geocode": str},
+                f,
+                usecols=["w_geocode", "h_geocode", "S000"],
+                dtype={"w_geocode": str, "h_geocode": str},
                 chunksize=2_000_000,
             ):
                 h = ch["h_geocode"].str.slice(0, 5)
@@ -203,7 +205,9 @@ def commute_shed(cfg: Cfg, min_share: float = 0.10, min_workers: int = 5000) -> 
     df["design_county"] = df.index.isin(design)
     df["in_config_ring"] = df.index.isin(set(cfg.region.get("ring_counties") or {}))
     df["rule_ring"] = (
-        ~df["design_county"] & (df["share_to_design_area"] >= min_share) & (df["to_design_area"] >= min_workers)
+        ~df["design_county"]
+        & (df["share_to_design_area"] >= min_share)
+        & (df["to_design_area"] >= min_workers)
     )
     df.index.name = "county"
     df = df.sort_values("to_design_area", ascending=False)

@@ -149,7 +149,11 @@ def gtfs_path(name: str) -> Path:
 
 
 OVERPASS = "https://overpass-api.de/api/interpreter"
-OVERPASS_MIRRORS = (OVERPASS, "https://overpass.kumi.systems/api/interpreter", "https://overpass.private.coffee/api/interpreter")
+OVERPASS_MIRRORS = (
+    OVERPASS,
+    "https://overpass.kumi.systems/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",
+)
 
 
 def _bbox(cfg: Cfg, ring: bool) -> tuple[float, float, float, float]:

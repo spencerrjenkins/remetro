@@ -1,0 +1,138 @@
+source,system,station,portal_name,observed,modeled,measure,airport
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,12th Street / Oakland City Center,12TH,5488.7,14255.327614077916,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,19th Street Oakland,19TH,5120.1,9592.946719621848,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,MacArthur,MCAR,3927.4,3790.557398518911,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,West Oakland,WOAK,3979.6,3789.46652357501,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,Embarcadero,EMBR,16053.8,35141.04868685576,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,Montgomery Street,MONT,13359.8,17497.62813872918,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,Powell Street,POWL,11857.4,5009.313356908732,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,Civic Center / UN Plaza,CIVC,10407.3,16629.110817515873,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,16th Street / Mission,16TH,5654.2,2523.168823766982,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,24th Street / Mission,24TH,5591.8,4524.846364197743,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,Glen Park,GLEN,3308.4,3810.9333768087185,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,Balboa Park,BALB,4426.3,4206.405632440554,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,Daly City,DALY,4876.3,3024.089218540407,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,Lake Merritt,LAKE,2938.1,3268.5680909400967,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,Fruitvale,FTVL,3952.8,2949.159842426205,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,Coliseum,COLS,2398.3,2373.7797825535913,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,San Leandro,SANL,3320.5,3236.605178393143,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,Bay Fair,BAYF,2632.6,3124.667380759054,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,Hayward,HAYW,2284.2,2485.084831435534,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,South Hayward,SHAY,1501.0,2215.2096041281447,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,Union City,UCTY,1887.7,2526.2943607396655,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,Fremont,FRMT,2079.8,2877.556427958917,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,Rockridge,ROCK,2726.5,4716.379515458866,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,Orinda,ORIN,1412.6,1250.1462808220733,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,Lafayette,LAFY,1718.0,1531.7435125864024,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,Walnut Creek,WCRK,2952.4,4012.8011608508086,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,Pleasant Hill / Contra Costa Centre,PHIL,2644.7,3644.4539059389217,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,Concord,CONC,2731.5,3846.398519646722,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,North Concord / Martinez,NCON,709.7,437.5280603942234,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,Pittsburg / Bay Point,PITT,2224.8,1272.9555151771312,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,Ashby,ASHB,2091.4,361.7481284074595,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,Downtown Berkeley,DBRK,5798.8,3811.358585157009,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,North Berkeley,NBRK,1864.3,1017.9805867439007,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,El Cerrito Plaza,PLZA,2106.8,1388.1686372820063,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,El Cerrito Del Norte,DELN,3724.3,2424.134581902578,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,Richmond,RICH,2549.1,1742.9410928640884,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,Castro Valley,CAST,1270.9,1416.1487259274575,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,West Dublin / Pleasanton,WDUB,1280.4,2558.848935941355,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,Dublin / Pleasanton,DUBL,3130.4,2642.96212902344,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,Colma,COLM,1663.8,2731.264985145965,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,South San Francisco,SSAN,1429.9,3809.2496809016448,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,San Bruno,SBRN,1546.1,2653.6382391998773,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,Millbrae,MLBR,1970.7,52.364490240998705,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,San Francisco International Airport,SFIA,4685.0,1793.5492473916815,entries,True
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,Oakland International Airport,OAKL,569.6,24.609143228169174,entries,True
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,Pittsburg Center,PCTR,570.7,913.5901259026936,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,Antioch,ANTC,1860.0,2320.643713308811,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,Warm Springs / South Fremont,WARM,1275.9,1743.2677420116083,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,Milpitas,MLPT,1265.2,1616.4003272581879,entries,False
+"BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",bart,Berryessa / North San Jose,BERY,1464.2,2087.1830033788174,entries,False
+"Caltrain average weekday boardings FY2025 (Annual Ridership Report, Table 3)",caltrain,22nd Street Station,22nd Street,1261.0,1205.988100196213,boardings,False
+"Caltrain average weekday boardings FY2025 (Annual Ridership Report, Table 3)",caltrain,Bayshore Station,Bayshore,168.0,503.823715871313,boardings,False
+"Caltrain average weekday boardings FY2025 (Annual Ridership Report, Table 3)",caltrain,Belmont Station,Belmont,654.0,1000.1272878921293,boardings,False
+"Caltrain average weekday boardings FY2025 (Annual Ridership Report, Table 3)",caltrain,Blossom Hill Caltrain Station,Blossom Hill,71.0,293.47121040451054,boardings,False
+"Caltrain average weekday boardings FY2025 (Annual Ridership Report, Table 3)",caltrain,Burlingame Station,Burlingame,620.0,944.9082545080865,boardings,False
+"Caltrain average weekday boardings FY2025 (Annual Ridership Report, Table 3)",caltrain,California Avenue Station,California Ave,817.0,1284.0369789763186,boardings,False
+"Caltrain average weekday boardings FY2025 (Annual Ridership Report, Table 3)",caltrain,Capitol Caltrain Station,Capitol,49.0,378.0200851164745,boardings,False
+"Caltrain average weekday boardings FY2025 (Annual Ridership Report, Table 3)",caltrain,Gilroy Station,Gilroy,110.0,306.5044028532805,boardings,False
+"Caltrain average weekday boardings FY2025 (Annual Ridership Report, Table 3)",caltrain,Hayward Park Station,Hayward Park,366.0,259.1983114826802,boardings,False
+"Caltrain average weekday boardings FY2025 (Annual Ridership Report, Table 3)",caltrain,Hillsdale Station,Hillsdale,1596.0,6140.417357640056,boardings,False
+"Caltrain average weekday boardings FY2025 (Annual Ridership Report, Table 3)",caltrain,Lawrence Station,Lawrence,686.0,2357.8054793334954,boardings,False
+"Caltrain average weekday boardings FY2025 (Annual Ridership Report, Table 3)",caltrain,Menlo Park Station,Menlo Park,863.0,1451.415312204771,boardings,False
+"Caltrain average weekday boardings FY2025 (Annual Ridership Report, Table 3)",caltrain,Morgan Hill Station,Morgan Hill,130.0,444.60117704760876,boardings,False
+"Caltrain average weekday boardings FY2025 (Annual Ridership Report, Table 3)",caltrain,Mountain View Station,Mountain View,2288.0,3226.052865804326,boardings,False
+"Caltrain average weekday boardings FY2025 (Annual Ridership Report, Table 3)",caltrain,Palo Alto Station,Palo Alto,3603.0,2033.2286200626081,boardings,False
+"Caltrain average weekday boardings FY2025 (Annual Ridership Report, Table 3)",caltrain,Millbrae,Millbrae,1489.0,1400.1837038954884,boardings,False
+"Caltrain average weekday boardings FY2025 (Annual Ridership Report, Table 3)",caltrain,Redwood City Station,Redwood City,2111.0,3826.174367422119,boardings,False
+"Caltrain average weekday boardings FY2025 (Annual Ridership Report, Table 3)",caltrain,San Antonio Station,San Antonio,655.0,1739.04001516014,boardings,False
+"Caltrain average weekday boardings FY2025 (Annual Ridership Report, Table 3)",caltrain,San Bruno Caltrain Station,San Bruno,377.0,564.4360382060607,boardings,False
+"Caltrain average weekday boardings FY2025 (Annual Ridership Report, Table 3)",caltrain,San Carlos Station,San Carlos,644.0,920.1083852976047,boardings,False
+"Caltrain average weekday boardings FY2025 (Annual Ridership Report, Table 3)",caltrain,San Francisco Caltrain Station,San Francisco,6874.0,3469.5875765088635,boardings,False
+"Caltrain average weekday boardings FY2025 (Annual Ridership Report, Table 3)",caltrain,San Martin Station,San Martin,25.0,86.66275798131338,boardings,False
+"Caltrain average weekday boardings FY2025 (Annual Ridership Report, Table 3)",caltrain,San Mateo Station,San Mateo,1270.0,3316.6171416955626,boardings,False
+"Caltrain average weekday boardings FY2025 (Annual Ridership Report, Table 3)",caltrain,Santa Clara Caltrain Station,Santa Clara,839.0,1401.8607788204383,boardings,False
+"Caltrain average weekday boardings FY2025 (Annual Ridership Report, Table 3)",caltrain,San Jose Diridon Station,San Jose Diridon,2136.0,4012.311439676539,boardings,False
+"Caltrain average weekday boardings FY2025 (Annual Ridership Report, Table 3)",caltrain,South San Francisco Caltrain Station,South San Francisco,692.0,866.5422519069671,boardings,False
+"Caltrain average weekday boardings FY2025 (Annual Ridership Report, Table 3)",caltrain,Sunnyvale Station,Sunnyvale,1770.0,4869.304647526864,boardings,False
+"Caltrain average weekday boardings FY2025 (Annual Ridership Report, Table 3)",caltrain,Tamien Caltrain Station,Tamien,243.0,1386.374447762093,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Alder Station,Alder Station,194.5,68.58476777875697,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Alum Rock Station,Alum Rock Station,77.8,522.5150274629553,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Bascom Station,Bascom Station,225.6,205.60285063277527,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Baypointe Station,Baypointe Station,689.0,140.93951927980558,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Blossom Hill Station,Blossom Hill Station,186.3,193.08482506636864,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Bonaventura Station,Bonaventura Station,132.8,93.68496350265308,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Borregas Station,Borregas Station,63.4,0.09228512191673122,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Branham Station,Branham Station,89.7,122.42260778753996,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Berryessa Station,Berryessa Station,163.5,43.241753356758906,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Children's Discovery Museum Station,Childrens Discovery Museum Station,158.6,37.818231510637304,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Champion Station,Champion Station,288.0,98.6663447453371,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Cisco Station,Cisco Station,79.3,71.81890525704402,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Civic Center Station,Civic Center Station,602.2,180.53766144136375,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Campbell Station,Campbell Station,275.6,87.14514061521771,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Component Station,Component Station,111.7,42.97767251652068,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Convention Center Station,Convention Center Station,539.2,85.45497913621234,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Capitol Station,Capitol Station,277.6,318.5707219046096,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Cropley Station,Cropley Station,153.6,101.7987221738101,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Crossman Station,Crossman Station,83.8,3.3224879490408648,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Cottle Station,Cottle Station,219.7,316.0828260632625,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Curtner Station,Curtner Station,279.0,332.23796442894286,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Diridon Station,Diridon Station,545.9,90.23769883934466,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Fair Oaks Station,Fair Oaks Station,153.6,67.41649441139404,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Fruitdale Station,Fruitdale Station,314.2,84.95082623702076,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Gish Station,Gish Station,458.1,142.56345587211422,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Great America Station,Great America Station,121.1,25.165752125950895,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Great Mall Station,Great Mall Station,383.9,162.92123537766977,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Hamilton Station,Hamilton Station,132.3,250.5374811771951,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Hostetter Station,Hostetter Station,99.1,80.15845114469295,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Japantown/Ayer Station,Japantown Ayer Station,373.6,172.63237228305488,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Karina Station,Karina Station,285.0,125.25092964735086,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Lick Mill Station,Lick Mill Station,211.9,55.7162994581272,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Lockheed Martin Station,Lockheed Martin Station,150.9,1.3564751742231236,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Metro/Airport Station,Metro Airport Station,328.8,44.75835486427093,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Middlefield Station,Middlefield Station,86.8,10.984607129681951,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Milpitas Station,Milpitas Station,582.4,142.38678184881493,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Mckee Station,Mckee Station,320.1,102.6453558996013,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Moffett Park Station,Moffett Park Station,98.2,34.38723312095149,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Mountain View Station,Mountain View Station,247.7,169.31546513805316,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Bayshore Nasa Station,Bayshore Nasa Station,27.2,15.58560124046697,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Ohlone-Chynoweth Station,Ohlone-Chynoweth Station,457.3,463.2435921517101,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Old Ironsides Station,Old Ironsides Station,264.0,80.1395109329147,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Orchard Station,Orchard Station,111.9,71.83093054041953,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Penitencia Creek Station,Penitencia Creek Station,127.9,102.21577579113767,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Race Station,Race Station,226.5,40.48132643095745,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Reamwood Station,Reamwood Station,68.5,18.420890320398485,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,River Oaks Station,River Oaks Station,213.2,133.2852736732544,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,San Fernando Station,San Fernando Station,138.1,32.11527205502628,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Snell Station,Snell Station,138.4,325.214275442338,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Tamien Station,Tamien Station,252.8,167.12487767801662,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Tasman Station,Tasman Station,195.2,73.11196424992293,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Santa Teresa Station,Santa Teresa Station,138.4,287.8760120936594,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Vienna Station,Vienna Station,77.1,28.637458526823067,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Virginia Station,Virginia Station,82.7,52.62775474837228,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Whisman Station,Whisman Station,59.0,92.00682725167032,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Winchester Station,Winchester Station,35.4,738.9629740200254,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,San Antonio Station,San Antonio Station,1351.6,165.74426346466976,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Santa Clara Station,Santa Clara Station,1036.8,141.26706310535582,boardings,False
+"VTA light rail weekday boardings, October 2025 (APC; planning use only)",vta,Saint James Station,St James Station,454.4,89.4713397887202,boardings,False

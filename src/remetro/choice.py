@@ -40,11 +40,82 @@ ACS_LINE_COLUMN = {12: "rail_metro", 13: "rail_commuter", 14: "light_rail"}
 
 
 def rail_tracts(cfg: Cfg, tracts: pd.DataFrame | None = None) -> pd.DataFrame:
-    """Tract commute counts with ``rail_obs`` = the B08301 categories counted as rail."""
+    """Tract commute counts with ``rail_obs`` = the B08301 categories counted as rail.
+
+    Tracts nearer to out-of-network rail than to the network (see
+    :func:`out_of_network_tracts`) get ``commuters`` = 0, which keeps them out of
+    estimation and fit statistics; ``commuters_all`` keeps the count."""
     t = pd.read_parquet(paths.PROCESSED / "tract_modes.parquet") if tracts is None else tracts.copy()
     lines = [int(x) for x in cfg.get("calibration", {}).get("acs_rail_lines", [12])]
     t["rail_obs"] = t[[ACS_LINE_COLUMN[k] for k in lines]].sum(axis=1, min_count=1)
+    t["commuters_all"] = t["commuters"]
+    drop = out_of_network_tracts(cfg)
+    if len(drop):
+        m = t.index.isin(drop)
+        t.loc[m, "commuters"] = 0
+        log.info(
+            "out-of-network rail: %d tracts (%.0f commuters, %.0f observed rail commuters) not used in estimation",
+            int(m.sum()),
+            float(t.loc[m, "commuters_all"].sum()),
+            float(t.loc[m, "rail_obs"].sum()),
+        )
     return t
+
+
+def _gtfs_rail_stops(feed: str, route_types: list) -> np.ndarray:
+    """lon/lat of the stops served by a feed's routes of the given GTFS route types."""
+    import zipfile
+
+    from .data.sources import gtfs_path
+
+    with zipfile.ZipFile(gtfs_path(feed)) as z:
+        rd = lambda n: pd.read_csv(z.open(n), dtype=str, low_memory=False)  # noqa: E731
+        routes = rd("routes.txt")
+        routes = routes[routes["route_type"].astype(str).str.strip().isin({str(x) for x in route_types})]
+        trips = rd("trips.txt")
+        trips = trips[trips["route_id"].isin(routes["route_id"])]
+        used = set(rd("stop_times.txt").query("trip_id in @trips.trip_id")["stop_id"])
+        stops = rd("stops.txt")
+    s = stops[stops["stop_id"].isin(used)]
+    return s[["stop_lon", "stop_lat"]].astype(float).to_numpy()
+
+
+def out_of_network_tracts(cfg: Cfg) -> pd.Index:
+    """Tracts whose nearest rail station serves rail outside the network definition
+    (``calibration.out_of_network_rail``: GTFS feeds and route types).  The ACS asks for
+    the mode, not the operator, so their rail commuters cannot be attributed to the
+    network.  Cached in processed/<region>/out_of_network_tracts.json."""
+    spec = (cfg.get("calibration") or {}).get("out_of_network_rail")
+    if not spec:
+        return pd.Index([])
+    f = paths.PROCESSED / "out_of_network_tracts.json"
+    key = json.dumps(spec, sort_keys=True)
+    if f.exists():
+        c = json.loads(f.read_text())
+        if c.get("spec") == key:
+            return pd.Index(c["tracts"])
+    from pyproj import Transformer
+    from scipy.spatial import cKDTree
+
+    from .config import existing_key
+
+    tf = Transformer.from_crs(4326, cfg.region["crs_metric"], always_xy=True)
+    net = json.loads((paths.PROCESSED / "networks" / f"{existing_key(cfg)}.json").read_text())
+    xin = np.column_stack(
+        tf.transform([s["lon"] for s in net["stations"]], [s["lat"] for s in net["stations"]])
+    )
+    out = np.vstack([_gtfs_rail_stops(fd, spec.get("route_types", [0, 1, 2])) for fd in spec["feeds"]])
+    xout = np.column_stack(tf.transform(out[:, 0], out[:, 1]))
+    z = pd.read_parquet(paths.PROCESSED / "zones.parquet", columns=["tract", "workers", "x_res", "y_res"])
+    w = z["workers"].clip(lower=1e-6)
+    g = z.assign(wx=z["x_res"] * w, wy=z["y_res"] * w, w=w).groupby("tract")[["wx", "wy", "w"]].sum()
+    xy = np.column_stack([g["wx"] / g["w"], g["wy"] / g["w"]])
+    d_in, _ = cKDTree(xin).query(xy)
+    d_out, _ = cKDTree(xout).query(xy)
+    drop = g.index[d_out < d_in]
+    f.write_text(json.dumps({"spec": key, "n_out_stations": int(len(out)), "tracts": [str(t) for t in drop]}))
+    return pd.Index([str(t) for t in drop])
+
 
 log = logging.getLogger(__name__)
 EPS = 1e-12
@@ -169,11 +240,23 @@ def select_feeder_range(cfg: Cfg, force: bool = False) -> float:
     tol = float(cfg.access.get("feeder_selection_tolerance", 0.01))
     ok = prof[prof["loco_mean_nll_per_tract"] <= best * (1 + tol)]
     km = float(ok["feeder_max_km"].min())
-    f.write_text(json.dumps({"feeder_max_km": km, "rule": f"smallest LOCO NLL within {tol:.0%} of best",
-                             "profile": prof.to_dict("records")}, indent=1))
+    f.write_text(
+        json.dumps(
+            {
+                "feeder_max_km": km,
+                "rule": f"smallest LOCO NLL within {tol:.0%} of best",
+                "profile": prof.to_dict("records"),
+            },
+            indent=1,
+        )
+    )
     st = pd.read_parquet(paths.PROCESSED / "universe" / "stations.parquet")
     build_access(cfg, st, K=int(cfg.access.get("k_universe", 32)))
-    log.info("feeder range rule: %.0f km (profile %s)", km, prof[["feeder_max_km", "loco_mean_nll_per_tract"]].to_dict("records"))
+    log.info(
+        "feeder range rule: %.0f km (profile %s)",
+        km,
+        prof[["feeder_max_km", "loco_mean_nll_per_tract"]].to_dict("records"),
+    )
     return km
 
 
@@ -449,8 +532,10 @@ def validate_stations(cfg: Cfg, U: Universe, base: dict, params=None, write: boo
         sysf = g["systems"].iloc[0]
         system = g["system"].iloc[0]
         cand = [
-            s for s in base["stations"]
-            if (not sysf or s.get("system", sysf[0]) in sysf) and (system is None or s.get("system", system) == system)
+            s
+            for s in base["stations"]
+            if (not sysf or s.get("system", sysf[0]) in sysf)
+            and (system is None or s.get("system", system) == system)
         ]
         aliases = g["aliases"].iloc[0]
         names = list(g["station"])
@@ -458,13 +543,18 @@ def validate_stations(cfg: Cfg, U: Universe, base: dict, params=None, write: boo
         used: set[str] = set()
         measure = g["measure"].iloc[0]
         by_id = dict(zip(g["station_id"], g["station"])) if g["station_id"].notna().all() else {}
+        norm = {_norm_station(c, system): c for c in names}
         for s in cand:
             nm = s["name"]
             m = by_id.get(s["id"]) if by_id else aliases.get(nm, nm)
             if by_id and m is None:
                 continue
+            if m not in val:  # same name once "Station" and the operator's name are dropped
+                m = norm.get(_norm_station(nm, system), m)
             if m not in val:
-                m = next((c for c in difflib.get_close_matches(nm, names, n=3, cutoff=0.6) if c not in used), None)
+                m = next(
+                    (c for c in difflib.get_close_matches(nm, names, n=3, cutoff=0.6) if c not in used), None
+                )
             if m is None or m in used:
                 log.warning("station validation (%s): no match for %s", src, nm)
                 continue
@@ -495,6 +585,14 @@ def validate_stations(cfg: Cfg, U: Universe, base: dict, params=None, write: boo
     if df["source"].nunique() > 1:
         out["by_source"] = {k: _fit_stats(v) for k, v in df.groupby("source") if len(v) > 2}
     return out
+
+
+def _norm_station(name: str, system: str | None = None) -> str:
+    """Station name for matching across sources: lower case, without the words
+    'station' / 'stn' and the operator's id ('San Bruno Caltrain Station' -> 'san bruno')."""
+    t = re.sub(r"[^a-z0-9 ]+", " ", str(name).lower())
+    drop = {"station", "stn"} | ({system.lower()} if system else set())
+    return " ".join(w for w in t.split() if w not in drop)
 
 
 def _fit_stats(df: pd.DataFrame) -> dict:
