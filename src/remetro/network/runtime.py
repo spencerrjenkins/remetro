@@ -1,7 +1,9 @@
-"""Kinematic station-to-station run-time model, fitted to the WMATA GTFS schedule.
+"""Kinematic station-to-station run-time model, fitted to the existing system's GTFS schedule.
 
 v1 assumed a flat 80 km/h door-to-door speed plus 0.4 min per stop, which is
 roughly twice WMATA's real scheduled average speed (~45-55 km/h including dwell).
+The fit uses the segments of the *design mode* (the technology of new lines, e.g.
+heavy rail); other modes of a multimodal region are fitted separately and reported.
 Here a train accelerates at ``a``, cruises at ``vmax`` and brakes at ``b``
 (trapezoidal/triangular profile), dwells ``dwell_s`` at each station, and the
 schedule adds a recovery ``padding`` factor (Vuchic 2007, ch. 3).  The parameters
@@ -64,7 +66,13 @@ def fit(d_m: np.ndarray, t_s: np.ndarray) -> dict:
     pred = run_time_s(d_m, vmax, acc, acc, dwell, 1.0)
     ss_res = float(np.sum((t_s - pred) ** 2))
     ss_tot = float(np.sum((t_s - t_s.mean()) ** 2))
+    res_ = t_s - pred
+    mad = float(np.median(np.abs(res_ - np.median(res_)))) or 1.0
+    keep = np.abs(res_) <= 5 * 1.4826 * mad
+    r2_robust = 1 - float(np.sum(res_[keep] ** 2)) / float(np.sum((t_s[keep] - t_s[keep].mean()) ** 2))
     return {
+        "r2_excluding_outliers": r2_robust,
+        "n_outliers_5mad": int((~keep).sum()),
         "params": {
             "vmax_kmh": float(vmax),
             "accel": float(acc),
@@ -88,10 +96,22 @@ def calibrate_runtime(cfg: Cfg, force: bool = False) -> None:
         return
     import pandas as pd
 
-    seg = pd.read_parquet(paths.PROCESSED / "wmata_segments.parquet")
+    seg = pd.read_parquet(paths.PROCESSED / "existing_segments.parquet")
     seg = seg[(seg["sched_s"] > 30) & (seg["track_m"] > 300)]
+    mode = cfg.design.get("mode", "heavy_rail")
+    by_mode = {}
+    if "mode" in seg:
+        for m, g in seg.groupby("mode"):
+            if len(g) >= 5:
+                r = fit(g["track_m"].to_numpy(), g["sched_s"].to_numpy())
+                r["circuity_track_over_crowfly"] = float(np.median(g["track_m"] / g["crow_m"]))
+                by_mode[m] = r
+        seg = seg[seg["mode"] == mode]
     res = fit(seg["track_m"].to_numpy(), seg["sched_s"].to_numpy())
     res["circuity_track_over_crowfly"] = float(np.median(seg["track_m"] / seg["crow_m"]))
+    if by_mode:
+        res["design_mode"] = mode
+        res["by_mode"] = by_mode
     out.write_text(json.dumps(res, indent=1))
     (paths.OUTPUTS / "validation").mkdir(parents=True, exist_ok=True)
     (paths.OUTPUTS / "validation" / "runtime_fit.json").write_text(json.dumps(res, indent=1))

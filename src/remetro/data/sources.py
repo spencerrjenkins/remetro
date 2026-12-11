@@ -2,6 +2,8 @@
 
 Public-domain U.S. federal data (Census TIGER/Line, LEHD LODES, ACS) and openly
 licensed transit/OSM data only.  Each function is idempotent and records provenance.
+National and state files are shared by all regions (``data/raw/{lodes,acs,tiger}``);
+feeds and OSM extracts are per region (``data/raw/<region>/``).
 """
 
 from __future__ import annotations
@@ -128,30 +130,47 @@ def fetch_acs(cfg: Cfg, force: bool = False) -> None:
     )
 
 
-GTFS_LICENSES = {
-    "wmata_rail": "WMATA Transit Data Terms of Use (mirrored by MobilityData Mobility Database)",
-    "marc": "MDOT MTA open data (mirrored by MobilityData Mobility Database)",
-    "vre": "VRE open GTFS (mirrored by MobilityData Mobility Database)",
-}
-
-
 def fetch_gtfs(cfg: Cfg, force: bool = False) -> None:
-    for name, url in cfg.data["gtfs"].items():
+    """Every GTFS feed the region lists (rail systems and, optionally, the rest of the
+    region's transit network), mirrored by the Mobility Database where agencies need keys."""
+    licenses = cfg.data.get("gtfs_licenses") or {}
+    for name, url in (cfg.data.get("gtfs") or {}).items():
         fetch(
             url,
-            paths.RAW / "gtfs" / f"{name}.zip",
-            license=GTFS_LICENSES.get(name, "see agency terms"),
+            gtfs_path(name),
+            license=licenses.get(name, "agency open-data terms (mirrored by MobilityData Mobility Database)"),
             description=f"GTFS static feed: {name}",
             force=force,
         )
 
 
+def gtfs_path(name: str) -> Path:
+    return paths.RAW_REGION / "gtfs" / f"{name}.zip"
+
+
 OVERPASS = "https://overpass-api.de/api/interpreter"
+OVERPASS_MIRRORS = (OVERPASS, "https://overpass.kumi.systems/api/interpreter", "https://overpass.private.coffee/api/interpreter")
 
 
 def _bbox(cfg: Cfg, ring: bool) -> tuple[float, float, float, float]:
-    # (south, west, north, east) generous envelopes; refined by polygon clipping later.
-    return (38.30, -78.05, 39.75, -76.35) if ring else (38.68, -77.70, 39.36, -76.82)
+    """(south, west, north, east) query envelope: the region's stated one, else the bounds
+    of its design (or all) counties from the Census county boundaries, padded by 0.05°."""
+    key = "osm_bbox_ring" if ring else "osm_bbox_design"
+    if cfg.region.get(key):
+        return tuple(float(v) for v in cfg.region[key])  # type: ignore[return-value]
+    return county_bounds(cfg, ring=ring, pad=0.05)
+
+
+def county_bounds(cfg: Cfg, ring: bool = True, pad: float = 0.0) -> tuple[float, float, float, float]:
+    """(south, west, north, east) of the design counties (``ring=False``) or all counties."""
+    import geopandas as gpd
+
+    y = cfg.data["tiger_year"]
+    f = paths.RAW / "tiger" / f"cb_{y}_us_county_500k.zip"
+    c = gpd.read_file(f, columns=["GEOID"])
+    keys = cfg.region["all_counties"] if ring else cfg.region["design_counties"]
+    w, s, e, n = c[c["GEOID"].isin(set(keys))].to_crs(4326).total_bounds
+    return (round(s - pad, 3), round(w - pad, 3), round(n + pad, 3), round(e + pad, 3))
 
 
 def overpass_query(cfg: Cfg, kind: str) -> str:
@@ -187,16 +206,29 @@ def fetch_osm(cfg: Cfg, force: bool = False) -> None:
     from ..provenance import USER_AGENT, record
 
     for kind in ("pois", "places", "corridors"):
-        dest = paths.RAW / "osm" / f"{kind}.json"
+        dest = paths.RAW_REGION / "osm" / f"{kind}.json"
         if dest.exists() and not force:
             continue
         dest.parent.mkdir(parents=True, exist_ok=True)
         q = overpass_query(cfg, kind)
+        import time
+
         log.info("Overpass query: %s", kind)
-        r = requests.post(OVERPASS, data={"data": q}, timeout=1200, headers={"User-Agent": USER_AGENT})
-        r.raise_for_status()
+        last = None
+        for attempt in range(6):  # public Overpass servers are often busy (429/502/504)
+            url = OVERPASS_MIRRORS[attempt % len(OVERPASS_MIRRORS)]
+            try:
+                r = requests.post(url, data={"data": q}, timeout=1200, headers={"User-Agent": USER_AGENT})
+                r.raise_for_status()
+                break
+            except requests.RequestException as exc:
+                last = exc
+                log.warning("Overpass %s failed (%s); retrying", url, exc)
+                time.sleep(15 * (attempt + 1))
+        else:
+            raise RuntimeError(f"Overpass query {kind} failed") from last
         dest.write_bytes(r.content)
-        record(dest, f"{OVERPASS} (query: {q})", ODBL, f"OpenStreetMap extract: {kind}")
+        record(dest, f"{url} (query: {q})", ODBL, f"OpenStreetMap extract: {kind}")
 
 
 LEGACY_FILES = {
@@ -228,16 +260,18 @@ LEGACY_BUS_STOPS = {
 
 
 def import_legacy(cfg: Cfg) -> None:
-    """Carry forward irreplaceable v1 inputs into data/legacy (committed, with provenance)."""
+    """Washington only: carry forward irreplaceable v1 inputs into
+    data/reference/dc/legacy (committed, with provenance)."""
     import geopandas as gpd
     import pandas as pd
 
     from ..provenance import record
 
-    paths.LEGACY.mkdir(parents=True, exist_ok=True)
+    legacy = paths.REFERENCE / "legacy"
+    legacy.mkdir(parents=True, exist_ok=True)
     for rel, name in LEGACY_FILES.items():
         src = paths.V1_ROOT / rel
-        dest = paths.LEGACY / name
+        dest = legacy / name
         if dest.exists():
             continue
         if not src.exists():
@@ -252,7 +286,7 @@ def import_legacy(cfg: Cfg) -> None:
             str(src),
         )
     # Bus stops: compact to one GeoParquet of points (lon/lat + agency), ~30x smaller.
-    dest = paths.LEGACY / "bus_stops_v1.parquet"
+    dest = legacy / "bus_stops_v1.parquet"
     if not dest.exists():
         frames = []
         for agency, rel in LEGACY_BUS_STOPS.items():
@@ -280,9 +314,10 @@ def import_legacy(cfg: Cfg) -> None:
 
 def fetch_all(cfg: Cfg, force: bool = False) -> None:
     paths.ensure_dirs()
-    import_legacy(cfg)
+    if cfg.data.get("import_v1_legacy"):
+        import_legacy(cfg)
     fetch_gtfs(cfg, force)
     fetch_lodes(cfg, force)
     fetch_acs(cfg, force)
-    fetch_tiger(cfg, force)
+    fetch_tiger(cfg, force)  # before OSM: the query envelope comes from the county boundaries
     fetch_osm(cfg, force)

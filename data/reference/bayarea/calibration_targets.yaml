@@ -1,0 +1,14 @@
+rail_weekday:
+  weekday_entries: 318950
+  period: FY2025 (Jul 2024 - Jun 2025), all five systems
+  source_url: see weekday_ridership (this file)
+  definition: "Sum of system-level weekday counts.  BART and Caltrain count a trip\
+    \ once within the system; Muni Metro and VTA count boardings (a change between\
+    \ their own lines counts twice); a trip using two systems is counted on each.\
+    \  So this OVERSTATES linked rail trips by the inter-system and intra-Muni/VTA\
+    \ transfer share (MTC: <10% of all transit riders change operators, buses included).\
+    \  Treated as an upper bound; the scale factor only sets levels, not rankings\
+    \ (docs/regions/bayarea.md \xA75)."
+  sensitivity:
+    fy2019_sum: 665935
+    linked_minus_10pct: 287055

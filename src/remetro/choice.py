@@ -9,21 +9,23 @@ lines in each network carried zero).  Here:
 * GC_od: generalized rail cost over the *network being evaluated* (access, wait,
   in-vehicle, transfers, egress) — the only network-dependent term.
 * Estimated by maximum likelihood on ACS 2020-24 tract counts of commuters whose
-  usual mode is "subway or elevated rail" (B08301_012, Metrorail), aggregating
+  usual mode is rail (the B08301 categories the region's riders report:
+  ``calibration.acs_rail_lines``; Washington: 12 "subway or elevated rail"), aggregating
   OD-level probabilities with LODES flows:  y_t ~ Binomial(n_t, Σ_od f·P / Σ_od f).
 * Overdispersion (ACS sampling error) handled with a quasi-likelihood dispersion
   factor; parameter uncertainty by a tract-cluster bootstrap whose draws are
   propagated to every reported ridership figure.
-* Validated by leave-one-county-out cross-validation (18 folds) and, out of sample,
-  against WMATA station entries where available (docs/VALIDATION.md).
-* Scaled to weekday station entries with one factor calibrated to WMATA's observed
-  average weekday ridership (absorbs non-work trips and hybrid work).
+* Validated by leave-one-county-out cross-validation and, out of sample, against
+  observed station counts and station-to-station OD where the region has them.
+* Scaled to weekday station entries (linked rail trips) with one factor calibrated to
+  the system's observed average weekday ridership (absorbs non-work trips and hybrid work).
 """
 
 from __future__ import annotations
 
 import json
 import logging
+import re
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
@@ -31,8 +33,18 @@ import pandas as pd
 from scipy.optimize import minimize
 
 from . import paths
-from .config import Cfg
+from .config import Cfg, committed_key, existing_key
 from .model import COVARIATES, ChoiceParams, Universe
+
+ACS_LINE_COLUMN = {12: "rail_metro", 13: "rail_commuter", 14: "light_rail"}
+
+
+def rail_tracts(cfg: Cfg, tracts: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Tract commute counts with ``rail_obs`` = the B08301 categories counted as rail."""
+    t = pd.read_parquet(paths.PROCESSED / "tract_modes.parquet") if tracts is None else tracts.copy()
+    lines = [int(x) for x in cfg.get("calibration", {}).get("acs_rail_lines", [12])]
+    t["rail_obs"] = t[[ACS_LINE_COLUMN[k] for k in lines]].sum(axis=1, min_count=1)
+    return t
 
 log = logging.getLogger(__name__)
 EPS = 1e-12
@@ -57,7 +69,7 @@ class Estimator:
         self.F = np.bincount(self.t, self.f, self.nT)
         obs = tracts.reindex(tr_codes)
         self.n = obs["commuters"].fillna(0).to_numpy()
-        self.y = obs["rail_metro"].fillna(0).to_numpy()
+        self.y = obs["rail_obs" if "rail_obs" in obs else "rail_metro"].fillna(0).to_numpy()
         self.valid = (self.n > 0) & (self.F > 0)
         self.county = pd.Series(tr_codes).str.slice(0, 5).to_numpy()
 
@@ -141,15 +153,43 @@ def _boot(args):
     return est.fit(w, beta0)
 
 
-def calibrate(cfg: Cfg, force: bool = False, n_boot: int = 200) -> None:
+def select_feeder_range(cfg: Cfg, force: bool = False) -> float:
+    """Apply the feeder-range rule (configs/defaults.yaml ``access.feeder_max_km: auto``):
+    profile the leave-one-county-out likelihood over ``feeder_profile_km`` and take the
+    smallest distance within ``feeder_selection_tolerance`` of the best.  Rebuilds the
+    universe access tables for the chosen distance."""
+    from .network.candidates import build_access
+
+    f = paths.PROCESSED / "feeder_choice.json"
+    if f.exists() and not force:
+        return float(json.loads(f.read_text())["feeder_max_km"])
+    kms = tuple(float(k) for k in cfg.access.get("feeder_profile_km", (15, 25, 40, 60)))
+    prof = feeder_profile(cfg, kms)
+    best = prof["loco_mean_nll_per_tract"].min()
+    tol = float(cfg.access.get("feeder_selection_tolerance", 0.01))
+    ok = prof[prof["loco_mean_nll_per_tract"] <= best * (1 + tol)]
+    km = float(ok["feeder_max_km"].min())
+    f.write_text(json.dumps({"feeder_max_km": km, "rule": f"smallest LOCO NLL within {tol:.0%} of best",
+                             "profile": prof.to_dict("records")}, indent=1))
+    st = pd.read_parquet(paths.PROCESSED / "universe" / "stations.parquet")
+    build_access(cfg, st, K=int(cfg.access.get("k_universe", 32)))
+    log.info("feeder range rule: %.0f km (profile %s)", km, prof[["feeder_max_km", "loco_mean_nll_per_tract"]].to_dict("records"))
+    return km
+
+
+def calibrate(cfg: Cfg, force: bool = False, n_boot: int | None = None) -> None:
     out = paths.PROCESSED / "choice_params.json"
     if out.exists() and not force:
         log.info("choice model cached")
         return
+    n_boot = int(n_boot or cfg.get("choice", {}).get("bootstrap_draws", 200))
+    auto_feeder = cfg.access["feeder_max_km"] == "auto"
+    if auto_feeder:
+        select_feeder_range(cfg, force=force)
     U = Universe(cfg)
-    base = json.loads((paths.PROCESSED / "networks" / "wmata.json").read_text())
+    base = json.loads((paths.PROCESSED / "networks" / f"{existing_key(cfg)}.json").read_text())
     gc = U.od_gc(U.compile_json(base))
-    tracts = pd.read_parquet(paths.PROCESSED / "tract_modes.parquet")
+    tracts = rail_tracts(cfg)
     est = Estimator(U, gc, tracts)
     beta = est.fit()
     nll, _ = est.nll(beta)
@@ -180,8 +220,8 @@ def calibrate(cfg: Cfg, force: bool = False, n_boot: int = 200) -> None:
     with ProcessPoolExecutor() as ex:
         draws = np.array(list(ex.map(_boot, [(est, beta, s) for s in range(n_boot)], chunksize=4)))
 
-    # Scale to WMATA weekday entries
-    ref = _wmata_reference()
+    # Scale to the system's observed weekday ridership (linked trips)
+    ref = ridership_reference()
     model_commuters = float(U.flow @ U.rail_prob(gc, beta))
     scale = ref["weekday_entries"] / model_commuters if ref else 1.0
 
@@ -205,13 +245,14 @@ def calibrate(cfg: Cfg, force: bool = False, n_boot: int = 200) -> None:
     }
     out.write_text(json.dumps(res, indent=1))
     (paths.OUTPUTS / "validation").mkdir(parents=True, exist_ok=True)
-    res["fit"]["station_validation"] = validate_stations(U, base)
+    res["fit"]["station_validation"] = validate_stations(cfg, U, base)
     res["fit"]["transfers"] = validate_transfers(U, base, ChoiceParams(beta, scale))
     choice_set_selection(cfg)
-    feeder_profile(cfg)
+    if not auto_feeder:  # (under 'auto' the profile was already run to choose the range)
+        feeder_profile(cfg)
     from .odvalidation import validate_od
 
-    res["fit"]["od_2015"] = validate_od(cfg)
+    res["fit"]["od_observed"] = validate_od(cfg)
     pd.DataFrame(
         {
             "tract": est.tract_codes[v],
@@ -229,19 +270,16 @@ def calibrate(cfg: Cfg, force: bool = False, n_boot: int = 200) -> None:
 
 
 def validate_transfers(U: Universe, base: dict, params) -> dict:
-    """Modeled transfers per trip vs NTD boardings ÷ WMATA entries (FY2025)."""
-    import yaml
-
+    """Modeled transfers per trip vs observed boardings per station entry, if the region has
+    such a statistic (Washington: NTD unlinked trips ÷ WMATA entries, FY2025)."""
     from .evaluate import assign
 
-    t = yaml.safe_load((paths.REFERENCE / "calibration_targets.yaml").read_text()).get(
-        "wmata_boardings_per_entry"
-    )
+    t = _targets().get("boardings_per_entry") or _targets().get("wmata_boardings_per_entry")
     a = assign(U, U.compile_json(base), params)
     return {
         "modeled_transfers_per_trip": float(a.transfers / a.trips),
         "observed_transfers_per_trip": float(t["value"] - 1) if t else None,
-        "source": "NTD 2025 unlinked trips / WMATA FY2025 entries" if t else None,
+        "source": t.get("source", t.get("period")) if t else None,
     }
 
 
@@ -250,13 +288,13 @@ def feeder_profile(cfg: Cfg, kms: tuple[float, ...] = (15.0, 25.0, 40.0, 60.0)) 
 
     For each maximum feeder distance the access tables are rebuilt, the logit is
     re-estimated on ACS tract shares and the mean negative log-likelihood per tract is
-    recorded; ``access.feeder_max_km`` is chosen from this table (configs/dc.yaml).
+    recorded; ``access.feeder_max_km`` is chosen from this table (:func:`select_feeder_range`).
     """
     from .network.candidates import compute_access
 
     st = pd.read_parquet(paths.PROCESSED / "universe" / "stations.parquet")
-    base = json.loads((paths.PROCESSED / "networks" / "wmata.json").read_text())
-    tracts = pd.read_parquet(paths.PROCESSED / "tract_modes.parquet")
+    base = json.loads((paths.PROCESSED / "networks" / f"{existing_key(cfg)}.json").read_text())
+    tracts = rail_tracts(cfg)
     rows = []
     for km in kms:
         c = cfg.override("access.feeder_max_km", float(km))
@@ -303,10 +341,12 @@ def choice_set_selection(cfg: Cfg, ks: tuple[int, ...] = (1, 2, 3, 4, 32)) -> pd
     """
     from .model import ChoiceParams
 
-    base = json.loads((paths.PROCESSED / "networks" / "wmata.json").read_text())
-    purple = json.loads((paths.PROCESSED / "networks" / "wmata_purple.json").read_text())
-    tracts = pd.read_parquet(paths.PROCESSED / "tract_modes.parquet")
-    ref = _wmata_reference()
+    base = json.loads((paths.PROCESSED / "networks" / f"{existing_key(cfg)}.json").read_text())
+    ck = committed_key(cfg)
+    purple = json.loads((paths.PROCESSED / "networks" / f"{ck}.json").read_text())
+    has_committed = ck != existing_key(cfg)
+    tracts = rail_tracts(cfg)
+    ref = ridership_reference()
     rows = []
     for k in ks:
         c = cfg.override("access.k_active", k)
@@ -319,7 +359,8 @@ def choice_set_selection(cfg: Cfg, ks: tuple[int, ...] = (1, 2, 3, 4, 32)) -> pd
         obs, pred, w = est.y[v] / est.n[v], est.predict_shares(b)[v], est.n[v]
         r2 = 1 - np.sum(w * (obs - pred) ** 2) / np.sum(w * (obs - np.average(obs, weights=w)) ** 2)
         P = ChoiceParams(b, ref["weekday_entries"] / float(U.flow @ U.rail_prob(gc, b)))
-        sv = validate_stations(U, base, P, write=False).get("excluding_airports", {})
+        sv = validate_stations(cfg, U, base, P, write=False)
+        sv = sv.get("excluding_pattern", sv.get("all", {}))
         tr = validate_transfers(U, base, P)
         # Face validity: adding a committed line must not lose riders.
         gc_p = U.od_gc(U.compile_json(purple))
@@ -338,8 +379,10 @@ def choice_set_selection(cfg: Cfg, ks: tuple[int, ...] = (1, 2, 3, 4, 32)) -> pd
                 "station_median_abs_pct_error": sv.get("median_abs_pct_error"),
                 "transfers_per_trip": tr["modeled_transfers_per_trip"],
                 "transfers_per_trip_observed": tr["observed_transfers_per_trip"],
-                "delta_trips_adding_purple_line": d_purple,
-                "share_of_flow_with_higher_gc_after_purple": float(U.flow[worse].sum() / U.flow.sum()),
+                "delta_trips_adding_committed": d_purple if has_committed else None,
+                "share_of_flow_with_higher_gc_after_committed": float(U.flow[worse].sum() / U.flow.sum())
+                if has_committed
+                else None,
             }
         )
         log.info("choice set k=%d: %s", k, rows[-1])
@@ -349,61 +392,109 @@ def choice_set_selection(cfg: Cfg, ks: tuple[int, ...] = (1, 2, 3, 4, 32)) -> pd
     return df
 
 
-def validate_stations(U: Universe, base: dict, params=None, write: bool = True) -> dict:
-    """Out-of-sample check: modeled vs observed average weekday entries by station.
+def load_station_counts(cfg: Cfg) -> pd.DataFrame | None:
+    """Observed station counts (``validation.station_counts`` in the region config) as
+    columns ``system`` (or None), ``station``, ``observed``."""
+    sc = (cfg.get("validation") or {}).get("station_counts")
+    if not sc:
+        return None
+    frames = []
+    for spec in sc if isinstance(sc, list) else [sc]:
+        f = paths.resolve(spec["file"])
+        if not f.exists():
+            log.warning("station counts file missing: %s", f)
+            continue
+        d = pd.read_csv(f, thousands=",")
+        for k, v in (spec.get("filter") or {}).items():
+            d = d[d[k] == v]
+        out = pd.DataFrame(
+            {
+                "station": d[spec.get("name_col", "station")].astype(str).str.strip(),
+                "observed": pd.to_numeric(d[spec.get("value_col", "observed")], errors="coerce"),
+            }
+        )
+        sysname = spec.get("system")
+        out["system"] = d[spec["system_col"]].astype(str) if "system_col" in spec else sysname
+        out["source"] = spec.get("label", f.name)
+        out["aliases"] = [spec.get("aliases") or {}] * len(out)
+        out["exclude_pattern"] = spec.get("exclude_pattern")
+        out["systems"] = [spec.get("systems")] * len(out)
+        out["measure"] = spec.get("measure", "entries")  # entries (first boardings) or boardings
+        out["station_id"] = (
+            spec.get("id_prefix", "") + d[spec["id_col"]].astype(str) if "id_col" in spec else None
+        )
+        frames.append(out.dropna(subset=["observed"]))
+    return pd.concat(frames, ignore_index=True) if frames else None
 
-    The observed counts (WMATA ridership portal snapshot, data/reference) were *not*
-    used in estimation; only the system total enters, via the single scale factor.
-    """
+
+def validate_stations(cfg: Cfg, U: Universe, base: dict, params=None, write: bool = True) -> dict:
+    """Out-of-sample check: modeled vs observed average weekday counts by station.
+
+    The observed counts were *not* used in estimation; only the system total enters, via
+    the single scale factor.  Stations are matched by name (aliases, then fuzzy match)
+    among the stations of the counted system.  Counts that measure boardings on one
+    system (e.g. Caltrain, VTA) are compared with modeled boardings at that system's
+    stations, entries with modeled first boardings."""
     import difflib
 
     from .evaluate import assign
     from .model import ChoiceParams
 
-    f = sorted(paths.REFERENCE.glob("wmata_portal_avg_weekday_entries_by_station_snapshot_*.csv"))
-    if not f:
+    obs = load_station_counts(cfg)
+    if obs is None or obs.empty:
         return {}
-    obs = pd.read_csv(f[-1], thousands=",")
-    obs = (
-        obs[obs["Measure Names"] == "Avg Daily Entries"]
-        .set_index("Station Name")["Measure Values"]
-        .astype(float)
-    )
     asg = assign(U, U.compile_json(base), params if params is not None else ChoiceParams.load())
     rows = []
-    names = list(obs.index)
-    used: set[str] = set()
-    for s in base["stations"]:
-        nm = s["name"]
-        m = STATION_ALIASES.get(nm, nm)
-        if m not in obs.index:
-            m = next(
-                (c for c in difflib.get_close_matches(nm, names, n=3, cutoff=0.6) if c not in used), None
+    for src, g in obs.groupby("source", sort=False):
+        sysf = g["systems"].iloc[0]
+        system = g["system"].iloc[0]
+        cand = [
+            s for s in base["stations"]
+            if (not sysf or s.get("system", sysf[0]) in sysf) and (system is None or s.get("system", system) == system)
+        ]
+        aliases = g["aliases"].iloc[0]
+        names = list(g["station"])
+        val = dict(zip(g["station"], g["observed"]))
+        used: set[str] = set()
+        measure = g["measure"].iloc[0]
+        by_id = dict(zip(g["station_id"], g["station"])) if g["station_id"].notna().all() else {}
+        for s in cand:
+            nm = s["name"]
+            m = by_id.get(s["id"]) if by_id else aliases.get(nm, nm)
+            if by_id and m is None:
+                continue
+            if m not in val:
+                m = next((c for c in difflib.get_close_matches(nm, names, n=3, cutoff=0.6) if c not in used), None)
+            if m is None or m in used:
+                log.warning("station validation (%s): no match for %s", src, nm)
+                continue
+            used.add(m)
+            i = U.id2i[s["id"]]
+            pat = g["exclude_pattern"].iloc[0]
+            rows.append(
+                {
+                    "source": src,
+                    "system": system or (sysf[0] if sysf else None),
+                    "station": nm,
+                    "portal_name": m,
+                    "observed": float(val[m]),
+                    "modeled": float(asg.boardings[i] if measure == "boardings" else asg.entries[i]),
+                    "measure": measure,
+                    "airport": bool(pat) and bool(re.search(str(pat), m)),
+                }
             )
-        if m is None or m in used:
-            log.warning("station validation: no portal match for %s", nm)
-            continue
-        used.add(m)
-        rows.append(
-            {
-                "station": nm,
-                "portal_name": m,
-                "observed": float(obs[m]),
-                "modeled": float(asg.entries[U.id2i[s["id"]]]),
-                "airport": "Airport" in m,
-            }
-        )
     df = pd.DataFrame(rows)
+    if df.empty:
+        return {}
     if write:
         df.to_csv(paths.OUTPUTS / "validation" / "station_entries.csv", index=False)
-    out = {"source": f[-1].name, "all": _fit_stats(df), "excluding_airports": _fit_stats(df[~df["airport"]])}
+    out = {"source": "; ".join(obs["source"].unique()), "all": _fit_stats(df)}
+    if df["airport"].any():
+        out["excluding_pattern"] = _fit_stats(df[~df["airport"]])
+        out["excluding_airports"] = out["excluding_pattern"]  # Washington's original key
+    if df["source"].nunique() > 1:
+        out["by_source"] = {k: _fit_stats(v) for k, v in df.groupby("source") if len(v) > 2}
     return out
-
-
-STATION_ALIASES = {
-    "Washington Dulles International Airport": "Dulles Airport",
-    "Ronald Reagan Washington National Airport": "Reagan National Airport",
-}
 
 
 def _fit_stats(df: pd.DataFrame) -> dict:
@@ -424,12 +515,18 @@ def _fit_stats(df: pd.DataFrame) -> dict:
     }
 
 
-def _wmata_reference() -> dict | None:
-    """Observed average weekday Metrorail entries (sourced; see data/reference)."""
+def _targets() -> dict:
     import yaml
 
     f = paths.REFERENCE / "calibration_targets.yaml"
-    if not f.exists():
+    return yaml.safe_load(f.read_text()) if f.exists() else {}
+
+
+def ridership_reference() -> dict | None:
+    """Observed average weekday ridership of the existing system (linked trips; sourced,
+    see data/reference/<region>/calibration_targets.yaml)."""
+    t = _targets()
+    r = t.get("rail_weekday") or t.get("wmata_rail_weekday")
+    if r is None:
         log.warning("no calibration_targets.yaml yet — trips left in modeled-commuter units")
-        return None
-    return yaml.safe_load(f.read_text())["wmata_rail_weekday"]
+    return r

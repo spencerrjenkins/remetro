@@ -133,8 +133,10 @@ def fig_convergence(runs: pd.DataFrame, budget: int) -> None:
     _save(fig, "convergence")
 
 
-def fig_pareto() -> None:
+def fig_pareto(cfg: Cfg) -> None:
     import matplotlib.pyplot as plt
+
+    from .config import existing_key
 
     f = paths.OUTPUTS / "optimization" / "pareto.json"
     if not f.exists():
@@ -161,7 +163,7 @@ def fig_pareto() -> None:
         axes[1].step(
             d["capex_musd"] / 1000, d["value"], where="post", color=CAT[0], label="Greenfield designs"
         )
-        ev = paths.OUTPUTS / "evaluation" / "wmata.json"
+        ev = paths.OUTPUTS / "evaluation" / f"{existing_key(cfg)}.json"
         if ev.exists():
             w = json.loads(ev.read_text())
             if "user_benefit" in w:
@@ -172,7 +174,7 @@ def fig_pareto() -> None:
                     color=CAT[1],
                     ms=7,
                     mec="white",
-                    label="WMATA today",
+                    label=f"{cfg.region.get('metro_name', 'Existing')} today",
                 )
         axes[1].legend(fontsize=7)
     axes[1].set_title("Greenfield: benefit by system cost")
@@ -182,8 +184,10 @@ def fig_pareto() -> None:
     _save(fig, "pareto")
 
 
-def fig_validation() -> None:
+def fig_validation(cfg: Cfg) -> None:
     import matplotlib.pyplot as plt
+
+    metro = cfg.region.get("metro_name", "rail")
 
     v = paths.OUTPUTS / "validation"
     fig, axes = plt.subplots(1, 3, figsize=(9, 2.9))
@@ -203,14 +207,20 @@ def fig_validation() -> None:
         )
         m = max(d["observed_share"].max(), d[pcol].max()) * 100
         ax.plot([0, m], [0, m], color=INK2, lw=1, ls="--")
-        ax.set_xlabel("Predicted Metrorail share (%), county held out")
+        ax.set_xlabel(f"Predicted {metro} share (%), county held out")
         ax.set_ylabel("ACS observed share (%)")
         ax.set_title("Mode choice, census tracts (leave-one-county-out)")
     s = v / "station_entries.csv"
     if s.exists():
         d = pd.read_csv(s)
         ax = axes[1]
-        ax.loglog(d["modeled"], d["observed"], "o", ms=4, color=CAT[0], alpha=0.8, mec="white", mew=0.5)
+        for i, (src, g) in enumerate(d.groupby(d.get("source", pd.Series("", index=d.index)), sort=False)):
+            ax.loglog(
+                g["modeled"], g["observed"], "o", ms=4, color=CAT[i % len(CAT)], alpha=0.8, mec="white", mew=0.5,
+                label=(str(g["system"].iloc[0]) if "system" in g and g["system"].notna().any() else None),
+            )
+        if d.get("source", pd.Series([""])).nunique() > 1:
+            ax.legend(fontsize=6)
         lo, hi = 100, max(d["observed"].max(), d["modeled"].max()) * 1.2
         ax.plot([lo, hi], [lo, hi], color=INK2, lw=1, ls="--")
         for r in d.nlargest(4, "observed").itertuples():
@@ -222,16 +232,18 @@ def fig_validation() -> None:
                 fontsize=7,
                 color=INK,
             )
-        ax.set_xlabel("Modeled weekday entries")
-        ax.set_ylabel("Observed (WMATA portal)")
-        ax.set_title("Station entries (out of sample)")
-    r = paths.PROCESSED / "wmata_segments.parquet"
+        ax.set_xlabel("Modeled weekday entries / boardings")
+        ax.set_ylabel("Observed (agency counts)")
+        ax.set_title("Station counts (out of sample)")
+    r = paths.PROCESSED / "existing_segments.parquet"
     rp = paths.PROCESSED / "runtime_params.json"
     if r.exists() and rp.exists():
         from .network.runtime import run_time_s
 
         d = pd.read_parquet(r)
         p = json.loads(rp.read_text())
+        if "mode" in d and p.get("design_mode"):
+            d = d[d["mode"] == p["design_mode"]]
         p = p.get("params", p)
         kw = {k: p[k] for k in ("vmax_kmh", "accel", "decel", "dwell_s", "padding") if k in p}
         ax = axes[2]
@@ -258,8 +270,10 @@ def fig_maps(cfg: Cfg) -> None:
     import geopandas as gpd
     import matplotlib.pyplot as plt
 
+    from .config import existing_key
+
     nets = {}
-    for n in ("wmata", "greenfield", "expansion_25B"):
+    for n in (existing_key(cfg), "greenfield", "expansion_25B"):
         for d in (paths.PROCESSED / "networks", paths.OUTPUTS / "networks"):
             if (d / f"{n}.json").exists():
                 nets[n] = json.loads((d / f"{n}.json").read_text())
@@ -288,12 +302,12 @@ def fig_maps(cfg: Cfg) -> None:
             ax.plot(xy[:, 0], xy[:, 1], "o", ms=1.8, color="white", mec=INK, mew=0.4)
         ax.set_title(net.get("name", n)[:48], fontsize=8)
         ax.set_axis_off()
-        ax.set_aspect(1 / np.cos(np.radians(38.9)))
+        ax.set_aspect(1 / np.cos(np.radians(float(shp.geometry.representative_point().y.median()))))
     fig.tight_layout()
     _save(fig, "maps")
 
 
-def fig_lorenz() -> None:
+def fig_lorenz(cfg: Cfg) -> None:
     import matplotlib.pyplot as plt
 
     f = paths.OUTPUTS / "evaluation" / "access_by_zone.parquet"
@@ -303,7 +317,10 @@ def fig_lorenz() -> None:
     z = pd.read_parquet(paths.PROCESSED / "zones.parquet").set_index("bg")
     pop = z.loc[acc["bg"], "pop"].to_numpy(float)
     cols = [c for c in acc.columns if c.endswith("_45")]
-    order = sorted(cols, key=lambda c: (not c.startswith("wmata"), c))[:4]
+    from .config import baseline_keys
+
+    bk = [f"{k}_45" for k in baseline_keys(cfg)]
+    order = sorted(cols, key=lambda c: (c not in bk, c))[:4]
     fig, ax = plt.subplots(figsize=(3.6, 3.2))
     for i, c in enumerate(order):
         v = acc[c].to_numpy(float)
@@ -403,9 +420,9 @@ def make_figures(cfg: Cfg) -> None:
         runs = pd.read_parquet(runs_f)
         fig_algorithms(runs)
         fig_convergence(runs, int(runs["n_evals"].max()))
-    fig_pareto()
-    fig_validation()
+    fig_pareto(cfg)
+    fig_validation(cfg)
     fig_maps(cfg)
-    fig_lorenz()
+    fig_lorenz(cfg)
     tables()
     log.info("figures and tables written to %s", paths.OUTPUTS)

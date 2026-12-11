@@ -1,12 +1,19 @@
 """Derive model parameters from the sourced reference data (reproducibly, not by hand).
 
-Inputs (data/reference/, every value tied to a fetched URL; see its README.md):
-  capital_costs_reference.csv   Transit Costs Project + US agency project costs (2025 $)
-  operations_reference.yaml     WMATA ridership, NTD O&M, rolling stock, discount rate
+Inputs (every value tied to a fetched URL; see data/reference/README.md):
+  data/reference/capital_costs_reference.csv        Transit Costs Project + US agency project
+                                                    costs (2025 $), shared by all US regions
+  data/reference/<region>/operations_reference.yaml the region's ridership, NTD O&M and rolling
+                                                    stock; its ``model_targets`` block states the
+                                                    values the model uses (same schema everywhere)
 
-Outputs:
+Outputs (data/reference/<region>/):
   cost_params.yaml              unit costs used by remetro.cost (with provenance)
   calibration_targets.yaml      ridership scale target used by remetro.choice
+
+Modes other than the design mode that are part of the existing network are priced by
+their own reference class in every alignment cell with ≥2 distinct projects, else by the
+design mode's value for that alignment (``per_km_musd_by_mode``).
 
 Reference-class unit costs (Flyvbjerg 2006 'reference class forecasting'):
   US heavy-rail projects grouped by dominant alignment (≥80% of route-km in that
@@ -63,12 +70,16 @@ def _class_of(r) -> str | None:
     return None
 
 
-def unit_costs() -> dict:
-    d = pd.read_csv(paths.REFERENCE / "capital_costs_reference.csv")
+REF_MODE = {"heavy_rail": "heavy_rail", "light_rail": "light_rail", "commuter_rail": "commuter",
+            "people_mover": "people_mover"}
+
+
+def unit_costs(mode: str = "heavy_rail") -> dict:
+    d = pd.read_csv(paths.REFERENCE_SHARED / "capital_costs_reference.csv")
     yr = pd.to_numeric(d["year_start"], errors="coerce")
     hr = d[
         (d["country"] == "US")
-        & (d["mode"] == "heavy_rail")
+        & (d["mode"] == REF_MODE.get(mode, mode))
         & d["cost_2025_musd_per_km"].notna()
         & (yr >= 2000)
     ].copy()
@@ -77,11 +88,14 @@ def unit_costs() -> dict:
     hr["is_tcp"] = hr["data_source"].str.contains("Transit Costs Project")
     hr["cls"] = hr.apply(_class_of, axis=1)
     hr["nyc"] = hr["city"].str.contains("New York")
+    hr["family"] = hr["project"].str.split(" - ").str[0].str.strip()
     out, used = {}, {}
     for cls in ("tunnel", "elevated", "at_grade"):
         g = hr[(hr["cls"] == cls) & hr["is_tcp"]]
         if len(g) < 2:
             g = hr[hr["cls"] == cls]
+        if mode != "heavy_rail" and g["family"].nunique() < 2:
+            continue  # too thin: the caller falls back to the design mode's value
         v_all = g["cost_2025_musd_per_km"].to_numpy()
         v = g.loc[~g["nyc"], "cost_2025_musd_per_km"].to_numpy()
         p50 = float(np.median(v if len(v) else v_all))
@@ -94,6 +108,7 @@ def unit_costs() -> dict:
             "log_sd": round(sigma, 3),
             "n": int(len(v_all)),
             "n_excl_nyc": int(len(v)),
+            "n_projects": int(g["family"].nunique()),
         }
         used[cls] = g[
             [
@@ -109,23 +124,16 @@ def unit_costs() -> dict:
     return {"per_km_musd": out, "reference_projects": used}
 
 
-def _ntd_wmata(ops: dict) -> dict:
-    return ops.get("ntd_wmata_heavy_rail", {}).get("report_year_2025", {})
-
-
-def build_reference_params(force: bool = False) -> None:
+def build_reference_params(cfg=None, force: bool = False) -> None:
     cp = paths.REFERENCE / "cost_params.yaml"
     ct = paths.REFERENCE / "calibration_targets.yaml"
     if cp.exists() and ct.exists() and not force:
         return
     ops = yaml.safe_load((paths.REFERENCE / "operations_reference.yaml").read_text())
+    mt = ops["model_targets"]
+    op = mt["operations"]["default"]
     uc = unit_costs()
     pk = uc["per_km_musd"]
-    vrh_cost = None
-    for k, v in _walk(ops):
-        if k.endswith("opex_per_vrh_usd"):
-            vrh_cost = float(v)
-            break
     params = {
         "currency_year": 2025,
         "source": "derived by remetro.reference from data/reference/capital_costs_reference.csv (TCP CC BY-NC 4.0 + agency docs) and operations_reference.yaml",
@@ -140,19 +148,17 @@ def build_reference_params(force: bool = False) -> None:
             "p50": round(0.5 * pk["tunnel"]["p50"], 1),
             "p80": round(0.5 * pk["tunnel"]["p80"], 1),
         },
-        # ASSUMPTION: heavy-rail car $3.5M (2025 $), from WMATA 7000-series (~$2.4M/car, 2010-15 deliveries)
-        # escalated by CPI; P80 $4.2M.  Not found in sourced reference data.
-        "car_musd": {"p50": 3.5, "p80": 4.2},
-        "cars_per_train": 8,
-        "spare_ratio": 0.20,
+        # design-mode rolling stock and O&M (operations_reference.yaml → model_targets)
+        "car_musd": dict(op["car_musd"]),
+        "cars_per_train": op["cars_per_train"],
+        "spare_ratio": op.get("spare_ratio", 0.20),
         # Flyvbjerg, Holm & Buhl (2002) Table 1: rail cost overrun mean 44.7% (n=58); used as a
         # reported adjustment, never inside the optimizer.
         "optimism_bias": {"p50": 0.447, "p80": 0.447 * 1.4},
-        "om_usd_per_vehicle_revenue_hour": vrh_cost or 438.12,
-        # The fleet model assumes 8-car trains at all hours; WMATA runs mixed consists and
-        # thinner off-peak service.  CostModel scales modeled VRH so that the existing
-        # network reproduces this NTD total (report year 2025).
-        "vrh_target_existing_network": _ntd_wmata(ops).get("vehicle_revenue_hours"),
+        "om_usd_per_vehicle_revenue_hour": op["om_usd_per_vehicle_revenue_hour"],
+        # The fleet model assumes full-length trains at all hours; CostModel scales modeled
+        # VRH so that the existing network reproduces the NTD total.
+        "vrh_target_existing_network": op.get("vrh_target_existing_network"),
         "service_hours": {
             "weekday_peak": 6,
             "weekday_offpeak": 13,
@@ -164,30 +170,22 @@ def build_reference_params(force: bool = False) -> None:
         "discount_rate_sensitivity": 0.031,
         "reference_projects": uc["reference_projects"],
     }
+    # Other modes of the existing network: own fleet/O&M parameters and capital classes.
+    modes = mt["operations"].get("modes") or {}
+    if modes:
+        params["modes"] = {m: dict(v) for m, v in modes.items()}
+        by_mode, detail = {}, {}
+        for m in modes:
+            u = unit_costs(m)["per_km_musd"]
+            by_mode[m] = {c: ({"p50": u[c]["p50"], "p80": u[c]["p80"]} if c in u else dict(params["per_km_musd"][c]))
+                          for c in ("tunnel", "elevated", "at_grade")}
+            detail[m] = {c: (u[c] if c in u else "design-mode value (class has <2 projects)") for c in by_mode[m]}
+        params["per_km_musd_by_mode"] = by_mode
+        params["per_km_by_mode_detail"] = detail
     cp.write_text(yaml.safe_dump(params, sort_keys=False, allow_unicode=True))
-    r = ops["wmata_rail_ridership"]
-    targets = {
-        "wmata_rail_weekday": {
-            "weekday_entries": int(r["fy2025"]["avg_weekday_trips"]),
-            "period": "WMATA FY2025 (Jul 2024 - Jun 2025)",
-            "source_url": r["fy2025"]["source_url"],
-            "definition": "average weekday station entries (WMATA 'rail trips')",
-            "sensitivity": {
-                "fy2019": int(r["fy2019"]["avg_weekday_trips"]),
-                "fy2026_q1_q3": int(r["fy2026_q1_q3"]["avg_weekday_trips"]),
-            },
-        }
-    }
-    ntd = ops["ntd_wmata_heavy_rail"]["report_year_2025"]
-    targets["wmata_boardings_per_entry"] = {
-        "value": round(ntd["unlinked_passenger_trips"] / r["fy2025"]["annual_trips"], 4),
-        "unlinked_boardings_ntd": int(ntd["unlinked_passenger_trips"]),
-        "station_entries_wmata": int(r["fy2025"]["annual_trips"]),
-        "period": "FY2025 (NTD report year 2025 = WMATA FY2025)",
-        "definition": "NTD unlinked passenger trips (each line boarding, incl. in-system transfers) "
-        "per WMATA station entry; minus 1 = transfers per trip",
-        "use": "validation of route/station choice (not a fitted target)",
-    }
+    targets = {"rail_weekday": dict(mt["ridership"])}
+    if mt.get("boardings_per_entry"):
+        targets["boardings_per_entry"] = dict(mt["boardings_per_entry"])
     ct.write_text(yaml.safe_dump(targets, sort_keys=False))
     log.info("unit costs (M$/km, P50/P80): %s", {c: (pk[c]["p50"], pk[c]["p80"]) for c in pk})
 

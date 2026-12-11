@@ -1,11 +1,15 @@
-# remetro region configuration — Washington, DC metropolitan core
-# Every parameter here is either (a) sourced (see data/reference/README.md and
-# docs/METHODS.md for the citation) or (b) an explicit ASSUMPTION that is
-# exercised in the sensitivity analysis.  Nothing is silently hard-coded.
+# remetro region: Washington, DC metropolitan core.  Case study: docs/regions/dc.md
+#
+# Method parameters come from defaults.yaml.  This file states the region's facts and the
+# original Washington choices that the generic rules would set differently; those are
+# pinned here so the published Washington results are reproduced exactly, and each is
+# discussed in docs/TRANSFERABILITY.md.
+inherit: defaults.yaml
 
 region:
   id: dc
   name: Washington, DC metropolitan core
+  metro_name: Metrorail             # short label of the existing system (figures, reports, web app)
   # Metric CRS for all distance/area computations: NAD83 / UTM zone 18N.
   # (v1 used Web Mercator, which inflates distances by 1/cos(38.9°) ≈ 1.29 here.)
   crs_metric: "EPSG:26918"
@@ -40,126 +44,107 @@ region:
   restricted_zones:
     - {name: White House complex, lon: -77.0365, lat: 38.8977, radius_m: 250}
     - {name: U.S. Capitol, lon: -77.0091, lat: 38.8899, radius_m: 200}
+  # OpenStreetMap query envelopes (south, west, north, east).  New regions leave these out:
+  # they are then derived from the county boundaries.  Kept for Washington because the
+  # cached Overpass extracts were made with them.
+  osm_bbox_design: [38.68, -77.70, 39.36, -76.82]
+  osm_bbox_ring: [38.30, -78.05, 39.75, -76.35]
 
 data:
-  lodes_version: LODES8
-  lodes_year: 2024            # LODES8 2024 (latest; verified available for DC, MD, VA)
-  lodes_job_type: JT01        # primary jobs (avoids double-counting multiple job holders; v1 used JT00)
-  acs_year: 2024              # ACS 2020-2024 5-year, table-based summary file (no API key needed)
-  tiger_year: 2024
-  # LODES omits military / DoD-intelligence / legislative-branch workplaces; add the sourced
-  # supplement rows at or above this confidence (data/reference/federal_worksites_supplement.csv).
-  # 'low' adds 36k more (incl. Fort Belvoir, possibly overlapping contractors) — a sensitivity case.
-  worksite_supplement_min_confidence: medium
   gtfs:
     wmata_rail: https://files.mobilitydatabase.org/mdb-1847/latest.zip
     marc: https://files.mobilitydatabase.org/mdb-468/latest.zip
     vre: https://files.mobilitydatabase.org/tld-61/latest.zip
+  gtfs_licenses:
+    wmata_rail: WMATA Transit Data Terms of Use (mirrored by MobilityData Mobility Database)
+    marc: MDOT MTA open data (mirrored by MobilityData Mobility Database)
+    vre: VRE open GTFS (mirrored by MobilityData Mobility Database)
+  # LODES omits military / DoD-intelligence / legislative-branch workplaces; add the sourced
+  # supplement rows at or above this confidence (data/reference/dc/LODES_FEDERAL_COVERAGE.md).
+  # 'low' adds 36k more (incl. Fort Belvoir, possibly overlapping contractors) — a sensitivity case.
+  worksite_supplement: data/reference/dc/federal_worksites_supplement.csv
+  worksite_supplement_min_confidence: medium
+  import_v1_legacy: true
   # Stations that opened during the ACS 2020-2024 window are kept (they were
   # open for most of it); see docs/VALIDATION.md for the sensitivity check.
 
-zones:
-  level: block_group          # analysis zones (2020 Census geography)
+# The existing system and committed projects (network/baseline.py).
+networks:
+  existing:
+    key: wmata
+    systems:
+      - id: wmata
+        name: WMATA Metrorail
+        feed: wmata_rail
+        route_types: [1]
+        mode: heavy_rail
+  committed:
+    key: wmata_purple
+    name: WMATA + Purple Line (2027 committed)
+    projects:
+      - id: PURPLE
+        name: Purple Line
+        color: "#7A2D8F"
+        mode: light_rail
+        stations_geojson: data/reference/dc/legacy/purple_line_stations.geojson
+        alignment_geojson: data/reference/dc/legacy/purple_line_alignment.geojson
+        station_name_field: Name
+        id_prefix: PL_
+        # Light rail with street-running sections (ASSUMPTION; docs/METHODS.md §3)
+        kinematics: {vmax_kmh: 72, accel: 1.0, decel: 1.0, dwell_s: 25, padding: 1.25}
+        headway_peak_min: 7.5
+        headway_offpeak_min: 10.0
+        alignment: at_grade
+
+calibration:
+  acs_rail_lines: [12]              # Metrorail riders answer "subway or elevated rail"; MARC/VRE (13) are not modeled
 
 access:
-  walk_speed_kmh: 4.8         # 80 m/min (TCQSM 3rd ed.)
-  walk_circuity: 1.30         # network/crow-fly ratio for urban street grids (ASSUMPTION; sensitivity ±0.15)
-  walk_max_km: 2.0            # beyond this, walking access probability is negligible (El-Geneidy et al. 2014)
-  feeder_speed_kmh: 25.0      # door-to-station speed by bus feeder / drive incl. circuity (ASSUMPTION)
-  feeder_circuity: 1.25
-  feeder_max_km: 40.0         # chosen by held-out-county log-likelihood (a proper scoring rule):
-                              # 15 km 336, 25 km 311, 40 km 300, 60 km 298 per tract.  Held-out share R²
-                              # falls instead (0.56 → 0.46); 15/25/60 km are sensitivity cases
-                              # (docs/VALIDATION.md §3).  15 km left 38% of commuters with no rail option.
-  feeder_ivt_weight: 1.5      # feeder (bus/drive) minute vs rail in-vehicle minute (Wardman 2004: bus IVT 1.2-1.6×)
-  feeder_penalty_origin_min: 12.0  # park-and-ride / bus wait at the home end (ASSUMPTION; sensitivity)
-  feeder_penalty_dest_min: 18.0    # bus only at the work end: wait + walk to stop (ASSUMPTION; sensitivity)
-  k_universe: 32              # nearest universe stations stored per zone end (sorted by access cost)
-  k_active: 32                # station choice set: the k cheapest-access ACTIVE stations at each zone end.
-                              # 32 (= k_universe) keeps all, so GC is exactly monotone in added service.
-                              # Smaller k raises transfers toward the observed 0.30/trip but makes added
-                              # service LOSE riders (adding the Purple Line: -3.7k trips at k=2); see
-                              # outputs/validation/choice_set_selection.csv and docs/VALIDATION.md §4.
-                              # Sensitivity: k=2.
-
-runtime:
-  # Kinematic run-time model; defaults are replaced by values fitted to the
-  # WMATA GTFS schedule (remetro calibrate-runtime).
-  accel_ms2: 0.9
-  decel_ms2: 0.9
-  vmax_kmh: 90
-  dwell_s: 30
-  schedule_padding: 1.05
-
-service:
-  default_peak_headway_min: 6.0     # new lines
-  default_offpeak_headway_min: 10.0
-  wait_cap_min: 10.0                # wait = min(headway/2, cap)
-  transfer_walk_min: 3.0
-  track_capacity_tph: 26            # WMATA core segments (Rosslyn tunnel) operate ~26 tph
-  train_capacity_pax: 800           # 8 cars × 100 pax/car, WMATA planning standard (data/reference/operations_reference.yaml)
-  peak_hour_share: 0.12             # share of daily entries in the busiest hour (ASSUMPTION; sensitivity)
+  feeder_max_km: 40.0               # = the generic rule's choice (profile: 15 km 336, 25 km 311, 40 km 300,
+                                    # 60 km 298 per tract; 40 km is within 1% of the best).  Pinned to skip
+                                    # re-profiling; docs/VALIDATION.md §3.
 
 candidates:
-  min_spacing_core_m: 900
-  min_spacing_suburb_m: 2000
-  density_core_per_km2: 12000       # (pop + jobs) per km² at which spacing reaches core value
-  density_floor_per_km2: 1500       # below this (pop+jobs)/km² no greenfield candidate is created
-  max_candidates: 750
-  max_edge_km: 6.0
-  min_edge_km: 0.6
+  max_edge_km: 6.0                  # ORIGINAL CHOICE.  The generic rule would give 8.8 km (WMATA's longest
+                                    # hop); docs/TRANSFERABILITY.md §3.
 
 design:
-  max_lines: 10
-  min_line_km: 8
-  max_line_km: 45
-  min_turn_angle_deg: 110           # interior angle at a station (straight = 180)
-  max_stations_per_line: 40
+  share_track: any                  # as originally run: new lines could share any existing track (only the
+                                    # Purple Line is not heavy rail; no Washington design uses its track)
 
-optimize:
-  # Design objective (docs/METHODS.md §7), maximized subject to the capital budget: annual user
-  # benefit = consumer surplus from the logit logsum (de Jong et al. 2007) valued at the USDOT
-  # value of time, M$/yr.  'trips' (FTA-style ridership) is the sensitivity case.  O&M and the
-  # benefit-cost ratio are reported, not optimized ('net_benefit' degenerates to building nothing).
-  objective: user_benefit
-  objective_sensitivity:
-    objective: trips
-    n_seeds: 6                      # re-optimized with each scenario's best phase-1 algorithm
-  evaluations: 2000                 # equal budget (unique model evaluations) for every algorithm
-  # 12 seeds: smallest attainable two-sided Wilcoxon p = 2/2^12 ≈ 0.0005 (Holm-safe for 5 comparisons).
-  # Fewer than the ≥30 often recommended (Derrac et al. 2011) because of compute (≈90 min on 8 cores);
-  # effect sizes (Â12) are reported alongside p-values. Raise freely: runs are cached per seed.
-  seeds: [11, 23, 37, 51, 73, 97, 101, 131, 163, 197, 229, 263]
-
-cost:
-  base_year: 2025
-  ae_contingency_note: "Concept screening (AACE Class 5): expected accuracy -50%/+100%"
-
-# Experimental design (docs/METHODS.md §Optimization).  Every algorithm gets the same
-# route pool, the same evaluation budget and the same seeds.
 scenarios:
   expansion:
-    base_network: wmata_purple      # committed network; its cost is sunk
+    base_network: committed
     budgets_busd: [10, 25, 50]
   greenfield:
-    baseline_network: wmata         # budget = modeled replacement cost of this network
-    max_line_km: 70                 # admits WMATA's longest line (Silver, 69.8 km) for a fair comparison
-    max_stations_per_line: 40
-algorithms: [random, greedy, sa, alns, mmas, ga, nsga2]
+    baseline_network: existing
+    max_line_km: 70                 # = rule: WMATA's longest line (Silver, 69.8 km) rounded up to 5 km
 
-# Standard UTRP instances (data/benchmarks/utrp): validates the optimizers against published results.
-benchmark:
-  instances: [mandl, mumford0, mumford1, mumford2, mumford3]
-  evaluations: 10000                # per run; published methods often use 10^5-10^6 (reported as such)
-  seeds: [11, 23, 37, 51, 73]
-choice:
-  # Effective sample size of the observed trip-time distribution (WMATA OD, Oct 2015) as a
-  # second calibration moment.  0 = estimate on ACS tract shares only (primary model);
-  # the sensitivity case "trip_length_calibrated" uses 200,000 (docs/VALIDATION.md §5).
-  tld_n_eff: 0
+naming:
+  gazetteers:
+    - {file: data/reference/dc/legacy/dc_neighborhood_names.geojson, field: NAME, source: dc_op, priority: 0, title_case_upper: true}
+    - {file: data/reference/dc/legacy/arlington_neighborhoods.geojson, field: NEIGHBORHOOD, source: arlington, priority: 0, title_case: true}
 
-economics:
-  discount_rate: 0.07               # USDOT BCA guidance (OMB A-94 1992, reinstated by M-25-23); at 3.1% BCRs rise ~1.3-1.5× (VALIDATION §8)
-  asset_life_years: 50
-  annualization_factor: 300         # weekday-equivalent days per year (ASSUMPTION; NTD ratio)
-  value_of_time_usd_per_hour: 20.10 # USDOT BCA Guidance 2026, Table A-2: personal travel (commuting), 2024$
+validation:
+  station_counts:
+    label: WMATA ridership portal, average weekday entries (snapshot 2026-12-10)
+    file: data/reference/dc/wmata_portal_avg_weekday_entries_by_station_snapshot_2026-12-10.csv
+    name_col: Station Name
+    value_col: Measure Values
+    filter: {Measure Names: Avg Daily Entries}
+    systems: [wmata]
+    aliases:
+      Washington Dulles International Airport: Dulles Airport
+      Ronald Reagan Washington National Airport: Reagan National Airport
+    exclude_pattern: Airport        # reported both with and without airport stations
+  od:
+    label: WMATA PlanItMetro OD, October 2015 average weekday (Internet Archive)
+    file: data/reference/dc/wmata_od_2015_10_avg_weekday.csv
+    origin_col: entry_station
+    destination_col: exit_station
+    value_col: avg_weekday_trips
+    aliases_file: data/reference/dc/od_station_aliases.yaml
+    note: pattern comparison on shares; 2015 vs 2024 demand; 91 stations open in October 2015
+
+sensitivity:
+  scale_target_alt: {label: FY2019 (610k), value: 610000}

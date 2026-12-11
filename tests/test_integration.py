@@ -1,8 +1,10 @@
-"""Integration tests on the committed processed data (skipped if it is absent)."""
+"""Integration tests on the committed processed data of the Washington case study
+(skipped if it is absent).  Region-generic checks live in test_regions.py."""
 
 from __future__ import annotations
 
 import json
+import re
 
 import numpy as np
 import pytest
@@ -21,7 +23,7 @@ def U():
     from remetro.config import load_config
     from remetro.model import Universe
 
-    return Universe(load_config(paths.ROOT / "configs" / "dc.yaml"))
+    return Universe(load_config(paths.ROOT / "configs" / "dc.yaml"))  # binds paths to region dc
 
 
 @pytest.fixture(scope="module")
@@ -35,9 +37,7 @@ def test_baseline_reproduces_calibration_target(U, P):
     import yaml
 
     net = json.loads((paths.PROCESSED / "networks" / "wmata.json").read_text())
-    target = yaml.safe_load((paths.REFERENCE / "calibration_targets.yaml").read_text())["wmata_rail_weekday"][
-        "weekday_entries"
-    ]
+    target = yaml.safe_load((paths.REFERENCE / "calibration_targets.yaml").read_text())["rail_weekday"]["weekday_entries"]
     trips, _ = U.trips_fast(U.compile_json(net), P)
     assert trips == pytest.approx(target, rel=1e-3)
 
@@ -86,5 +86,5 @@ def test_adding_committed_line_gains_riders(U, P):
 
 def test_station_names_unique_for_candidates():
     names = json.loads((paths.PROCESSED / "universe" / "station_names.json").read_text())
-    cand = [v.lower() for k, v in names.items() if k.startswith("C")]
+    cand = [v.lower() for k, v in names.items() if re.fullmatch(r"C\d+", k)]
     assert len(cand) == len(set(cand))

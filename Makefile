@@ -1,6 +1,9 @@
 # remetro — reproducible pipeline.  `make all` rebuilds everything from raw data.
+# One region per invocation: `make all REGION=bayarea` (default dc).  Outputs go to
+# data/processed/<region>/ and outputs/<region>/.
 PY ?= python
-CFG ?= configs/dc.yaml
+REGION ?= dc
+CFG ?= configs/$(REGION).yaml
 
 .PHONY: install data model optimize benchmark evaluate export web paper all quick test lint bench clean-outputs
 
@@ -12,6 +15,7 @@ data:               ## download raw data (with provenance) and build zones, dema
 	$(PY) -m remetro fetch --config $(CFG)
 	$(PY) -m remetro zones --config $(CFG)
 	$(PY) -m remetro demand --config $(CFG)
+	$(PY) -m remetro commute-shed --config $(CFG)
 	$(PY) -m remetro baseline --config $(CFG)
 	$(PY) -m remetro runtime --config $(CFG)
 	$(PY) -m remetro candidates --config $(CFG)
@@ -36,7 +40,7 @@ export:             ## web bundle, GTFS feeds, figures, tables
 web:                ## build the static site into web/dist
 	cd web && npm run build
 
-paper:              ## build paper/main.pdf (numbers come from outputs/tables/numbers.tex)
+paper:              ## build paper/main.pdf (Washington case study; numbers from outputs/dc/tables/numbers.tex)
 	cd paper && pdflatex -interaction=nonstopmode main.tex && bibtex main && pdflatex -interaction=nonstopmode main.tex && pdflatex -interaction=nonstopmode main.tex
 
 all: data model optimize benchmark evaluate export web paper
@@ -54,7 +58,7 @@ lint:
 	cd web && npm run typecheck
 
 bench:              ## evaluation-speed benchmark (see docs/PERFORMANCE.md)
-	$(PY) -m remetro.bench
+	$(PY) -m remetro.bench --config $(CFG)
 
 clean-outputs:
-	rm -rf outputs/optimization outputs/evaluation outputs/networks outputs/figures outputs/tables outputs/gtfs
+	rm -rf $(addprefix outputs/$(REGION)/,optimization evaluation networks figures tables gtfs)

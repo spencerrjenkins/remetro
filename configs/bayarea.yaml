@@ -1,0 +1,215 @@
+# remetro region: San Francisco Bay Area (nine counties).  Case study: docs/regions/bayarea.md
+#
+# The transferability test of the method (docs/TRANSFERABILITY.md): method parameters come
+# unchanged from defaults.yaml.  This file states the region's facts and applies the
+# generic rules; nothing here was tuned to Bay Area results.
+inherit: defaults.yaml
+
+region:
+  id: bayarea
+  name: San Francisco Bay Area (nine counties)
+  metro_name: Bay Area rail
+  crs_metric: "EPSG:26910"          # NAD83 / UTM zone 10N
+  # The nine counties of the Association of Bay Area Governments / MTC.  New rail may be
+  # built anywhere in them.
+  design_counties:
+    "06001": Alameda County
+    "06013": Contra Costa County
+    "06041": Marin County
+    "06055": Napa County
+    "06075": San Francisco County
+    "06081": San Mateo County
+    "06085": Santa Clara County
+    "06095": Solano County
+    "06097": Sonoma County
+  # Commute shed: the generic rule (demand.commute_shed: ≥10% and ≥5,000 resident workers
+  # employed in the design counties, LODES 2024); outputs/bayarea/validation/commute_shed.csv.
+  # Ring = the commute-shed rule (remetro commute-shed): every county outside the design
+  # area that sends >= 10% of its resident workers, and >= 5,000 workers, into it
+  # (LODES 2024).  Applied mechanically here; Washington's ring predates the rule.
+  ring_counties:
+    "06077": San Joaquin County
+    "06067": Sacramento County
+    "06099": Stanislaus County
+    "06087": Santa Cruz County
+    "06053": Monterey County
+    "06061": Placer County
+    "06113": Yolo County
+    "06047": Merced County
+    "06017": El Dorado County
+    "06069": San Benito County
+    "06109": Tuolumne County
+    "06045": Mendocino County
+    "06009": Calaveras County
+    "06033": Lake County
+  states: {"06": ca}
+  restricted_zones: []
+
+data:
+  # Rail systems (networks.existing) and every other operator's feed (transit inventory,
+  # docs/regions/bayarea.md §2).  Mobility Database mirrors (no API key needed).
+  gtfs:
+    bart: https://files.mobilitydatabase.org/mdb-53/latest.zip
+    caltrain: https://files.mobilitydatabase.org/mdb-54/latest.zip
+    muni: https://files.mobilitydatabase.org/mdb-2886/latest.zip
+    vta: https://files.mobilitydatabase.org/mdb-57/latest.zip
+    smart: https://files.mobilitydatabase.org/mdb-3222/latest.zip
+  gtfs_licenses:
+    bart: BART developer license (mirrored by MobilityData Mobility Database)
+    caltrain: Caltrain open GTFS (mirrored by MobilityData Mobility Database)
+    muni: SFMTA Transit Data License Agreement (mirrored by MobilityData Mobility Database)
+    vta: VTA open GTFS (mirrored by MobilityData Mobility Database)
+    smart: SMART open GTFS via 511 SF Bay (mirrored by MobilityData Mobility Database)
+  worksite_supplement: null         # docs/regions/bayarea.md §3: no large LODES-omitted worksite near rail
+
+# Existing metro = all rail transit in the nine counties except Amtrak, ACE and heritage
+# streetcars (Muni F Market & Wharves / E Embarcadero, cable cars: GTFS route_type 5).
+networks:
+  existing:
+    key: bayrail
+    name: Bay Area rail (BART, Caltrain, Muni Metro, VTA light rail, SMART)
+    systems:
+      - id: bart
+        name: BART
+        feed: bart
+        route_types: [1]
+        routes_exclude: "Bus Bridge"
+        mode: heavy_rail
+        mode_overrides: {"Grey|Oakland Int": people_mover}   # Oakland Airport connector (cable-hauled)
+        id_prefix: BART_
+        line_name: "BART {route_short_name}"
+      - id: caltrain
+        name: Caltrain
+        feed: caltrain
+        route_types: [2]
+        routes_exclude: "Weekend"
+        mode: commuter_rail
+        id_prefix: CT_
+        line_name: "Caltrain {route_short_name}"
+        line_name_replace: {" Weekday$": ""}
+      - id: muni
+        name: Muni Metro
+        feed: muni
+        route_types: [0]
+        routes_exclude: "^(E|F) \\|"   # heritage streetcar lines
+        mode: light_rail
+        id_prefix: MUNI_
+        line_name: "Muni {route_short_name}"
+      - id: vta
+        name: VTA light rail
+        feed: vta
+        route_types: [0]
+        routes_exclude: "Event"          # event-only services
+        mode: light_rail
+        id_prefix: VTA_
+        line_name: "VTA {route_short_name}"
+      - id: smart
+        name: SMART
+        feed: smart
+        route_types: [2]
+        mode: commuter_rail
+        id_prefix: SMART_
+        line_name: "SMART"
+  # Committed = under construction with funding described as full or secured (the Purple
+  # Line analog).  data/reference/bayarea/committed_projects_research.yaml has the evidence;
+  # docs/regions/bayarea.md §4.  BART Silicon Valley Phase II has signed construction
+  # contracts but no FFGA: included (closest analog), with a no-BSVII evaluation reported.
+  committed:
+    key: bayrail_committed
+    name: Bay Area rail + committed projects (BART Silicon Valley II, VTA Eastridge, SMART Healdsburg)
+    projects:
+      - id: BSVII
+        name: BART Silicon Valley Phase II
+        kind: extension
+        system: bart
+        extends_lines: "^BART_(3|5)$"          # Orange and Green lines
+        from_station: BART_BERY
+        kinematics: fitted                      # BART's own fitted run-time model
+        stations:                               # OSM 'proposed' nodes (2026-12-11)
+          - {name: 28th Street/Little Portugal, lon: -121.8649108, lat: 37.3509187}
+          - {name: Downtown San José, lon: -121.89109, lat: 37.33593}
+          - {name: Diridon, lon: -121.90173, lat: 37.33197}
+          - {name: Santa Clara, lon: -121.9373, lat: 37.35417}
+      - id: EASTRIDGE
+        name: VTA Eastridge extension
+        kind: extension
+        system: vta
+        extends_lines: "^VTA_Ornge$"
+        from_station: VTA_PS_ALUM
+        kinematics: "fitted:light_rail"
+        stations:
+          - {name: Story, lon: -121.8267151, lat: 37.3504298}
+          - {name: Eastridge, lon: -121.8112288, lat: 37.3282829}
+      - id: HEALDSBURG
+        name: SMART Healdsburg extension
+        kind: extension
+        system: smart
+        extends_lines: "^SMART_SMART$"
+        from_station: SMART_7114
+        kinematics: "fitted:commuter_rail"
+        stations:                               # PROVISIONAL site (300 Hudson St depot)
+          - {name: Healdsburg, lon: -122.8655, lat: 38.607}
+
+calibration:
+  # Riders of BART answer "subway or elevated rail" (12), of Caltrain and SMART "commuter
+  # rail" (13), of Muni Metro and VTA "light rail, streetcar or trolley" (14).
+  acs_rail_lines: [12, 13, 14]
+
+alignment:
+  truth_railway: [subway]                           # BART is tagged railway=subway in OSM
+  osm_railway_by_mode:
+    light_rail: [light_rail, tram]
+    commuter_rail: [rail]
+    people_mover: [funicular, light_rail, monorail, rail, subway]   # OAC is tagged railway=funicular in OSM
+  default_by_mode: {commuter_rail: at_grade, people_mover: elevated, light_rail: at_grade}
+
+scenarios:
+  expansion:
+    base_network: committed
+    budgets_busd: [10, 25, 50]       # as for Washington, so results are comparable
+  greenfield:
+    baseline_network: existing
+    max_line_km: auto
+
+service:
+  track_capacity_tph: 24            # Transbay Tube today (BART; 30 after train-control replacement)
+  train_capacity_pax: 805           # 7 cars (NTD 2025 average consist) × 115 per car (BART planning load, 2022)
+
+validation:
+  station_counts:
+    - label: BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)
+      file: data/reference/bayarea/bart_station_entries_exits_2025_avg_weekday.csv
+      id_col: station_code
+      id_prefix: BART_
+      name_col: station_code
+      value_col: avg_weekday_entries
+      system: bart
+      measure: entries
+      exclude_pattern: "^(SFIA|OAKL)$"         # airport stations (as for Washington)
+    - label: Caltrain average weekday boardings FY2025 (Annual Ridership Report, Table 3)
+      file: data/reference/bayarea/caltrain_station_boardings_fy2025.csv
+      name_col: station
+      value_col: avg_weekday_boardings
+      system: caltrain
+      measure: boardings
+    - label: VTA light rail weekday boardings, October 2025 (APC; planning use only)
+      file: data/reference/bayarea/vta_lightrail_station_boardings_oct2025_weekday.csv
+      name_col: station
+      value_col: avg_weekday_boardings
+      system: vta
+      measure: boardings
+  od:
+    label: BART average weekday station-to-station trips, 2025 (fare gates; afcweb.bart.gov)
+    file: data/reference/bayarea/bart_od_2025_avg_weekday_named.csv
+    origin_col: origin_code
+    destination_col: destination_code
+    value_col: avg_weekday_trips
+    id_prefix: BART_                     # codes are the BART GTFS station ids
+    system: bart
+    note: >-
+      BART-only pattern on shares.  Observed trips are BART fare-gate pairs: a trip that
+      starts on Caltrain or Muni enters at its BART transfer station; modeled trips are
+      compared on station pairs where both modeled ends are BART stations.
+
+sensitivity:
+  scale_target_alt: {label: FY2019 sum (666k), value: 665935}

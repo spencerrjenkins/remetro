@@ -1,0 +1,38 @@
+{
+ "rule": "tunnel if density>=hi or (density>=lo and corridor<phi); at_grade if corridor>=phi; else elevated",
+ "params": {
+  "density_hi_per_km2": 8501.559700771886,
+  "density_lo_per_km2": 8501.559700771886,
+  "corridor_phi": 0.25
+ },
+ "train_accuracy": 0.7142857142857143,
+ "cv_accuracy_5fold": 0.6530612244897959,
+ "n_segments": 49,
+ "confusion_rows_truth": {
+  "at_grade": {
+   "at_grade": 14,
+   "elevated": 4,
+   "tunnel": 1
+  },
+  "elevated": {
+   "at_grade": 4,
+   "elevated": 9,
+   "tunnel": 1
+  },
+  "tunnel": {
+   "at_grade": 2,
+   "elevated": 2,
+   "tunnel": 12
+  }
+ },
+ "km_by_type_truth": {
+  "at_grade": 101.9,
+  "elevated": 57.8,
+  "tunnel": 35.0
+ },
+ "km_by_type_model": {
+  "at_grade": 104.5,
+  "elevated": 67.0,
+  "tunnel": 23.3
+ }
+}

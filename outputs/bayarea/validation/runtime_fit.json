@@ -1,0 +1,75 @@
+{
+ "r2_excluding_outliers": 0.8514519706353129,
+ "n_outliers_5mad": 1,
+ "params": {
+  "vmax_kmh": 105.21597725404028,
+  "accel": 0.5601455073719599,
+  "decel": 0.5601455073719599,
+  "dwell_s": 53.76550916975187,
+  "padding": 1.0
+ },
+ "n_segments": 50,
+ "r2": 0.6171587210420053,
+ "mae_s": 38.60873730172181,
+ "mape": 0.1506153182391516,
+ "implied_avg_speed_kmh": 60.37247350575755,
+ "observed_avg_speed_kmh": 57.61365609729572,
+ "circuity_track_over_crowfly": 1.0281940949349067,
+ "design_mode": "heavy_rail",
+ "by_mode": {
+  "commuter_rail": {
+   "r2_excluding_outliers": 0.8082525054548627,
+   "n_outliers_5mad": 1,
+   "params": {
+    "vmax_kmh": 96.32778219167572,
+    "accel": 0.6305973808875025,
+    "decel": 0.6305973808875025,
+    "dwell_s": 56.94622460359103,
+    "padding": 1.0
+   },
+   "n_segments": 50,
+   "r2": 0.7352936007735102,
+   "mae_s": 56.57664213388972,
+   "mape": 0.181254095882951,
+   "implied_avg_speed_kmh": 64.84759995007697,
+   "observed_avg_speed_kmh": 60.6387691613286,
+   "circuity_track_over_crowfly": 1.0146410822890153
+  },
+  "heavy_rail": {
+   "r2_excluding_outliers": 0.8514519706353129,
+   "n_outliers_5mad": 1,
+   "params": {
+    "vmax_kmh": 105.21597725404028,
+    "accel": 0.5601455073719599,
+    "decel": 0.5601455073719599,
+    "dwell_s": 53.76550916975187,
+    "padding": 1.0
+   },
+   "n_segments": 50,
+   "r2": 0.6171587210420053,
+   "mae_s": 38.60873730172181,
+   "mape": 0.1506153182391516,
+   "implied_avg_speed_kmh": 60.37247350575755,
+   "observed_avg_speed_kmh": 57.61365609729572,
+   "circuity_track_over_crowfly": 1.0281940949349067
+  },
+  "light_rail": {
+   "r2_excluding_outliers": 0.24737986050520178,
+   "n_outliers_5mad": 1,
+   "params": {
+    "vmax_kmh": 102.58575583091124,
+    "accel": 0.4348251667000094,
+    "decel": 0.4348251667000094,
+    "dwell_s": 49.55867898230896,
+    "padding": 1.0
+   },
+   "n_segments": 214,
+   "r2": 0.19419994576578403,
+   "mae_s": 36.230907408294584,
+   "mape": 0.275476237123622,
+   "implied_avg_speed_kmh": 20.158428792952915,
+   "observed_avg_speed_kmh": 19.101061816705887,
+   "circuity_track_over_crowfly": 1.0053775914604475
+  }
+ }
+}

@@ -1,0 +1,2501 @@
+entry_station,exit_station,avg_weekday_trips,origin_code,destination_code
+12th St./Oakland City Center,12th St./Oakland City Center,65.988,12TH,12TH
+12th St./Oakland City Center,16th St./Mission,164.824,12TH,16TH
+12th St./Oakland City Center,19th St./Oakland,31.020,12TH,19TH
+12th St./Oakland City Center,24th St./Mission,127.552,12TH,24TH
+12th St./Oakland City Center,Antioch,89.880,12TH,ANTC
+12th St./Oakland City Center,Ashby,83.416,12TH,ASHB
+12th St./Oakland City Center,Balboa Park,72.280,12TH,BALB
+12th St./Oakland City Center,Bay Fair,96.632,12TH,BAYF
+12th St./Oakland City Center,Berryessa/North San Jose,43.000,12TH,BERY
+12th St./Oakland City Center,Castro Valley,26.316,12TH,CAST
+12th St./Oakland City Center,Civic Center/UN Plaza,336.356,12TH,CIVC
+12th St./Oakland City Center,Colma,33.772,12TH,COLM
+12th St./Oakland City Center,Coliseum,78.012,12TH,COLS
+12th St./Oakland City Center,Concord,116.760,12TH,CONC
+12th St./Oakland City Center,Daly City,84.320,12TH,DALY
+12th St./Oakland City Center,Downtown Berkeley,253.844,12TH,DBRK
+12th St./Oakland City Center,El Cerrito del Norte,214.988,12TH,DELN
+12th St./Oakland City Center,Dublin/Pleasanton,85.076,12TH,DUBL
+12th St./Oakland City Center,Embarcadero,704.872,12TH,EMBR
+12th St./Oakland City Center,Fremont,81.484,12TH,FRMT
+12th St./Oakland City Center,Fruitvale,67.888,12TH,FTVL
+12th St./Oakland City Center,Glen Park,70.976,12TH,GLEN
+12th St./Oakland City Center,Hayward,80.624,12TH,HAYW
+12th St./Oakland City Center,Lafayette,60.504,12TH,LAFY
+12th St./Oakland City Center,Lake Merritt,18.004,12TH,LAKE
+12th St./Oakland City Center,MacArthur,102.628,12TH,MCAR
+12th St./Oakland City Center,Millbrae,36.240,12TH,MLBR
+12th St./Oakland City Center,Milpitas,35.996,12TH,MLPT
+12th St./Oakland City Center,Montgomery St.,461.452,12TH,MONT
+12th St./Oakland City Center,North Berkeley,82.476,12TH,NBRK
+12th St./Oakland City Center,North Concord/Martinez,36.452,12TH,NCON
+12th St./Oakland City Center,Oakland International Airport (OAK),15.420,12TH,OAKL
+12th St./Oakland City Center,Orinda,50.472,12TH,ORIN
+12th St./Oakland City Center,Pittsburg Center,19.536,12TH,PCTR
+12th St./Oakland City Center,Pleasant Hill/Contra Costa Centre,122.872,12TH,PHIL
+12th St./Oakland City Center,Pittsburg/Bay Point,93.888,12TH,PITT
+12th St./Oakland City Center,El Cerrito Plaza,114.948,12TH,PLZA
+12th St./Oakland City Center,Powell St.,385.376,12TH,POWL
+12th St./Oakland City Center,Richmond,91.880,12TH,RICH
+12th St./Oakland City Center,Rockridge,92.828,12TH,ROCK
+12th St./Oakland City Center,San Leandro,136.172,12TH,SANL
+12th St./Oakland City Center,San Bruno,32.324,12TH,SBRN
+12th St./Oakland City Center,San Francisco International Airport (SFO),88.404,12TH,SFIA
+12th St./Oakland City Center,South Hayward,61.572,12TH,SHAY
+12th St./Oakland City Center,South San Francisco,32.200,12TH,SSAN
+12th St./Oakland City Center,Union City,76.440,12TH,UCTY
+12th St./Oakland City Center,Warm Springs/South Fremont,28.084,12TH,WARM
+12th St./Oakland City Center,Walnut Creek,121.400,12TH,WCRK
+12th St./Oakland City Center,West Dublin/Pleasanton,35.336,12TH,WDUB
+12th St./Oakland City Center,West Oakland,45.904,12TH,WOAK
+16th St./Mission,12th St./Oakland City Center,170.332,16TH,12TH
+16th St./Mission,16th St./Mission,34.428,16TH,16TH
+16th St./Mission,19th St./Oakland,200.636,16TH,19TH
+16th St./Mission,24th St./Mission,105.904,16TH,24TH
+16th St./Mission,Antioch,62.928,16TH,ANTC
+16th St./Mission,Ashby,82.488,16TH,ASHB
+16th St./Mission,Balboa Park,279.128,16TH,BALB
+16th St./Mission,Bay Fair,66.336,16TH,BAYF
+16th St./Mission,Berryessa/North San Jose,18.384,16TH,BERY
+16th St./Mission,Castro Valley,30.140,16TH,CAST
+16th St./Mission,Civic Center/UN Plaza,233.088,16TH,CIVC
+16th St./Mission,Colma,100.780,16TH,COLM
+16th St./Mission,Coliseum,70.160,16TH,COLS
+16th St./Mission,Concord,58.460,16TH,CONC
+16th St./Mission,Daly City,289.828,16TH,DALY
+16th St./Mission,Downtown Berkeley,166.964,16TH,DBRK
+16th St./Mission,El Cerrito del Norte,138.696,16TH,DELN
+16th St./Mission,Dublin/Pleasanton,69.256,16TH,DUBL
+16th St./Mission,Embarcadero,443.036,16TH,EMBR
+16th St./Mission,Fremont,33.472,16TH,FRMT
+16th St./Mission,Fruitvale,158.656,16TH,FTVL
+16th St./Mission,Glen Park,196.308,16TH,GLEN
+16th St./Mission,Hayward,41.436,16TH,HAYW
+16th St./Mission,Lafayette,33.668,16TH,LAFY
+16th St./Mission,Lake Merritt,94.352,16TH,LAKE
+16th St./Mission,MacArthur,173.824,16TH,MCAR
+16th St./Mission,Millbrae,57.728,16TH,MLBR
+16th St./Mission,Milpitas,15.096,16TH,MLPT
+16th St./Mission,Montgomery St.,463.820,16TH,MONT
+16th St./Mission,North Berkeley,65.800,16TH,NBRK
+16th St./Mission,North Concord/Martinez,21.336,16TH,NCON
+16th St./Mission,Oakland International Airport (OAK),8.608,16TH,OAKL
+16th St./Mission,Orinda,27.436,16TH,ORIN
+16th St./Mission,Pittsburg Center,13.820,16TH,PCTR
+16th St./Mission,Pleasant Hill/Contra Costa Centre,60.772,16TH,PHIL
+16th St./Mission,Pittsburg/Bay Point,90.828,16TH,PITT
+16th St./Mission,El Cerrito Plaza,55.380,16TH,PLZA
+16th St./Mission,Powell St.,429.840,16TH,POWL
+16th St./Mission,Richmond,106.072,16TH,RICH
+16th St./Mission,Rockridge,98.564,16TH,ROCK
+16th St./Mission,San Leandro,92.096,16TH,SANL
+16th St./Mission,San Bruno,87.960,16TH,SBRN
+16th St./Mission,San Francisco International Airport (SFO),147.008,16TH,SFIA
+16th St./Mission,South Hayward,28.352,16TH,SHAY
+16th St./Mission,South San Francisco,73.152,16TH,SSAN
+16th St./Mission,Union City,30.732,16TH,UCTY
+16th St./Mission,Warm Springs/South Fremont,18.868,16TH,WARM
+16th St./Mission,Walnut Creek,59.124,16TH,WCRK
+16th St./Mission,West Dublin/Pleasanton,30.632,16TH,WDUB
+16th St./Mission,West Oakland,218.532,16TH,WOAK
+19th St./Oakland,12th St./Oakland City Center,30.052,19TH,12TH
+19th St./Oakland,16th St./Mission,202.864,19TH,16TH
+19th St./Oakland,19th St./Oakland,48.300,19TH,19TH
+19th St./Oakland,24th St./Mission,131.136,19TH,24TH
+19th St./Oakland,Antioch,66.936,19TH,ANTC
+19th St./Oakland,Ashby,78.512,19TH,ASHB
+19th St./Oakland,Balboa Park,54.736,19TH,BALB
+19th St./Oakland,Bay Fair,74.060,19TH,BAYF
+19th St./Oakland,Berryessa/North San Jose,53.560,19TH,BERY
+19th St./Oakland,Castro Valley,24.432,19TH,CAST
+19th St./Oakland,Civic Center/UN Plaza,366.856,19TH,CIVC
+19th St./Oakland,Colma,22.328,19TH,COLM
+19th St./Oakland,Coliseum,71.056,19TH,COLS
+19th St./Oakland,Concord,97.072,19TH,CONC
+19th St./Oakland,Daly City,60.640,19TH,DALY
+19th St./Oakland,Downtown Berkeley,257.332,19TH,DBRK
+19th St./Oakland,El Cerrito del Norte,160.156,19TH,DELN
+19th St./Oakland,Dublin/Pleasanton,57.604,19TH,DUBL
+19th St./Oakland,Embarcadero,752.244,19TH,EMBR
+19th St./Oakland,Fremont,66.560,19TH,FRMT
+19th St./Oakland,Fruitvale,63.276,19TH,FTVL
+19th St./Oakland,Glen Park,68.792,19TH,GLEN
+19th St./Oakland,Hayward,77.128,19TH,HAYW
+19th St./Oakland,Lafayette,52.752,19TH,LAFY
+19th St./Oakland,Lake Merritt,26.604,19TH,LAKE
+19th St./Oakland,MacArthur,82.384,19TH,MCAR
+19th St./Oakland,Millbrae,34.872,19TH,MLBR
+19th St./Oakland,Milpitas,41.548,19TH,MLPT
+19th St./Oakland,Montgomery St.,503.316,19TH,MONT
+19th St./Oakland,North Berkeley,79.172,19TH,NBRK
+19th St./Oakland,North Concord/Martinez,29.108,19TH,NCON
+19th St./Oakland,Oakland International Airport (OAK),16.112,19TH,OAKL
+19th St./Oakland,Orinda,35.868,19TH,ORIN
+19th St./Oakland,Pittsburg Center,16.912,19TH,PCTR
+19th St./Oakland,Pleasant Hill/Contra Costa Centre,112.396,19TH,PHIL
+19th St./Oakland,Pittsburg/Bay Point,60.944,19TH,PITT
+19th St./Oakland,El Cerrito Plaza,93.164,19TH,PLZA
+19th St./Oakland,Powell St.,347.164,19TH,POWL
+19th St./Oakland,Richmond,76.716,19TH,RICH
+19th St./Oakland,Rockridge,83.232,19TH,ROCK
+19th St./Oakland,San Leandro,90.100,19TH,SANL
+19th St./Oakland,San Bruno,32.824,19TH,SBRN
+19th St./Oakland,San Francisco International Airport (SFO),74.184,19TH,SFIA
+19th St./Oakland,South Hayward,42.504,19TH,SHAY
+19th St./Oakland,South San Francisco,23.076,19TH,SSAN
+19th St./Oakland,Union City,63.260,19TH,UCTY
+19th St./Oakland,Warm Springs/South Fremont,35.648,19TH,WARM
+19th St./Oakland,Walnut Creek,117.232,19TH,WCRK
+19th St./Oakland,West Dublin/Pleasanton,27.844,19TH,WDUB
+19th St./Oakland,West Oakland,35.556,19TH,WOAK
+24th St./Mission,12th St./Oakland City Center,135.092,24TH,12TH
+24th St./Mission,16th St./Mission,106.844,24TH,16TH
+24th St./Mission,19th St./Oakland,137.696,24TH,19TH
+24th St./Mission,24th St./Mission,32.072,24TH,24TH
+24th St./Mission,Antioch,37.760,24TH,ANTC
+24th St./Mission,Ashby,48.796,24TH,ASHB
+24th St./Mission,Balboa Park,215.540,24TH,BALB
+24th St./Mission,Bay Fair,49.648,24TH,BAYF
+24th St./Mission,Berryessa/North San Jose,11.116,24TH,BERY
+24th St./Mission,Castro Valley,17.696,24TH,CAST
+24th St./Mission,Civic Center/UN Plaza,384.596,24TH,CIVC
+24th St./Mission,Colma,80.204,24TH,COLM
+24th St./Mission,Coliseum,67.724,24TH,COLS
+24th St./Mission,Concord,52.216,24TH,CONC
+24th St./Mission,Daly City,245.324,24TH,DALY
+24th St./Mission,Downtown Berkeley,138.704,24TH,DBRK
+24th St./Mission,El Cerrito del Norte,111.508,24TH,DELN
+24th St./Mission,Dublin/Pleasanton,42.920,24TH,DUBL
+24th St./Mission,Embarcadero,717.644,24TH,EMBR
+24th St./Mission,Fremont,16.564,24TH,FRMT
+24th St./Mission,Fruitvale,124.772,24TH,FTVL
+24th St./Mission,Glen Park,159.232,24TH,GLEN
+24th St./Mission,Hayward,26.008,24TH,HAYW
+24th St./Mission,Lafayette,16.464,24TH,LAFY
+24th St./Mission,Lake Merritt,70.736,24TH,LAKE
+24th St./Mission,MacArthur,113.712,24TH,MCAR
+24th St./Mission,Millbrae,55.088,24TH,MLBR
+24th St./Mission,Milpitas,9.428,24TH,MLPT
+24th St./Mission,Montgomery St.,804.168,24TH,MONT
+24th St./Mission,North Berkeley,41.784,24TH,NBRK
+24th St./Mission,North Concord/Martinez,16.704,24TH,NCON
+24th St./Mission,Oakland International Airport (OAK),8.120,24TH,OAKL
+24th St./Mission,Orinda,13.724,24TH,ORIN
+24th St./Mission,Pittsburg Center,10.064,24TH,PCTR
+24th St./Mission,Pleasant Hill/Contra Costa Centre,38.488,24TH,PHIL
+24th St./Mission,Pittsburg/Bay Point,72.880,24TH,PITT
+24th St./Mission,El Cerrito Plaza,38.996,24TH,PLZA
+24th St./Mission,Powell St.,601.488,24TH,POWL
+24th St./Mission,Richmond,117.456,24TH,RICH
+24th St./Mission,Rockridge,60.668,24TH,ROCK
+24th St./Mission,San Leandro,67.640,24TH,SANL
+24th St./Mission,San Bruno,75.920,24TH,SBRN
+24th St./Mission,San Francisco International Airport (SFO),98.524,24TH,SFIA
+24th St./Mission,South Hayward,29.644,24TH,SHAY
+24th St./Mission,South San Francisco,60.172,24TH,SSAN
+24th St./Mission,Union City,14.524,24TH,UCTY
+24th St./Mission,Warm Springs/South Fremont,9.308,24TH,WARM
+24th St./Mission,Walnut Creek,33.960,24TH,WCRK
+24th St./Mission,West Dublin/Pleasanton,14.576,24TH,WDUB
+24th St./Mission,West Oakland,137.888,24TH,WOAK
+Antioch,12th St./Oakland City Center,90.356,ANTC,12TH
+Antioch,16th St./Mission,60.444,ANTC,16TH
+Antioch,19th St./Oakland,69.984,ANTC,19TH
+Antioch,24th St./Mission,35.300,ANTC,24TH
+Antioch,Antioch,22.320,ANTC,ANTC
+Antioch,Ashby,7.728,ANTC,ASHB
+Antioch,Balboa Park,21.256,ANTC,BALB
+Antioch,Bay Fair,6.480,ANTC,BAYF
+Antioch,Berryessa/North San Jose,5.792,ANTC,BERY
+Antioch,Castro Valley,0.936,ANTC,CAST
+Antioch,Civic Center/UN Plaza,163.372,ANTC,CIVC
+Antioch,Colma,9.216,ANTC,COLM
+Antioch,Coliseum,28.160,ANTC,COLS
+Antioch,Concord,101.720,ANTC,CONC
+Antioch,Daly City,39.736,ANTC,DALY
+Antioch,Downtown Berkeley,28.524,ANTC,DBRK
+Antioch,El Cerrito del Norte,9.264,ANTC,DELN
+Antioch,Dublin/Pleasanton,3.664,ANTC,DUBL
+Antioch,Embarcadero,249.544,ANTC,EMBR
+Antioch,Fremont,6.672,ANTC,FRMT
+Antioch,Fruitvale,15.584,ANTC,FTVL
+Antioch,Glen Park,23.724,ANTC,GLEN
+Antioch,Hayward,11.876,ANTC,HAYW
+Antioch,Lafayette,12.544,ANTC,LAFY
+Antioch,Lake Merritt,19.348,ANTC,LAKE
+Antioch,MacArthur,69.764,ANTC,MCAR
+Antioch,Millbrae,9.276,ANTC,MLBR
+Antioch,Milpitas,5.200,ANTC,MLPT
+Antioch,Montgomery St.,207.360,ANTC,MONT
+Antioch,North Berkeley,4.492,ANTC,NBRK
+Antioch,North Concord/Martinez,18.460,ANTC,NCON
+Antioch,Oakland International Airport (OAK),9.136,ANTC,OAKL
+Antioch,Orinda,6.532,ANTC,ORIN
+Antioch,Pittsburg Center,28.592,ANTC,PCTR
+Antioch,Pleasant Hill/Contra Costa Centre,46.484,ANTC,PHIL
+Antioch,Pittsburg/Bay Point,17.780,ANTC,PITT
+Antioch,El Cerrito Plaza,3.440,ANTC,PLZA
+Antioch,Powell St.,149.824,ANTC,POWL
+Antioch,Richmond,12.200,ANTC,RICH
+Antioch,Rockridge,30.864,ANTC,ROCK
+Antioch,San Leandro,14.760,ANTC,SANL
+Antioch,San Bruno,12.420,ANTC,SBRN
+Antioch,San Francisco International Airport (SFO),63.408,ANTC,SFIA
+Antioch,South Hayward,3.636,ANTC,SHAY
+Antioch,South San Francisco,11.996,ANTC,SSAN
+Antioch,Union City,3.556,ANTC,UCTY
+Antioch,Warm Springs/South Fremont,6.160,ANTC,WARM
+Antioch,Walnut Creek,68.480,ANTC,WCRK
+Antioch,West Dublin/Pleasanton,1.064,ANTC,WDUB
+Antioch,West Oakland,11.540,ANTC,WOAK
+Ashby,12th St./Oakland City Center,78.968,ASHB,12TH
+Ashby,16th St./Mission,84.112,ASHB,16TH
+Ashby,19th St./Oakland,83.096,ASHB,19TH
+Ashby,24th St./Mission,50.364,ASHB,24TH
+Ashby,Antioch,8.608,ASHB,ANTC
+Ashby,Ashby,15.624,ASHB,ASHB
+Ashby,Balboa Park,17.776,ASHB,BALB
+Ashby,Bay Fair,13.352,ASHB,BAYF
+Ashby,Berryessa/North San Jose,15.388,ASHB,BERY
+Ashby,Castro Valley,3.520,ASHB,CAST
+Ashby,Civic Center/UN Plaza,176.544,ASHB,CIVC
+Ashby,Colma,3.480,ASHB,COLM
+Ashby,Coliseum,33.080,ASHB,COLS
+Ashby,Concord,9.560,ASHB,CONC
+Ashby,Daly City,18.996,ASHB,DALY
+Ashby,Downtown Berkeley,160.168,ASHB,DBRK
+Ashby,El Cerrito del Norte,76.504,ASHB,DELN
+Ashby,Dublin/Pleasanton,10.720,ASHB,DUBL
+Ashby,Embarcadero,334.160,ASHB,EMBR
+Ashby,Fremont,10.864,ASHB,FRMT
+Ashby,Fruitvale,51.464,ASHB,FTVL
+Ashby,Glen Park,17.484,ASHB,GLEN
+Ashby,Hayward,17.360,ASHB,HAYW
+Ashby,Lafayette,5.816,ASHB,LAFY
+Ashby,Lake Merritt,29.832,ASHB,LAKE
+Ashby,MacArthur,36.664,ASHB,MCAR
+Ashby,Millbrae,14.188,ASHB,MLBR
+Ashby,Milpitas,11.748,ASHB,MLPT
+Ashby,Montgomery St.,236.736,ASHB,MONT
+Ashby,North Berkeley,27.860,ASHB,NBRK
+Ashby,North Concord/Martinez,2.220,ASHB,NCON
+Ashby,Oakland International Airport (OAK),10.788,ASHB,OAKL
+Ashby,Orinda,4.196,ASHB,ORIN
+Ashby,Pittsburg Center,3.728,ASHB,PCTR
+Ashby,Pleasant Hill/Contra Costa Centre,7.528,ASHB,PHIL
+Ashby,Pittsburg/Bay Point,6.820,ASHB,PITT
+Ashby,El Cerrito Plaza,50.216,ASHB,PLZA
+Ashby,Powell St.,141.188,ASHB,POWL
+Ashby,Richmond,57.524,ASHB,RICH
+Ashby,Rockridge,6.884,ASHB,ROCK
+Ashby,San Leandro,28.484,ASHB,SANL
+Ashby,San Bruno,5.752,ASHB,SBRN
+Ashby,San Francisco International Airport (SFO),47.372,ASHB,SFIA
+Ashby,South Hayward,10.712,ASHB,SHAY
+Ashby,South San Francisco,3.400,ASHB,SSAN
+Ashby,Union City,13.652,ASHB,UCTY
+Ashby,Warm Springs/South Fremont,9.464,ASHB,WARM
+Ashby,Walnut Creek,9.860,ASHB,WCRK
+Ashby,West Dublin/Pleasanton,4.384,ASHB,WDUB
+Ashby,West Oakland,13.172,ASHB,WOAK
+Balboa Park,12th St./Oakland City Center,80.480,BALB,12TH
+Balboa Park,16th St./Mission,300.652,BALB,16TH
+Balboa Park,19th St./Oakland,58.896,BALB,19TH
+Balboa Park,24th St./Mission,225.184,BALB,24TH
+Balboa Park,Antioch,25.180,BALB,ANTC
+Balboa Park,Ashby,17.324,BALB,ASHB
+Balboa Park,Balboa Park,40.072,BALB,BALB
+Balboa Park,Bay Fair,27.588,BALB,BAYF
+Balboa Park,Berryessa/North San Jose,7.228,BALB,BERY
+Balboa Park,Castro Valley,15.804,BALB,CAST
+Balboa Park,Civic Center/UN Plaza,486.604,BALB,CIVC
+Balboa Park,Colma,61.036,BALB,COLM
+Balboa Park,Coliseum,28.004,BALB,COLS
+Balboa Park,Concord,29.384,BALB,CONC
+Balboa Park,Daly City,81.932,BALB,DALY
+Balboa Park,Downtown Berkeley,52.164,BALB,DBRK
+Balboa Park,El Cerrito del Norte,46.628,BALB,DELN
+Balboa Park,Dublin/Pleasanton,22.124,BALB,DUBL
+Balboa Park,Embarcadero,508.384,BALB,EMBR
+Balboa Park,Fremont,9.736,BALB,FRMT
+Balboa Park,Fruitvale,52.352,BALB,FTVL
+Balboa Park,Glen Park,49.708,BALB,GLEN
+Balboa Park,Hayward,17.524,BALB,HAYW
+Balboa Park,Lafayette,8.868,BALB,LAFY
+Balboa Park,Lake Merritt,39.868,BALB,LAKE
+Balboa Park,MacArthur,43.548,BALB,MCAR
+Balboa Park,Millbrae,70.644,BALB,MLBR
+Balboa Park,Milpitas,6.756,BALB,MLPT
+Balboa Park,Montgomery St.,690.068,BALB,MONT
+Balboa Park,North Berkeley,12.788,BALB,NBRK
+Balboa Park,North Concord/Martinez,8.228,BALB,NCON
+Balboa Park,Oakland International Airport (OAK),3.804,BALB,OAKL
+Balboa Park,Orinda,7.424,BALB,ORIN
+Balboa Park,Pittsburg Center,8.076,BALB,PCTR
+Balboa Park,Pleasant Hill/Contra Costa Centre,17.008,BALB,PHIL
+Balboa Park,Pittsburg/Bay Point,30.224,BALB,PITT
+Balboa Park,El Cerrito Plaza,18.360,BALB,PLZA
+Balboa Park,Powell St.,783.636,BALB,POWL
+Balboa Park,Richmond,40.004,BALB,RICH
+Balboa Park,Rockridge,23.932,BALB,ROCK
+Balboa Park,San Leandro,40.808,BALB,SANL
+Balboa Park,San Bruno,61.720,BALB,SBRN
+Balboa Park,San Francisco International Airport (SFO),108.836,BALB,SFIA
+Balboa Park,South Hayward,13.128,BALB,SHAY
+Balboa Park,South San Francisco,53.600,BALB,SSAN
+Balboa Park,Union City,11.596,BALB,UCTY
+Balboa Park,Warm Springs/South Fremont,6.524,BALB,WARM
+Balboa Park,Walnut Creek,20.240,BALB,WCRK
+Balboa Park,West Dublin/Pleasanton,7.308,BALB,WDUB
+Balboa Park,West Oakland,45.300,BALB,WOAK
+Bay Fair,12th St./Oakland City Center,90.632,BAYF,12TH
+Bay Fair,16th St./Mission,63.068,BAYF,16TH
+Bay Fair,19th St./Oakland,65.548,BAYF,19TH
+Bay Fair,24th St./Mission,45.836,BAYF,24TH
+Bay Fair,Antioch,6.996,BAYF,ANTC
+Bay Fair,Ashby,13.356,BAYF,ASHB
+Bay Fair,Balboa Park,23.436,BAYF,BALB
+Bay Fair,Bay Fair,32.836,BAYF,BAYF
+Bay Fair,Berryessa/North San Jose,47.956,BAYF,BERY
+Bay Fair,Castro Valley,27.024,BAYF,CAST
+Bay Fair,Civic Center/UN Plaza,163.888,BAYF,CIVC
+Bay Fair,Colma,4.528,BAYF,COLM
+Bay Fair,Coliseum,85.700,BAYF,COLS
+Bay Fair,Concord,10.868,BAYF,CONC
+Bay Fair,Daly City,40.400,BAYF,DALY
+Bay Fair,Downtown Berkeley,69.032,BAYF,DBRK
+Bay Fair,El Cerrito del Norte,23.128,BAYF,DELN
+Bay Fair,Dublin/Pleasanton,83.296,BAYF,DUBL
+Bay Fair,Embarcadero,342.460,BAYF,EMBR
+Bay Fair,Fremont,70.212,BAYF,FRMT
+Bay Fair,Fruitvale,144.580,BAYF,FTVL
+Bay Fair,Glen Park,18.096,BAYF,GLEN
+Bay Fair,Hayward,60.556,BAYF,HAYW
+Bay Fair,Lafayette,2.180,BAYF,LAFY
+Bay Fair,Lake Merritt,137.108,BAYF,LAKE
+Bay Fair,MacArthur,33.660,BAYF,MCAR
+Bay Fair,Millbrae,3.504,BAYF,MLBR
+Bay Fair,Milpitas,27.776,BAYF,MLPT
+Bay Fair,Montgomery St.,283.996,BAYF,MONT
+Bay Fair,North Berkeley,8.096,BAYF,NBRK
+Bay Fair,North Concord/Martinez,1.724,BAYF,NCON
+Bay Fair,Oakland International Airport (OAK),4.056,BAYF,OAKL
+Bay Fair,Orinda,2.496,BAYF,ORIN
+Bay Fair,Pittsburg Center,4.024,BAYF,PCTR
+Bay Fair,Pleasant Hill/Contra Costa Centre,4.408,BAYF,PHIL
+Bay Fair,Pittsburg/Bay Point,5.320,BAYF,PITT
+Bay Fair,El Cerrito Plaza,10.484,BAYF,PLZA
+Bay Fair,Powell St.,226.096,BAYF,POWL
+Bay Fair,Richmond,15.140,BAYF,RICH
+Bay Fair,Rockridge,8.472,BAYF,ROCK
+Bay Fair,San Leandro,79.904,BAYF,SANL
+Bay Fair,San Bruno,9.288,BAYF,SBRN
+Bay Fair,San Francisco International Airport (SFO),12.596,BAYF,SFIA
+Bay Fair,South Hayward,43.360,BAYF,SHAY
+Bay Fair,South San Francisco,6.552,BAYF,SSAN
+Bay Fair,Union City,54.844,BAYF,UCTY
+Bay Fair,Warm Springs/South Fremont,36.096,BAYF,WARM
+Bay Fair,Walnut Creek,7.696,BAYF,WCRK
+Bay Fair,West Dublin/Pleasanton,43.660,BAYF,WDUB
+Bay Fair,West Oakland,26.600,BAYF,WOAK
+Berryessa/North San Jose,12th St./Oakland City Center,43.468,BERY,12TH
+Berryessa/North San Jose,16th St./Mission,17.984,BERY,16TH
+Berryessa/North San Jose,19th St./Oakland,52.460,BERY,19TH
+Berryessa/North San Jose,24th St./Mission,10.060,BERY,24TH
+Berryessa/North San Jose,Antioch,5.844,BERY,ANTC
+Berryessa/North San Jose,Ashby,13.212,BERY,ASHB
+Berryessa/North San Jose,Balboa Park,6.616,BERY,BALB
+Berryessa/North San Jose,Bay Fair,45.284,BERY,BAYF
+Berryessa/North San Jose,Berryessa/North San Jose,30.368,BERY,BERY
+Berryessa/North San Jose,Castro Valley,9.044,BERY,CAST
+Berryessa/North San Jose,Civic Center/UN Plaza,49.388,BERY,CIVC
+Berryessa/North San Jose,Colma,0.688,BERY,COLM
+Berryessa/North San Jose,Coliseum,38.604,BERY,COLS
+Berryessa/North San Jose,Concord,9.212,BERY,CONC
+Berryessa/North San Jose,Daly City,14.228,BERY,DALY
+Berryessa/North San Jose,Downtown Berkeley,87.276,BERY,DBRK
+Berryessa/North San Jose,El Cerrito del Norte,20.812,BERY,DELN
+Berryessa/North San Jose,Dublin/Pleasanton,30.832,BERY,DUBL
+Berryessa/North San Jose,Embarcadero,155.596,BERY,EMBR
+Berryessa/North San Jose,Fremont,94.728,BERY,FRMT
+Berryessa/North San Jose,Fruitvale,49.056,BERY,FTVL
+Berryessa/North San Jose,Glen Park,4.376,BERY,GLEN
+Berryessa/North San Jose,Hayward,66.156,BERY,HAYW
+Berryessa/North San Jose,Lafayette,2.716,BERY,LAFY
+Berryessa/North San Jose,Lake Merritt,42.036,BERY,LAKE
+Berryessa/North San Jose,MacArthur,23.612,BERY,MCAR
+Berryessa/North San Jose,Millbrae,0.272,BERY,MLBR
+Berryessa/North San Jose,Milpitas,24.064,BERY,MLPT
+Berryessa/North San Jose,Montgomery St.,120.668,BERY,MONT
+Berryessa/North San Jose,North Berkeley,9.704,BERY,NBRK
+Berryessa/North San Jose,North Concord/Martinez,1.528,BERY,NCON
+Berryessa/North San Jose,Oakland International Airport (OAK),5.668,BERY,OAKL
+Berryessa/North San Jose,Orinda,2.480,BERY,ORIN
+Berryessa/North San Jose,Pittsburg Center,1.888,BERY,PCTR
+Berryessa/North San Jose,Pleasant Hill/Contra Costa Centre,6.596,BERY,PHIL
+Berryessa/North San Jose,Pittsburg/Bay Point,5.640,BERY,PITT
+Berryessa/North San Jose,El Cerrito Plaza,11.308,BERY,PLZA
+Berryessa/North San Jose,Powell St.,55.864,BERY,POWL
+Berryessa/North San Jose,Richmond,13.056,BERY,RICH
+Berryessa/North San Jose,Rockridge,6.360,BERY,ROCK
+Berryessa/North San Jose,San Leandro,47.724,BERY,SANL
+Berryessa/North San Jose,San Bruno,0.380,BERY,SBRN
+Berryessa/North San Jose,San Francisco International Airport (SFO),3.680,BERY,SFIA
+Berryessa/North San Jose,South Hayward,46.116,BERY,SHAY
+Berryessa/North San Jose,South San Francisco,0.548,BERY,SSAN
+Berryessa/North San Jose,Union City,74.968,BERY,UCTY
+Berryessa/North San Jose,Warm Springs/South Fremont,74.112,BERY,WARM
+Berryessa/North San Jose,Walnut Creek,8.100,BERY,WCRK
+Berryessa/North San Jose,West Dublin/Pleasanton,12.532,BERY,WDUB
+Berryessa/North San Jose,West Oakland,7.292,BERY,WOAK
+Castro Valley,12th St./Oakland City Center,27.636,CAST,12TH
+Castro Valley,16th St./Mission,28.344,CAST,16TH
+Castro Valley,19th St./Oakland,22.960,CAST,19TH
+Castro Valley,24th St./Mission,15.888,CAST,24TH
+Castro Valley,Antioch,1.456,CAST,ANTC
+Castro Valley,Ashby,3.460,CAST,ASHB
+Castro Valley,Balboa Park,13.660,CAST,BALB
+Castro Valley,Bay Fair,26.508,CAST,BAYF
+Castro Valley,Berryessa/North San Jose,8.120,CAST,BERY
+Castro Valley,Castro Valley,9.732,CAST,CAST
+Castro Valley,Civic Center/UN Plaza,113.344,CAST,CIVC
+Castro Valley,Colma,1.616,CAST,COLM
+Castro Valley,Coliseum,21.244,CAST,COLS
+Castro Valley,Concord,5.016,CAST,CONC
+Castro Valley,Daly City,16.172,CAST,DALY
+Castro Valley,Downtown Berkeley,21.436,CAST,DBRK
+Castro Valley,El Cerrito del Norte,6.184,CAST,DELN
+Castro Valley,Dublin/Pleasanton,68.096,CAST,DUBL
+Castro Valley,Embarcadero,266.212,CAST,EMBR
+Castro Valley,Fremont,13.824,CAST,FRMT
+Castro Valley,Fruitvale,38.184,CAST,FTVL
+Castro Valley,Glen Park,7.632,CAST,GLEN
+Castro Valley,Hayward,9.344,CAST,HAYW
+Castro Valley,Lafayette,0.708,CAST,LAFY
+Castro Valley,Lake Merritt,58.016,CAST,LAKE
+Castro Valley,MacArthur,8.060,CAST,MCAR
+Castro Valley,Millbrae,1.960,CAST,MLBR
+Castro Valley,Milpitas,5.044,CAST,MLPT
+Castro Valley,Montgomery St.,199.460,CAST,MONT
+Castro Valley,North Berkeley,2.432,CAST,NBRK
+Castro Valley,North Concord/Martinez,0.300,CAST,NCON
+Castro Valley,Oakland International Airport (OAK),2.988,CAST,OAKL
+Castro Valley,Orinda,1.380,CAST,ORIN
+Castro Valley,Pittsburg Center,0.272,CAST,PCTR
+Castro Valley,Pleasant Hill/Contra Costa Centre,2.224,CAST,PHIL
+Castro Valley,Pittsburg/Bay Point,1.672,CAST,PITT
+Castro Valley,El Cerrito Plaza,3.192,CAST,PLZA
+Castro Valley,Powell St.,102.972,CAST,POWL
+Castro Valley,Richmond,2.340,CAST,RICH
+Castro Valley,Rockridge,1.864,CAST,ROCK
+Castro Valley,San Leandro,36.444,CAST,SANL
+Castro Valley,San Bruno,2.636,CAST,SBRN
+Castro Valley,San Francisco International Airport (SFO),8.068,CAST,SFIA
+Castro Valley,South Hayward,10.788,CAST,SHAY
+Castro Valley,South San Francisco,1.392,CAST,SSAN
+Castro Valley,Union City,9.696,CAST,UCTY
+Castro Valley,Warm Springs/South Fremont,7.004,CAST,WARM
+Castro Valley,Walnut Creek,1.936,CAST,WCRK
+Castro Valley,West Dublin/Pleasanton,44.660,CAST,WDUB
+Castro Valley,West Oakland,7.368,CAST,WOAK
+Civic Center/UN Plaza,12th St./Oakland City Center,393.464,CIVC,12TH
+Civic Center/UN Plaza,16th St./Mission,257.280,CIVC,16TH
+Civic Center/UN Plaza,19th St./Oakland,422.608,CIVC,19TH
+Civic Center/UN Plaza,24th St./Mission,427.120,CIVC,24TH
+Civic Center/UN Plaza,Antioch,181.496,CIVC,ANTC
+Civic Center/UN Plaza,Ashby,180.584,CIVC,ASHB
+Civic Center/UN Plaza,Balboa Park,475.360,CIVC,BALB
+Civic Center/UN Plaza,Bay Fair,204.916,CIVC,BAYF
+Civic Center/UN Plaza,Berryessa/North San Jose,55.516,CIVC,BERY
+Civic Center/UN Plaza,Castro Valley,128.820,CIVC,CAST
+Civic Center/UN Plaza,Civic Center/UN Plaza,93.132,CIVC,CIVC
+Civic Center/UN Plaza,Colma,199.076,CIVC,COLM
+Civic Center/UN Plaza,Coliseum,158.048,CIVC,COLS
+Civic Center/UN Plaza,Concord,219.968,CIVC,CONC
+Civic Center/UN Plaza,Daly City,511.712,CIVC,DALY
+Civic Center/UN Plaza,Downtown Berkeley,327.348,CIVC,DBRK
+Civic Center/UN Plaza,El Cerrito del Norte,347.760,CIVC,DELN
+Civic Center/UN Plaza,Dublin/Pleasanton,243.888,CIVC,DUBL
+Civic Center/UN Plaza,Embarcadero,166.548,CIVC,EMBR
+Civic Center/UN Plaza,Fremont,97.788,CIVC,FRMT
+Civic Center/UN Plaza,Fruitvale,362.592,CIVC,FTVL
+Civic Center/UN Plaza,Glen Park,322.444,CIVC,GLEN
+Civic Center/UN Plaza,Hayward,110.636,CIVC,HAYW
+Civic Center/UN Plaza,Lafayette,108.312,CIVC,LAFY
+Civic Center/UN Plaza,Lake Merritt,239.296,CIVC,LAKE
+Civic Center/UN Plaza,MacArthur,353.624,CIVC,MCAR
+Civic Center/UN Plaza,Millbrae,131.468,CIVC,MLBR
+Civic Center/UN Plaza,Milpitas,47.220,CIVC,MLPT
+Civic Center/UN Plaza,Montgomery St.,112.724,CIVC,MONT
+Civic Center/UN Plaza,North Berkeley,180.456,CIVC,NBRK
+Civic Center/UN Plaza,North Concord/Martinez,72.876,CIVC,NCON
+Civic Center/UN Plaza,Oakland International Airport (OAK),22.092,CIVC,OAKL
+Civic Center/UN Plaza,Orinda,99.708,CIVC,ORIN
+Civic Center/UN Plaza,Pittsburg Center,34.112,CIVC,PCTR
+Civic Center/UN Plaza,Pleasant Hill/Contra Costa Centre,216.480,CIVC,PHIL
+Civic Center/UN Plaza,Pittsburg/Bay Point,272.652,CIVC,PITT
+Civic Center/UN Plaza,El Cerrito Plaza,178.292,CIVC,PLZA
+Civic Center/UN Plaza,Powell St.,88.672,CIVC,POWL
+Civic Center/UN Plaza,Richmond,179.184,CIVC,RICH
+Civic Center/UN Plaza,Rockridge,281.752,CIVC,ROCK
+Civic Center/UN Plaza,San Leandro,269.356,CIVC,SANL
+Civic Center/UN Plaza,San Bruno,165.816,CIVC,SBRN
+Civic Center/UN Plaza,San Francisco International Airport (SFO),253.504,CIVC,SFIA
+Civic Center/UN Plaza,South Hayward,98.220,CIVC,SHAY
+Civic Center/UN Plaza,South San Francisco,189.636,CIVC,SSAN
+Civic Center/UN Plaza,Union City,101.932,CIVC,UCTY
+Civic Center/UN Plaza,Warm Springs/South Fremont,47.756,CIVC,WARM
+Civic Center/UN Plaza,Walnut Creek,204.988,CIVC,WCRK
+Civic Center/UN Plaza,West Dublin/Pleasanton,97.680,CIVC,WDUB
+Civic Center/UN Plaza,West Oakland,471.408,CIVC,WOAK
+Colma,12th St./Oakland City Center,36.232,COLM,12TH
+Colma,16th St./Mission,107.080,COLM,16TH
+Colma,19th St./Oakland,21.672,COLM,19TH
+Colma,24th St./Mission,83.300,COLM,24TH
+Colma,Antioch,10.240,COLM,ANTC
+Colma,Ashby,3.632,COLM,ASHB
+Colma,Balboa Park,64.124,COLM,BALB
+Colma,Bay Fair,4.496,COLM,BAYF
+Colma,Berryessa/North San Jose,1.020,COLM,BERY
+Colma,Castro Valley,1.780,COLM,CAST
+Colma,Civic Center/UN Plaza,189.156,COLM,CIVC
+Colma,Colma,15.032,COLM,COLM
+Colma,Coliseum,5.616,COLM,COLS
+Colma,Concord,8.280,COLM,CONC
+Colma,Daly City,33.596,COLM,DALY
+Colma,Downtown Berkeley,19.916,COLM,DBRK
+Colma,El Cerrito del Norte,14.668,COLM,DELN
+Colma,Dublin/Pleasanton,3.400,COLM,DUBL
+Colma,Embarcadero,224.472,COLM,EMBR
+Colma,Fremont,2.216,COLM,FRMT
+Colma,Fruitvale,8.264,COLM,FTVL
+Colma,Glen Park,38.664,COLM,GLEN
+Colma,Hayward,4.132,COLM,HAYW
+Colma,Lafayette,1.840,COLM,LAFY
+Colma,Lake Merritt,4.492,COLM,LAKE
+Colma,MacArthur,8.512,COLM,MCAR
+Colma,Millbrae,44.972,COLM,MLBR
+Colma,Milpitas,0.572,COLM,MLPT
+Colma,Montgomery St.,270.576,COLM,MONT
+Colma,North Berkeley,3.464,COLM,NBRK
+Colma,North Concord/Martinez,2.716,COLM,NCON
+Colma,Oakland International Airport (OAK),0.476,COLM,OAKL
+Colma,Orinda,2.700,COLM,ORIN
+Colma,Pittsburg Center,2.780,COLM,PCTR
+Colma,Pleasant Hill/Contra Costa Centre,6.884,COLM,PHIL
+Colma,Pittsburg/Bay Point,10.692,COLM,PITT
+Colma,El Cerrito Plaza,3.012,COLM,PLZA
+Colma,Powell St.,184.184,COLM,POWL
+Colma,Richmond,14.032,COLM,RICH
+Colma,Rockridge,3.224,COLM,ROCK
+Colma,San Leandro,4.064,COLM,SANL
+Colma,San Bruno,26.352,COLM,SBRN
+Colma,San Francisco International Airport (SFO),128.364,COLM,SFIA
+Colma,South Hayward,2.504,COLM,SHAY
+Colma,South San Francisco,14.760,COLM,SSAN
+Colma,Union City,3.504,COLM,UCTY
+Colma,Warm Springs/South Fremont,0.520,COLM,WARM
+Colma,Walnut Creek,8.356,COLM,WCRK
+Colma,West Dublin/Pleasanton,0.384,COLM,WDUB
+Colma,West Oakland,8.836,COLM,WOAK
+Coliseum,12th St./Oakland City Center,72.620,COLS,12TH
+Coliseum,16th St./Mission,61.824,COLS,16TH
+Coliseum,19th St./Oakland,67.000,COLS,19TH
+Coliseum,24th St./Mission,60.956,COLS,24TH
+Coliseum,Antioch,25.376,COLS,ANTC
+Coliseum,Ashby,27.624,COLS,ASHB
+Coliseum,Balboa Park,23.916,COLS,BALB
+Coliseum,Bay Fair,86.652,COLS,BAYF
+Coliseum,Berryessa/North San Jose,38.032,COLS,BERY
+Coliseum,Castro Valley,20.496,COLS,CAST
+Coliseum,Civic Center/UN Plaza,143.840,COLS,CIVC
+Coliseum,Colma,3.516,COLS,COLM
+Coliseum,Coliseum,32.296,COLS,COLS
+Coliseum,Concord,21.576,COLS,CONC
+Coliseum,Daly City,56.476,COLS,DALY
+Coliseum,Downtown Berkeley,82.868,COLS,DBRK
+Coliseum,El Cerrito del Norte,54.104,COLS,DELN
+Coliseum,Dublin/Pleasanton,59.904,COLS,DUBL
+Coliseum,Embarcadero,200.708,COLS,EMBR
+Coliseum,Fremont,39.252,COLS,FRMT
+Coliseum,Fruitvale,136.284,COLS,FTVL
+Coliseum,Glen Park,21.524,COLS,GLEN
+Coliseum,Hayward,87.532,COLS,HAYW
+Coliseum,Lafayette,4.864,COLS,LAFY
+Coliseum,Lake Merritt,107.232,COLS,LAKE
+Coliseum,MacArthur,63.716,COLS,MCAR
+Coliseum,Millbrae,7.964,COLS,MLBR
+Coliseum,Milpitas,26.148,COLS,MLPT
+Coliseum,Montgomery St.,148.664,COLS,MONT
+Coliseum,North Berkeley,16.832,COLS,NBRK
+Coliseum,North Concord/Martinez,3.088,COLS,NCON
+Coliseum,Oakland International Airport (OAK),11.124,COLS,OAKL
+Coliseum,Orinda,3.184,COLS,ORIN
+Coliseum,Pittsburg Center,8.344,COLS,PCTR
+Coliseum,Pleasant Hill/Contra Costa Centre,12.772,COLS,PHIL
+Coliseum,Pittsburg/Bay Point,15.108,COLS,PITT
+Coliseum,El Cerrito Plaza,17.916,COLS,PLZA
+Coliseum,Powell St.,173.516,COLS,POWL
+Coliseum,Richmond,38.656,COLS,RICH
+Coliseum,Rockridge,13.556,COLS,ROCK
+Coliseum,San Leandro,71.028,COLS,SANL
+Coliseum,San Bruno,9.032,COLS,SBRN
+Coliseum,San Francisco International Airport (SFO),18.324,COLS,SFIA
+Coliseum,South Hayward,41.600,COLS,SHAY
+Coliseum,South San Francisco,5.268,COLS,SSAN
+Coliseum,Union City,46.064,COLS,UCTY
+Coliseum,Warm Springs/South Fremont,27.500,COLS,WARM
+Coliseum,Walnut Creek,10.744,COLS,WCRK
+Coliseum,West Dublin/Pleasanton,21.332,COLS,WDUB
+Coliseum,West Oakland,50.336,COLS,WOAK
+Concord,12th St./Oakland City Center,115.808,CONC,12TH
+Concord,16th St./Mission,53.928,CONC,16TH
+Concord,19th St./Oakland,97.488,CONC,19TH
+Concord,24th St./Mission,48.608,CONC,24TH
+Concord,Antioch,99.600,CONC,ANTC
+Concord,Ashby,9.676,CONC,ASHB
+Concord,Balboa Park,28.752,CONC,BALB
+Concord,Bay Fair,12.492,CONC,BAYF
+Concord,Berryessa/North San Jose,9.184,CONC,BERY
+Concord,Castro Valley,4.068,CONC,CAST
+Concord,Civic Center/UN Plaza,182.912,CONC,CIVC
+Concord,Colma,9.180,CONC,COLM
+Concord,Coliseum,21.308,CONC,COLS
+Concord,Concord,32.868,CONC,CONC
+Concord,Daly City,40.668,CONC,DALY
+Concord,Downtown Berkeley,50.948,CONC,DBRK
+Concord,El Cerrito del Norte,25.376,CONC,DELN
+Concord,Dublin/Pleasanton,5.652,CONC,DUBL
+Concord,Embarcadero,377.292,CONC,EMBR
+Concord,Fremont,8.304,CONC,FRMT
+Concord,Fruitvale,22.596,CONC,FTVL
+Concord,Glen Park,19.880,CONC,GLEN
+Concord,Hayward,17.248,CONC,HAYW
+Concord,Lafayette,94.316,CONC,LAFY
+Concord,Lake Merritt,16.476,CONC,LAKE
+Concord,MacArthur,78.788,CONC,MCAR
+Concord,Millbrae,12.968,CONC,MLBR
+Concord,Milpitas,7.540,CONC,MLPT
+Concord,Montgomery St.,284.920,CONC,MONT
+Concord,North Berkeley,9.644,CONC,NBRK
+Concord,North Concord/Martinez,26.244,CONC,NCON
+Concord,Oakland International Airport (OAK),11.772,CONC,OAKL
+Concord,Orinda,28.524,CONC,ORIN
+Concord,Pittsburg Center,73.380,CONC,PCTR
+Concord,Pleasant Hill/Contra Costa Centre,62.152,CONC,PHIL
+Concord,Pittsburg/Bay Point,143.992,CONC,PITT
+Concord,El Cerrito Plaza,10.460,CONC,PLZA
+Concord,Powell St.,192.288,CONC,POWL
+Concord,Richmond,16.508,CONC,RICH
+Concord,Rockridge,61.536,CONC,ROCK
+Concord,San Leandro,17.208,CONC,SANL
+Concord,San Bruno,13.144,CONC,SBRN
+Concord,San Francisco International Airport (SFO),84.032,CONC,SFIA
+Concord,South Hayward,6.532,CONC,SHAY
+Concord,South San Francisco,10.096,CONC,SSAN
+Concord,Union City,6.716,CONC,UCTY
+Concord,Warm Springs/South Fremont,3.676,CONC,WARM
+Concord,Walnut Creek,148.620,CONC,WCRK
+Concord,West Dublin/Pleasanton,3.692,CONC,WDUB
+Concord,West Oakland,12.456,CONC,WOAK
+Daly City,12th St./Oakland City Center,83.980,DALY,12TH
+Daly City,16th St./Mission,273.712,DALY,16TH
+Daly City,19th St./Oakland,65.992,DALY,19TH
+Daly City,24th St./Mission,223.488,DALY,24TH
+Daly City,Antioch,41.412,DALY,ANTC
+Daly City,Ashby,18.948,DALY,ASHB
+Daly City,Balboa Park,67.536,DALY,BALB
+Daly City,Bay Fair,43.416,DALY,BAYF
+Daly City,Berryessa/North San Jose,14.976,DALY,BERY
+Daly City,Castro Valley,17.592,DALY,CAST
+Daly City,Civic Center/UN Plaza,470.668,DALY,CIVC
+Daly City,Colma,26.268,DALY,COLM
+Daly City,Coliseum,55.148,DALY,COLS
+Daly City,Concord,43.892,DALY,CONC
+Daly City,Daly City,33.108,DALY,DALY
+Daly City,Downtown Berkeley,58.488,DALY,DBRK
+Daly City,El Cerrito del Norte,82.936,DALY,DELN
+Daly City,Dublin/Pleasanton,45.276,DALY,DUBL
+Daly City,Embarcadero,607.028,DALY,EMBR
+Daly City,Fremont,18.980,DALY,FRMT
+Daly City,Fruitvale,83.460,DALY,FTVL
+Daly City,Glen Park,53.812,DALY,GLEN
+Daly City,Hayward,26.104,DALY,HAYW
+Daly City,Lafayette,8.276,DALY,LAFY
+Daly City,Lake Merritt,43.800,DALY,LAKE
+Daly City,MacArthur,35.208,DALY,MCAR
+Daly City,Millbrae,141.208,DALY,MLBR
+Daly City,Milpitas,12.664,DALY,MLPT
+Daly City,Montgomery St.,809.304,DALY,MONT
+Daly City,North Berkeley,14.832,DALY,NBRK
+Daly City,North Concord/Martinez,10.900,DALY,NCON
+Daly City,Oakland International Airport (OAK),4.088,DALY,OAKL
+Daly City,Orinda,10.248,DALY,ORIN
+Daly City,Pittsburg Center,7.604,DALY,PCTR
+Daly City,Pleasant Hill/Contra Costa Centre,30.520,DALY,PHIL
+Daly City,Pittsburg/Bay Point,41.972,DALY,PITT
+Daly City,El Cerrito Plaza,26.708,DALY,PLZA
+Daly City,Powell St.,572.776,DALY,POWL
+Daly City,Richmond,65.124,DALY,RICH
+Daly City,Rockridge,20.452,DALY,ROCK
+Daly City,San Leandro,59.876,DALY,SANL
+Daly City,San Bruno,96.752,DALY,SBRN
+Daly City,San Francisco International Airport (SFO),212.620,DALY,SFIA
+Daly City,South Hayward,14.360,DALY,SHAY
+Daly City,South San Francisco,64.440,DALY,SSAN
+Daly City,Union City,18.956,DALY,UCTY
+Daly City,Warm Springs/South Fremont,11.164,DALY,WARM
+Daly City,Walnut Creek,30.884,DALY,WCRK
+Daly City,West Dublin/Pleasanton,17.020,DALY,WDUB
+Daly City,West Oakland,38.360,DALY,WOAK
+Downtown Berkeley,12th St./Oakland City Center,233.912,DBRK,12TH
+Downtown Berkeley,16th St./Mission,161.760,DBRK,16TH
+Downtown Berkeley,19th St./Oakland,245.172,DBRK,19TH
+Downtown Berkeley,24th St./Mission,125.828,DBRK,24TH
+Downtown Berkeley,Antioch,28.652,DBRK,ANTC
+Downtown Berkeley,Ashby,155.544,DBRK,ASHB
+Downtown Berkeley,Balboa Park,49.708,DBRK,BALB
+Downtown Berkeley,Bay Fair,68.756,DBRK,BAYF
+Downtown Berkeley,Berryessa/North San Jose,106.224,DBRK,BERY
+Downtown Berkeley,Castro Valley,21.184,DBRK,CAST
+Downtown Berkeley,Civic Center/UN Plaza,267.084,DBRK,CIVC
+Downtown Berkeley,Colma,19.556,DBRK,COLM
+Downtown Berkeley,Coliseum,77.088,DBRK,COLS
+Downtown Berkeley,Concord,51.312,DBRK,CONC
+Downtown Berkeley,Daly City,58.888,DBRK,DALY
+Downtown Berkeley,Downtown Berkeley,60.272,DBRK,DBRK
+Downtown Berkeley,El Cerrito del Norte,436.248,DBRK,DELN
+Downtown Berkeley,Dublin/Pleasanton,59.892,DBRK,DUBL
+Downtown Berkeley,Embarcadero,590.256,DBRK,EMBR
+Downtown Berkeley,Fremont,68.388,DBRK,FRMT
+Downtown Berkeley,Fruitvale,146.124,DBRK,FTVL
+Downtown Berkeley,Glen Park,65.704,DBRK,GLEN
+Downtown Berkeley,Hayward,65.644,DBRK,HAYW
+Downtown Berkeley,Lafayette,26.840,DBRK,LAFY
+Downtown Berkeley,Lake Merritt,112.476,DBRK,LAKE
+Downtown Berkeley,MacArthur,200.904,DBRK,MCAR
+Downtown Berkeley,Millbrae,69.552,DBRK,MLBR
+Downtown Berkeley,Milpitas,76.480,DBRK,MLPT
+Downtown Berkeley,Montgomery St.,369.132,DBRK,MONT
+Downtown Berkeley,North Berkeley,91.952,DBRK,NBRK
+Downtown Berkeley,North Concord/Martinez,10.720,DBRK,NCON
+Downtown Berkeley,Oakland International Airport (OAK),44.556,DBRK,OAKL
+Downtown Berkeley,Orinda,20.148,DBRK,ORIN
+Downtown Berkeley,Pittsburg Center,7.284,DBRK,PCTR
+Downtown Berkeley,Pleasant Hill/Contra Costa Centre,54.696,DBRK,PHIL
+Downtown Berkeley,Pittsburg/Bay Point,36.908,DBRK,PITT
+Downtown Berkeley,El Cerrito Plaza,327.816,DBRK,PLZA
+Downtown Berkeley,Powell St.,340.520,DBRK,POWL
+Downtown Berkeley,Richmond,274.732,DBRK,RICH
+Downtown Berkeley,Rockridge,20.068,DBRK,ROCK
+Downtown Berkeley,San Leandro,90.528,DBRK,SANL
+Downtown Berkeley,San Bruno,18.804,DBRK,SBRN
+Downtown Berkeley,San Francisco International Airport (SFO),154.044,DBRK,SFIA
+Downtown Berkeley,South Hayward,37.116,DBRK,SHAY
+Downtown Berkeley,South San Francisco,17.736,DBRK,SSAN
+Downtown Berkeley,Union City,71.600,DBRK,UCTY
+Downtown Berkeley,Warm Springs/South Fremont,34.936,DBRK,WARM
+Downtown Berkeley,Walnut Creek,66.236,DBRK,WCRK
+Downtown Berkeley,West Dublin/Pleasanton,20.864,DBRK,WDUB
+Downtown Berkeley,West Oakland,38.996,DBRK,WOAK
+El Cerrito del Norte,12th St./Oakland City Center,213.156,DELN,12TH
+El Cerrito del Norte,16th St./Mission,121.112,DELN,16TH
+El Cerrito del Norte,19th St./Oakland,158.856,DELN,19TH
+El Cerrito del Norte,24th St./Mission,93.896,DELN,24TH
+El Cerrito del Norte,Antioch,10.352,DELN,ANTC
+El Cerrito del Norte,Ashby,70.276,DELN,ASHB
+El Cerrito del Norte,Balboa Park,39.856,DELN,BALB
+El Cerrito del Norte,Bay Fair,21.548,DELN,BAYF
+El Cerrito del Norte,Berryessa/North San Jose,20.796,DELN,BERY
+El Cerrito del Norte,Castro Valley,4.608,DELN,CAST
+El Cerrito del Norte,Civic Center/UN Plaza,279.364,DELN,CIVC
+El Cerrito del Norte,Colma,12.260,DELN,COLM
+El Cerrito del Norte,Coliseum,51.768,DELN,COLS
+El Cerrito del Norte,Concord,25.092,DELN,CONC
+El Cerrito del Norte,Daly City,78.168,DELN,DALY
+El Cerrito del Norte,Downtown Berkeley,442.792,DELN,DBRK
+El Cerrito del Norte,El Cerrito del Norte,34.232,DELN,DELN
+El Cerrito del Norte,Dublin/Pleasanton,12.664,DELN,DUBL
+El Cerrito del Norte,Embarcadero,481.364,DELN,EMBR
+El Cerrito del Norte,Fremont,18.948,DELN,FRMT
+El Cerrito del Norte,Fruitvale,66.428,DELN,FTVL
+El Cerrito del Norte,Glen Park,34.072,DELN,GLEN
+El Cerrito del Norte,Hayward,30.520,DELN,HAYW
+El Cerrito del Norte,Lafayette,9.080,DELN,LAFY
+El Cerrito del Norte,Lake Merritt,44.472,DELN,LAKE
+El Cerrito del Norte,MacArthur,116.508,DELN,MCAR
+El Cerrito del Norte,Millbrae,27.832,DELN,MLBR
+El Cerrito del Norte,Milpitas,15.264,DELN,MLPT
+El Cerrito del Norte,Montgomery St.,363.340,DELN,MONT
+El Cerrito del Norte,North Berkeley,42.044,DELN,NBRK
+El Cerrito del Norte,North Concord/Martinez,2.532,DELN,NCON
+El Cerrito del Norte,Oakland International Airport (OAK),16.308,DELN,OAKL
+El Cerrito del Norte,Orinda,6.708,DELN,ORIN
+El Cerrito del Norte,Pittsburg Center,4.172,DELN,PCTR
+El Cerrito del Norte,Pleasant Hill/Contra Costa Centre,11.552,DELN,PHIL
+El Cerrito del Norte,Pittsburg/Bay Point,10.240,DELN,PITT
+El Cerrito del Norte,El Cerrito Plaza,57.232,DELN,PLZA
+El Cerrito del Norte,Powell St.,337.500,DELN,POWL
+El Cerrito del Norte,Richmond,74.928,DELN,RICH
+El Cerrito del Norte,Rockridge,18.304,DELN,ROCK
+El Cerrito del Norte,San Leandro,35.548,DELN,SANL
+El Cerrito del Norte,San Bruno,19.476,DELN,SBRN
+El Cerrito del Norte,San Francisco International Airport (SFO),79.340,DELN,SFIA
+El Cerrito del Norte,South Hayward,11.824,DELN,SHAY
+El Cerrito del Norte,South San Francisco,13.760,DELN,SSAN
+El Cerrito del Norte,Union City,14.492,DELN,UCTY
+El Cerrito del Norte,Warm Springs/South Fremont,16.576,DELN,WARM
+El Cerrito del Norte,Walnut Creek,25.108,DELN,WCRK
+El Cerrito del Norte,West Dublin/Pleasanton,6.544,DELN,WDUB
+El Cerrito del Norte,West Oakland,21.448,DELN,WOAK
+Dublin/Pleasanton,12th St./Oakland City Center,85.216,DUBL,12TH
+Dublin/Pleasanton,16th St./Mission,65.236,DUBL,16TH
+Dublin/Pleasanton,19th St./Oakland,54.764,DUBL,19TH
+Dublin/Pleasanton,24th St./Mission,40.452,DUBL,24TH
+Dublin/Pleasanton,Antioch,4.216,DUBL,ANTC
+Dublin/Pleasanton,Ashby,10.428,DUBL,ASHB
+Dublin/Pleasanton,Balboa Park,19.900,DUBL,BALB
+Dublin/Pleasanton,Bay Fair,86.380,DUBL,BAYF
+Dublin/Pleasanton,Berryessa/North San Jose,30.276,DUBL,BERY
+Dublin/Pleasanton,Castro Valley,71.336,DUBL,CAST
+Dublin/Pleasanton,Civic Center/UN Plaza,211.524,DUBL,CIVC
+Dublin/Pleasanton,Colma,3.220,DUBL,COLM
+Dublin/Pleasanton,Coliseum,60.824,DUBL,COLS
+Dublin/Pleasanton,Concord,5.644,DUBL,CONC
+Dublin/Pleasanton,Daly City,41.088,DUBL,DALY
+Dublin/Pleasanton,Downtown Berkeley,54.764,DUBL,DBRK
+Dublin/Pleasanton,El Cerrito del Norte,12.652,DUBL,DELN
+Dublin/Pleasanton,Dublin/Pleasanton,26.256,DUBL,DUBL
+Dublin/Pleasanton,Embarcadero,808.412,DUBL,EMBR
+Dublin/Pleasanton,Fremont,30.400,DUBL,FRMT
+Dublin/Pleasanton,Fruitvale,88.312,DUBL,FTVL
+Dublin/Pleasanton,Glen Park,18.992,DUBL,GLEN
+Dublin/Pleasanton,Hayward,47.316,DUBL,HAYW
+Dublin/Pleasanton,Lafayette,1.096,DUBL,LAFY
+Dublin/Pleasanton,Lake Merritt,98.340,DUBL,LAKE
+Dublin/Pleasanton,MacArthur,24.344,DUBL,MCAR
+Dublin/Pleasanton,Millbrae,5.680,DUBL,MLBR
+Dublin/Pleasanton,Milpitas,23.748,DUBL,MLPT
+Dublin/Pleasanton,Montgomery St.,530.008,DUBL,MONT
+Dublin/Pleasanton,North Berkeley,6.464,DUBL,NBRK
+Dublin/Pleasanton,North Concord/Martinez,0.748,DUBL,NCON
+Dublin/Pleasanton,Oakland International Airport (OAK),22.476,DUBL,OAKL
+Dublin/Pleasanton,Orinda,0.912,DUBL,ORIN
+Dublin/Pleasanton,Pittsburg Center,1.152,DUBL,PCTR
+Dublin/Pleasanton,Pleasant Hill/Contra Costa Centre,3.276,DUBL,PHIL
+Dublin/Pleasanton,Pittsburg/Bay Point,3.104,DUBL,PITT
+Dublin/Pleasanton,El Cerrito Plaza,5.528,DUBL,PLZA
+Dublin/Pleasanton,Powell St.,234.908,DUBL,POWL
+Dublin/Pleasanton,Richmond,10.024,DUBL,RICH
+Dublin/Pleasanton,Rockridge,4.388,DUBL,ROCK
+Dublin/Pleasanton,San Leandro,92.008,DUBL,SANL
+Dublin/Pleasanton,San Bruno,5.224,DUBL,SBRN
+Dublin/Pleasanton,San Francisco International Airport (SFO),61.168,DUBL,SFIA
+Dublin/Pleasanton,South Hayward,24.560,DUBL,SHAY
+Dublin/Pleasanton,South San Francisco,5.244,DUBL,SSAN
+Dublin/Pleasanton,Union City,33.184,DUBL,UCTY
+Dublin/Pleasanton,Warm Springs/South Fremont,13.932,DUBL,WARM
+Dublin/Pleasanton,Walnut Creek,3.912,DUBL,WCRK
+Dublin/Pleasanton,West Dublin/Pleasanton,21.028,DUBL,WDUB
+Dublin/Pleasanton,West Oakland,16.364,DUBL,WOAK
+Embarcadero,12th St./Oakland City Center,591.660,EMBR,12TH
+Embarcadero,16th St./Mission,441.972,EMBR,16TH
+Embarcadero,19th St./Oakland,617.120,EMBR,19TH
+Embarcadero,24th St./Mission,640.792,EMBR,24TH
+Embarcadero,Antioch,210.152,EMBR,ANTC
+Embarcadero,Ashby,274.260,EMBR,ASHB
+Embarcadero,Balboa Park,438.256,EMBR,BALB
+Embarcadero,Bay Fair,279.544,EMBR,BAYF
+Embarcadero,Berryessa/North San Jose,137.996,EMBR,BERY
+Embarcadero,Castro Valley,230.544,EMBR,CAST
+Embarcadero,Civic Center/UN Plaza,159.748,EMBR,CIVC
+Embarcadero,Colma,227.364,EMBR,COLM
+Embarcadero,Coliseum,175.368,EMBR,COLS
+Embarcadero,Concord,315.584,EMBR,CONC
+Embarcadero,Daly City,589.816,EMBR,DALY
+Embarcadero,Downtown Berkeley,508.932,EMBR,DBRK
+Embarcadero,El Cerrito del Norte,438.532,EMBR,DELN
+Embarcadero,Dublin/Pleasanton,712.180,EMBR,DUBL
+Embarcadero,Embarcadero,179.404,EMBR,EMBR
+Embarcadero,Fremont,271.376,EMBR,FRMT
+Embarcadero,Fruitvale,388.288,EMBR,FTVL
+Embarcadero,Glen Park,454.820,EMBR,GLEN
+Embarcadero,Hayward,163.172,EMBR,HAYW
+Embarcadero,Lafayette,441.796,EMBR,LAFY
+Embarcadero,Lake Merritt,314.720,EMBR,LAKE
+Embarcadero,MacArthur,502.448,EMBR,MCAR
+Embarcadero,Millbrae,151.384,EMBR,MLBR
+Embarcadero,Milpitas,127.936,EMBR,MLPT
+Embarcadero,Montgomery St.,40.860,EMBR,MONT
+Embarcadero,North Berkeley,311.988,EMBR,NBRK
+Embarcadero,North Concord/Martinez,87.836,EMBR,NCON
+Embarcadero,Oakland International Airport (OAK),44.436,EMBR,OAKL
+Embarcadero,Orinda,379.876,EMBR,ORIN
+Embarcadero,Pittsburg Center,33.984,EMBR,PCTR
+Embarcadero,Pleasant Hill/Contra Costa Centre,526.892,EMBR,PHIL
+Embarcadero,Pittsburg/Bay Point,285.040,EMBR,PITT
+Embarcadero,El Cerrito Plaza,266.940,EMBR,PLZA
+Embarcadero,Powell St.,143.208,EMBR,POWL
+Embarcadero,Richmond,224.080,EMBR,RICH
+Embarcadero,Rockridge,607.740,EMBR,ROCK
+Embarcadero,San Leandro,366.184,EMBR,SANL
+Embarcadero,San Bruno,166.260,EMBR,SBRN
+Embarcadero,San Francisco International Airport (SFO),191.144,EMBR,SFIA
+Embarcadero,South Hayward,134.520,EMBR,SHAY
+Embarcadero,South San Francisco,176.152,EMBR,SSAN
+Embarcadero,Union City,227.448,EMBR,UCTY
+Embarcadero,Warm Springs/South Fremont,109.552,EMBR,WARM
+Embarcadero,Walnut Creek,579.360,EMBR,WCRK
+Embarcadero,West Dublin/Pleasanton,282.564,EMBR,WDUB
+Embarcadero,West Oakland,882.600,EMBR,WOAK
+Fremont,12th St./Oakland City Center,77.932,FRMT,12TH
+Fremont,16th St./Mission,33.436,FRMT,16TH
+Fremont,19th St./Oakland,66.552,FRMT,19TH
+Fremont,24th St./Mission,17.020,FRMT,24TH
+Fremont,Antioch,6.732,FRMT,ANTC
+Fremont,Ashby,9.296,FRMT,ASHB
+Fremont,Balboa Park,7.624,FRMT,BALB
+Fremont,Bay Fair,68.148,FRMT,BAYF
+Fremont,Berryessa/North San Jose,98.960,FRMT,BERY
+Fremont,Castro Valley,13.512,FRMT,CAST
+Fremont,Civic Center/UN Plaza,84.872,FRMT,CIVC
+Fremont,Colma,1.624,FRMT,COLM
+Fremont,Coliseum,38.380,FRMT,COLS
+Fremont,Concord,8.324,FRMT,CONC
+Fremont,Daly City,19.688,FRMT,DALY
+Fremont,Downtown Berkeley,68.644,FRMT,DBRK
+Fremont,El Cerrito del Norte,19.556,FRMT,DELN
+Fremont,Dublin/Pleasanton,29.784,FRMT,DUBL
+Fremont,Embarcadero,308.612,FRMT,EMBR
+Fremont,Fremont,31.308,FRMT,FRMT
+Fremont,Fruitvale,51.416,FRMT,FTVL
+Fremont,Glen Park,7.052,FRMT,GLEN
+Fremont,Hayward,140.300,FRMT,HAYW
+Fremont,Lafayette,1.188,FRMT,LAFY
+Fremont,Lake Merritt,55.488,FRMT,LAKE
+Fremont,MacArthur,28.900,FRMT,MCAR
+Fremont,Millbrae,1.256,FRMT,MLBR
+Fremont,Milpitas,83.768,FRMT,MLPT
+Fremont,Montgomery St.,211.444,FRMT,MONT
+Fremont,North Berkeley,8.792,FRMT,NBRK
+Fremont,North Concord/Martinez,1.604,FRMT,NCON
+Fremont,Oakland International Airport (OAK),7.844,FRMT,OAKL
+Fremont,Orinda,3.008,FRMT,ORIN
+Fremont,Pittsburg Center,1.604,FRMT,PCTR
+Fremont,Pleasant Hill/Contra Costa Centre,3.772,FRMT,PHIL
+Fremont,Pittsburg/Bay Point,4.476,FRMT,PITT
+Fremont,El Cerrito Plaza,8.008,FRMT,PLZA
+Fremont,Powell St.,94.212,FRMT,POWL
+Fremont,Richmond,9.824,FRMT,RICH
+Fremont,Rockridge,5.480,FRMT,ROCK
+Fremont,San Leandro,84.632,FRMT,SANL
+Fremont,San Bruno,2.988,FRMT,SBRN
+Fremont,San Francisco International Airport (SFO),14.596,FRMT,SFIA
+Fremont,South Hayward,76.040,FRMT,SHAY
+Fremont,South San Francisco,1.932,FRMT,SSAN
+Fremont,Union City,65.812,FRMT,UCTY
+Fremont,Warm Springs/South Fremont,66.540,FRMT,WARM
+Fremont,Walnut Creek,6.280,FRMT,WCRK
+Fremont,West Dublin/Pleasanton,13.080,FRMT,WDUB
+Fremont,West Oakland,8.476,FRMT,WOAK
+Fruitvale,12th St./Oakland City Center,61.636,FTVL,12TH
+Fruitvale,16th St./Mission,156.380,FTVL,16TH
+Fruitvale,19th St./Oakland,56.996,FTVL,19TH
+Fruitvale,24th St./Mission,109.220,FTVL,24TH
+Fruitvale,Antioch,13.852,FTVL,ANTC
+Fruitvale,Ashby,54.404,FTVL,ASHB
+Fruitvale,Balboa Park,49.788,FTVL,BALB
+Fruitvale,Bay Fair,148.680,FTVL,BAYF
+Fruitvale,Berryessa/North San Jose,49.480,FTVL,BERY
+Fruitvale,Castro Valley,38.788,FTVL,CAST
+Fruitvale,Civic Center/UN Plaza,320.264,FTVL,CIVC
+Fruitvale,Colma,7.700,FTVL,COLM
+Fruitvale,Coliseum,134.512,FTVL,COLS
+Fruitvale,Concord,23.528,FTVL,CONC
+Fruitvale,Daly City,84.608,FTVL,DALY
+Fruitvale,Downtown Berkeley,146.516,FTVL,DBRK
+Fruitvale,El Cerrito del Norte,74.284,FTVL,DELN
+Fruitvale,Dublin/Pleasanton,92.592,FTVL,DUBL
+Fruitvale,Embarcadero,448.188,FTVL,EMBR
+Fruitvale,Fremont,53.252,FTVL,FRMT
+Fruitvale,Fruitvale,28.656,FTVL,FTVL
+Fruitvale,Glen Park,37.248,FTVL,GLEN
+Fruitvale,Hayward,141.012,FTVL,HAYW
+Fruitvale,Lafayette,8.904,FTVL,LAFY
+Fruitvale,Lake Merritt,94.376,FTVL,LAKE
+Fruitvale,MacArthur,84.324,FTVL,MCAR
+Fruitvale,Millbrae,8.920,FTVL,MLBR
+Fruitvale,Milpitas,35.512,FTVL,MLPT
+Fruitvale,Montgomery St.,351.460,FTVL,MONT
+Fruitvale,North Berkeley,35.364,FTVL,NBRK
+Fruitvale,North Concord/Martinez,4.560,FTVL,NCON
+Fruitvale,Oakland International Airport (OAK),6.992,FTVL,OAKL
+Fruitvale,Orinda,7.852,FTVL,ORIN
+Fruitvale,Pittsburg Center,6.952,FTVL,PCTR
+Fruitvale,Pleasant Hill/Contra Costa Centre,12.380,FTVL,PHIL
+Fruitvale,Pittsburg/Bay Point,12.888,FTVL,PITT
+Fruitvale,El Cerrito Plaza,29.668,FTVL,PLZA
+Fruitvale,Powell St.,324.272,FTVL,POWL
+Fruitvale,Richmond,57.180,FTVL,RICH
+Fruitvale,Rockridge,27.836,FTVL,ROCK
+Fruitvale,San Leandro,165.384,FTVL,SANL
+Fruitvale,San Bruno,16.096,FTVL,SBRN
+Fruitvale,San Francisco International Airport (SFO),37.796,FTVL,SFIA
+Fruitvale,South Hayward,62.196,FTVL,SHAY
+Fruitvale,South San Francisco,7.372,FTVL,SSAN
+Fruitvale,Union City,58.096,FTVL,UCTY
+Fruitvale,Warm Springs/South Fremont,45.104,FTVL,WARM
+Fruitvale,Walnut Creek,20.592,FTVL,WCRK
+Fruitvale,West Dublin/Pleasanton,33.396,FTVL,WDUB
+Fruitvale,West Oakland,65.708,FTVL,WOAK
+Glen Park,12th St./Oakland City Center,74.972,GLEN,12TH
+Glen Park,16th St./Mission,192.768,GLEN,16TH
+Glen Park,19th St./Oakland,69.316,GLEN,19TH
+Glen Park,24th St./Mission,163.628,GLEN,24TH
+Glen Park,Antioch,27.096,GLEN,ANTC
+Glen Park,Ashby,16.712,GLEN,ASHB
+Glen Park,Balboa Park,49.668,GLEN,BALB
+Glen Park,Bay Fair,18.840,GLEN,BAYF
+Glen Park,Berryessa/North San Jose,4.380,GLEN,BERY
+Glen Park,Castro Valley,7.924,GLEN,CAST
+Glen Park,Civic Center/UN Plaza,317.896,GLEN,CIVC
+Glen Park,Colma,36.472,GLEN,COLM
+Glen Park,Coliseum,21.732,GLEN,COLS
+Glen Park,Concord,22.400,GLEN,CONC
+Glen Park,Daly City,58.428,GLEN,DALY
+Glen Park,Downtown Berkeley,67.804,GLEN,DBRK
+Glen Park,El Cerrito del Norte,39.252,GLEN,DELN
+Glen Park,Dublin/Pleasanton,19.644,GLEN,DUBL
+Glen Park,Embarcadero,491.872,GLEN,EMBR
+Glen Park,Fremont,6.128,GLEN,FRMT
+Glen Park,Fruitvale,36.360,GLEN,FTVL
+Glen Park,Glen Park,22.928,GLEN,GLEN
+Glen Park,Hayward,12.032,GLEN,HAYW
+Glen Park,Lafayette,8.480,GLEN,LAFY
+Glen Park,Lake Merritt,29.912,GLEN,LAKE
+Glen Park,MacArthur,40.268,GLEN,MCAR
+Glen Park,Millbrae,37.392,GLEN,MLBR
+Glen Park,Milpitas,4.816,GLEN,MLPT
+Glen Park,Montgomery St.,565.668,GLEN,MONT
+Glen Park,North Berkeley,17.812,GLEN,NBRK
+Glen Park,North Concord/Martinez,5.096,GLEN,NCON
+Glen Park,Oakland International Airport (OAK),5.728,GLEN,OAKL
+Glen Park,Orinda,12.112,GLEN,ORIN
+Glen Park,Pittsburg Center,4.912,GLEN,PCTR
+Glen Park,Pleasant Hill/Contra Costa Centre,27.544,GLEN,PHIL
+Glen Park,Pittsburg/Bay Point,30.348,GLEN,PITT
+Glen Park,El Cerrito Plaza,16.704,GLEN,PLZA
+Glen Park,Powell St.,402.248,GLEN,POWL
+Glen Park,Richmond,29.716,GLEN,RICH
+Glen Park,Rockridge,32.808,GLEN,ROCK
+Glen Park,San Leandro,23.680,GLEN,SANL
+Glen Park,San Bruno,40.544,GLEN,SBRN
+Glen Park,San Francisco International Airport (SFO),84.524,GLEN,SFIA
+Glen Park,South Hayward,4.640,GLEN,SHAY
+Glen Park,South San Francisco,25.708,GLEN,SSAN
+Glen Park,Union City,5.848,GLEN,UCTY
+Glen Park,Warm Springs/South Fremont,3.916,GLEN,WARM
+Glen Park,Walnut Creek,20.592,GLEN,WCRK
+Glen Park,West Dublin/Pleasanton,9.700,GLEN,WDUB
+Glen Park,West Oakland,39.464,GLEN,WOAK
+Hayward,12th St./Oakland City Center,79.944,HAYW,12TH
+Hayward,16th St./Mission,39.792,HAYW,16TH
+Hayward,19th St./Oakland,71.556,HAYW,19TH
+Hayward,24th St./Mission,24.396,HAYW,24TH
+Hayward,Antioch,12.004,HAYW,ANTC
+Hayward,Ashby,17.288,HAYW,ASHB
+Hayward,Balboa Park,17.316,HAYW,BALB
+Hayward,Bay Fair,61.228,HAYW,BAYF
+Hayward,Berryessa/North San Jose,68.512,HAYW,BERY
+Hayward,Castro Valley,10.944,HAYW,CAST
+Hayward,Civic Center/UN Plaza,97.360,HAYW,CIVC
+Hayward,Colma,3.812,HAYW,COLM
+Hayward,Coliseum,87.184,HAYW,COLS
+Hayward,Concord,17.496,HAYW,CONC
+Hayward,Daly City,24.252,HAYW,DALY
+Hayward,Downtown Berkeley,72.212,HAYW,DBRK
+Hayward,El Cerrito del Norte,29.832,HAYW,DELN
+Hayward,Dublin/Pleasanton,45.260,HAYW,DUBL
+Hayward,Embarcadero,198.612,HAYW,EMBR
+Hayward,Fremont,138.932,HAYW,FRMT
+Hayward,Fruitvale,148.116,HAYW,FTVL
+Hayward,Glen Park,9.240,HAYW,GLEN
+Hayward,Hayward,22.452,HAYW,HAYW
+Hayward,Lafayette,3.048,HAYW,LAFY
+Hayward,Lake Merritt,84.752,HAYW,LAKE
+Hayward,MacArthur,42.856,HAYW,MCAR
+Hayward,Millbrae,5.324,HAYW,MLBR
+Hayward,Milpitas,65.096,HAYW,MLPT
+Hayward,Montgomery St.,161.236,HAYW,MONT
+Hayward,North Berkeley,13.392,HAYW,NBRK
+Hayward,North Concord/Martinez,2.120,HAYW,NCON
+Hayward,Oakland International Airport (OAK),5.412,HAYW,OAKL
+Hayward,Orinda,2.656,HAYW,ORIN
+Hayward,Pittsburg Center,4.908,HAYW,PCTR
+Hayward,Pleasant Hill/Contra Costa Centre,7.404,HAYW,PHIL
+Hayward,Pittsburg/Bay Point,8.844,HAYW,PITT
+Hayward,El Cerrito Plaza,10.376,HAYW,PLZA
+Hayward,Powell St.,116.664,HAYW,POWL
+Hayward,Richmond,19.432,HAYW,RICH
+Hayward,Rockridge,8.300,HAYW,ROCK
+Hayward,San Leandro,118.168,HAYW,SANL
+Hayward,San Bruno,7.372,HAYW,SBRN
+Hayward,San Francisco International Airport (SFO),6.988,HAYW,SFIA
+Hayward,South Hayward,48.792,HAYW,SHAY
+Hayward,South San Francisco,4.276,HAYW,SSAN
+Hayward,Union City,119.848,HAYW,UCTY
+Hayward,Warm Springs/South Fremont,64.880,HAYW,WARM
+Hayward,Walnut Creek,10.448,HAYW,WCRK
+Hayward,West Dublin/Pleasanton,21.680,HAYW,WDUB
+Hayward,West Oakland,22.180,HAYW,WOAK
+Lafayette,12th St./Oakland City Center,58.772,LAFY,12TH
+Lafayette,16th St./Mission,32.112,LAFY,16TH
+Lafayette,19th St./Oakland,53.752,LAFY,19TH
+Lafayette,24th St./Mission,16.456,LAFY,24TH
+Lafayette,Antioch,12.572,LAFY,ANTC
+Lafayette,Ashby,4.916,LAFY,ASHB
+Lafayette,Balboa Park,8.712,LAFY,BALB
+Lafayette,Bay Fair,2.100,LAFY,BAYF
+Lafayette,Berryessa/North San Jose,2.852,LAFY,BERY
+Lafayette,Castro Valley,0.912,LAFY,CAST
+Lafayette,Civic Center/UN Plaza,95.852,LAFY,CIVC
+Lafayette,Colma,1.860,LAFY,COLM
+Lafayette,Coliseum,5.508,LAFY,COLS
+Lafayette,Concord,85.824,LAFY,CONC
+Lafayette,Daly City,9.280,LAFY,DALY
+Lafayette,Downtown Berkeley,28.044,LAFY,DBRK
+Lafayette,El Cerrito del Norte,8.868,LAFY,DELN
+Lafayette,Dublin/Pleasanton,0.924,LAFY,DUBL
+Lafayette,Embarcadero,510.116,LAFY,EMBR
+Lafayette,Fremont,1.008,LAFY,FRMT
+Lafayette,Fruitvale,8.884,LAFY,FTVL
+Lafayette,Glen Park,8.248,LAFY,GLEN
+Lafayette,Hayward,3.536,LAFY,HAYW
+Lafayette,Lafayette,17.700,LAFY,LAFY
+Lafayette,Lake Merritt,5.776,LAFY,LAKE
+Lafayette,MacArthur,29.480,LAFY,MCAR
+Lafayette,Millbrae,3.132,LAFY,MLBR
+Lafayette,Milpitas,1.436,LAFY,MLPT
+Lafayette,Montgomery St.,317.216,LAFY,MONT
+Lafayette,North Berkeley,3.584,LAFY,NBRK
+Lafayette,North Concord/Martinez,5.924,LAFY,NCON
+Lafayette,Oakland International Airport (OAK),8.180,LAFY,OAKL
+Lafayette,Orinda,10.692,LAFY,ORIN
+Lafayette,Pittsburg Center,8.332,LAFY,PCTR
+Lafayette,Pleasant Hill/Contra Costa Centre,32.712,LAFY,PHIL
+Lafayette,Pittsburg/Bay Point,21.388,LAFY,PITT
+Lafayette,El Cerrito Plaza,6.852,LAFY,PLZA
+Lafayette,Powell St.,105.668,LAFY,POWL
+Lafayette,Richmond,10.324,LAFY,RICH
+Lafayette,Rockridge,42.280,LAFY,ROCK
+Lafayette,San Leandro,2.616,LAFY,SANL
+Lafayette,San Bruno,3.080,LAFY,SBRN
+Lafayette,San Francisco International Airport (SFO),69.500,LAFY,SFIA
+Lafayette,South Hayward,0.888,LAFY,SHAY
+Lafayette,South San Francisco,2.248,LAFY,SSAN
+Lafayette,Union City,1.204,LAFY,UCTY
+Lafayette,Warm Springs/South Fremont,1.112,LAFY,WARM
+Lafayette,Walnut Creek,42.232,LAFY,WCRK
+Lafayette,West Dublin/Pleasanton,0.340,LAFY,WDUB
+Lafayette,West Oakland,3.012,LAFY,WOAK
+Lake Merritt,12th St./Oakland City Center,16.940,LAKE,12TH
+Lake Merritt,16th St./Mission,90.052,LAKE,16TH
+Lake Merritt,19th St./Oakland,26.904,LAKE,19TH
+Lake Merritt,24th St./Mission,66.036,LAKE,24TH
+Lake Merritt,Antioch,18.060,LAKE,ANTC
+Lake Merritt,Ashby,27.840,LAKE,ASHB
+Lake Merritt,Balboa Park,41.068,LAKE,BALB
+Lake Merritt,Bay Fair,135.636,LAKE,BAYF
+Lake Merritt,Berryessa/North San Jose,40.640,LAKE,BERY
+Lake Merritt,Castro Valley,59.660,LAKE,CAST
+Lake Merritt,Civic Center/UN Plaza,219.656,LAKE,CIVC
+Lake Merritt,Colma,4.528,LAKE,COLM
+Lake Merritt,Coliseum,99.656,LAKE,COLS
+Lake Merritt,Concord,16.956,LAKE,CONC
+Lake Merritt,Daly City,44.488,LAKE,DALY
+Lake Merritt,Downtown Berkeley,106.316,LAKE,DBRK
+Lake Merritt,El Cerrito del Norte,51.060,LAKE,DELN
+Lake Merritt,Dublin/Pleasanton,95.964,LAKE,DUBL
+Lake Merritt,Embarcadero,365.208,LAKE,EMBR
+Lake Merritt,Fremont,51.644,LAKE,FRMT
+Lake Merritt,Fruitvale,89.156,LAKE,FTVL
+Lake Merritt,Glen Park,28.580,LAKE,GLEN
+Lake Merritt,Hayward,79.356,LAKE,HAYW
+Lake Merritt,Lafayette,4.856,LAKE,LAFY
+Lake Merritt,Lake Merritt,43.540,LAKE,LAKE
+Lake Merritt,MacArthur,30.996,LAKE,MCAR
+Lake Merritt,Millbrae,5.264,LAKE,MLBR
+Lake Merritt,Milpitas,27.468,LAKE,MLPT
+Lake Merritt,Montgomery St.,257.000,LAKE,MONT
+Lake Merritt,North Berkeley,21.244,LAKE,NBRK
+Lake Merritt,North Concord/Martinez,6.380,LAKE,NCON
+Lake Merritt,Oakland International Airport (OAK),9.704,LAKE,OAKL
+Lake Merritt,Orinda,3.564,LAKE,ORIN
+Lake Merritt,Pittsburg Center,6.900,LAKE,PCTR
+Lake Merritt,Pleasant Hill/Contra Costa Centre,11.932,LAKE,PHIL
+Lake Merritt,Pittsburg/Bay Point,17.652,LAKE,PITT
+Lake Merritt,El Cerrito Plaza,30.424,LAKE,PLZA
+Lake Merritt,Powell St.,209.812,LAKE,POWL
+Lake Merritt,Richmond,23.712,LAKE,RICH
+Lake Merritt,Rockridge,11.428,LAKE,ROCK
+Lake Merritt,San Leandro,183.132,LAKE,SANL
+Lake Merritt,San Bruno,6.792,LAKE,SBRN
+Lake Merritt,San Francisco International Airport (SFO),21.060,LAKE,SFIA
+Lake Merritt,South Hayward,57.152,LAKE,SHAY
+Lake Merritt,South San Francisco,5.220,LAKE,SSAN
+Lake Merritt,Union City,59.632,LAKE,UCTY
+Lake Merritt,Warm Springs/South Fremont,31.900,LAKE,WARM
+Lake Merritt,Walnut Creek,15.944,LAKE,WCRK
+Lake Merritt,West Dublin/Pleasanton,43.680,LAKE,WDUB
+Lake Merritt,West Oakland,16.328,LAKE,WOAK
+MacArthur,12th St./Oakland City Center,96.992,MCAR,12TH
+MacArthur,16th St./Mission,175.564,MCAR,16TH
+MacArthur,19th St./Oakland,78.804,MCAR,19TH
+MacArthur,24th St./Mission,114.808,MCAR,24TH
+MacArthur,Antioch,75.068,MCAR,ANTC
+MacArthur,Ashby,34.888,MCAR,ASHB
+MacArthur,Balboa Park,41.344,MCAR,BALB
+MacArthur,Bay Fair,38.628,MCAR,BAYF
+MacArthur,Berryessa/North San Jose,25.820,MCAR,BERY
+MacArthur,Castro Valley,8.408,MCAR,CAST
+MacArthur,Civic Center/UN Plaza,317.924,MCAR,CIVC
+MacArthur,Colma,7.268,MCAR,COLM
+MacArthur,Coliseum,66.804,MCAR,COLS
+MacArthur,Concord,85.392,MCAR,CONC
+MacArthur,Daly City,35.756,MCAR,DALY
+MacArthur,Downtown Berkeley,191.944,MCAR,DBRK
+MacArthur,El Cerrito del Norte,124.072,MCAR,DELN
+MacArthur,Dublin/Pleasanton,25.424,MCAR,DUBL
+MacArthur,Embarcadero,563.108,MCAR,EMBR
+MacArthur,Fremont,30.972,MCAR,FRMT
+MacArthur,Fruitvale,86.944,MCAR,FTVL
+MacArthur,Glen Park,37.936,MCAR,GLEN
+MacArthur,Hayward,47.596,MCAR,HAYW
+MacArthur,Lafayette,30.808,MCAR,LAFY
+MacArthur,Lake Merritt,29.704,MCAR,LAKE
+MacArthur,MacArthur,24.720,MCAR,MCAR
+MacArthur,Millbrae,18.756,MCAR,MLBR
+MacArthur,Milpitas,20.840,MCAR,MLPT
+MacArthur,Montgomery St.,404.424,MCAR,MONT
+MacArthur,North Berkeley,40.164,MCAR,NBRK
+MacArthur,North Concord/Martinez,16.016,MCAR,NCON
+MacArthur,Oakland International Airport (OAK),12.840,MCAR,OAKL
+MacArthur,Orinda,19.928,MCAR,ORIN
+MacArthur,Pittsburg Center,18.608,MCAR,PCTR
+MacArthur,Pleasant Hill/Contra Costa Centre,64.116,MCAR,PHIL
+MacArthur,Pittsburg/Bay Point,77.392,MCAR,PITT
+MacArthur,El Cerrito Plaza,64.804,MCAR,PLZA
+MacArthur,Powell St.,282.608,MCAR,POWL
+MacArthur,Richmond,89.784,MCAR,RICH
+MacArthur,Rockridge,38.232,MCAR,ROCK
+MacArthur,San Leandro,70.924,MCAR,SANL
+MacArthur,San Bruno,13.860,MCAR,SBRN
+MacArthur,San Francisco International Airport (SFO),77.712,MCAR,SFIA
+MacArthur,South Hayward,23.156,MCAR,SHAY
+MacArthur,South San Francisco,9.432,MCAR,SSAN
+MacArthur,Union City,25.128,MCAR,UCTY
+MacArthur,Warm Springs/South Fremont,21.048,MCAR,WARM
+MacArthur,Walnut Creek,76.916,MCAR,WCRK
+MacArthur,West Dublin/Pleasanton,12.876,MCAR,WDUB
+MacArthur,West Oakland,31.124,MCAR,WOAK
+Millbrae,12th St./Oakland City Center,40.468,MLBR,12TH
+Millbrae,16th St./Mission,68.080,MLBR,16TH
+Millbrae,19th St./Oakland,38.988,MLBR,19TH
+Millbrae,24th St./Mission,66.696,MLBR,24TH
+Millbrae,Antioch,9.376,MLBR,ANTC
+Millbrae,Ashby,13.576,MLBR,ASHB
+Millbrae,Balboa Park,70.368,MLBR,BALB
+Millbrae,Bay Fair,3.928,MLBR,BAYF
+Millbrae,Berryessa/North San Jose,0.464,MLBR,BERY
+Millbrae,Castro Valley,2.948,MLBR,CAST
+Millbrae,Civic Center/UN Plaza,141.528,MLBR,CIVC
+Millbrae,Colma,52.832,MLBR,COLM
+Millbrae,Coliseum,7.492,MLBR,COLS
+Millbrae,Concord,13.432,MLBR,CONC
+Millbrae,Daly City,156.632,MLBR,DALY
+Millbrae,Downtown Berkeley,63.960,MLBR,DBRK
+Millbrae,El Cerrito del Norte,30.032,MLBR,DELN
+Millbrae,Dublin/Pleasanton,6.292,MLBR,DUBL
+Millbrae,Embarcadero,161.688,MLBR,EMBR
+Millbrae,Fremont,1.852,MLBR,FRMT
+Millbrae,Fruitvale,10.164,MLBR,FTVL
+Millbrae,Glen Park,46.852,MLBR,GLEN
+Millbrae,Hayward,7.036,MLBR,HAYW
+Millbrae,Lafayette,3.932,MLBR,LAFY
+Millbrae,Lake Merritt,4.196,MLBR,LAKE
+Millbrae,MacArthur,20.900,MLBR,MCAR
+Millbrae,Millbrae,44.148,MLBR,MLBR
+Millbrae,Milpitas,0.352,MLBR,MLPT
+Millbrae,Montgomery St.,198.296,MLBR,MONT
+Millbrae,North Berkeley,13.704,MLBR,NBRK
+Millbrae,North Concord/Martinez,1.944,MLBR,NCON
+Millbrae,Oakland International Airport (OAK),1.288,MLBR,OAKL
+Millbrae,Orinda,3.252,MLBR,ORIN
+Millbrae,Pittsburg Center,2.228,MLBR,PCTR
+Millbrae,Pleasant Hill/Contra Costa Centre,9.240,MLBR,PHIL
+Millbrae,Pittsburg/Bay Point,8.904,MLBR,PITT
+Millbrae,El Cerrito Plaza,13.724,MLBR,PLZA
+Millbrae,Powell St.,112.792,MLBR,POWL
+Millbrae,Richmond,12.584,MLBR,RICH
+Millbrae,Rockridge,7.148,MLBR,ROCK
+Millbrae,San Leandro,7.236,MLBR,SANL
+Millbrae,San Bruno,14.348,MLBR,SBRN
+Millbrae,San Francisco International Airport (SFO),415.720,MLBR,SFIA
+Millbrae,South Hayward,3.576,MLBR,SHAY
+Millbrae,South San Francisco,23.600,MLBR,SSAN
+Millbrae,Union City,1.748,MLBR,UCTY
+Millbrae,Warm Springs/South Fremont,0.532,MLBR,WARM
+Millbrae,Walnut Creek,11.816,MLBR,WCRK
+Millbrae,West Dublin/Pleasanton,2.824,MLBR,WDUB
+Millbrae,West Oakland,15.956,MLBR,WOAK
+Milpitas,12th St./Oakland City Center,34.856,MLPT,12TH
+Milpitas,16th St./Mission,14.100,MLPT,16TH
+Milpitas,19th St./Oakland,40.720,MLPT,19TH
+Milpitas,24th St./Mission,8.904,MLPT,24TH
+Milpitas,Antioch,5.004,MLPT,ANTC
+Milpitas,Ashby,10.852,MLPT,ASHB
+Milpitas,Balboa Park,4.644,MLPT,BALB
+Milpitas,Bay Fair,28.552,MLPT,BAYF
+Milpitas,Berryessa/North San Jose,24.788,MLPT,BERY
+Milpitas,Castro Valley,5.160,MLPT,CAST
+Milpitas,Civic Center/UN Plaza,40.964,MLPT,CIVC
+Milpitas,Colma,0.612,MLPT,COLM
+Milpitas,Coliseum,30.312,MLPT,COLS
+Milpitas,Concord,7.824,MLPT,CONC
+Milpitas,Daly City,13.152,MLPT,DALY
+Milpitas,Downtown Berkeley,68.404,MLPT,DBRK
+Milpitas,El Cerrito del Norte,15.496,MLPT,DELN
+Milpitas,Dublin/Pleasanton,23.532,MLPT,DUBL
+Milpitas,Embarcadero,145.500,MLPT,EMBR
+Milpitas,Fremont,89.824,MLPT,FRMT
+Milpitas,Fruitvale,36.428,MLPT,FTVL
+Milpitas,Glen Park,5.264,MLPT,GLEN
+Milpitas,Hayward,65.440,MLPT,HAYW
+Milpitas,Lafayette,1.512,MLPT,LAFY
+Milpitas,Lake Merritt,30.560,MLPT,LAKE
+Milpitas,MacArthur,22.280,MLPT,MCAR
+Milpitas,Millbrae,0.264,MLPT,MLBR
+Milpitas,Milpitas,24.016,MLPT,MLPT
+Milpitas,Montgomery St.,114.780,MLPT,MONT
+Milpitas,North Berkeley,8.652,MLPT,NBRK
+Milpitas,North Concord/Martinez,0.900,MLPT,NCON
+Milpitas,Oakland International Airport (OAK),4.436,MLPT,OAKL
+Milpitas,Orinda,3.436,MLPT,ORIN
+Milpitas,Pittsburg Center,0.724,MLPT,PCTR
+Milpitas,Pleasant Hill/Contra Costa Centre,5.428,MLPT,PHIL
+Milpitas,Pittsburg/Bay Point,2.904,MLPT,PITT
+Milpitas,El Cerrito Plaza,7.560,MLPT,PLZA
+Milpitas,Powell St.,55.040,MLPT,POWL
+Milpitas,Richmond,6.764,MLPT,RICH
+Milpitas,Rockridge,4.340,MLPT,ROCK
+Milpitas,San Leandro,40.856,MLPT,SANL
+Milpitas,San Bruno,0.612,MLPT,SBRN
+Milpitas,San Francisco International Airport (SFO),5.644,MLPT,SFIA
+Milpitas,South Hayward,40.932,MLPT,SHAY
+Milpitas,South San Francisco,0.832,MLPT,SSAN
+Milpitas,Union City,73.548,MLPT,UCTY
+Milpitas,Warm Springs/South Fremont,69.000,MLPT,WARM
+Milpitas,Walnut Creek,5.808,MLPT,WCRK
+Milpitas,West Dublin/Pleasanton,8.736,MLPT,WDUB
+Milpitas,West Oakland,5.292,MLPT,WOAK
+Montgomery St.,12th St./Oakland City Center,402.712,MONT,12TH
+Montgomery St.,16th St./Mission,449.488,MONT,16TH
+Montgomery St.,19th St./Oakland,454.376,MONT,19TH
+Montgomery St.,24th St./Mission,694.340,MONT,24TH
+Montgomery St.,Antioch,179.244,MONT,ANTC
+Montgomery St.,Ashby,215.816,MONT,ASHB
+Montgomery St.,Balboa Park,489.056,MONT,BALB
+Montgomery St.,Bay Fair,245.380,MONT,BAYF
+Montgomery St.,Berryessa/North San Jose,115.080,MONT,BERY
+Montgomery St.,Castro Valley,198.500,MONT,CAST
+Montgomery St.,Civic Center/UN Plaza,102.196,MONT,CIVC
+Montgomery St.,Colma,237.376,MONT,COLM
+Montgomery St.,Coliseum,132.856,MONT,COLS
+Montgomery St.,Concord,267.644,MONT,CONC
+Montgomery St.,Daly City,741.084,MONT,DALY
+Montgomery St.,Downtown Berkeley,351.296,MONT,DBRK
+Montgomery St.,El Cerrito del Norte,356.796,MONT,DELN
+Montgomery St.,Dublin/Pleasanton,518.668,MONT,DUBL
+Montgomery St.,Embarcadero,31.320,MONT,EMBR
+Montgomery St.,Fremont,207.196,MONT,FRMT
+Montgomery St.,Fruitvale,314.816,MONT,FTVL
+Montgomery St.,Glen Park,504.368,MONT,GLEN
+Montgomery St.,Hayward,136.496,MONT,HAYW
+Montgomery St.,Lafayette,320.184,MONT,LAFY
+Montgomery St.,Lake Merritt,232.064,MONT,LAKE
+Montgomery St.,MacArthur,369.024,MONT,MCAR
+Montgomery St.,Millbrae,175.452,MONT,MLBR
+Montgomery St.,Milpitas,107.592,MONT,MLPT
+Montgomery St.,Montgomery St.,90.828,MONT,MONT
+Montgomery St.,North Berkeley,235.416,MONT,NBRK
+Montgomery St.,North Concord/Martinez,70.256,MONT,NCON
+Montgomery St.,Oakland International Airport (OAK),28.356,MONT,OAKL
+Montgomery St.,Orinda,272.832,MONT,ORIN
+Montgomery St.,Pittsburg Center,27.460,MONT,PCTR
+Montgomery St.,Pleasant Hill/Contra Costa Centre,453.596,MONT,PHIL
+Montgomery St.,Pittsburg/Bay Point,242.664,MONT,PITT
+Montgomery St.,El Cerrito Plaza,225.016,MONT,PLZA
+Montgomery St.,Powell St.,50.732,MONT,POWL
+Montgomery St.,Richmond,160.384,MONT,RICH
+Montgomery St.,Rockridge,448.124,MONT,ROCK
+Montgomery St.,San Leandro,320.324,MONT,SANL
+Montgomery St.,San Bruno,205.560,MONT,SBRN
+Montgomery St.,San Francisco International Airport (SFO),176.616,MONT,SFIA
+Montgomery St.,South Hayward,109.196,MONT,SHAY
+Montgomery St.,South San Francisco,207.836,MONT,SSAN
+Montgomery St.,Union City,187.884,MONT,UCTY
+Montgomery St.,Warm Springs/South Fremont,84.436,MONT,WARM
+Montgomery St.,Walnut Creek,447.752,MONT,WCRK
+Montgomery St.,West Dublin/Pleasanton,204.544,MONT,WDUB
+Montgomery St.,West Oakland,559.580,MONT,WOAK
+North Berkeley,12th St./Oakland City Center,81.912,NBRK,12TH
+North Berkeley,16th St./Mission,67.212,NBRK,16TH
+North Berkeley,19th St./Oakland,79.988,NBRK,19TH
+North Berkeley,24th St./Mission,40.104,NBRK,24TH
+North Berkeley,Antioch,4.620,NBRK,ANTC
+North Berkeley,Ashby,30.352,NBRK,ASHB
+North Berkeley,Balboa Park,11.280,NBRK,BALB
+North Berkeley,Bay Fair,8.956,NBRK,BAYF
+North Berkeley,Berryessa/North San Jose,9.540,NBRK,BERY
+North Berkeley,Castro Valley,2.308,NBRK,CAST
+North Berkeley,Civic Center/UN Plaza,167.588,NBRK,CIVC
+North Berkeley,Colma,4.056,NBRK,COLM
+North Berkeley,Coliseum,16.480,NBRK,COLS
+North Berkeley,Concord,10.320,NBRK,CONC
+North Berkeley,Daly City,15.172,NBRK,DALY
+North Berkeley,Downtown Berkeley,100.956,NBRK,DBRK
+North Berkeley,El Cerrito del Norte,47.444,NBRK,DELN
+North Berkeley,Dublin/Pleasanton,6.884,NBRK,DUBL
+North Berkeley,Embarcadero,358.712,NBRK,EMBR
+North Berkeley,Fremont,9.712,NBRK,FRMT
+North Berkeley,Fruitvale,33.476,NBRK,FTVL
+North Berkeley,Glen Park,19.084,NBRK,GLEN
+North Berkeley,Hayward,13.268,NBRK,HAYW
+North Berkeley,Lafayette,4.156,NBRK,LAFY
+North Berkeley,Lake Merritt,20.088,NBRK,LAKE
+North Berkeley,MacArthur,42.264,NBRK,MCAR
+North Berkeley,Millbrae,12.084,NBRK,MLBR
+North Berkeley,Milpitas,8.056,NBRK,MLPT
+North Berkeley,Montgomery St.,248.912,NBRK,MONT
+North Berkeley,North Berkeley,14.344,NBRK,NBRK
+North Berkeley,North Concord/Martinez,1.216,NBRK,NCON
+North Berkeley,Oakland International Airport (OAK),15.024,NBRK,OAKL
+North Berkeley,Orinda,4.724,NBRK,ORIN
+North Berkeley,Pittsburg Center,0.984,NBRK,PCTR
+North Berkeley,Pleasant Hill/Contra Costa Centre,11.732,NBRK,PHIL
+North Berkeley,Pittsburg/Bay Point,4.588,NBRK,PITT
+North Berkeley,El Cerrito Plaza,31.356,NBRK,PLZA
+North Berkeley,Powell St.,125.132,NBRK,POWL
+North Berkeley,Richmond,41.008,NBRK,RICH
+North Berkeley,Rockridge,10.640,NBRK,ROCK
+North Berkeley,San Leandro,16.780,NBRK,SANL
+North Berkeley,San Bruno,3.060,NBRK,SBRN
+North Berkeley,San Francisco International Airport (SFO),65.988,NBRK,SFIA
+North Berkeley,South Hayward,4.336,NBRK,SHAY
+North Berkeley,South San Francisco,2.048,NBRK,SSAN
+North Berkeley,Union City,9.136,NBRK,UCTY
+North Berkeley,Warm Springs/South Fremont,5.212,NBRK,WARM
+North Berkeley,Walnut Creek,13.068,NBRK,WCRK
+North Berkeley,West Dublin/Pleasanton,1.892,NBRK,WDUB
+North Berkeley,West Oakland,7.020,NBRK,WOAK
+North Concord/Martinez,12th St./Oakland City Center,36.604,NCON,12TH
+North Concord/Martinez,16th St./Mission,20.560,NCON,16TH
+North Concord/Martinez,19th St./Oakland,30.932,NCON,19TH
+North Concord/Martinez,24th St./Mission,15.344,NCON,24TH
+North Concord/Martinez,Antioch,19.628,NCON,ANTC
+North Concord/Martinez,Ashby,2.652,NCON,ASHB
+North Concord/Martinez,Balboa Park,9.296,NCON,BALB
+North Concord/Martinez,Bay Fair,2.180,NCON,BAYF
+North Concord/Martinez,Berryessa/North San Jose,1.868,NCON,BERY
+North Concord/Martinez,Castro Valley,0.308,NCON,CAST
+North Concord/Martinez,Civic Center/UN Plaza,63.088,NCON,CIVC
+North Concord/Martinez,Colma,2.188,NCON,COLM
+North Concord/Martinez,Coliseum,3.888,NCON,COLS
+North Concord/Martinez,Concord,33.672,NCON,CONC
+North Concord/Martinez,Daly City,11.100,NCON,DALY
+North Concord/Martinez,Downtown Berkeley,10.620,NCON,DBRK
+North Concord/Martinez,El Cerrito del Norte,3.104,NCON,DELN
+North Concord/Martinez,Dublin/Pleasanton,0.712,NCON,DUBL
+North Concord/Martinez,Embarcadero,114.112,NCON,EMBR
+North Concord/Martinez,Fremont,1.116,NCON,FRMT
+North Concord/Martinez,Fruitvale,5.224,NCON,FTVL
+North Concord/Martinez,Glen Park,4.084,NCON,GLEN
+North Concord/Martinez,Hayward,2.436,NCON,HAYW
+North Concord/Martinez,Lafayette,7.828,NCON,LAFY
+North Concord/Martinez,Lake Merritt,7.280,NCON,LAKE
+North Concord/Martinez,MacArthur,16.208,NCON,MCAR
+North Concord/Martinez,Millbrae,1.368,NCON,MLBR
+North Concord/Martinez,Milpitas,0.876,NCON,MLPT
+North Concord/Martinez,Montgomery St.,81.064,NCON,MONT
+North Concord/Martinez,North Berkeley,1.956,NCON,NBRK
+North Concord/Martinez,North Concord/Martinez,12.200,NCON,NCON
+North Concord/Martinez,Oakland International Airport (OAK),3.836,NCON,OAKL
+North Concord/Martinez,Orinda,2.004,NCON,ORIN
+North Concord/Martinez,Pittsburg Center,15.040,NCON,PCTR
+North Concord/Martinez,Pleasant Hill/Contra Costa Centre,12.312,NCON,PHIL
+North Concord/Martinez,Pittsburg/Bay Point,21.060,NCON,PITT
+North Concord/Martinez,El Cerrito Plaza,1.988,NCON,PLZA
+North Concord/Martinez,Powell St.,52.436,NCON,POWL
+North Concord/Martinez,Richmond,3.436,NCON,RICH
+North Concord/Martinez,Rockridge,8.604,NCON,ROCK
+North Concord/Martinez,San Leandro,3.932,NCON,SANL
+North Concord/Martinez,San Bruno,2.852,NCON,SBRN
+North Concord/Martinez,San Francisco International Airport (SFO),28.264,NCON,SFIA
+North Concord/Martinez,South Hayward,0.668,NCON,SHAY
+North Concord/Martinez,South San Francisco,3.940,NCON,SSAN
+North Concord/Martinez,Union City,1.188,NCON,UCTY
+North Concord/Martinez,Warm Springs/South Fremont,1.320,NCON,WARM
+North Concord/Martinez,Walnut Creek,20.948,NCON,WCRK
+North Concord/Martinez,West Dublin/Pleasanton,0.216,NCON,WDUB
+North Concord/Martinez,West Oakland,2.176,NCON,WOAK
+Oakland International Airport (OAK),12th St./Oakland City Center,16.852,OAKL,12TH
+Oakland International Airport (OAK),16th St./Mission,7.412,OAKL,16TH
+Oakland International Airport (OAK),19th St./Oakland,17.180,OAKL,19TH
+Oakland International Airport (OAK),24th St./Mission,8.432,OAKL,24TH
+Oakland International Airport (OAK),Antioch,12.520,OAKL,ANTC
+Oakland International Airport (OAK),Ashby,11.064,OAKL,ASHB
+Oakland International Airport (OAK),Balboa Park,3.060,OAKL,BALB
+Oakland International Airport (OAK),Bay Fair,4.880,OAKL,BAYF
+Oakland International Airport (OAK),Berryessa/North San Jose,6.472,OAKL,BERY
+Oakland International Airport (OAK),Castro Valley,4.012,OAKL,CAST
+Oakland International Airport (OAK),Civic Center/UN Plaza,16.436,OAKL,CIVC
+Oakland International Airport (OAK),Colma,0.504,OAKL,COLM
+Oakland International Airport (OAK),Coliseum,10.700,OAKL,COLS
+Oakland International Airport (OAK),Concord,14.024,OAKL,CONC
+Oakland International Airport (OAK),Daly City,4.828,OAKL,DALY
+Oakland International Airport (OAK),Downtown Berkeley,45.576,OAKL,DBRK
+Oakland International Airport (OAK),El Cerrito del Norte,19.520,OAKL,DELN
+Oakland International Airport (OAK),Dublin/Pleasanton,29.624,OAKL,DUBL
+Oakland International Airport (OAK),Embarcadero,46.948,OAKL,EMBR
+Oakland International Airport (OAK),Fremont,8.496,OAKL,FRMT
+Oakland International Airport (OAK),Fruitvale,9.348,OAKL,FTVL
+Oakland International Airport (OAK),Glen Park,6.016,OAKL,GLEN
+Oakland International Airport (OAK),Hayward,6.692,OAKL,HAYW
+Oakland International Airport (OAK),Lafayette,10.200,OAKL,LAFY
+Oakland International Airport (OAK),Lake Merritt,13.156,OAKL,LAKE
+Oakland International Airport (OAK),MacArthur,13.276,OAKL,MCAR
+Oakland International Airport (OAK),Millbrae,1.616,OAKL,MLBR
+Oakland International Airport (OAK),Milpitas,5.044,OAKL,MLPT
+Oakland International Airport (OAK),Montgomery St.,27.272,OAKL,MONT
+Oakland International Airport (OAK),North Berkeley,16.684,OAKL,NBRK
+Oakland International Airport (OAK),North Concord/Martinez,4.372,OAKL,NCON
+Oakland International Airport (OAK),Oakland International Airport (OAK),4.744,OAKL,OAKL
+Oakland International Airport (OAK),Orinda,5.504,OAKL,ORIN
+Oakland International Airport (OAK),Pittsburg Center,2.552,OAKL,PCTR
+Oakland International Airport (OAK),Pleasant Hill/Contra Costa Centre,17.764,OAKL,PHIL
+Oakland International Airport (OAK),Pittsburg/Bay Point,9.508,OAKL,PITT
+Oakland International Airport (OAK),El Cerrito Plaza,12.448,OAKL,PLZA
+Oakland International Airport (OAK),Powell St.,34.448,OAKL,POWL
+Oakland International Airport (OAK),Richmond,7.280,OAKL,RICH
+Oakland International Airport (OAK),Rockridge,7.588,OAKL,ROCK
+Oakland International Airport (OAK),San Leandro,7.824,OAKL,SANL
+Oakland International Airport (OAK),San Bruno,1.292,OAKL,SBRN
+Oakland International Airport (OAK),San Francisco International Airport (SFO),7.264,OAKL,SFIA
+Oakland International Airport (OAK),South Hayward,4.408,OAKL,SHAY
+Oakland International Airport (OAK),South San Francisco,1.104,OAKL,SSAN
+Oakland International Airport (OAK),Union City,7.468,OAKL,UCTY
+Oakland International Airport (OAK),Warm Springs/South Fremont,2.828,OAKL,WARM
+Oakland International Airport (OAK),Walnut Creek,16.772,OAKL,WCRK
+Oakland International Airport (OAK),West Dublin/Pleasanton,12.068,OAKL,WDUB
+Oakland International Airport (OAK),West Oakland,4.560,OAKL,WOAK
+Orinda,12th St./Oakland City Center,46.432,ORIN,12TH
+Orinda,16th St./Mission,25.000,ORIN,16TH
+Orinda,19th St./Oakland,36.692,ORIN,19TH
+Orinda,24th St./Mission,14.376,ORIN,24TH
+Orinda,Antioch,7.720,ORIN,ANTC
+Orinda,Ashby,4.696,ORIN,ASHB
+Orinda,Balboa Park,6.264,ORIN,BALB
+Orinda,Bay Fair,2.332,ORIN,BAYF
+Orinda,Berryessa/North San Jose,2.544,ORIN,BERY
+Orinda,Castro Valley,1.072,ORIN,CAST
+Orinda,Civic Center/UN Plaza,90.504,ORIN,CIVC
+Orinda,Colma,2.676,ORIN,COLM
+Orinda,Coliseum,4.220,ORIN,COLS
+Orinda,Concord,30.832,ORIN,CONC
+Orinda,Daly City,9.920,ORIN,DALY
+Orinda,Downtown Berkeley,20.124,ORIN,DBRK
+Orinda,El Cerrito del Norte,7.704,ORIN,DELN
+Orinda,Dublin/Pleasanton,1.008,ORIN,DUBL
+Orinda,Embarcadero,441.568,ORIN,EMBR
+Orinda,Fremont,3.220,ORIN,FRMT
+Orinda,Fruitvale,11.520,ORIN,FTVL
+Orinda,Glen Park,9.656,ORIN,GLEN
+Orinda,Hayward,2.524,ORIN,HAYW
+Orinda,Lafayette,10.696,ORIN,LAFY
+Orinda,Lake Merritt,3.832,ORIN,LAKE
+Orinda,MacArthur,20.728,ORIN,MCAR
+Orinda,Millbrae,2.748,ORIN,MLBR
+Orinda,Milpitas,3.108,ORIN,MLPT
+Orinda,Montgomery St.,273.068,ORIN,MONT
+Orinda,North Berkeley,3.968,ORIN,NBRK
+Orinda,North Concord/Martinez,1.632,ORIN,NCON
+Orinda,Oakland International Airport (OAK),4.368,ORIN,OAKL
+Orinda,Orinda,29.492,ORIN,ORIN
+Orinda,Pittsburg Center,4.340,ORIN,PCTR
+Orinda,Pleasant Hill/Contra Costa Centre,18.496,ORIN,PHIL
+Orinda,Pittsburg/Bay Point,9.916,ORIN,PITT
+Orinda,El Cerrito Plaza,5.176,ORIN,PLZA
+Orinda,Powell St.,90.472,ORIN,POWL
+Orinda,Richmond,6.996,ORIN,RICH
+Orinda,Rockridge,40.248,ORIN,ROCK
+Orinda,San Leandro,4.608,ORIN,SANL
+Orinda,San Bruno,4.188,ORIN,SBRN
+Orinda,San Francisco International Airport (SFO),53.116,ORIN,SFIA
+Orinda,South Hayward,1.100,ORIN,SHAY
+Orinda,South San Francisco,2.460,ORIN,SSAN
+Orinda,Union City,2.200,ORIN,UCTY
+Orinda,Warm Springs/South Fremont,0.840,ORIN,WARM
+Orinda,Walnut Creek,29.196,ORIN,WCRK
+Orinda,West Dublin/Pleasanton,0.264,ORIN,WDUB
+Orinda,West Oakland,2.732,ORIN,WOAK
+Pittsburg Center,12th St./Oakland City Center,21.460,PCTR,12TH
+Pittsburg Center,16th St./Mission,12.500,PCTR,16TH
+Pittsburg Center,19th St./Oakland,16.092,PCTR,19TH
+Pittsburg Center,24th St./Mission,10.356,PCTR,24TH
+Pittsburg Center,Antioch,27.924,PCTR,ANTC
+Pittsburg Center,Ashby,2.976,PCTR,ASHB
+Pittsburg Center,Balboa Park,8.728,PCTR,BALB
+Pittsburg Center,Bay Fair,3.800,PCTR,BAYF
+Pittsburg Center,Berryessa/North San Jose,2.136,PCTR,BERY
+Pittsburg Center,Castro Valley,0.416,PCTR,CAST
+Pittsburg Center,Civic Center/UN Plaza,32.136,PCTR,CIVC
+Pittsburg Center,Colma,2.920,PCTR,COLM
+Pittsburg Center,Coliseum,8.676,PCTR,COLS
+Pittsburg Center,Concord,71.892,PCTR,CONC
+Pittsburg Center,Daly City,7.696,PCTR,DALY
+Pittsburg Center,Downtown Berkeley,8.076,PCTR,DBRK
+Pittsburg Center,El Cerrito del Norte,5.204,PCTR,DELN
+Pittsburg Center,Dublin/Pleasanton,1.248,PCTR,DUBL
+Pittsburg Center,Embarcadero,43.452,PCTR,EMBR
+Pittsburg Center,Fremont,1.196,PCTR,FRMT
+Pittsburg Center,Fruitvale,8.844,PCTR,FTVL
+Pittsburg Center,Glen Park,5.728,PCTR,GLEN
+Pittsburg Center,Hayward,4.900,PCTR,HAYW
+Pittsburg Center,Lafayette,9.520,PCTR,LAFY
+Pittsburg Center,Lake Merritt,7.260,PCTR,LAKE
+Pittsburg Center,MacArthur,18.424,PCTR,MCAR
+Pittsburg Center,Millbrae,1.932,PCTR,MLBR
+Pittsburg Center,Milpitas,0.708,PCTR,MLPT
+Pittsburg Center,Montgomery St.,34.468,PCTR,MONT
+Pittsburg Center,North Berkeley,1.024,PCTR,NBRK
+Pittsburg Center,North Concord/Martinez,16.476,PCTR,NCON
+Pittsburg Center,Oakland International Airport (OAK),2.012,PCTR,OAKL
+Pittsburg Center,Orinda,4.532,PCTR,ORIN
+Pittsburg Center,Pittsburg Center,8.296,PCTR,PCTR
+Pittsburg Center,Pleasant Hill/Contra Costa Centre,21.204,PCTR,PHIL
+Pittsburg Center,Pittsburg/Bay Point,8.444,PCTR,PITT
+Pittsburg Center,El Cerrito Plaza,1.456,PCTR,PLZA
+Pittsburg Center,Powell St.,46.076,PCTR,POWL
+Pittsburg Center,Richmond,5.624,PCTR,RICH
+Pittsburg Center,Rockridge,11.296,PCTR,ROCK
+Pittsburg Center,San Leandro,5.476,PCTR,SANL
+Pittsburg Center,San Bruno,2.792,PCTR,SBRN
+Pittsburg Center,San Francisco International Airport (SFO),11.036,PCTR,SFIA
+Pittsburg Center,South Hayward,2.672,PCTR,SHAY
+Pittsburg Center,South San Francisco,0.744,PCTR,SSAN
+Pittsburg Center,Union City,0.688,PCTR,UCTY
+Pittsburg Center,Warm Springs/South Fremont,1.576,PCTR,WARM
+Pittsburg Center,Walnut Creek,30.708,PCTR,WCRK
+Pittsburg Center,West Dublin/Pleasanton,1.020,PCTR,WDUB
+Pittsburg Center,West Oakland,6.868,PCTR,WOAK
+Pleasant Hill/Contra Costa Centre,12th St./Oakland City Center,125.680,PHIL,12TH
+Pleasant Hill/Contra Costa Centre,16th St./Mission,52.716,PHIL,16TH
+Pleasant Hill/Contra Costa Centre,19th St./Oakland,111.828,PHIL,19TH
+Pleasant Hill/Contra Costa Centre,24th St./Mission,37.300,PHIL,24TH
+Pleasant Hill/Contra Costa Centre,Antioch,40.204,PHIL,ANTC
+Pleasant Hill/Contra Costa Centre,Ashby,7.736,PHIL,ASHB
+Pleasant Hill/Contra Costa Centre,Balboa Park,16.944,PHIL,BALB
+Pleasant Hill/Contra Costa Centre,Bay Fair,4.352,PHIL,BAYF
+Pleasant Hill/Contra Costa Centre,Berryessa/North San Jose,6.516,PHIL,BERY
+Pleasant Hill/Contra Costa Centre,Castro Valley,1.796,PHIL,CAST
+Pleasant Hill/Contra Costa Centre,Civic Center/UN Plaza,181.236,PHIL,CIVC
+Pleasant Hill/Contra Costa Centre,Colma,6.752,PHIL,COLM
+Pleasant Hill/Contra Costa Centre,Coliseum,13.312,PHIL,COLS
+Pleasant Hill/Contra Costa Centre,Concord,60.324,PHIL,CONC
+Pleasant Hill/Contra Costa Centre,Daly City,28.692,PHIL,DALY
+Pleasant Hill/Contra Costa Centre,Downtown Berkeley,52.564,PHIL,DBRK
+Pleasant Hill/Contra Costa Centre,El Cerrito del Norte,12.368,PHIL,DELN
+Pleasant Hill/Contra Costa Centre,Dublin/Pleasanton,2.384,PHIL,DUBL
+Pleasant Hill/Contra Costa Centre,Embarcadero,616.524,PHIL,EMBR
+Pleasant Hill/Contra Costa Centre,Fremont,3.648,PHIL,FRMT
+Pleasant Hill/Contra Costa Centre,Fruitvale,13.400,PHIL,FTVL
+Pleasant Hill/Contra Costa Centre,Glen Park,19.312,PHIL,GLEN
+Pleasant Hill/Contra Costa Centre,Hayward,7.448,PHIL,HAYW
+Pleasant Hill/Contra Costa Centre,Lafayette,38.864,PHIL,LAFY
+Pleasant Hill/Contra Costa Centre,Lake Merritt,13.392,PHIL,LAKE
+Pleasant Hill/Contra Costa Centre,MacArthur,61.336,PHIL,MCAR
+Pleasant Hill/Contra Costa Centre,Millbrae,9.024,PHIL,MLBR
+Pleasant Hill/Contra Costa Centre,Milpitas,5.208,PHIL,MLPT
+Pleasant Hill/Contra Costa Centre,Montgomery St.,461.876,PHIL,MONT
+Pleasant Hill/Contra Costa Centre,North Berkeley,11.300,PHIL,NBRK
+Pleasant Hill/Contra Costa Centre,North Concord/Martinez,12.368,PHIL,NCON
+Pleasant Hill/Contra Costa Centre,Oakland International Airport (OAK),14.532,PHIL,OAKL
+Pleasant Hill/Contra Costa Centre,Orinda,16.988,PHIL,ORIN
+Pleasant Hill/Contra Costa Centre,Pittsburg Center,20.992,PHIL,PCTR
+Pleasant Hill/Contra Costa Centre,Pleasant Hill/Contra Costa Centre,17.332,PHIL,PHIL
+Pleasant Hill/Contra Costa Centre,Pittsburg/Bay Point,48.668,PHIL,PITT
+Pleasant Hill/Contra Costa Centre,El Cerrito Plaza,9.452,PHIL,PLZA
+Pleasant Hill/Contra Costa Centre,Powell St.,189.100,PHIL,POWL
+Pleasant Hill/Contra Costa Centre,Richmond,9.308,PHIL,RICH
+Pleasant Hill/Contra Costa Centre,Rockridge,65.656,PHIL,ROCK
+Pleasant Hill/Contra Costa Centre,San Leandro,12.000,PHIL,SANL
+Pleasant Hill/Contra Costa Centre,San Bruno,8.532,PHIL,SBRN
+Pleasant Hill/Contra Costa Centre,San Francisco International Airport (SFO),101.072,PHIL,SFIA
+Pleasant Hill/Contra Costa Centre,South Hayward,5.048,PHIL,SHAY
+Pleasant Hill/Contra Costa Centre,South San Francisco,7.148,PHIL,SSAN
+Pleasant Hill/Contra Costa Centre,Union City,4.860,PHIL,UCTY
+Pleasant Hill/Contra Costa Centre,Warm Springs/South Fremont,2.868,PHIL,WARM
+Pleasant Hill/Contra Costa Centre,Walnut Creek,65.392,PHIL,WCRK
+Pleasant Hill/Contra Costa Centre,West Dublin/Pleasanton,1.760,PHIL,WDUB
+Pleasant Hill/Contra Costa Centre,West Oakland,7.616,PHIL,WOAK
+Pittsburg/Bay Point,12th St./Oakland City Center,90.768,PITT,12TH
+Pittsburg/Bay Point,16th St./Mission,79.016,PITT,16TH
+Pittsburg/Bay Point,19th St./Oakland,59.816,PITT,19TH
+Pittsburg/Bay Point,24th St./Mission,63.056,PITT,24TH
+Pittsburg/Bay Point,Antioch,19.316,PITT,ANTC
+Pittsburg/Bay Point,Ashby,6.572,PITT,ASHB
+Pittsburg/Bay Point,Balboa Park,25.844,PITT,BALB
+Pittsburg/Bay Point,Bay Fair,6.208,PITT,BAYF
+Pittsburg/Bay Point,Berryessa/North San Jose,5.536,PITT,BERY
+Pittsburg/Bay Point,Castro Valley,1.836,PITT,CAST
+Pittsburg/Bay Point,Civic Center/UN Plaza,192.948,PITT,CIVC
+Pittsburg/Bay Point,Colma,10.416,PITT,COLM
+Pittsburg/Bay Point,Coliseum,16.584,PITT,COLS
+Pittsburg/Bay Point,Concord,134.348,PITT,CONC
+Pittsburg/Bay Point,Daly City,41.436,PITT,DALY
+Pittsburg/Bay Point,Downtown Berkeley,35.072,PITT,DBRK
+Pittsburg/Bay Point,El Cerrito del Norte,8.568,PITT,DELN
+Pittsburg/Bay Point,Dublin/Pleasanton,2.704,PITT,DUBL
+Pittsburg/Bay Point,Embarcadero,352.028,PITT,EMBR
+Pittsburg/Bay Point,Fremont,4.228,PITT,FRMT
+Pittsburg/Bay Point,Fruitvale,13.092,PITT,FTVL
+Pittsburg/Bay Point,Glen Park,25.568,PITT,GLEN
+Pittsburg/Bay Point,Hayward,9.360,PITT,HAYW
+Pittsburg/Bay Point,Lafayette,20.708,PITT,LAFY
+Pittsburg/Bay Point,Lake Merritt,17.320,PITT,LAKE
+Pittsburg/Bay Point,MacArthur,71.652,PITT,MCAR
+Pittsburg/Bay Point,Millbrae,8.180,PITT,MLBR
+Pittsburg/Bay Point,Milpitas,2.344,PITT,MLPT
+Pittsburg/Bay Point,Montgomery St.,263.476,PITT,MONT
+Pittsburg/Bay Point,North Berkeley,3.708,PITT,NBRK
+Pittsburg/Bay Point,North Concord/Martinez,23.164,PITT,NCON
+Pittsburg/Bay Point,Oakland International Airport (OAK),9.276,PITT,OAKL
+Pittsburg/Bay Point,Orinda,7.080,PITT,ORIN
+Pittsburg/Bay Point,Pittsburg Center,8.608,PITT,PCTR
+Pittsburg/Bay Point,Pleasant Hill/Contra Costa Centre,43.664,PITT,PHIL
+Pittsburg/Bay Point,Pittsburg/Bay Point,18.324,PITT,PITT
+Pittsburg/Bay Point,El Cerrito Plaza,4.236,PITT,PLZA
+Pittsburg/Bay Point,Powell St.,252.340,PITT,POWL
+Pittsburg/Bay Point,Richmond,11.320,PITT,RICH
+Pittsburg/Bay Point,Rockridge,33.056,PITT,ROCK
+Pittsburg/Bay Point,San Leandro,10.436,PITT,SANL
+Pittsburg/Bay Point,San Bruno,12.392,PITT,SBRN
+Pittsburg/Bay Point,San Francisco International Airport (SFO),84.352,PITT,SFIA
+Pittsburg/Bay Point,South Hayward,5.424,PITT,SHAY
+Pittsburg/Bay Point,South San Francisco,8.388,PITT,SSAN
+Pittsburg/Bay Point,Union City,4.256,PITT,UCTY
+Pittsburg/Bay Point,Warm Springs/South Fremont,3.852,PITT,WARM
+Pittsburg/Bay Point,Walnut Creek,79.624,PITT,WCRK
+Pittsburg/Bay Point,West Dublin/Pleasanton,1.628,PITT,WDUB
+Pittsburg/Bay Point,West Oakland,11.716,PITT,WOAK
+El Cerrito Plaza,12th St./Oakland City Center,107.036,PLZA,12TH
+El Cerrito Plaza,16th St./Mission,49.044,PLZA,16TH
+El Cerrito Plaza,19th St./Oakland,94.212,PLZA,19TH
+El Cerrito Plaza,24th St./Mission,37.132,PLZA,24TH
+El Cerrito Plaza,Antioch,3.260,PLZA,ANTC
+El Cerrito Plaza,Ashby,51.176,PLZA,ASHB
+El Cerrito Plaza,Balboa Park,16.516,PLZA,BALB
+El Cerrito Plaza,Bay Fair,9.728,PLZA,BAYF
+El Cerrito Plaza,Berryessa/North San Jose,11.540,PLZA,BERY
+El Cerrito Plaza,Castro Valley,3.096,PLZA,CAST
+El Cerrito Plaza,Civic Center/UN Plaza,152.964,PLZA,CIVC
+El Cerrito Plaza,Colma,3.692,PLZA,COLM
+El Cerrito Plaza,Coliseum,15.472,PLZA,COLS
+El Cerrito Plaza,Concord,10.368,PLZA,CONC
+El Cerrito Plaza,Daly City,25.280,PLZA,DALY
+El Cerrito Plaza,Downtown Berkeley,323.688,PLZA,DBRK
+El Cerrito Plaza,El Cerrito del Norte,65.584,PLZA,DELN
+El Cerrito Plaza,Dublin/Pleasanton,5.112,PLZA,DUBL
+El Cerrito Plaza,Embarcadero,300.532,PLZA,EMBR
+El Cerrito Plaza,Fremont,7.240,PLZA,FRMT
+El Cerrito Plaza,Fruitvale,28.032,PLZA,FTVL
+El Cerrito Plaza,Glen Park,16.676,PLZA,GLEN
+El Cerrito Plaza,Hayward,11.924,PLZA,HAYW
+El Cerrito Plaza,Lafayette,6.232,PLZA,LAFY
+El Cerrito Plaza,Lake Merritt,28.408,PLZA,LAKE
+El Cerrito Plaza,MacArthur,58.884,PLZA,MCAR
+El Cerrito Plaza,Millbrae,12.408,PLZA,MLBR
+El Cerrito Plaza,Milpitas,7.508,PLZA,MLPT
+El Cerrito Plaza,Montgomery St.,227.548,PLZA,MONT
+El Cerrito Plaza,North Berkeley,30.860,PLZA,NBRK
+El Cerrito Plaza,North Concord/Martinez,1.924,PLZA,NCON
+El Cerrito Plaza,Oakland International Airport (OAK),12.012,PLZA,OAKL
+El Cerrito Plaza,Orinda,4.008,PLZA,ORIN
+El Cerrito Plaza,Pittsburg Center,1.688,PLZA,PCTR
+El Cerrito Plaza,Pleasant Hill/Contra Costa Centre,8.976,PLZA,PHIL
+El Cerrito Plaza,Pittsburg/Bay Point,4.212,PLZA,PITT
+El Cerrito Plaza,El Cerrito Plaza,18.440,PLZA,PLZA
+El Cerrito Plaza,Powell St.,134.736,PLZA,POWL
+El Cerrito Plaza,Richmond,64.868,PLZA,RICH
+El Cerrito Plaza,Rockridge,16.212,PLZA,ROCK
+El Cerrito Plaza,San Leandro,14.632,PLZA,SANL
+El Cerrito Plaza,San Bruno,5.884,PLZA,SBRN
+El Cerrito Plaza,San Francisco International Airport (SFO),50.480,PLZA,SFIA
+El Cerrito Plaza,South Hayward,3.556,PLZA,SHAY
+El Cerrito Plaza,South San Francisco,4.292,PLZA,SSAN
+El Cerrito Plaza,Union City,7.400,PLZA,UCTY
+El Cerrito Plaza,Warm Springs/South Fremont,6.740,PLZA,WARM
+El Cerrito Plaza,Walnut Creek,14.852,PLZA,WCRK
+El Cerrito Plaza,West Dublin/Pleasanton,4.524,PLZA,WDUB
+El Cerrito Plaza,West Oakland,6.208,PLZA,WOAK
+Powell St.,12th St./Oakland City Center,435.972,POWL,12TH
+Powell St.,16th St./Mission,496.120,POWL,16TH
+Powell St.,19th St./Oakland,381.932,POWL,19TH
+Powell St.,24th St./Mission,710.776,POWL,24TH
+Powell St.,Antioch,165.648,POWL,ANTC
+Powell St.,Ashby,150.220,POWL,ASHB
+Powell St.,Balboa Park,866.560,POWL,BALB
+Powell St.,Bay Fair,283.548,POWL,BAYF
+Powell St.,Berryessa/North San Jose,60.572,POWL,BERY
+Powell St.,Castro Valley,117.160,POWL,CAST
+Powell St.,Civic Center/UN Plaza,84.408,POWL,CIVC
+Powell St.,Colma,221.048,POWL,COLM
+Powell St.,Coliseum,181.912,POWL,COLS
+Powell St.,Concord,212.620,POWL,CONC
+Powell St.,Daly City,658.096,POWL,DALY
+Powell St.,Downtown Berkeley,358.284,POWL,DBRK
+Powell St.,El Cerrito del Norte,425.332,POWL,DELN
+Powell St.,Dublin/Pleasanton,252.408,POWL,DUBL
+Powell St.,Embarcadero,116.928,POWL,EMBR
+Powell St.,Fremont,101.916,POWL,FRMT
+Powell St.,Fruitvale,351.692,POWL,FTVL
+Powell St.,Glen Park,441.696,POWL,GLEN
+Powell St.,Hayward,127.232,POWL,HAYW
+Powell St.,Lafayette,110.176,POWL,LAFY
+Powell St.,Lake Merritt,240.688,POWL,LAKE
+Powell St.,MacArthur,314.448,POWL,MCAR
+Powell St.,Millbrae,118.844,POWL,MLBR
+Powell St.,Milpitas,60.012,POWL,MLPT
+Powell St.,Montgomery St.,43.796,POWL,MONT
+Powell St.,North Berkeley,131.396,POWL,NBRK
+Powell St.,North Concord/Martinez,56.760,POWL,NCON
+Powell St.,Oakland International Airport (OAK),29.220,POWL,OAKL
+Powell St.,Orinda,89.840,POWL,ORIN
+Powell St.,Pittsburg Center,47.004,POWL,PCTR
+Powell St.,Pleasant Hill/Contra Costa Centre,204.256,POWL,PHIL
+Powell St.,Pittsburg/Bay Point,298.292,POWL,PITT
+Powell St.,El Cerrito Plaza,153.992,POWL,PLZA
+Powell St.,Powell St.,121.720,POWL,POWL
+Powell St.,Richmond,244.112,POWL,RICH
+Powell St.,Rockridge,218.900,POWL,ROCK
+Powell St.,San Leandro,299.452,POWL,SANL
+Powell St.,San Bruno,156.376,POWL,SBRN
+Powell St.,San Francisco International Airport (SFO),484.512,POWL,SFIA
+Powell St.,South Hayward,93.944,POWL,SHAY
+Powell St.,South San Francisco,172.672,POWL,SSAN
+Powell St.,Union City,107.540,POWL,UCTY
+Powell St.,Warm Springs/South Fremont,44.620,POWL,WARM
+Powell St.,Walnut Creek,207.856,POWL,WCRK
+Powell St.,West Dublin/Pleasanton,94.036,POWL,WDUB
+Powell St.,West Oakland,510.808,POWL,WOAK
+Richmond,12th St./Oakland City Center,98.708,RICH,12TH
+Richmond,16th St./Mission,99.332,RICH,16TH
+Richmond,19th St./Oakland,86.768,RICH,19TH
+Richmond,24th St./Mission,107.704,RICH,24TH
+Richmond,Antioch,12.972,RICH,ANTC
+Richmond,Ashby,55.328,RICH,ASHB
+Richmond,Balboa Park,37.920,RICH,BALB
+Richmond,Bay Fair,17.024,RICH,BAYF
+Richmond,Berryessa/North San Jose,13.896,RICH,BERY
+Richmond,Castro Valley,2.672,RICH,CAST
+Richmond,Civic Center/UN Plaza,167.132,RICH,CIVC
+Richmond,Colma,12.352,RICH,COLM
+Richmond,Coliseum,44.004,RICH,COLS
+Richmond,Concord,18.884,RICH,CONC
+Richmond,Daly City,70.848,RICH,DALY
+Richmond,Downtown Berkeley,290.196,RICH,DBRK
+Richmond,El Cerrito del Norte,79.876,RICH,DELN
+Richmond,Dublin/Pleasanton,11.060,RICH,DUBL
+Richmond,Embarcadero,262.288,RICH,EMBR
+Richmond,Fremont,10.284,RICH,FRMT
+Richmond,Fruitvale,62.452,RICH,FTVL
+Richmond,Glen Park,26.884,RICH,GLEN
+Richmond,Hayward,18.412,RICH,HAYW
+Richmond,Lafayette,10.368,RICH,LAFY
+Richmond,Lake Merritt,22.636,RICH,LAKE
+Richmond,MacArthur,94.352,RICH,MCAR
+Richmond,Millbrae,12.904,RICH,MLBR
+Richmond,Milpitas,7.288,RICH,MLPT
+Richmond,Montgomery St.,194.296,RICH,MONT
+Richmond,North Berkeley,39.504,RICH,NBRK
+Richmond,North Concord/Martinez,3.368,RICH,NCON
+Richmond,Oakland International Airport (OAK),6.000,RICH,OAKL
+Richmond,Orinda,6.496,RICH,ORIN
+Richmond,Pittsburg Center,4.816,RICH,PCTR
+Richmond,Pleasant Hill/Contra Costa Centre,8.852,RICH,PHIL
+Richmond,Pittsburg/Bay Point,14.136,RICH,PITT
+Richmond,El Cerrito Plaza,71.948,RICH,PLZA
+Richmond,Powell St.,216.536,RICH,POWL
+Richmond,Richmond,20.012,RICH,RICH
+Richmond,Rockridge,14.692,RICH,ROCK
+Richmond,San Leandro,26.400,RICH,SANL
+Richmond,San Bruno,18.448,RICH,SBRN
+Richmond,San Francisco International Airport (SFO),54.240,RICH,SFIA
+Richmond,South Hayward,11.924,RICH,SHAY
+Richmond,South San Francisco,10.036,RICH,SSAN
+Richmond,Union City,14.696,RICH,UCTY
+Richmond,Warm Springs/South Fremont,9.012,RICH,WARM
+Richmond,Walnut Creek,20.760,RICH,WCRK
+Richmond,West Dublin/Pleasanton,3.604,RICH,WDUB
+Richmond,West Oakland,24.804,RICH,WOAK
+Rockridge,12th St./Oakland City Center,84.020,ROCK,12TH
+Rockridge,16th St./Mission,91.768,ROCK,16TH
+Rockridge,19th St./Oakland,76.700,ROCK,19TH
+Rockridge,24th St./Mission,57.672,ROCK,24TH
+Rockridge,Antioch,29.400,ROCK,ANTC
+Rockridge,Ashby,7.176,ROCK,ASHB
+Rockridge,Balboa Park,20.580,ROCK,BALB
+Rockridge,Bay Fair,7.292,ROCK,BAYF
+Rockridge,Berryessa/North San Jose,6.692,ROCK,BERY
+Rockridge,Castro Valley,1.900,ROCK,CAST
+Rockridge,Civic Center/UN Plaza,241.864,ROCK,CIVC
+Rockridge,Colma,3.460,ROCK,COLM
+Rockridge,Coliseum,13.100,ROCK,COLS
+Rockridge,Concord,59.192,ROCK,CONC
+Rockridge,Daly City,19.708,ROCK,DALY
+Rockridge,Downtown Berkeley,16.868,ROCK,DBRK
+Rockridge,El Cerrito del Norte,19.884,ROCK,DELN
+Rockridge,Dublin/Pleasanton,3.092,ROCK,DUBL
+Rockridge,Embarcadero,669.520,ROCK,EMBR
+Rockridge,Fremont,5.724,ROCK,FRMT
+Rockridge,Fruitvale,27.900,ROCK,FTVL
+Rockridge,Glen Park,31.180,ROCK,GLEN
+Rockridge,Hayward,7.816,ROCK,HAYW
+Rockridge,Lafayette,45.144,ROCK,LAFY
+Rockridge,Lake Merritt,10.264,ROCK,LAKE
+Rockridge,MacArthur,37.436,ROCK,MCAR
+Rockridge,Millbrae,5.000,ROCK,MLBR
+Rockridge,Milpitas,4.616,ROCK,MLPT
+Rockridge,Montgomery St.,455.948,ROCK,MONT
+Rockridge,North Berkeley,9.672,ROCK,NBRK
+Rockridge,North Concord/Martinez,9.248,ROCK,NCON
+Rockridge,Oakland International Airport (OAK),5.880,ROCK,OAKL
+Rockridge,Orinda,35.944,ROCK,ORIN
+Rockridge,Pittsburg Center,12.260,ROCK,PCTR
+Rockridge,Pleasant Hill/Contra Costa Centre,61.252,ROCK,PHIL
+Rockridge,Pittsburg/Bay Point,39.416,ROCK,PITT
+Rockridge,El Cerrito Plaza,15.844,ROCK,PLZA
+Rockridge,Powell St.,195.512,ROCK,POWL
+Rockridge,Richmond,14.400,ROCK,RICH
+Rockridge,Rockridge,30.984,ROCK,ROCK
+Rockridge,San Leandro,15.272,ROCK,SANL
+Rockridge,San Bruno,5.996,ROCK,SBRN
+Rockridge,San Francisco International Airport (SFO),88.212,ROCK,SFIA
+Rockridge,South Hayward,2.896,ROCK,SHAY
+Rockridge,South San Francisco,4.868,ROCK,SSAN
+Rockridge,Union City,3.556,ROCK,UCTY
+Rockridge,Warm Springs/South Fremont,1.752,ROCK,WARM
+Rockridge,Walnut Creek,95.604,ROCK,WCRK
+Rockridge,West Dublin/Pleasanton,1.968,ROCK,WDUB
+Rockridge,West Oakland,15.020,ROCK,WOAK
+San Leandro,12th St./Oakland City Center,125.004,SANL,12TH
+San Leandro,16th St./Mission,86.280,SANL,16TH
+San Leandro,19th St./Oakland,81.876,SANL,19TH
+San Leandro,24th St./Mission,64.384,SANL,24TH
+San Leandro,Antioch,15.300,SANL,ANTC
+San Leandro,Ashby,23.852,SANL,ASHB
+San Leandro,Balboa Park,37.268,SANL,BALB
+San Leandro,Bay Fair,80.804,SANL,BAYF
+San Leandro,Berryessa/North San Jose,49.568,SANL,BERY
+San Leandro,Castro Valley,33.912,SANL,CAST
+San Leandro,Civic Center/UN Plaza,221.340,SANL,CIVC
+San Leandro,Colma,3.528,SANL,COLM
+San Leandro,Coliseum,65.008,SANL,COLS
+San Leandro,Concord,17.912,SANL,CONC
+San Leandro,Daly City,57.836,SANL,DALY
+San Leandro,Downtown Berkeley,90.044,SANL,DBRK
+San Leandro,El Cerrito del Norte,39.224,SANL,DELN
+San Leandro,Dublin/Pleasanton,88.792,SANL,DUBL
+San Leandro,Embarcadero,442.168,SANL,EMBR
+San Leandro,Fremont,82.044,SANL,FRMT
+San Leandro,Fruitvale,156.168,SANL,FTVL
+San Leandro,Glen Park,18.932,SANL,GLEN
+San Leandro,Hayward,121.720,SANL,HAYW
+San Leandro,Lafayette,3.052,SANL,LAFY
+San Leandro,Lake Merritt,183.804,SANL,LAKE
+San Leandro,MacArthur,65.360,SANL,MCAR
+San Leandro,Millbrae,6.196,SANL,MLBR
+San Leandro,Milpitas,41.400,SANL,MLPT
+San Leandro,Montgomery St.,354.840,SANL,MONT
+San Leandro,North Berkeley,16.820,SANL,NBRK
+San Leandro,North Concord/Martinez,3.780,SANL,NCON
+San Leandro,Oakland International Airport (OAK),5.372,SANL,OAKL
+San Leandro,Orinda,4.172,SANL,ORIN
+San Leandro,Pittsburg Center,5.048,SANL,PCTR
+San Leandro,Pleasant Hill/Contra Costa Centre,10.524,SANL,PHIL
+San Leandro,Pittsburg/Bay Point,9.968,SANL,PITT
+San Leandro,El Cerrito Plaza,18.076,SANL,PLZA
+San Leandro,Powell St.,242.088,SANL,POWL
+San Leandro,Richmond,22.632,SANL,RICH
+San Leandro,Rockridge,15.592,SANL,ROCK
+San Leandro,San Leandro,24.952,SANL,SANL
+San Leandro,San Bruno,8.776,SANL,SBRN
+San Leandro,San Francisco International Airport (SFO),21.448,SANL,SFIA
+San Leandro,South Hayward,58.824,SANL,SHAY
+San Leandro,South San Francisco,7.332,SANL,SSAN
+San Leandro,Union City,62.604,SANL,UCTY
+San Leandro,Warm Springs/South Fremont,42.636,SANL,WARM
+San Leandro,Walnut Creek,12.464,SANL,WCRK
+San Leandro,West Dublin/Pleasanton,38.804,SANL,WDUB
+San Leandro,West Oakland,30.936,SANL,WOAK
+San Bruno,12th St./Oakland City Center,35.480,SBRN,12TH
+San Bruno,16th St./Mission,80.888,SBRN,16TH
+San Bruno,19th St./Oakland,30.240,SBRN,19TH
+San Bruno,24th St./Mission,76.768,SBRN,24TH
+San Bruno,Antioch,11.352,SBRN,ANTC
+San Bruno,Ashby,4.564,SBRN,ASHB
+San Bruno,Balboa Park,61.472,SBRN,BALB
+San Bruno,Bay Fair,9.328,SBRN,BAYF
+San Bruno,Berryessa/North San Jose,0.464,SBRN,BERY
+San Bruno,Castro Valley,2.624,SBRN,CAST
+San Bruno,Civic Center/UN Plaza,160.352,SBRN,CIVC
+San Bruno,Colma,26.372,SBRN,COLM
+San Bruno,Coliseum,8.052,SBRN,COLS
+San Bruno,Concord,13.440,SBRN,CONC
+San Bruno,Daly City,102.132,SBRN,DALY
+San Bruno,Downtown Berkeley,18.584,SBRN,DBRK
+San Bruno,El Cerrito del Norte,23.300,SBRN,DELN
+San Bruno,Dublin/Pleasanton,5.856,SBRN,DUBL
+San Bruno,Embarcadero,170.500,SBRN,EMBR
+San Bruno,Fremont,2.320,SBRN,FRMT
+San Bruno,Fruitvale,16.412,SBRN,FTVL
+San Bruno,Glen Park,37.904,SBRN,GLEN
+San Bruno,Hayward,8.732,SBRN,HAYW
+San Bruno,Lafayette,3.336,SBRN,LAFY
+San Bruno,Lake Merritt,6.236,SBRN,LAKE
+San Bruno,MacArthur,15.792,SBRN,MCAR
+San Bruno,Millbrae,12.272,SBRN,MLBR
+San Bruno,Milpitas,0.512,SBRN,MLPT
+San Bruno,Montgomery St.,225.908,SBRN,MONT
+San Bruno,North Berkeley,4.480,SBRN,NBRK
+San Bruno,North Concord/Martinez,2.664,SBRN,NCON
+San Bruno,Oakland International Airport (OAK),1.028,SBRN,OAKL
+San Bruno,Orinda,4.192,SBRN,ORIN
+San Bruno,Pittsburg Center,2.752,SBRN,PCTR
+San Bruno,Pleasant Hill/Contra Costa Centre,9.300,SBRN,PHIL
+San Bruno,Pittsburg/Bay Point,13.800,SBRN,PITT
+San Bruno,El Cerrito Plaza,6.108,SBRN,PLZA
+San Bruno,Powell St.,130.976,SBRN,POWL
+San Bruno,Richmond,18.584,SBRN,RICH
+San Bruno,Rockridge,6.448,SBRN,ROCK
+San Bruno,San Leandro,9.472,SBRN,SANL
+San Bruno,San Bruno,28.560,SBRN,SBRN
+San Bruno,San Francisco International Airport (SFO),79.504,SBRN,SFIA
+San Bruno,South Hayward,1.496,SBRN,SHAY
+San Bruno,South San Francisco,17.840,SBRN,SSAN
+San Bruno,Union City,3.500,SBRN,UCTY
+San Bruno,Warm Springs/South Fremont,0.672,SBRN,WARM
+San Bruno,Walnut Creek,10.664,SBRN,WCRK
+San Bruno,West Dublin/Pleasanton,1.796,SBRN,WDUB
+San Bruno,West Oakland,21.100,SBRN,WOAK
+San Francisco International Airport (SFO),12th St./Oakland City Center,96.160,SFIA,12TH
+San Francisco International Airport (SFO),16th St./Mission,168.152,SFIA,16TH
+San Francisco International Airport (SFO),19th St./Oakland,72.260,SFIA,19TH
+San Francisco International Airport (SFO),24th St./Mission,124.508,SFIA,24TH
+San Francisco International Airport (SFO),Antioch,69.052,SFIA,ANTC
+San Francisco International Airport (SFO),Ashby,44.028,SFIA,ASHB
+San Francisco International Airport (SFO),Balboa Park,114.708,SFIA,BALB
+San Francisco International Airport (SFO),Bay Fair,14.644,SFIA,BAYF
+San Francisco International Airport (SFO),Berryessa/North San Jose,6.516,SFIA,BERY
+San Francisco International Airport (SFO),Castro Valley,10.496,SFIA,CAST
+San Francisco International Airport (SFO),Civic Center/UN Plaza,283.740,SFIA,CIVC
+San Francisco International Airport (SFO),Colma,147.488,SFIA,COLM
+San Francisco International Airport (SFO),Coliseum,20.548,SFIA,COLS
+San Francisco International Airport (SFO),Concord,87.260,SFIA,CONC
+San Francisco International Airport (SFO),Daly City,240.436,SFIA,DALY
+San Francisco International Airport (SFO),Downtown Berkeley,143.304,SFIA,DBRK
+San Francisco International Airport (SFO),El Cerrito del Norte,98.808,SFIA,DELN
+San Francisco International Airport (SFO),Dublin/Pleasanton,74.608,SFIA,DUBL
+San Francisco International Airport (SFO),Embarcadero,231.364,SFIA,EMBR
+San Francisco International Airport (SFO),Fremont,17.480,SFIA,FRMT
+San Francisco International Airport (SFO),Fruitvale,39.448,SFIA,FTVL
+San Francisco International Airport (SFO),Glen Park,97.352,SFIA,GLEN
+San Francisco International Airport (SFO),Hayward,8.280,SFIA,HAYW
+San Francisco International Airport (SFO),Lafayette,71.152,SFIA,LAFY
+San Francisco International Airport (SFO),Lake Merritt,19.556,SFIA,LAKE
+San Francisco International Airport (SFO),MacArthur,78.524,SFIA,MCAR
+San Francisco International Airport (SFO),Millbrae,424.956,SFIA,MLBR
+San Francisco International Airport (SFO),Milpitas,7.248,SFIA,MLPT
+San Francisco International Airport (SFO),Montgomery St.,221.856,SFIA,MONT
+San Francisco International Airport (SFO),North Berkeley,65.860,SFIA,NBRK
+San Francisco International Airport (SFO),North Concord/Martinez,27.396,SFIA,NCON
+San Francisco International Airport (SFO),Oakland International Airport (OAK),7.772,SFIA,OAKL
+San Francisco International Airport (SFO),Orinda,52.924,SFIA,ORIN
+San Francisco International Airport (SFO),Pittsburg Center,11.800,SFIA,PCTR
+San Francisco International Airport (SFO),Pleasant Hill/Contra Costa Centre,103.428,SFIA,PHIL
+San Francisco International Airport (SFO),Pittsburg/Bay Point,87.604,SFIA,PITT
+San Francisco International Airport (SFO),El Cerrito Plaza,52.376,SFIA,PLZA
+San Francisco International Airport (SFO),Powell St.,588.980,SFIA,POWL
+San Francisco International Airport (SFO),Richmond,51.128,SFIA,RICH
+San Francisco International Airport (SFO),Rockridge,92.764,SFIA,ROCK
+San Francisco International Airport (SFO),San Leandro,25.632,SFIA,SANL
+San Francisco International Airport (SFO),San Bruno,100.876,SFIA,SBRN
+San Francisco International Airport (SFO),San Francisco International Airport (SFO),72.096,SFIA,SFIA
+San Francisco International Airport (SFO),South Hayward,5.740,SFIA,SHAY
+San Francisco International Airport (SFO),South San Francisco,64.316,SFIA,SSAN
+San Francisco International Airport (SFO),Union City,11.512,SFIA,UCTY
+San Francisco International Airport (SFO),Warm Springs/South Fremont,7.940,SFIA,WARM
+San Francisco International Airport (SFO),Walnut Creek,115.680,SFIA,WCRK
+San Francisco International Airport (SFO),West Dublin/Pleasanton,22.744,SFIA,WDUB
+San Francisco International Airport (SFO),West Oakland,82.484,SFIA,WOAK
+South Hayward,12th St./Oakland City Center,60.536,SHAY,12TH
+South Hayward,16th St./Mission,27.432,SHAY,16TH
+South Hayward,19th St./Oakland,41.708,SHAY,19TH
+South Hayward,24th St./Mission,29.332,SHAY,24TH
+South Hayward,Antioch,3.876,SHAY,ANTC
+South Hayward,Ashby,10.476,SHAY,ASHB
+South Hayward,Balboa Park,12.844,SHAY,BALB
+South Hayward,Bay Fair,47.408,SHAY,BAYF
+South Hayward,Berryessa/North San Jose,48.852,SHAY,BERY
+South Hayward,Castro Valley,10.596,SHAY,CAST
+South Hayward,Civic Center/UN Plaza,79.580,SHAY,CIVC
+South Hayward,Colma,2.344,SHAY,COLM
+South Hayward,Coliseum,45.492,SHAY,COLS
+South Hayward,Concord,6.368,SHAY,CONC
+South Hayward,Daly City,14.596,SHAY,DALY
+South Hayward,Downtown Berkeley,38.660,SHAY,DBRK
+South Hayward,El Cerrito del Norte,13.028,SHAY,DELN
+South Hayward,Dublin/Pleasanton,26.332,SHAY,DUBL
+South Hayward,Embarcadero,170.628,SHAY,EMBR
+South Hayward,Fremont,78.352,SHAY,FRMT
+South Hayward,Fruitvale,63.168,SHAY,FTVL
+South Hayward,Glen Park,5.092,SHAY,GLEN
+South Hayward,Hayward,55.112,SHAY,HAYW
+South Hayward,Lafayette,0.776,SHAY,LAFY
+South Hayward,Lake Merritt,64.188,SHAY,LAKE
+South Hayward,MacArthur,25.860,SHAY,MCAR
+South Hayward,Millbrae,2.712,SHAY,MLBR
+South Hayward,Milpitas,40.676,SHAY,MLPT
+South Hayward,Montgomery St.,125.176,SHAY,MONT
+South Hayward,North Berkeley,4.256,SHAY,NBRK
+South Hayward,North Concord/Martinez,0.736,SHAY,NCON
+South Hayward,Oakland International Airport (OAK),3.188,SHAY,OAKL
+South Hayward,Orinda,1.052,SHAY,ORIN
+South Hayward,Pittsburg Center,2.184,SHAY,PCTR
+South Hayward,Pleasant Hill/Contra Costa Centre,5.496,SHAY,PHIL
+South Hayward,Pittsburg/Bay Point,5.440,SHAY,PITT
+South Hayward,El Cerrito Plaza,3.984,SHAY,PLZA
+South Hayward,Powell St.,84.104,SHAY,POWL
+South Hayward,Richmond,10.296,SHAY,RICH
+South Hayward,Rockridge,3.488,SHAY,ROCK
+South Hayward,San Leandro,64.960,SHAY,SANL
+South Hayward,San Bruno,1.704,SHAY,SBRN
+South Hayward,San Francisco International Airport (SFO),4.644,SHAY,SFIA
+South Hayward,South Hayward,17.300,SHAY,SHAY
+South Hayward,South San Francisco,1.984,SHAY,SSAN
+South Hayward,Union City,45.452,SHAY,UCTY
+South Hayward,Warm Springs/South Fremont,56.956,SHAY,WARM
+South Hayward,Walnut Creek,7.508,SHAY,WCRK
+South Hayward,West Dublin/Pleasanton,15.028,SHAY,WDUB
+South Hayward,West Oakland,10.084,SHAY,WOAK
+South San Francisco,12th St./Oakland City Center,34.088,SSAN,12TH
+South San Francisco,16th St./Mission,76.628,SSAN,16TH
+South San Francisco,19th St./Oakland,24.316,SSAN,19TH
+South San Francisco,24th St./Mission,62.368,SSAN,24TH
+South San Francisco,Antioch,14.012,SSAN,ANTC
+South San Francisco,Ashby,3.328,SSAN,ASHB
+South San Francisco,Balboa Park,46.688,SSAN,BALB
+South San Francisco,Bay Fair,6.460,SSAN,BAYF
+South San Francisco,Berryessa/North San Jose,0.656,SSAN,BERY
+South San Francisco,Castro Valley,1.692,SSAN,CAST
+South San Francisco,Civic Center/UN Plaza,186.692,SSAN,CIVC
+South San Francisco,Colma,15.852,SSAN,COLM
+South San Francisco,Coliseum,5.500,SSAN,COLS
+South San Francisco,Concord,10.184,SSAN,CONC
+South San Francisco,Daly City,70.488,SSAN,DALY
+South San Francisco,Downtown Berkeley,18.508,SSAN,DBRK
+South San Francisco,El Cerrito del Norte,14.052,SSAN,DELN
+South San Francisco,Dublin/Pleasanton,5.132,SSAN,DUBL
+South San Francisco,Embarcadero,183.972,SSAN,EMBR
+South San Francisco,Fremont,2.080,SSAN,FRMT
+South San Francisco,Fruitvale,7.172,SSAN,FTVL
+South San Francisco,Glen Park,27.272,SSAN,GLEN
+South San Francisco,Hayward,4.464,SSAN,HAYW
+South San Francisco,Lafayette,2.416,SSAN,LAFY
+South San Francisco,Lake Merritt,5.128,SSAN,LAKE
+South San Francisco,MacArthur,10.956,SSAN,MCAR
+South San Francisco,Millbrae,19.060,SSAN,MLBR
+South San Francisco,Milpitas,0.716,SSAN,MLPT
+South San Francisco,Montgomery St.,232.008,SSAN,MONT
+South San Francisco,North Berkeley,1.892,SSAN,NBRK
+South San Francisco,North Concord/Martinez,4.148,SSAN,NCON
+South San Francisco,Oakland International Airport (OAK),1.020,SSAN,OAKL
+South San Francisco,Orinda,2.588,SSAN,ORIN
+South San Francisco,Pittsburg Center,1.340,SSAN,PCTR
+South San Francisco,Pleasant Hill/Contra Costa Centre,7.160,SSAN,PHIL
+South San Francisco,Pittsburg/Bay Point,8.184,SSAN,PITT
+South San Francisco,El Cerrito Plaza,5.264,SSAN,PLZA
+South San Francisco,Powell St.,159.108,SSAN,POWL
+South San Francisco,Richmond,9.452,SSAN,RICH
+South San Francisco,Rockridge,5.412,SSAN,ROCK
+South San Francisco,San Leandro,8.280,SSAN,SANL
+South San Francisco,San Bruno,18.100,SSAN,SBRN
+South San Francisco,San Francisco International Airport (SFO),55.464,SSAN,SFIA
+South San Francisco,South Hayward,2.688,SSAN,SHAY
+South San Francisco,South San Francisco,25.448,SSAN,SSAN
+South San Francisco,Union City,1.660,SSAN,UCTY
+South San Francisco,Warm Springs/South Fremont,1.112,SSAN,WARM
+South San Francisco,Walnut Creek,10.836,SSAN,WCRK
+South San Francisco,West Dublin/Pleasanton,1.500,SSAN,WDUB
+South San Francisco,West Oakland,7.344,SSAN,WOAK
+Union City,12th St./Oakland City Center,74.456,UCTY,12TH
+Union City,16th St./Mission,28.300,UCTY,16TH
+Union City,19th St./Oakland,62.848,UCTY,19TH
+Union City,24th St./Mission,12.316,UCTY,24TH
+Union City,Antioch,4.128,UCTY,ANTC
+Union City,Ashby,11.948,UCTY,ASHB
+Union City,Balboa Park,10.220,UCTY,BALB
+Union City,Bay Fair,49.112,UCTY,BAYF
+Union City,Berryessa/North San Jose,78.848,UCTY,BERY
+Union City,Castro Valley,10.688,UCTY,CAST
+Union City,Civic Center/UN Plaza,85.968,UCTY,CIVC
+Union City,Colma,3.740,UCTY,COLM
+Union City,Coliseum,43.880,UCTY,COLS
+Union City,Concord,6.888,UCTY,CONC
+Union City,Daly City,17.808,UCTY,DALY
+Union City,Downtown Berkeley,70.072,UCTY,DBRK
+Union City,El Cerrito del Norte,15.016,UCTY,DELN
+Union City,Dublin/Pleasanton,33.056,UCTY,DUBL
+Union City,Embarcadero,262.092,UCTY,EMBR
+Union City,Fremont,66.428,UCTY,FRMT
+Union City,Fruitvale,55.604,UCTY,FTVL
+Union City,Glen Park,5.668,UCTY,GLEN
+Union City,Hayward,124.612,UCTY,HAYW
+Union City,Lafayette,1.412,UCTY,LAFY
+Union City,Lake Merritt,61.096,UCTY,LAKE
+Union City,MacArthur,21.520,UCTY,MCAR
+Union City,Millbrae,1.720,UCTY,MLBR
+Union City,Milpitas,72.692,UCTY,MLPT
+Union City,Montgomery St.,195.688,UCTY,MONT
+Union City,North Berkeley,7.516,UCTY,NBRK
+Union City,North Concord/Martinez,1.236,UCTY,NCON
+Union City,Oakland International Airport (OAK),6.064,UCTY,OAKL
+Union City,Orinda,1.920,UCTY,ORIN
+Union City,Pittsburg Center,0.644,UCTY,PCTR
+Union City,Pleasant Hill/Contra Costa Centre,3.744,UCTY,PHIL
+Union City,Pittsburg/Bay Point,4.692,UCTY,PITT
+Union City,El Cerrito Plaza,7.536,UCTY,PLZA
+Union City,Powell St.,100.676,UCTY,POWL
+Union City,Richmond,12.608,UCTY,RICH
+Union City,Rockridge,4.084,UCTY,ROCK
+Union City,San Leandro,61.192,UCTY,SANL
+Union City,San Bruno,2.556,UCTY,SBRN
+Union City,San Francisco International Airport (SFO),8.784,UCTY,SFIA
+Union City,South Hayward,48.564,UCTY,SHAY
+Union City,South San Francisco,1.728,UCTY,SSAN
+Union City,Union City,26.624,UCTY,UCTY
+Union City,Warm Springs/South Fremont,64.868,UCTY,WARM
+Union City,Walnut Creek,9.832,UCTY,WCRK
+Union City,West Dublin/Pleasanton,14.192,UCTY,WDUB
+Union City,West Oakland,10.784,UCTY,WOAK
+Warm Springs/South Fremont,12th St./Oakland City Center,27.540,WARM,12TH
+Warm Springs/South Fremont,16th St./Mission,17.672,WARM,16TH
+Warm Springs/South Fremont,19th St./Oakland,36.260,WARM,19TH
+Warm Springs/South Fremont,24th St./Mission,10.204,WARM,24TH
+Warm Springs/South Fremont,Antioch,6.620,WARM,ANTC
+Warm Springs/South Fremont,Ashby,9.136,WARM,ASHB
+Warm Springs/South Fremont,Balboa Park,5.764,WARM,BALB
+Warm Springs/South Fremont,Bay Fair,43.416,WARM,BAYF
+Warm Springs/South Fremont,Berryessa/North San Jose,87.392,WARM,BERY
+Warm Springs/South Fremont,Castro Valley,6.792,WARM,CAST
+Warm Springs/South Fremont,Civic Center/UN Plaza,44.544,WARM,CIVC
+Warm Springs/South Fremont,Colma,0.552,WARM,COLM
+Warm Springs/South Fremont,Coliseum,31.224,WARM,COLS
+Warm Springs/South Fremont,Concord,3.396,WARM,CONC
+Warm Springs/South Fremont,Daly City,11.216,WARM,DALY
+Warm Springs/South Fremont,Downtown Berkeley,36.072,WARM,DBRK
+Warm Springs/South Fremont,El Cerrito del Norte,19.832,WARM,DELN
+Warm Springs/South Fremont,Dublin/Pleasanton,17.356,WARM,DUBL
+Warm Springs/South Fremont,Embarcadero,123.620,WARM,EMBR
+Warm Springs/South Fremont,Fremont,73.244,WARM,FRMT
+Warm Springs/South Fremont,Fruitvale,48.920,WARM,FTVL
+Warm Springs/South Fremont,Glen Park,4.124,WARM,GLEN
+Warm Springs/South Fremont,Hayward,77.760,WARM,HAYW
+Warm Springs/South Fremont,Lafayette,1.188,WARM,LAFY
+Warm Springs/South Fremont,Lake Merritt,35.668,WARM,LAKE
+Warm Springs/South Fremont,MacArthur,18.200,WARM,MCAR
+Warm Springs/South Fremont,Millbrae,0.696,WARM,MLBR
+Warm Springs/South Fremont,Milpitas,71.440,WARM,MLPT
+Warm Springs/South Fremont,Montgomery St.,96.212,WARM,MONT
+Warm Springs/South Fremont,North Berkeley,5.372,WARM,NBRK
+Warm Springs/South Fremont,North Concord/Martinez,1.140,WARM,NCON
+Warm Springs/South Fremont,Oakland International Airport (OAK),3.544,WARM,OAKL
+Warm Springs/South Fremont,Orinda,0.776,WARM,ORIN
+Warm Springs/South Fremont,Pittsburg Center,1.388,WARM,PCTR
+Warm Springs/South Fremont,Pleasant Hill/Contra Costa Centre,4.324,WARM,PHIL
+Warm Springs/South Fremont,Pittsburg/Bay Point,4.088,WARM,PITT
+Warm Springs/South Fremont,El Cerrito Plaza,6.100,WARM,PLZA
+Warm Springs/South Fremont,Powell St.,41.040,WARM,POWL
+Warm Springs/South Fremont,Richmond,9.612,WARM,RICH
+Warm Springs/South Fremont,Rockridge,2.068,WARM,ROCK
+Warm Springs/South Fremont,San Leandro,48.848,WARM,SANL
+Warm Springs/South Fremont,San Bruno,0.544,WARM,SBRN
+Warm Springs/South Fremont,San Francisco International Airport (SFO),7.412,WARM,SFIA
+Warm Springs/South Fremont,South Hayward,66.144,WARM,SHAY
+Warm Springs/South Fremont,South San Francisco,1.048,WARM,SSAN
+Warm Springs/South Fremont,Union City,76.480,WARM,UCTY
+Warm Springs/South Fremont,Warm Springs/South Fremont,15.048,WARM,WARM
+Warm Springs/South Fremont,Walnut Creek,2.992,WARM,WCRK
+Warm Springs/South Fremont,West Dublin/Pleasanton,6.888,WARM,WDUB
+Warm Springs/South Fremont,West Oakland,4.980,WARM,WOAK
+Walnut Creek,12th St./Oakland City Center,113.316,WCRK,12TH
+Walnut Creek,16th St./Mission,53.488,WCRK,16TH
+Walnut Creek,19th St./Oakland,115.452,WCRK,19TH
+Walnut Creek,24th St./Mission,30.636,WCRK,24TH
+Walnut Creek,Antioch,65.680,WCRK,ANTC
+Walnut Creek,Ashby,7.316,WCRK,ASHB
+Walnut Creek,Balboa Park,19.672,WCRK,BALB
+Walnut Creek,Bay Fair,7.624,WCRK,BAYF
+Walnut Creek,Berryessa/North San Jose,8.000,WCRK,BERY
+Walnut Creek,Castro Valley,1.616,WCRK,CAST
+Walnut Creek,Civic Center/UN Plaza,169.376,WCRK,CIVC
+Walnut Creek,Colma,8.704,WCRK,COLM
+Walnut Creek,Coliseum,10.748,WCRK,COLS
+Walnut Creek,Concord,147.184,WCRK,CONC
+Walnut Creek,Daly City,28.972,WCRK,DALY
+Walnut Creek,Downtown Berkeley,60.608,WCRK,DBRK
+Walnut Creek,El Cerrito del Norte,24.080,WCRK,DELN
+Walnut Creek,Dublin/Pleasanton,3.488,WCRK,DUBL
+Walnut Creek,Embarcadero,664.584,WCRK,EMBR
+Walnut Creek,Fremont,7.376,WCRK,FRMT
+Walnut Creek,Fruitvale,19.804,WCRK,FTVL
+Walnut Creek,Glen Park,16.320,WCRK,GLEN
+Walnut Creek,Hayward,10.096,WCRK,HAYW
+Walnut Creek,Lafayette,45.604,WCRK,LAFY
+Walnut Creek,Lake Merritt,14.588,WCRK,LAKE
+Walnut Creek,MacArthur,71.784,WCRK,MCAR
+Walnut Creek,Millbrae,10.468,WCRK,MLBR
+Walnut Creek,Milpitas,5.360,WCRK,MLPT
+Walnut Creek,Montgomery St.,445.664,WCRK,MONT
+Walnut Creek,North Berkeley,12.404,WCRK,NBRK
+Walnut Creek,North Concord/Martinez,16.996,WCRK,NCON
+Walnut Creek,Oakland International Airport (OAK),13.388,WCRK,OAKL
+Walnut Creek,Orinda,28.596,WCRK,ORIN
+Walnut Creek,Pittsburg Center,28.052,WCRK,PCTR
+Walnut Creek,Pleasant Hill/Contra Costa Centre,63.020,WCRK,PHIL
+Walnut Creek,Pittsburg/Bay Point,88.232,WCRK,PITT
+Walnut Creek,El Cerrito Plaza,14.016,WCRK,PLZA
+Walnut Creek,Powell St.,188.456,WCRK,POWL
+Walnut Creek,Richmond,18.080,WCRK,RICH
+Walnut Creek,Rockridge,94.016,WCRK,ROCK
+Walnut Creek,San Leandro,12.896,WCRK,SANL
+Walnut Creek,San Bruno,9.716,WCRK,SBRN
+Walnut Creek,San Francisco International Airport (SFO),107.076,WCRK,SFIA
+Walnut Creek,South Hayward,6.868,WCRK,SHAY
+Walnut Creek,South San Francisco,10.388,WCRK,SSAN
+Walnut Creek,Union City,11.208,WCRK,UCTY
+Walnut Creek,Warm Springs/South Fremont,2.160,WCRK,WARM
+Walnut Creek,Walnut Creek,28.564,WCRK,WCRK
+Walnut Creek,West Dublin/Pleasanton,1.272,WCRK,WDUB
+Walnut Creek,West Oakland,9.436,WCRK,WOAK
+West Dublin/Pleasanton,12th St./Oakland City Center,36.644,WDUB,12TH
+West Dublin/Pleasanton,16th St./Mission,28.320,WDUB,16TH
+West Dublin/Pleasanton,19th St./Oakland,28.028,WDUB,19TH
+West Dublin/Pleasanton,24th St./Mission,14.792,WDUB,24TH
+West Dublin/Pleasanton,Antioch,1.080,WDUB,ANTC
+West Dublin/Pleasanton,Ashby,3.760,WDUB,ASHB
+West Dublin/Pleasanton,Balboa Park,6.200,WDUB,BALB
+West Dublin/Pleasanton,Bay Fair,43.824,WDUB,BAYF
+West Dublin/Pleasanton,Berryessa/North San Jose,11.708,WDUB,BERY
+West Dublin/Pleasanton,Castro Valley,43.140,WDUB,CAST
+West Dublin/Pleasanton,Civic Center/UN Plaza,78.136,WDUB,CIVC
+West Dublin/Pleasanton,Colma,0.420,WDUB,COLM
+West Dublin/Pleasanton,Coliseum,21.748,WDUB,COLS
+West Dublin/Pleasanton,Concord,3.536,WDUB,CONC
+West Dublin/Pleasanton,Daly City,16.708,WDUB,DALY
+West Dublin/Pleasanton,Downtown Berkeley,18.736,WDUB,DBRK
+West Dublin/Pleasanton,El Cerrito del Norte,5.764,WDUB,DELN
+West Dublin/Pleasanton,Dublin/Pleasanton,21.128,WDUB,DUBL
+West Dublin/Pleasanton,Embarcadero,313.868,WDUB,EMBR
+West Dublin/Pleasanton,Fremont,12.848,WDUB,FRMT
+West Dublin/Pleasanton,Fruitvale,33.884,WDUB,FTVL
+West Dublin/Pleasanton,Glen Park,8.168,WDUB,GLEN
+West Dublin/Pleasanton,Hayward,21.744,WDUB,HAYW
+West Dublin/Pleasanton,Lafayette,0.224,WDUB,LAFY
+West Dublin/Pleasanton,Lake Merritt,42.244,WDUB,LAKE
+West Dublin/Pleasanton,MacArthur,12.240,WDUB,MCAR
+West Dublin/Pleasanton,Millbrae,2.400,WDUB,MLBR
+West Dublin/Pleasanton,Milpitas,8.264,WDUB,MLPT
+West Dublin/Pleasanton,Montgomery St.,201.636,WDUB,MONT
+West Dublin/Pleasanton,North Berkeley,1.804,WDUB,NBRK
+West Dublin/Pleasanton,North Concord/Martinez,0.176,WDUB,NCON
+West Dublin/Pleasanton,Oakland International Airport (OAK),9.824,WDUB,OAKL
+West Dublin/Pleasanton,Orinda,0.228,WDUB,ORIN
+West Dublin/Pleasanton,Pittsburg Center,1.052,WDUB,PCTR
+West Dublin/Pleasanton,Pleasant Hill/Contra Costa Centre,2.072,WDUB,PHIL
+West Dublin/Pleasanton,Pittsburg/Bay Point,2.056,WDUB,PITT
+West Dublin/Pleasanton,El Cerrito Plaza,4.876,WDUB,PLZA
+West Dublin/Pleasanton,Powell St.,90.824,WDUB,POWL
+West Dublin/Pleasanton,Richmond,4.404,WDUB,RICH
+West Dublin/Pleasanton,Rockridge,1.648,WDUB,ROCK
+West Dublin/Pleasanton,San Leandro,38.256,WDUB,SANL
+West Dublin/Pleasanton,San Bruno,1.380,WDUB,SBRN
+West Dublin/Pleasanton,San Francisco International Airport (SFO),19.288,WDUB,SFIA
+West Dublin/Pleasanton,South Hayward,14.828,WDUB,SHAY
+West Dublin/Pleasanton,South San Francisco,1.384,WDUB,SSAN
+West Dublin/Pleasanton,Union City,14.964,WDUB,UCTY
+West Dublin/Pleasanton,Warm Springs/South Fremont,5.204,WDUB,WARM
+West Dublin/Pleasanton,Walnut Creek,1.260,WDUB,WCRK
+West Dublin/Pleasanton,West Dublin/Pleasanton,18.364,WDUB,WDUB
+West Dublin/Pleasanton,West Oakland,5.324,WDUB,WOAK
+West Oakland,12th St./Oakland City Center,42.424,WOAK,12TH
+West Oakland,16th St./Mission,229.000,WOAK,16TH
+West Oakland,19th St./Oakland,36.608,WOAK,19TH
+West Oakland,24th St./Mission,146.364,WOAK,24TH
+West Oakland,Antioch,11.424,WOAK,ANTC
+West Oakland,Ashby,12.324,WOAK,ASHB
+West Oakland,Balboa Park,52.116,WOAK,BALB
+West Oakland,Bay Fair,25.836,WOAK,BAYF
+West Oakland,Berryessa/North San Jose,9.452,WOAK,BERY
+West Oakland,Castro Valley,7.912,WOAK,CAST
+West Oakland,Civic Center/UN Plaza,474.852,WOAK,CIVC
+West Oakland,Colma,9.820,WOAK,COLM
+West Oakland,Coliseum,52.844,WOAK,COLS
+West Oakland,Concord,11.692,WOAK,CONC
+West Oakland,Daly City,46.800,WOAK,DALY
+West Oakland,Downtown Berkeley,40.572,WOAK,DBRK
+West Oakland,El Cerrito del Norte,23.988,WOAK,DELN
+West Oakland,Dublin/Pleasanton,16.892,WOAK,DUBL
+West Oakland,Embarcadero,1033.332,WOAK,EMBR
+West Oakland,Fremont,8.912,WOAK,FRMT
+West Oakland,Fruitvale,66.760,WOAK,FTVL
+West Oakland,Glen Park,45.232,WOAK,GLEN
+West Oakland,Hayward,22.524,WOAK,HAYW
+West Oakland,Lafayette,2.648,WOAK,LAFY
+West Oakland,Lake Merritt,17.716,WOAK,LAKE
+West Oakland,MacArthur,30.668,WOAK,MCAR
+West Oakland,Millbrae,16.128,WOAK,MLBR
+West Oakland,Milpitas,5.368,WOAK,MLPT
+West Oakland,Montgomery St.,654.260,WOAK,MONT
+West Oakland,North Berkeley,6.728,WOAK,NBRK
+West Oakland,North Concord/Martinez,2.380,WOAK,NCON
+West Oakland,Oakland International Airport (OAK),4.164,WOAK,OAKL
+West Oakland,Orinda,2.468,WOAK,ORIN
+West Oakland,Pittsburg Center,6.828,WOAK,PCTR
+West Oakland,Pleasant Hill/Contra Costa Centre,8.720,WOAK,PHIL
+West Oakland,Pittsburg/Bay Point,13.004,WOAK,PITT
+West Oakland,El Cerrito Plaza,7.476,WOAK,PLZA
+West Oakland,Powell St.,508.980,WOAK,POWL
+West Oakland,Richmond,20.128,WOAK,RICH
+West Oakland,Rockridge,16.700,WOAK,ROCK
+West Oakland,San Leandro,32.828,WOAK,SANL
+West Oakland,San Bruno,20.652,WOAK,SBRN
+West Oakland,San Francisco International Airport (SFO),98.884,WOAK,SFIA
+West Oakland,South Hayward,11.432,WOAK,SHAY
+West Oakland,South San Francisco,8.676,WOAK,SSAN
+West Oakland,Union City,11.532,WOAK,UCTY
+West Oakland,Warm Springs/South Fremont,4.468,WOAK,WARM
+West Oakland,Walnut Creek,9.208,WOAK,WCRK
+West Oakland,West Dublin/Pleasanton,4.824,WOAK,WDUB
+West Oakland,West Oakland,25.100,WOAK,WOAK

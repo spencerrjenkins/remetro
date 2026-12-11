@@ -1,0 +1,558 @@
+# bayarea_operations_reference.yaml
+# Sourced operating parameters for a San Francisco Bay Area (9-county) metro sketch-planning model.
+# "Existing metro" = BART (HR + eBART YR + Oakland Airport Connector MG), Caltrain, SMART, Muni Metro LR
+# (J/K/L/M/N/T/S), VTA LR. Excludes Amtrak, ACE, Muni historic streetcars (NTD mode SR) and cable cars (CC).
+# All sources accessed 2026-12-11. "pdf_page" = page index of the PDF file as fetched (not the printed page number).
+# Values marked DERIVED are computed from sourced values; values marked ASSUMPTION are not directly sourced.
+# Fiscal-year note: BART, SFMTA, VTA, Caltrain (PCJPB) and SMART all use a July 1 - June 30 fiscal year, and NTD
+# "report_year N" = agency FY N (FY2025 = Jul 2024 - Jun 2025). Confirmed for SMART (NTD 2025 UPT 1,123,686 = SMART
+# FY25 total 1,123,685) and VTA (NTD 2019 UPT 8,437,926 = VTA Jul'18-Jun'19 total 8,437,927), BART (ACFR Table 22 = NTD).
+# Downloaded copies of every file cited live in downloads_ops/ next to this file (untrusted data; parsed with python -I).
+
+meta:
+  access_date: 2026-12-11
+  compiled_by: automated research pass (Claude); every value tied to a fetched URL or a downloaded file
+  conventions:
+    currency: nominal USD unless stated
+    ntd_modes: "HR heavy rail; YR hybrid rail (eBART); MG monorail/automated guideway (Oakland Airport Connector); LR light rail; CR commuter rail. TOS DO = directly operated, PT = purchased transportation"
+    ntd_ids: {BART: "90003", SFMTA: "90015", VTA: "90013", Caltrain_PCJPB: "90134", SMART: "90299"}
+  ridership_definitions:
+    BART: >
+      BART's own ridership ("trips", "average weekday ridership") counts EXITS at fare gates: one per linked
+      BART journey, regardless of line changes and including eBART/OAC legs (no gate at the Pittsburg/Bay Point
+      HR<->eBART cross-platform transfer, Coliseum<->OAC transfer is inside paid area). NTD UPT counts unlinked
+      boardings per mode, so NTD HR+YR+MG UPT > exits.
+    Caltrain: >
+      Caltrain's monthly/fiscal "average weekday ridership (AWR)" is a fare-media-sales model estimate
+      (since Nov 2023); pre-2020 annual counts were full onboard boardings censuses reported as average
+      MID-weekday (Tue-Thu) ridership (AMWR). Caltrain is a single mode, so boardings ~ linked Caltrain trips.
+      Caltrain says its NTD UPT (random ride checks) has recently been HIGHER than its fare-media-model figures.
+    SMART: "Boardings (single line, so ~linked SMART trips). SMART's FY totals equal NTD UPT."
+    Muni_Metro: "SFMTA APC boardings by route (unlinked; transfers between Metro lines count twice). Excludes F/E historic streetcar and cable car."
+    VTA_LR: "Boardings (unlinked)."
+    NTD_UPT: "Unlinked passenger trips = boardings per vehicle/mode; each transfer adds one UPT."
+
+# ---------------------------------------------------------------------------
+# 1. Average weekday ridership by system
+# ---------------------------------------------------------------------------
+weekday_ridership:
+
+  BART:
+    unit: average weekday EXITS (linked BART trips, incl. eBART and OAC legs)
+    fy2019:
+      avg_weekday_exits: 410774
+      annual_exits: 118103041
+      avg_saturday_exits: 161430
+      avg_sunday_exits: 116481
+      source_url: https://www.bart.gov/sites/default/files/docs/BART_Ridership_FY73_FY20.xlsx
+      location: sheet "From 1973", row FY19 (Total Annual Exits 118103041; Average Weekday Exits 410774.417)
+      saved_copy: downloads_ops/bart_ridership_fy73_fy20.xlsx
+      confidence: high
+      cross_check: >
+        Same FY19 weekday value (410774.417) is the "Total" row of
+        https://www.bart.gov/sites/default/files/docs/FY%20Avg%20Wkdy%20Exits%20by%20Station_7.xlsx (Sheet1, col FY19),
+        which also gives FY99-FY20 by station (saved: downloads_ops/bart_fy_avg_wkdy_exits_by_station.xlsx).
+    fy2024:
+      avg_weekday_exits: 162000
+      annual_trips: 49600000
+      source_url: https://www.bart.gov/sites/default/files/2025-12/FY25%20Annual%20Comprehensive%20Financial%20Report%20-%2006302025.pdf
+      location: pdf_page 24, MD&A Operating Revenues ("Average weekday ridership in fiscal year 2025 was 172,000 exits compared to 162,000 exits in fiscal year 2024 ... 52,700,000 trips ... 49,600,000 trips in fiscal year 2024")
+      confidence: high (rounded to nearest 1,000 in source)
+    fy2025:
+      avg_weekday_exits: 172000
+      annual_trips: 52700000
+      source_url: https://www.bart.gov/sites/default/files/2025-12/FY25%20Annual%20Comprehensive%20Financial%20Report%20-%2006302025.pdf
+      location: pdf_page 24 (same sentence as above); ACFR also says ridership/fare revenue were 51%/45% of 2019 levels
+      confidence: high (rounded)
+    fy2026_forecast_monthly_avg_weekday_range: [164000, 189000]   # forecast, not actual
+    fy2026_forecast_annual_trips: 54200000
+    fy2026_forecast_source: ACFR FY25 (url above), pdf_page 10 "Ridership Outlook" ("Average weekday ridership on a monthly basis is forecast to range between 164,000 and 189,000")
+    calendar_2024:
+      avg_weekday: 165502
+      avg_saturday: 92381
+      avg_sunday: 71034
+      total_trips: 50656380
+      source_url: https://www.bart.gov/about/reports/ridership
+      location: page text "2024 Calendar Year Average Ridership" block
+      confidence: high
+    calendar_2025:
+      avg_weekday: 180649
+      avg_saturday: 108449
+      avg_sunday: 78691
+      total_trips: 55610841
+      source_url: https://www.bart.gov/about/reports/ridership
+      location: page text "2025 Calendar Year Average Ridership" block
+      confidence: high
+    note: >
+      Monthly OD matrices for Jan-Nov 2026 are linked on the ridership page (Ridership_2026MM.xlsx) - not downloaded.
+      Station-level FY weekday exits only published through FY20 in the xlsx above.
+
+  Caltrain:
+    unit: average weekday ridership (boardings; Caltrain fare-media model since Nov 2023)
+    fy2019_context:
+      avg_midweekday_ridership_AMWR_2019_count: 63597
+      count_period: 2019-01-22 to 2019-02-19 (Tue-Thu onboard census)
+      source_url: https://www.caltrain.com/media/1359/download
+      location: Caltrain 2019 Annual Passenger Count Key Findings report (methodology pdf_page 6); AMWR 63,597 also in FY2024 ridership CAC deck (https://www.caltrain.com/media/34076/download, pdf_page 10, "TOTAL 63,597")
+      confidence: high (but AMWR, not all-weekday AWR; Mon/Fri were ~1% and ~9% lower pre-pandemic per FY2025 report p.11)
+      ntd_fy2019_annual_upt: 17662773   # see NTD section
+      note: An all-weekday FY2019 AWR figure was not located as a single published number.
+    fy2024:
+      avg_weekday_ridership: NOT FOUND as a full-FY figure (Caltrain changed estimation method mid-year)
+      amwr_nov2023_jun2024: 23477
+      avg_weekday_oct2023_jun2024: 21494
+      annual_ridership_fare_model: 6200000   # "9.1 million, up 47% from FY2024"; 6.2M per board reports quoted in search; 9.1/1.47 = 6.19M DERIVED
+      ntd_avg_typical_weekday_upt: 24660   # NTD Service dataset; see NTD section
+      source_url: https://www.caltrain.com/media/35885
+      location: FY2025 Annual Ridership Report pdf_page 10 Table 2 (weekday 21,494 for Oct 2023-Jun 2024) and pdf_page 14 Table 4 (FY2024* AMWR 23,477, Nov 2023-Jun 2024)
+      confidence: medium (partial-year)
+    fy2025:
+      avg_weekday_ridership_AWR: 29754
+      avg_monthly_total: 760386
+      annual_total: 9100000
+      june_2025_awr: 39872
+      avg_weekday_oct2024_jun2025_post_electrification: 31450
+      amwr_fy2025: 32448
+      source_url: https://www.caltrain.com/media/35885
+      location: pdf_page 9 section 6.1 ("average weekday ridership (AWR) of 29,754 for the fiscal year"); pdf_page 10 Table 2; pdf_page 14 Table 4
+      confidence: high (fare-media model; NTD FY2025 weekday UPT 34,791 is ~17% higher)
+    note: Electrified service began Sept 2024; FY2025 is a mixed diesel/EMU year, weekday ridership rose through the year.
+
+  SMART:
+    unit: average weekday boardings
+    source_url: https://www.sonomamarintrain.org/sites/default/files/Documents/SMART%20Ridership%20Web%20Posting_9.26.xlsx
+    location: Sheet1, "Average Weekday Ridership" block, row "Annual Average"
+    saved_copy: downloads_ops/smart_ridership_9.26.xlsx
+    fy2019: {avg_weekday: 2420, annual_total: 716847}
+    fy2024: {avg_weekday: 2772, annual_total: 850270}
+    fy2025: {avg_weekday: 3616, annual_total: 1123685}
+    fy2026: {avg_weekday: 4677, annual_total: 1475994}
+    fy2027_jul_sep_2026: {avg_weekday: 5691, total_3_months: 475680}
+    confidence: high
+    note: Windsor extension opened late May 2025 (affects FY2025 tail). FY totals match NTD UPT (FY2025 NTD 1,123,686).
+
+  Muni_Metro:
+    unit: SFMTA APC average weekday boardings per route (unlinked), Muni Metro category only
+    source_url: https://transtat.sfmta.com/t/public/views/RidershipbyRoute/RidershipbyRouteTableDownload.csv
+    landing_page: https://www.sfmta.com/reports/average-daily-muni-boardings-route-and-month-pre-pandemic-present
+    saved_copy: downloads_ops/sfmta_ridership_by_route.csv (14,554 rows, Jan 2019 - Nov 2026); monthly Metro extract downloads_ops/muni_metro_monthly_weekday.txt
+    method: >
+      DERIVED - for each month, sum the "Weekday" Average Daily Boardings of all routes with Service Category
+      "Muni Metro"; then take the simple mean of the 12 monthly totals in the period (not weighted by weekdays/month).
+      Per-line values = mean over the 12 months of that line (months the line did not run count as 0, so line values
+      sum to the total). Series starts Jan 2019, so FY2019 (Jul 2018-Jun 2019) is not available; CY2019 used instead.
+    cy2019:
+      metro_total_avg_weekday: 161783
+      by_line: {J: 14992, KT: 34692, L: 32650, M: 31575, N: 47875}
+      note: K and T were interlined as "KT" in 2019; no S shuttle reported.
+    fy2024:
+      metro_total_avg_weekday: 89075
+      by_line: {J: 6958, K: 13758, KT: 525, M: 19550, N: 27800, S: 3067, T: 17417}
+      note: L Taraval was bus-substituted (no Metro-category L rows) until Sept 2024.
+    cy2024:
+      metro_total_avg_weekday: 92892
+      by_line: {J: 7158, K: 13367, L: 3575, M: 18733, N: 28833, S: 2308, T: 18917}
+    fy2025:
+      metro_total_avg_weekday: 98958
+      by_line: {J: 7042, K: 11650, KT: 1250, L: 11383, M: 17975, N: 30117, S: 675, T: 18867}
+      note: L rail resumed Sept 2024 (full-month L ~13,500-16,400 from Oct 2024). KT rows Feb-Mar 2025 reflect temporary K/T interlining.
+    cy2025:
+      metro_total_avg_weekday: 107658
+      by_line: {J: 7100, K: 12150, KT: 1250, L: 16050, M: 18608, N: 32092, T: 20408}
+    fy2026:
+      metro_total_avg_weekday: 116475
+      by_line: {J: 7525, K: 13975, L: 17283, M: 19442, N: 34358, T: 23892}
+    latest_months: {2026-09: 131200, 2026-10: 134200, 2026-11: 118500}
+    confidence: high for values (agency APC data; SFMTA notes results may change as data quality improves); medium for period averaging method
+    cross_check: NTD SFMTA LR average typical weekday UPT FY2025 = 96,618; FY2024 = 86,951 (see NTD section)
+    all_muni_routes_context: "Same CSV, sum of all routes' weekday averages: CY2019 ~701,000; FY2025 ~502,600 (DERIVED, includes bus; excludes streetcar/cable car)"
+
+  VTA_LR:
+    unit: average weekday boardings
+    fy2018:
+      avg_weekday_boardings: 27361
+      source_url: http://santaclaravta.iqm2.com/Citizens/FileOpen.aspx?Type=4&ID=8781&MeetingID=3016
+      location: FY2019 Q2 Transit Operations Performance Report, pdf_page 13 KPI table, "LIGHT RAIL OPERATIONS - Average Weekday Boarding Riders", FY2018 Annual column
+      confidence: high
+    fy2019_h1:
+      avg_weekday_boardings: 27947
+      period: Jul-Dec 2018
+      source_url: http://santaclaravta.iqm2.com/Citizens/FileOpen.aspx?Type=4&ID=8781&MeetingID=3016
+      location: same report, pdf_page 13 KPI table (FY 2019 Q2 column) and narrative ("Average weekday ridership was 27,947, up 1.4%")
+      confidence: high
+    fy2019_full_year:
+      avg_weekday_boardings: NOT FOUND
+      annual_boardings: 8437927
+      source_url: https://www.vta.org/sites/default/files/documents/board_correspondence_080219.pdf
+      location: 'VTA Ridership for June 2019 memo, pdf_page 13, fiscal-year-to-date table ("Light Rail 8,437,927", Jul 2018 - Jun 2019)'
+    fy2024:
+      avg_weekday_boardings_agency: NOT FOUND as a fiscal-year figure
+      ntd_avg_typical_weekday_upt: 14399
+      calendar_2024_total_lr: 4916757   # from VTA board correspondence per search summary - NOT independently re-fetched
+    fy2025:
+      avg_weekday_boardings_agency: NOT FOUND as a fiscal-year figure
+      ntd_avg_typical_weekday_upt: 14622
+      note: March 2025 ATU strike suspended most service (VTA reports March 2025 LR ridership -72%); NTD typical-weekday excludes atypical days.
+    monthly_points:
+      - month: 2025-07
+        avg_weekday_lr: "~15,940 (search-extracted; VTA memo text confirms total monthly LR ridership 422,069 = +3.1% vs Jul 2024)"
+        source_url: https://www.vta.org/sites/default/files/2025-09/board%20correspondence%2009_05_25_0.pdf
+        location: pdf_page 20-21, "VTA Ridership for July 2025"
+        confidence: medium (weekday figure not re-verified in extracted text)
+
+# ---------------------------------------------------------------------------
+# 2. NTD annual data (TS2.1 time series, report years 2019, 2024, 2025)
+# ---------------------------------------------------------------------------
+ntd:
+  source_datasets:
+    ts21: {id: npsm-38gk, name: "2025 NTD Annual Data - Service Data and Operating Expenses by Mode (Time Series 2.1)", api: "https://data.transportation.gov/resource/npsm-38gk.csv?$where=((ntd_id='90003' AND mode in('HR','YR','MG')) OR (ntd_id in('90015','90013') AND mode='LR') OR (ntd_id in('90134','90299') AND mode='CR')) AND report_year in('2019','2023','2024','2025')&$limit=50000"}
+    service: {id: wwdp-t4re, name: "2022 - 2025 NTD Annual Data - Service (by Mode and Time Period)", api: "https://data.transportation.gov/resource/wwdp-t4re.csv?$where=((_5_digit_ntd_id='90003' AND mode in('HR','YR','MG')) OR (_5_digit_ntd_id in('90015','90013') AND mode='LR') OR (_5_digit_ntd_id in('90134','90299') AND mode='CR'))&$limit=5000"}
+  saved_extracts: [downloads_ops/bayarea_ts21_rail.csv, downloads_ops/bayarea_service_rail.csv]
+  latest_report_year_available: 2025   # = FY2025; all five agencies have 2025 rows
+  location: "TS2.1 rows keyed by (ntd_id, mode, type_of_service, field, report_year); value column 'value'. Service dataset: time_period 'Annual Total' / 'Average Typical Weekday'."
+  confidence: high (FTA published data)
+  derived_fields: "opex_per_vrh, opex_per_vrm, opex_per_upt, upt_per_vrh are DERIVED (opex / VRH etc.)"
+  repo_cross_check: >
+    BART HR rows in repo file data/reference/ntd_ts21_heavy_rail_extract.csv (2015-2025) are identical to the values
+    below for 2019/2024/2025 (same dataset npsm-38gk).
+
+  BART_HR:   # 90003 HR DO (Fleet of the Future cars; main system)
+    report_year_2025: {upt: 56592868, pmt: 793272603, vrm: 67749001, vrh: 2166352, opex: 885628745, fares: 236627027, drm: 233.8, voms: 380, opex_per_vrh: 408.81, opex_per_vrm: 13.07, opex_per_upt: 15.65, upt_per_vrh: 26.12, avg_typical_weekday_upt: 182900, weekday_days: 262, trains_in_operation_peak: 55, train_revenue_hours: 319869, avg_speed_mph: 31.27, aptl_mi: 14.02}
+    report_year_2024: {upt: 53222212, pmt: 740857064, vrm: 71858025, vrh: 2273862, opex: 851562085, fares: 211709150, drm: 233.8, voms: 566, opex_per_vrh: 374.50, opex_per_vrm: 11.85, opex_per_upt: 16.00, upt_per_vrh: 23.41, avg_typical_weekday_upt: 173243, weekday_days: 252, trains_in_operation_peak: 55, train_revenue_hours: 313742, avg_speed_mph: 31.60, aptl_mi: 13.92}
+    report_year_2019: {upt: 125105460, pmt: 1756364558, vrm: 77986155, vrh: 2225056, opex: 651029953, fares: 469865645, drm: 219.56, voms: 588, opex_per_vrh: 292.59, opex_per_vrm: 8.35, opex_per_upt: 5.20, upt_per_vrh: 56.23}
+    flags: >
+      (a) VOMS drops 566 (2024) -> 380 (2025) while peak trains_in_operation stays 55; 566/55 = 10.3 cars/train is
+      impossible (max 10), so at least one of these fields is inconsistent - treat VOMS and trains_in_operation as
+      low confidence. (b) 2019 HR VRH (2,225,056) is numerically identical to 2019 YR UPT (2,225,056); both are
+      confirmed in BART's FY25 ACFR (Tables 22/23) so treat as coincidence, but note it. (c) BART ACFR Table 22 shows
+      FY2025 HR opex 886,095,700 vs NTD 885,628,745 (ACFR note: certain expenses such as leases excluded for NTD).
+    acfr_cross_check:
+      source_url: https://www.bart.gov/sites/default/files/2025-12/FY25%20Annual%20Comprehensive%20Financial%20Report%20-%2006302025.pdf
+      location: pdf_page 164 (Table 22 "Operating Information by mode", FY2016-2025, source NTD) and pdf_page 166 (Table 23 boardings by mode)
+      rail_cars_heavy_rail_fy2025: 974
+      rail_cars_heavy_rail_fy2024: 765
+      passenger_stations_HR_fy2025: 48   # NTD counts Pittsburg/Bay Point (C88) transfer platform once
+      train_revenue_miles_HR_fy2025: 9991986
+  BART_YR_eBART:   # 90003 YR DO (Stadler GTW DMUs, Pittsburg/Bay Point - Antioch)
+    report_year_2025: {upt: 1377300, pmt: 9639599, vrm: 1147819, vrh: 43552, opex: 24513178, drm: 17.32, voms: 14, opex_per_vrh: 562.85, opex_per_upt: 17.80, avg_typical_weekday_upt: 4663}
+    report_year_2024: {upt: 1273133, pmt: 8986977, vrm: 1113639, vrh: 40079, opex: 22463561, drm: 17.32, voms: 14, opex_per_vrh: 560.48, opex_per_upt: 17.64, avg_typical_weekday_upt: 4402}
+    report_year_2019: {upt: 2225056, pmt: 15283299, vrm: 1290971, vrh: 41924, opex: 13880433, drm: 17.32, voms: 14, opex_per_vrh: 331.09}
+    note: ACFR footnote - each eBART train reported as 2 units; fleet 16 units (8 DMU cars per bart.gov facts page).
+  BART_MG_OAC:   # 90003 MG PT (Oakland Airport Connector cable-hauled people mover, purchased transportation)
+    report_year_2025: {upt: 398541, pmt: 1267360, vrm: 247826, vrh: 19686, opex: 8707635, drm: 6.36, voms: 2, opex_per_vrh: 442.33, opex_per_upt: 21.85, avg_typical_weekday_upt: 1187}
+    report_year_2024: {upt: 432021, pmt: 1373827, vrm: 258320, vrh: 19949, opex: 8883741, drm: 6.36, voms: 2, opex_per_vrh: 445.32, opex_per_upt: 20.56, avg_typical_weekday_upt: 1304}
+    report_year_2019: {upt: 886515, pmt: 2819118, vrm: 388584, vrh: 19815, opex: 7752447, drm: 6.36, voms: 3, opex_per_vrh: 391.24}
+    note: ACFR footnote - each 3-car OAC train is reported as a single unit (4 units total).
+  SFMTA_LR_Muni_Metro:   # 90015 LR DO (excludes SR historic streetcar and CC cable car modes)
+    report_year_2025: {upt: 31495404, pmt: 73686381, vrm: 5567403, vrh: 652320, opex: 257930977, fares: 17726988, drm: 67.44, voms: 125, opex_per_vrh: 395.41, opex_per_vrm: 46.33, opex_per_upt: 8.19, upt_per_vrh: 48.28, avg_typical_weekday_upt: 96618, trains_in_operation_peak: 125, train_revenue_hours: 353012, avg_speed_mph: 8.53, aptl_mi: 2.34}
+    report_year_2024: {upt: 28230682, pmt: 66007121, vrm: 4977464, vrh: 584384, opex: 240826682, fares: 14182210, drm: 67.44, voms: 109, opex_per_vrh: 412.10, opex_per_vrm: 48.38, opex_per_upt: 8.53, upt_per_vrh: 48.31, avg_typical_weekday_upt: 86951, trains_in_operation_peak: 109, avg_speed_mph: 8.52, aptl_mi: 2.34}
+    report_year_2019: {upt: 49795740, pmt: 136469594, vrm: 5565605, vrh: 587846, opex: 210499148, fares: 39254151, drm: 64.4, voms: 146, opex_per_vrh: 358.09, opex_per_vrm: 37.82, opex_per_upt: 4.23, upt_per_vrh: 84.71}
+    flag: trains_in_operation equals VOMS (125/125, 109/109) - SFMTA appears to report cars, not trains, in that field; VRH/train-revenue-hours = 1.85 cars per train (2025) DERIVED.
+  VTA_LR:   # 90013 LR DO
+    report_year_2025: {upt: 4438300, pmt: 21117759, vrm: 2467240, vrh: 177268, opex: 141489069, fares: 4374938, drm: 80.96, voms: 38, opex_per_vrh: 798.16, opex_per_vrm: 57.35, opex_per_upt: 31.88, upt_per_vrh: 25.04, avg_typical_weekday_upt: 14622, weekday_days: 240, trains_in_operation_peak: 29, avg_speed_mph: 13.92, aptl_mi: 4.76}
+    report_year_2024: {upt: 4723010, pmt: 24410341, vrm: 2618995, vrh: 186281, opex: 136390816, fares: 4945552, drm: 80.96, voms: 38, opex_per_vrh: 732.18, opex_per_vrm: 52.08, opex_per_upt: 28.88, upt_per_vrh: 25.35, avg_typical_weekday_upt: 14399, trains_in_operation_peak: 29, avg_speed_mph: 14.06, aptl_mi: 5.17}
+    report_year_2019: {upt: 8437926, pmt: 49376217, vrm: 3539847, vrh: 223054, opex: 127886958, fares: 8872457, drm: 80.96, voms: 57, opex_per_vrh: 573.35, opex_per_vrm: 36.13, opex_per_upt: 15.16, upt_per_vrh: 37.83}
+    note: FY2025 includes the March 2025 strike (240 weekday days operated vs ~254 normal), which depresses VRH and inflates opex/VRH.
+  Caltrain_CR:   # 90134 CR PT (operated under contract, TASI)
+    report_year_2025: {upt: 11011874, pmt: 213306976, vrm: 10398346, vrh: 296062, opex: 218839778, fares: 58720456, drm: 153.36, voms: 110, opex_per_vrh: 739.17, opex_per_vrm: 21.05, opex_per_upt: 19.87, upt_per_vrh: 37.19, avg_typical_weekday_upt: 34791, trains_in_operation_peak: 18, train_revenue_hours: 46261, avg_speed_mph: 35.12, aptl_mi: 19.37}
+    report_year_2024: {upt: 7405005, pmt: 144203482, vrm: 6061675, vrh: 193884, opex: 192737616, fares: 46896061, drm: 153.36, voms: 72, opex_per_vrh: 994.09, opex_per_vrm: 31.80, opex_per_upt: 26.03, upt_per_vrh: 38.19, avg_typical_weekday_upt: 24660, trains_in_operation_peak: 18, train_revenue_hours: 46494, avg_speed_mph: 31.26, aptl_mi: 19.47}
+    report_year_2019: {upt: 17662773, pmt: 385871948, vrm: 7219541, vrh: 216217, opex: 136256800, fares: 102668114, drm: 153.68, voms: 111, opex_per_vrh: 630.19, opex_per_vrm: 18.87, opex_per_upt: 7.71, upt_per_vrh: 81.69}
+    note: >
+      Commuter-rail VRH are passenger-CAR hours. FY2025 jump in VRH (+53%) with flat train-hours reflects 7-car EMUs
+      replacing ~5-car diesel consists from Sept 2024; opex per TRAIN revenue hour FY2025 = 218,839,778/46,261 = $4,731 (DERIVED).
+  SMART_CR:   # 90299 CR DO (NTD reports SMART as CR, not YR)
+    report_year_2025: {upt: 1123686, pmt: 23384889, vrm: 1102447, vrh: 39692, opex: 37453652, fares: 2311171, drm: 96.5, voms: 12, opex_per_vrh: 943.61, opex_per_vrm: 33.97, opex_per_upt: 33.33, upt_per_vrh: 28.31, avg_typical_weekday_upt: 3616, trains_in_operation_peak: 6, train_revenue_hours: 19636, avg_speed_mph: 27.78, aptl_mi: 20.81}
+    report_year_2024: {upt: 850270, pmt: 18401990, vrm: 1013842, vrh: 36089, opex: 35581765, fares: 2192253, drm: 90.1, voms: 12, opex_per_vrh: 985.94, opex_per_vrm: 35.10, opex_per_upt: 41.85, upt_per_vrh: 23.56, avg_typical_weekday_upt: 2774, trains_in_operation_peak: 6}
+    report_year_2019: {upt: 716847, pmt: 18371183, vrm: 923002, vrh: 32890, opex: 27490190, fares: 4094540, drm: 85.8, voms: 11, opex_per_vrh: 835.82, opex_per_vrm: 29.78, opex_per_upt: 38.35, upt_per_vrh: 21.80}
+  opex_per_vehicle_revenue_hour_summary_usd:   # DERIVED = opex / VRH (car-hours)
+    BART_HR:       {2019: 292.59, 2024: 374.50, 2025: 408.81}
+    BART_YR_eBART: {2019: 331.09, 2024: 560.48, 2025: 562.85}
+    BART_MG_OAC:   {2019: 391.24, 2024: 445.32, 2025: 442.33}
+    SFMTA_LR:      {2019: 358.09, 2024: 412.10, 2025: 395.41}
+    VTA_LR:        {2019: 573.35, 2024: 732.18, 2025: 798.16}
+    Caltrain_CR:   {2019: 630.19, 2024: 994.09, 2025: 739.17}
+    SMART_CR:      {2019: 835.82, 2024: 985.94, 2025: 943.61}
+
+# ---------------------------------------------------------------------------
+# 3. Transfer ratios, inter-agency transfers, access mode
+# ---------------------------------------------------------------------------
+transfers_and_access:
+
+  BART_ntd_upt_per_exit:   # DERIVED; analogue of "NTD unlinked trips / station entries"
+    method: NTD UPT (section 2) / BART exits (section 1), same fiscal year
+    fy2019: {hr_only: 1.059, hr_plus_yr: 1.078, hr_yr_mg: 1.086}
+    fy2024: {hr_only: 1.073, hr_plus_yr: 1.099, hr_yr_mg: 1.107}    # exits 49.6M (rounded)
+    fy2025: {hr_only: 1.074, hr_plus_yr: 1.100, hr_yr_mg: 1.108}    # exits 52.7M (rounded)
+    weekday_fy2025: {hr_only: 1.063, hr_plus_yr: 1.090, hr_yr_mg: 1.097}  # NTD typical-weekday UPT / 172,000 exits
+    weekday_fy2024: {hr_only: 1.069, hr_plus_yr: 1.097, hr_yr_mg: 1.105}
+    confidence: medium (exits rounded to 0.1M / 1k for FY24-25; FY2019 exact)
+    caveat: >
+      Survey data (below) say ~20% of BART riders transfer between BART trains, which would imply HR UPT/exit ~1.2.
+      NTD HR UPT/exit of only ~1.06-1.07 suggests BART's NTD UPT methodology does not count every cross-platform
+      line change as a separate boarding (method not documented in sources found). Use with care.
+  BART_riders_transferring_between_BART_trains:
+    total_2014_2016_2018_pct: [20, 20, 20]
+    peak_2018_pct: 17
+    offpeak_2018_pct: 23
+    weekend_2018_pct: 24
+    source_url: https://www.bart.gov/sites/default/files/docs/CS2018_FinalReport_082919.pdf
+    location: 2018 BART Customer Satisfaction Study, pdf_page 44 ("About two out of ten riders transfer between trains on their trip"; Q4 table)
+    confidence: high (survey self-report, pre-pandemic, before the 2023 service redesign)
+  BART_inter_agency:
+    share_of_bart_riders_transferring_to_from_other_operator_monthly_2017_pct: 24
+    weekday_riders_using_shared_trip: 67000
+    share_of_other_operator_riders_also_using_bart_monthly_2017_pct: {AC_Transit: 60, SF_Muni: 47, Caltrain: 42, SamTrans: 47}
+    source_url: https://www.bart.gov/sites/default/files/docs/BART%20Core%20Capacity_2018%20TIRCP%20App.pdf
+    location: pdf_page 25 ("In a regular month in 2017, approximately 24% of all BART's riders transferred to or from another Bay Area operator ... 60% of AC Transit riders, 47% of SF MUNI riders, 42% of Caltrain riders, and 47% of SamTrans riders also use Clipper Card on BART in a regular month")
+    confidence: medium (Clipper card-level monthly co-usage, NOT per-trip transfer rates; operator-level, Muni includes bus)
+  regional_mtc_fcis_2021:
+    pct_daily_riders_transferring_between_operators_within_trip: "<10"
+    pct_using_multiple_operators_per_day: 14
+    share_of_interoperator_transfer_trips: {BART_Muni: 20, AC_Transit_BART: 10, Muni_Caltrain: 6}
+    source_url: https://mtc.ca.gov/sites/default/files/documents/2021-10/Draft_FCIS_Report.pdf
+    location: pdf_page 11 (text) and pdf_page 12 Figure 2.4 (source "MTC Onboard Survey, 2015"); Clipper data 2019
+    confidence: medium (operator-level incl. bus; not rail-to-rail specific; draft report)
+  caltrain_access_egress_2019:   # multiple responses allowed; "VTA" and "Muni" include bus + light rail
+    access_pct: {walk: 34, drive: 24, bicycle: 13, dropped_off: 10, uber_lyft: 7, VTA: 4, free_shuttle: 3, Muni: 3, scooter: 3, BART: 2, SamTrans: 1}
+    egress_pct: {walk: 40, drive: 14, bicycle: 13, dropped_off: 7, uber_lyft: 7, VTA: 3, free_shuttle: 9, Muni: 5, scooter: 3, BART: 2, SamTrans: 1}
+    weekday_peak_access_pct: {Muni: 3, VTA: 3, BART: 2}
+    weekday_peak_egress_pct: {Muni: 5, VTA: 3, BART: 2}
+    source_url: https://www.caltrain.com/media/1523/download
+    location: 2019 Caltrain Triennial Customer Survey Summary Report, pdf_page 28 (Q11a/11b totals) and pdf_page 29 (by time period); n=5,501
+    confidence: high for survey values; low as rail-to-rail rates (Muni/VTA not split bus vs LRT)
+  rail_to_rail_transfer_rates_specific:
+    BART_Caltrain_MuniMetro_VTA_LRT: NOT FOUND (no published per-trip rail-to-rail transfer share between agencies located; MTC Regional Onboard Survey microdata not accessed)
+  BART_access_mode_2024:   # home-origin trips, weekdays, systemwide
+    walk: 0.340
+    bicycle: 0.057
+    electric_scooter: 0.015
+    bus_transit: 0.151
+    drive_carpool: 0.269
+    dropped_off: 0.136
+    tnc_taxi: 0.032
+    n: 17593
+    source_url: https://www.bart.gov/sites/default/files/2025-12/ProfileFrequencies_HomeOrigins_121525.xlsx
+    landing_page: https://www.bart.gov/about/reports/profile
+    location: 'sheet "Access Mode", "Systemwide (all stations)" row; weighting = origin/destination weight'
+    saved_copy: downloads_ops/bart_profile2024_homeorigin_freq.xlsx
+    confidence: high
+    related: "Same file, sheet 'Origin Type by Station', systemwide (all origins, n=31,998): home 47.0%, workplace 34.5%."
+  BART_access_mode_2015:
+    pct: {walk: 37, bike: 6, transit: 8, drop_off: 19, drive_park: 29}
+    source_url: https://www.bart.gov/sites/default/files/docs/BART%20presentation%20-%20El%20Cerrito%20City%20Council%202-5-19.pdf
+    location: 'pdf_page 9 ("Station Access 2015 ... Systemwide; Source - BART Station Profile Study 2015")'
+    confidence: medium (pie-chart labels; trip base - presumably home origins - not stated on slide)
+
+# ---------------------------------------------------------------------------
+# 4. Vehicle / train capacity and throughput standards
+# ---------------------------------------------------------------------------
+capacity:
+  BART:
+    planning_load_standard_current: 115   # peak passengers per car
+    planning_load_source_url: https://www.bart.gov/sites/default/files/docs/Briefing%20Book_Feb%202023_Final.pdf
+    planning_load_location: 'BART Metro 2030 Briefing Book (Dec 2022), pdf_page 15 ("crowding threshold - 115 peak passengers per car")'
+    planning_load_confidence: high
+    legacy_standard_2013: {per_car: 107, seated: 60, standees: 47, sqft_per_standee: 6.4, crowding_levels_per_car: [122, 149, 202]}
+    legacy_standard_source_url: https://www.bart.gov/sites/default/files/docs/NewVehicleProgram.pdf
+    legacy_standard_location: "New Rail Vehicle Program Board Workshop Jan 2013, pdf_page 9 ('Current Standard: 107 Passengers, 60 Seated plus 47 Standees') and pdf_page 15 (122/149/202 pax/car)"
+    design_max_per_car: 200
+    design_max_per_10car_train: 2000
+    design_max_source_url: https://www.bart.gov/sites/default/files/docs/Criteria%20-%20Architecture%20-%20Passenger%20Stations.pdf
+    design_max_location: "BART Facilities Standards, Passenger Stations criteria, pdf_page 6, section 2.4 Train Load"
+    fleet_of_future_seats: "D car 51, E car 56 per search results (BARTCHIVES/Wikipedia) - NOT verified on a BART primary source; BART 2014 design update planned 54 seats/car"
+    max_train_length_cars: 10
+    transbay_tube:
+      current_max_tph_each_direction: 24
+      current_source_url: https://www.bart.gov/about/projects/corecapacity
+      current_location: Core Capacity project page ("BART currently has the capacity to operate a maximum of 24 trains per hour in each direction")
+      pre_pandemic_scheduled_tph: 23
+      pre_pandemic_avg_train_length_cars: 8.9
+      pre_pandemic_source_url: https://www.bart.gov/sites/default/files/docs/BART%20Core%20Capacity_2018%20TIRCP%20App.pdf
+      pre_pandemic_location: pdf_page 16 ("maximum of 23 trains per hour in each direction ... average 8.9 cars per train in the peak"); peak transbay space 4.7 sq ft/rider
+      target_tph_2030: 28
+      ultimate_target: "30 ten-car trains per hour (300 cars) each direction (CBTC + 306 added cars)"
+      confidence: high
+    service_pattern_2023_on: "Sept 2023 schedule: all lines 20-min base headways, Yellow 10-min weekdays before 9 PM (FY25 ACFR pdf_page 10)"
+    avg_cars_per_peak_train_ntd_2025: "380 VOMS / 55 trains = 6.9 (DERIVED; low confidence, see NTD flags)"
+  eBART_DMU:
+    seats_per_car: 104
+    fleet_cars: 8
+    source_url: https://www.bart.gov/about/history/facts
+    location: "System Facts page ('BART has 8 DMU train cars which each have a seating capacity of 104')"
+    standees: NOT VERIFIED (search snippet suggested 96 standing; no primary source fetched)
+  OAC_people_mover: {capacity: NOT FOUND, note: "NTD reports 3-car trains as single units; 2 VOMS"}
+  Muni_LRV4_Siemens_S200SF:
+    seats: 60
+    total_capacity_sfmta_2014: 203   # 60 seated + 143 standing, longitudinal layout (transverse option: 60 + 141 = 201)
+    total_capacity_sfmta_source_url: https://www.sfmta.com/sites/default/files/agendaitems/2014/10.29.14%20ESMC%20LRV%204%20presentation.pdf
+    total_capacity_sfmta_location: pdf_page 10 ("Seating for 60 ... Standing Area for 143 ... Total Capacity of 203")
+    total_capacity_siemens: 193   # @ 6 passengers/m2
+    siemens_source_url: https://assets.new.siemens.com/siemens/assets/api/uuid:02801dad-5a01-478c-beb0-8ef209289802/SIE-RS-SanFran-S200-Sheet-10-9-19-v2.pdf
+    siemens_location: pdf_page 1, Performance and Capacity ("60 seats, Approx. 193 total passengers @ 6 p/m2"; max op speed 50 mph)
+    planning_capacity_per_car: 93
+    planning_capacity_source_url: https://sfmta.com/media/43313/download?inline=
+    planning_capacity_location: Muni Metro Capacity Study Draft Recommendations Appendix (Sept 2025), pdf_page 17 ("assumes planning capacity of 93 passengers per light-rail car")
+    confidence: high
+    note: Later batches were reconfigured (part transverse seating), so seat/standee split varies by car.
+  VTA_LRV_Kinkisharyo_low_floor:
+    max_operating_capacity_per_car: 150
+    seats: 66
+    standees: 105
+    max_cars_per_train: 3
+    source_url: https://www.vta.org/sites/default/files/2022-09/SRTP_Final-2014.pdf
+    location: VTA SRTP FY2014-2023, pdf_page 35 ("maximum operating capacity of each LRV is 150 passengers. Up to three vehicles can be coupled together. Each vehicle seats 66 passengers with room for up to 105 standees")
+    alt_seated_plus_standing: 230
+    alt_source_url: https://nacto.org/wp-content/uploads/lrtserviceguidelines_vta.pdf
+    alt_location: VTA LRT Service Guidelines (2007), pdf_page 33 Table ("Seating ~65; Seating + Standing ~230 (single car)"; 88.5 ft car)
+    confidence: medium-high (2014 document; fleet unchanged)
+  Caltrain_Stadler_KISS_EMU:
+    consist: 7 cars (fixed), 19 trainsets in service; 4 more 7-car trainsets on order (Option 2)
+    seats_per_trainset: 675
+    bikes_per_trainset: 72
+    peak_load_factor_standard: 1.2
+    offpeak_load_factor_standard: 1.0
+    planning_capacity_per_trainset: 810
+    source_url: https://www.caltrain.com/media/36677/download
+    location: Caltrain 2025 Title VI Program, pdf_page 15 "Vehicle Load" ("seated capacity of 675 seats ... With peak load factor of 1.2 this equates to 810 passengers")
+    crush_capacity: NOT FOUND
+    confidence: high
+  SMART_DMU_Nippon_Sharyo:
+    seats_per_car: 79
+    car_length_ft: 85
+    bikes_per_car: 14
+    typical_consist: 2 cars (can add a 3rd middle car); 18 cars / 9 two-car sets
+    source_url: https://www.sonomamarintrain.org/sites/default/files/Financial%20Documents/SRTP%20Draft%20-%20BOD%2010-6-2021.pdf
+    location: SMART SRTP draft (Oct 2021), pdf_page 31 ("Each car is 85' in length with 79 seats, 2 wheelchair locations, and capacity for 14 bicycles")
+    standing_capacity: NOT VERIFIED (press reports ~80 standees/car; not fetched from primary source)
+    confidence: high for seats
+
+# ---------------------------------------------------------------------------
+# 5. Rolling stock unit costs
+# ---------------------------------------------------------------------------
+rolling_stock_costs:
+  BART_Fleet_of_the_Future:
+    - item: Phase 1 first award (May 2012), 410 cars (260 base + 150 option)
+      contract_usd: 896000000
+      avg_cost_per_car_usd: 2200000
+      date: 2012-05
+      source_url: https://www.bart.gov/news/articles/2012/news20120510
+      location: press release ("$896 million contract, plus applicable taxes and escalation ... 410 new cars at an average cost of about $2.2 million per car ... first phase of a $2.5 billion project")
+      confidence: high (excludes taxes/escalation)
+    - item: Core Capacity 306 additional cars (Alstom, Phase 2)
+      total_cost_usd: 1105000000
+      cost_per_car_usd: 3611111   # DERIVED 1.105B / 306
+      date: 2020-04
+      source_url: https://www.bart.gov/news/articles/2020/news20200421-0
+      location: press release ("The total cost for adding 306 new cars is estimated to be $1.105 billion")
+      confidence: high (total program estimate, all-in)
+    - item: Original 775-car project total budget
+      value: "~$2.5-2.6B program (2012 press release: $2.5B project); delivered July 2024, expected $394M under budget"
+      source_url: https://www.bart.gov/news/articles/2024/news20240723
+      confidence: medium (no final total cost stated)
+  Muni_LRV4_Siemens:
+    - item: 2014 base contract price per car (first 24 cars, before escalation)
+      cost_per_car_usd: 3327250
+      base_175_cars_value_usd: 648632001
+      base_175_cars_incl_escalation_usd: 781932189
+      total_contract_max_260_cars_usd: 1192651577
+      date: 2014-07-15
+      source_url: https://www.sfmta.com/sites/default/files/agendaitems/7-15-14%20Item%2011%20LRV4%20procurement%20contract.pdf
+      location: SFMTA Board Calendar Item 11, pdf_page 3 (per-car price and escalation table)
+      confidence: high
+    - item: Phase 2 per-vehicle cost after design changes + escalation; 30-car Option 2
+      cost_per_car_usd: 3980000
+      option2_30_cars_usd: 119345580    # = $3.978M/car DERIVED; plus $11,064,200 restart-fee allowance
+      date: 2021-08-03
+      source_url: https://www.sfmta.com/sites/default/files/reports-and-documents/2021/07/8-3-21_mtab_item_12_and_13_contract_modification_siemens_-_slide_presentation_0.pdf
+      location: pdf_page 9 ("per vehicle cost is just under $4M ($3.98M)") and pdf_page 14 (Mod 10, 30 vehicles $119,345,580)
+      confidence: high
+  Caltrain_Stadler_EMU:
+    - item: 2016 base contract, 16 six-car trainsets (96 cars)
+      contract_usd: 551000000
+      cost_per_car_usd: 5739583   # DERIVED; includes design/NRE
+      option_96_cars_value_usd: 385000000   # option as priced in 2016 = $4.01M/car DERIVED
+      date: 2016-08-15
+      source_url: https://www.stadlerrail.com/api/docs/0014045acb/2016_0815_medienmitteilung_caltrain_en.pdf
+      location: pdf_page 1
+      confidence: high
+    - item: Option 1 (Dec 2018), 37 cars (16 inserted cars + 3 seven-car sets)
+      change_order_nte_usd: 172800047
+      cost_per_car_usd: 4670272   # DERIVED
+      date: 2018-12
+      source_url: https://www.caltrain.com/media/37411/download
+      location: JPB BOD Supplemental Reading File Aug 6 2026, pdf_page 11
+      confidence: high
+    - item: Option 2 (Aug 2023), 28 cars (4 seven-car sets)
+      change_order_nte_usd: 183217581
+      cost_per_car_usd: 6543485   # DERIVED
+      date: 2023-08
+      source_url: https://www.caltrain.com/media/37411/download
+      location: pdf_page 12
+      confidence: high
+
+not_found:
+  - Caltrain full-FY2024 average weekday ridership (agency figure); only partial-year (Oct-Jun 21,494; Nov-Jun AMWR 23,477) and NTD (24,660).
+  - Caltrain FY2019 all-weekday AWR (only Jan-Feb 2019 AMWR 63,597 and NTD annual UPT).
+  - VTA LR agency fiscal-year average weekday boardings for FY2019 (full year), FY2024, FY2025 (used NTD typical-weekday UPT; FY2019 H1 = 27,947).
+  - Muni Metro FY2019 (series begins Jan 2019; CY2019 used).
+  - Published per-trip rail-to-rail transfer shares between BART, Caltrain, Muni Metro and VTA LRT (MTC onboard survey microdata not accessed).
+  - BART Fleet of the Future official seats/standees per car from a BART primary source; eBART/SMART standing capacity; OAC capacity; Caltrain EMU crush load.
+  - Documentation of BART's NTD UPT estimation method (explains low UPT/exit vs 20% survey transfer rate).
+
+# ---------------------------------------------------------------------------
+# model_targets — the values remetro uses (same schema as every region; read by
+# remetro.reference).  Each value restates or combines sourced figures above.
+# Added when the file was installed in the repository (2026-12-11).
+# ---------------------------------------------------------------------------
+model_targets:
+  ridership:
+    # Sum of the five systems' FY2025 (Jul 2024 - Jun 2025) average weekday counts:
+    #   BART exits 172,000 (weekday_ridership.BART.fy2025; includes eBART and OAC legs)
+    # + Caltrain average weekday ridership 29,754 (Caltrain.fy2025.avg_weekday_ridership_AWR)
+    # + SMART 3,616 (SMART.fy2025)
+    # + Muni Metro boardings 98,958 (Muni_Metro.fy2025.metro_total_avg_weekday)
+    # + VTA light rail 14,622 (NTD typical-weekday UPT, report year 2025; no agency FY figure)
+    weekday_entries: 318950
+    period: FY2025 (Jul 2024 - Jun 2025), all five systems
+    source_url: see weekday_ridership (this file)
+    definition: >-
+      Sum of system-level weekday counts.  BART and Caltrain count a trip once within the
+      system; Muni Metro and VTA count boardings (a change between their own lines counts
+      twice); a trip using two systems is counted on each.  So this OVERSTATES linked rail
+      trips by the inter-system and intra-Muni/VTA transfer share (MTC: <10% of all transit
+      riders change operators, buses included).  Treated as an upper bound; the scale factor
+      only sets levels, not rankings (docs/regions/bayarea.md §5).
+    sensitivity:
+      fy2019_sum: 665935      # BART 410,774 + Caltrain 63,597 (Tue-Thu count) + SMART 2,420 + Muni Metro 161,783 (CY2019) + VTA 27,361 (FY2018)
+      linked_minus_10pct: 287055
+  # No boardings_per_entry: BART's NTD boardings/exits (1.07-1.11) conflicts with its survey
+  # transfer rate (20%), and no multi-system statistic exists (transfers_and_access).
+  operations:
+    default:                  # design mode = heavy rail (BART)
+      # BART HR + eBART (YR), NTD 2025: opex ($885.6M + $24.5M) / VRH (2,166,0xx + 43,552);
+      # eBART runs inside BART's Yellow-line trips in the GTFS, so its hours are matched there.
+      om_usd_per_vehicle_revenue_hour: 412.0
+      vrh_target_existing_network: 2209904     # 2,166,352 + 43,552
+      cars_per_train: 7       # NTD 2025: car revenue hours 2,166,352 / train revenue hours 319,869 = 6.8
+      # BART 2020 order: $1.105B / 306 cars = $3.61M (rolling_stock_costs.bart); ×1.22 CPI 2020→2025
+      car_musd: {p50: 4.4, p80: 5.3}
+      spare_ratio: 0.20
+    modes:
+      light_rail:             # Muni Metro + VTA light rail, NTD 2025
+        om_usd_per_vehicle_revenue_hour: 481.0     # ($257.9M + $141.5M) / (652,320 + 177,268)
+        vrh_target_existing_network: 829588
+        cars_per_train: 2
+        car_musd: {p50: 4.5, p80: 5.4}             # Muni Siemens S200: $3.98M (2021) ×1.13
+        spare_ratio: 0.20
+      commuter_rail:          # Caltrain + SMART, NTD 2025
+        om_usd_per_vehicle_revenue_hour: 763.0     # ($218.8M + $37.5M) / (296,062 + 39,692)
+        vrh_target_existing_network: 335754
+        cars_per_train: 7     # Caltrain Stadler KISS fixed 7-car sets (SMART: 2-car; VRH calibration absorbs)
+        car_musd: {p50: 6.9, p80: 8.3}             # Stadler option 2: $183.2M / 28 cars = $6.54M (2023) ×1.06
+        spare_ratio: 0.20
+      people_mover:           # Oakland Airport Connector, NTD 2025 (MG)
+        om_usd_per_vehicle_revenue_hour: 442.0
+        vrh_target_existing_network: 19686
+        cars_per_train: 3
+        car_musd: {p50: 4.4, p80: 5.3}             # no source; BART car value (ASSUMPTION)
+        spare_ratio: 0.20

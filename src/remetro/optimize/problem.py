@@ -8,7 +8,12 @@ Decision variables
 Constraints (hard; checked by :meth:`Problem.feasible`)
     * length 8–45 km, ≤ 40 stations, no repeated station (simple path)
     * every interior turn ≥ ``min_turn_angle_deg`` (no hairpins)
-    * track capacity: Σ trains/h over every shared segment ≤ ``track_capacity_tph``
+    * track capacity: Σ trains/h over every shared segment ≤ ``track_capacity_tph`` (or the
+      existing load, where existing service alone already exceeds it, e.g. a light-rail trunk)
+    * track sharing (``design.share_track``): under ``same_mode`` new lines may run only on
+      candidate segments and on existing segments of the design mode; a line made entirely
+      of one existing line's other-mode segments (the line itself, or a part of it) is
+      allowed in the greenfield pool, since it reproduces that line
     * capital cost (P50, incl. fleet and soft costs) ≤ budget
 
 Objectives
@@ -104,7 +109,18 @@ class Problem:
             self.adj[u].append(int(v))
             self.adj[v].append(int(u))
         self.edge_km = e["track_m"].to_numpy() / 1000
+        dm = self.cfg.design.get("mode", "heavy_rail")
+        share = self.cfg.design.get("share_track", "any")
+        emode = e["mode"].to_numpy() if "mode" in e else np.full(len(e), dm)
+        exist = e["existing"].to_numpy(bool)
+        # buildable: new lines may use the edge; foreign: an existing other-mode edge
+        self.foreign = exist & (emode != dm) if share == "same_mode" else np.zeros(len(e), bool)
+        self.edge_line = e["line"].to_numpy() if "line" in e else np.full(len(e), "")
+        if self.foreign.any():
+            fset = set(np.where(self.foreign)[0].tolist())
+            self.adj = [[v for v in nb if self._eid(u, v) not in fset] for u, nb in enumerate(self.adj)]
         self.fixed_tph = self._fixed_tph()
+        self.tph_limit = np.maximum(self.tph_cap, self.fixed_tph)
         self.fixed_compiled = self.U.compile(self.fixed) if self.fixed else None
         # Objective (configs: optimize.objective), maximized subject to the capital budget:
         #   user_benefit — annual consumer surplus from the logit logsum (de Jong et al. 2007),
@@ -126,6 +142,10 @@ class Problem:
                 tph[eid] += 60 / float(ln["headway_peak_min"])
         return tph
 
+    def _eid(self, u: int, v: int) -> int:
+        k = self.U.edge_index.get(min(u, v) * self.U.S + max(u, v))
+        return -1 if k is None else int(k)
+
     def _eids(self, s) -> np.ndarray:
         s = np.asarray(s, dtype=np.int64)
         u = np.minimum(s[:-1], s[1:])
@@ -140,8 +160,12 @@ class Problem:
         n = len(stops)
         if n < 2 or n > self.max_stations or len(set(stops)) != n:
             return False
-        if len(self._eids(stops)) != n - 1:  # every hop must be a candidate edge
+        eids = self._eids(stops)
+        if len(eids) != n - 1:  # every hop must be a candidate edge
             return False
+        f = self.foreign[eids]
+        if f.any() and not (f.all() and len(set(self.edge_line[eids])) == 1):
+            return False  # mixes technologies, or joins two other-mode lines
         km = self.line_km(stops)
         if not (self.min_km <= km <= self.max_km):
             return False
@@ -155,7 +179,7 @@ class Problem:
         tph = self.fixed_tph.copy()
         for ln in sol:
             np.add.at(tph, self._eids(ln.stops), 60 / ln.headway)
-        return float(np.maximum(tph - self.tph_cap, 0).sum())
+        return float(np.maximum(tph - self.tph_limit, 0).sum())
 
     # ------------------------------------------------------------ evaluation
     def to_lines(self, sol: list[Line]) -> list[dict]:
@@ -220,6 +244,7 @@ class Problem:
         e = U.edges
         S = U.S
         w = e["time_s"].to_numpy().astype(float)
+        w = np.where(self.foreign, np.inf, w)  # the route pool never crosses another technology's track
         dens = U.stations["density"].to_numpy().astype(float)
         weight = np.maximum(dens, 1.0) ** 0.75  # activity-weighted terminals, tempered for spatial diversity
         weight /= weight.sum()
@@ -234,9 +259,14 @@ class Problem:
                 pairs.append((int(a), int(b)))
         src = np.unique([p[0] for p in pairs])
         pen = np.ones(len(e))
+        ok = np.isfinite(w)
         for _ in range(k_alt):
             G = csr_matrix(
-                (np.r_[w * pen, w * pen], (np.r_[e["u"], e["v"]], np.r_[e["v"], e["u"]])), shape=(S, S)
+                (
+                    np.r_[(w * pen)[ok], (w * pen)[ok]],
+                    (np.r_[e["u"].to_numpy()[ok], e["v"].to_numpy()[ok]], np.r_[e["v"].to_numpy()[ok], e["u"].to_numpy()[ok]]),
+                ),
+                shape=(S, S),
             )
             _, P = dijkstra(G, directed=True, indices=src, return_predecessors=True)
             row = {s: i for i, s in enumerate(src)}
@@ -363,7 +393,7 @@ class Problem:
                         ln.headway, float(self.cfg.service["default_offpeak_headway_min"])
                     ),
                     "existing": False,
-                    "mode": "heavy_rail",
+                    "mode": self.cfg.design.get("mode", "heavy_rail"),
                 }
             )
         used = {s for ln in lines for s in ln["stations"]}

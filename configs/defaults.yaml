@@ -1,0 +1,160 @@
+# remetro method defaults — shared by every region.
+#
+# A region file (configs/<region>.yaml) starts with `inherit: defaults.yaml` and states
+# only (a) facts about the region (geography, data feeds, existing networks, validation
+# data) and (b) the few regional choices the method requires, each with its rule.
+# Everything here is either sourced (docs/METHODS.md gives the citation) or an explicit
+# ASSUMPTION exercised in the sensitivity analysis.  Nothing is silently hard-coded.
+#
+# The values were first set for Washington, DC (docs/regions/dc.md) and are applied
+# unchanged to every other region unless the region file overrides them; every override
+# is a finding of the transferability test (docs/TRANSFERABILITY.md).
+
+data:
+  lodes_version: LODES8
+  lodes_year: 2024            # LODES8 2024
+  lodes_job_type: JT01        # primary jobs (avoids double-counting multiple job holders)
+  acs_year: 2024              # ACS 2020-2024 5-year, table-based summary file (no API key needed)
+  tiger_year: 2024
+  gtfs: {}                    # name → URL; the region file lists its feeds
+  worksite_supplement: null   # optional CSV of workplaces LODES omits (see demand.py)
+  worksite_supplement_min_confidence: medium
+  import_v1_legacy: false     # Washington only: carry forward v1 inputs
+
+zones:
+  level: block_group          # analysis zones (2020 Census geography)
+
+calibration:
+  # ACS B08301 lines counted as the observed rail commute share.  12 = subway or elevated
+  # rail, 13 = long-distance train or commuter rail, 14 = light rail, streetcar or trolley.
+  # RULE: the categories a rider of the region's existing system would report.
+  acs_rail_lines: [12]
+
+access:
+  walk_speed_kmh: 4.8         # 80 m/min (TCQSM 3rd ed.)
+  walk_circuity: 1.30         # network/crow-fly ratio for urban street grids (ASSUMPTION; sensitivity ±0.15)
+  walk_max_km: 2.0            # beyond this, walking access probability is negligible (El-Geneidy et al. 2014)
+  feeder_speed_kmh: 25.0      # door-to-station speed by bus feeder / drive incl. circuity (ASSUMPTION)
+  feeder_circuity: 1.25
+  # Feeder (bus / park-and-ride) access range.  RULE (docs/METHODS.md §5): the smallest
+  # profiled distance whose leave-one-county-out log-likelihood per tract is within
+  # `feeder_selection_tolerance` of the best profiled distance.  `auto` applies the rule
+  # during `remetro calibrate`; a number fixes it.
+  feeder_max_km: auto
+  feeder_profile_km: [15, 25, 40, 60]
+  feeder_selection_tolerance: 0.01
+  feeder_ivt_weight: 1.5      # feeder (bus/drive) minute vs rail in-vehicle minute (Wardman 2004: bus IVT 1.2-1.6×)
+  feeder_penalty_origin_min: 12.0  # park-and-ride / bus wait at the home end (ASSUMPTION; sensitivity)
+  feeder_penalty_dest_min: 18.0    # bus only at the work end: wait + walk to stop (ASSUMPTION; sensitivity)
+  k_universe: 32              # nearest universe stations stored per zone end (sorted by access cost)
+  k_active: 32                # station choice set: the k cheapest-access ACTIVE stations at each zone end.
+                              # 32 (= k_universe) keeps all, so GC is exactly monotone in added service
+                              # (docs/VALIDATION.md §4).  Sensitivity: k=2.
+
+runtime:
+  # Kinematic run-time model; defaults are replaced by values fitted to the region's
+  # GTFS schedule for the design mode (remetro runtime).
+  accel_ms2: 0.9
+  decel_ms2: 0.9
+  vmax_kmh: 90
+  dwell_s: 30
+  schedule_padding: 1.05
+
+service:
+  default_peak_headway_min: 6.0     # new lines
+  default_offpeak_headway_min: 10.0
+  wait_cap_min: 10.0                # wait = min(headway/2, cap)
+  transfer_walk_min: 3.0
+  track_capacity_tph: 26            # region: signalling of the design mode (WMATA ~26 tph)
+  train_capacity_pax: 800           # region: design-mode train capacity at the planning load
+  peak_hour_share: 0.12             # share of daily entries in the busiest hour (ASSUMPTION; sensitivity)
+
+candidates:
+  min_spacing_core_m: 900
+  min_spacing_suburb_m: 2000
+  density_core_per_km2: 12000       # (pop + jobs) per km² at which spacing reaches core value
+  density_floor_per_km2: 1500       # below this (pop+jobs)/km² no greenfield candidate is created
+  max_candidates: 750
+  # Longest candidate segment.  RULE: max(6 km, longest crow-fly inter-station distance of
+  # the existing design-mode system), so that new lines may do what existing ones already
+  # do (e.g. cross water or hills).  `auto` applies the rule; a number fixes it.
+  max_edge_km: auto
+  max_edge_km_floor: 6.0
+  min_edge_km: 0.6
+
+design:
+  mode: heavy_rail                  # technology of new lines (costs, capacity, run times)
+  max_lines: 10
+  min_line_km: 8
+  max_line_km: 45
+  min_turn_angle_deg: 110           # interior angle at a station (straight = 180)
+  max_stations_per_line: 40
+  # Which existing lines' track new lines may share.  `same_mode`: only lines of the design
+  # mode (a heavy-rail line cannot run on light-rail or commuter-rail track).  `any`
+  # reproduces the original Washington runs (docs/TRANSFERABILITY.md §3).
+  share_track: same_mode
+
+alignment:
+  # OpenStreetMap `railway=` values used as ground truth for the alignment of existing
+  # design-mode segments (the classifier is calibrated on them; candidates.py).
+  truth_railway: [subway]
+
+optimize:
+  # Design objective (docs/METHODS.md §7), maximized subject to the capital budget: annual user
+  # benefit = consumer surplus from the logit logsum (de Jong et al. 2007) valued at the USDOT
+  # value of time, M$/yr.  'trips' (FTA-style ridership) is the sensitivity case.  O&M and the
+  # benefit-cost ratio are reported, not optimized ('net_benefit' degenerates to building nothing).
+  objective: user_benefit
+  objective_sensitivity:
+    objective: trips
+    n_seeds: 6                      # re-optimized with each scenario's best phase-1 algorithm
+  evaluations: 2000                 # equal budget (unique model evaluations) for every algorithm
+  # 12 seeds: smallest attainable two-sided Wilcoxon p = 2/2^12 ≈ 0.0005 (Holm-safe for 5 comparisons).
+  # Fewer than the ≥30 often recommended (Derrac et al. 2011) because of compute; effect sizes (Â12)
+  # are reported alongside p-values. Raise freely: runs are cached per seed.
+  seeds: [11, 23, 37, 51, 73, 97, 101, 131, 163, 197, 229, 263]
+
+cost:
+  base_year: 2025
+  ae_contingency_note: "Concept screening (AACE Class 5): expected accuracy -50%/+100%"
+
+# Experimental design (docs/METHODS.md §Optimization).  Every algorithm gets the same
+# route pool, the same evaluation budget and the same seeds.  Network keys default to the
+# region's `networks` section: expansions build on the committed network (or the existing
+# one if nothing is committed); the greenfield design is budget-matched to the existing one.
+scenarios:
+  expansion:
+    base_network: committed
+    budgets_busd: [10, 25, 50]
+  greenfield:
+    baseline_network: existing
+    max_line_km: auto               # RULE: the existing network's longest line, rounded up to 5 km
+    max_stations_per_line: 40
+algorithms: [random, greedy, sa, alns, mmas, ga, nsga2]
+
+# Standard UTRP instances (data/benchmarks/utrp): validates the optimizers against published results.
+benchmark:
+  instances: [mandl, mumford0, mumford1, mumford2, mumford3]
+  evaluations: 10000                # per run; published methods often use 10^5-10^6 (reported as such)
+  seeds: [11, 23, 37, 51, 73]
+
+choice:
+  # Effective sample size of an observed trip-time distribution (from the region's observed
+  # station-to-station OD) as a second calibration moment.  0 = estimate on ACS tract shares
+  # only (primary model); the sensitivity case "trip_length_calibrated" uses 200,000.
+  tld_n_eff: 0
+  bootstrap_draws: 200
+
+economics:
+  discount_rate: 0.07               # USDOT BCA guidance (OMB A-94 1992, reinstated by M-25-23); 3.1% is a sensitivity
+  asset_life_years: 50
+  annualization_factor: 300         # weekday-equivalent days per year (ASSUMPTION; NTD ratio)
+  value_of_time_usd_per_hour: 20.10 # USDOT BCA Guidance 2026, Table A-2: personal travel (commuting), 2024$
+
+naming:
+  gazetteers: []                    # optional local name layers, highest priority (see naming.py)
+
+validation: {}                      # station_counts / od: optional observed data (see choice.py, odvalidation.py)
+
+sensitivity:
+  scale_target_alt: null            # {label, value}: an alternative ridership scale target

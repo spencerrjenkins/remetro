@@ -459,8 +459,11 @@ def test_increments_bcr_and_cig_measures():
 
 
 def test_od_aliases_cover_every_renamed_station():
-    from remetro.odvalidation import ALIASES
+    import yaml
 
+    from remetro import paths
+
+    ALIASES = yaml.safe_load((paths.ROOT / "data/reference/dc/od_station_aliases.yaml").read_text())
     assert ALIASES["White Flint"] == "North Bethesda"
     assert ALIASES["Prince George's Plaza"] == "Hyattsville Crossing"
     assert len(set(ALIASES.values())) == len(ALIASES)  # one-to-one

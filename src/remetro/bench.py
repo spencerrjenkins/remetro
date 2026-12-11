@@ -40,7 +40,9 @@ def main(argv=None) -> dict:
     U = Universe(cfg)
     load_ms = (time.perf_counter() - t0) * 1000
     P = ChoiceParams.load()
-    nj = json.loads((paths.PROCESSED / "networks" / "wmata_purple.json").read_text())
+    from .config import committed_key
+
+    nj = json.loads((paths.PROCESSED / "networks" / f"{committed_key(cfg)}.json").read_text())
     net = U.compile_json(nj)
     cm = CostModel(U)
     res = {

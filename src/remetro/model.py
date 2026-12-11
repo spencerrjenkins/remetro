@@ -141,9 +141,11 @@ class Universe:
 
     def compile(self, lines: list[dict]) -> CompiledNetwork:
         """lines: [{"stations": [universe idx or station ids], "headway_peak_min": float, ...}]"""
-        st, seg, hw, ex, nm = [], [], [], [], []
+        st, seg, hw, ex, nm, md = [], [], [], [], [], []
+        dm = self.cfg.design.get("mode", "heavy_rail")
         for ln in lines:
             ex.append(bool(ln.get("existing", False)))
+            md.append(str(ln.get("mode") or dm))
             nm.append(str(ln.get("name", ln.get("id", ""))))
             s = np.array(
                 [self.id2i[x] if isinstance(x, str) else int(x) for x in ln["stations"]], dtype=np.int64
@@ -154,7 +156,7 @@ class Universe:
             else:
                 seg.append(self.seg_minutes(s))
             hw.append(float(ln.get("headway_peak_min") or self.cfg.service["default_peak_headway_min"]))
-        return CompiledNetwork(self.S, st, seg, np.array(hw), self.links, ex, nm)
+        return CompiledNetwork(self.S, st, seg, np.array(hw), self.links, ex, nm, md)
 
     def compile_json(self, net: dict) -> CompiledNetwork:
         return self.compile(net["lines"])

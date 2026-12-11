@@ -1,4 +1,4 @@
-"""Generate ``outputs/tables/numbers.tex``: every number quoted in the paper, as LaTeX macros.
+"""Generate ``outputs/<region>/tables/numbers.tex``: every number quoted in the paper, as LaTeX macros.
 
 The paper never contains a hand-typed result; re-running the pipeline and
 ``remetro export`` updates every figure in the text.
@@ -48,8 +48,8 @@ def write_numbers(cfg: Cfg) -> dict[str, str]:
     od = _j(paths.PROCESSED / "od_stats.json")
     if od:
         m["NPairs"] = f"{od['pairs_bg'] / 1e6:.2f}\\,M"
-        m["InterstateShare"] = f"{od['share_interstate_aux'] * 100:.0f}\\%"
-        m["SupplementJobs"] = f"{od['supplement_jobs_added']:,.0f}"
+        m["InterstateShare"] = f"{od.get('share_interstate_aux', 0) * 100:.0f}\\%"
+        m["SupplementJobs"] = f"{od.get('supplement_jobs_added', 0):,.0f}"
     zf = paths.PROCESSED / "zones.parquet"
     if zf.exists():
         m["NZones"] = f"{len(pd.read_parquet(zf, columns=['bg'])):,}"
@@ -148,7 +148,7 @@ def write_numbers(cfg: Cfg) -> dict[str, str]:
             if pd.notna(r.get("below_sufficiency_45_all")):
                 m[f"BelowSuff{k}"] = f"{r['below_sufficiency_45_all'] * 100:.1f}\\%"
                 m[f"BelowSuffLowInc{k}"] = f"{r['below_sufficiency_45_low_income'] * 100:.1f}\\%"
-        m["ResultsAbstract"] = _abstract(d)
+        m["ResultsAbstract"] = _abstract(d, cfg)
     sens = _j(paths.OUTPUTS / "validation" / "sensitivity.json")
     if sens:
         rho = [
@@ -159,7 +159,7 @@ def write_numbers(cfg: Cfg) -> dict[str, str]:
         if rho:
             m["SensMinRho"] = f"{min(rho):.2f}"
         m["SensNCases"] = str(len(sens) - 1)
-    odv = _j(v / "od_2015.json")
+    odv = _j(v / "od_observed.json")
     if odv:
         m["ODPairR"] = f"{odv['pair_share_pearson_r']:.2f}"
         m["ODPairRho"] = f"{odv['pair_share_spearman_rho']:.2f}"
@@ -171,7 +171,7 @@ def write_numbers(cfg: Cfg) -> dict[str, str]:
     for sc, r in pf.items():
         if isinstance(r, dict) and r.get("share_of_ceiling_gain") is not None:
             m[f"CeilingShare{_macro(sc)}"] = f"{r['share_of_ceiling_gain'] * 100:.0f}\\%"
-    bm = paths.OUTPUTS / "benchmarks" / "utrp_summary.csv"
+    bm = paths.BENCHMARKS / "utrp_summary.csv"
     if bm.exists():
         bd = pd.read_csv(bm)
         best = bd.loc[bd.groupby("instance")["gap_pct"].idxmin()]
@@ -187,8 +187,14 @@ def write_numbers(cfg: Cfg) -> dict[str, str]:
     return m
 
 
-def _abstract(d: pd.DataFrame) -> str:
+def _abstract(d: pd.DataFrame, cfg: Cfg) -> str:
     """Headline results in the paper's framing: user benefit first, ridership second."""
+    from .config import committed_key, existing_key
+
+    ek, ck = existing_key(cfg), committed_key(cfg)
+    metro = cfg.region.get("metro_name", "the existing system")
+    nets = cfg["networks"]
+    base_name = (nets.get("committed") or {}).get("name") if ck != ek else None
     parts = []
     exp = [
         n
@@ -203,15 +209,15 @@ def _abstract(d: pd.DataFrame) -> str:
         parts.append(
             f"The largest budget-constrained expansion (\\${r['capex_p50_busd']:.0f}\\,B P50) adds "
             f"\\${r['delta_benefit_musd_yr']:,.0f}\\,M a year in user benefit and "
-            f"{_k(r['delta_trips'])} weekday trips to Metrorail with the Purple Line"
+            f"{_k(r['delta_trips'])} weekday trips to {base_name or metro}"
             + (f" (user-benefit BCR {r['bcr']:.2f}, a lower bound)." if pd.notna(r.get("bcr")) else ".")
         )
-    if "greenfield" in d.index and "wmata" in d.index:
-        g, w = d.loc["greenfield"], d.loc["wmata"]
+    if "greenfield" in d.index and ek in d.index:
+        g, w = d.loc["greenfield"], d.loc[ek]
         rel = g["user_benefit_musd_yr"] / w["user_benefit_musd_yr"] - 1
         parts.append(
-            f"A network designed from scratch at Metrorail's replacement cost yields "
+            f"A network designed from scratch at {metro}'s replacement cost yields "
             f"{rel * 100:+.1f}\\% user benefit and {_k(g['weekday_trips'])} weekday trips against "
-            f"Metrorail's {_k(w['weekday_trips'])}."
+            f"{metro}'s {_k(w['weekday_trips'])}."
         )
     return " ".join(parts)

@@ -3,8 +3,9 @@
 Fairness controls (absent in v1, which compared a 20-line ~1,400 km design with
 WMATA's 6-line 213 km network):
   * identical route pool, evaluation budget (unique evaluations), and seeds per algorithm
-  * greenfield designs are budget-matched to the *modeled* replacement cost of WMATA,
-    using the same cost model, and use the same line-length cap WMATA itself satisfies
+  * greenfield designs are budget-matched to the *modeled* replacement cost of the
+    existing network, using the same cost model, and use the same line-length cap the
+    existing network itself satisfies
   * results summarized by median/IQR; Friedman test across algorithms (blocks = seeds),
     Holm-corrected Wilcoxon signed-rank tests against the best algorithm, and
     Vargha–Delaney Â12 effect sizes (Arcuri & Briand 2011)
@@ -26,7 +27,7 @@ import pandas as pd
 from scipy import stats
 
 from .. import paths
-from ..config import Cfg
+from ..config import Cfg, resolve_network
 from ..cost import CostModel
 from ..model import ChoiceParams, Universe
 from .algorithms import run_algorithm
@@ -46,22 +47,34 @@ def scenario_specs(cfg: Cfg, U: Universe | None = None) -> list[dict]:
             {
                 "name": f"expansion_{int(b)}B",
                 "kind": "expansion",
-                "base": sc["expansion"]["base_network"],
+                "base": resolve_network(cfg, sc["expansion"]["base_network"]),
                 "budget_musd": float(b) * 1000,
             }
         )
     g = sc["greenfield"]
+    baseline = resolve_network(cfg, g["baseline_network"])
     specs.append(
         {
             "name": "greenfield",
             "kind": "greenfield",
-            "baseline": g["baseline_network"],
+            "baseline": baseline,
             "budget_musd": None,
-            "max_line_km": g["max_line_km"],
+            "max_line_km": greenfield_max_line_km(cfg, baseline),
             "max_stations_per_line": g["max_stations_per_line"],
         }
     )
     return specs
+
+
+def greenfield_max_line_km(cfg: Cfg, baseline: str) -> float:
+    """``scenarios.greenfield.max_line_km``, or under ``auto`` the rule: the baseline
+    network's longest line (track km), rounded up to the next 5 km."""
+    v = cfg.scenarios["greenfield"]["max_line_km"]
+    if v != "auto":
+        return float(v)
+    net = json.loads((paths.PROCESSED / "networks" / f"{baseline}.json").read_text())
+    longest = max(sum(ln["track_m"]) for ln in net["lines"]) / 1000
+    return float(5 * np.ceil(longest / 5))
 
 
 def build_problem(cfg: Cfg, U: Universe, params: ChoiceParams, spec: dict) -> Problem:

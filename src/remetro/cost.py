@@ -4,7 +4,8 @@ v1 assigned every segment to "street" right-of-way via the nearest OSM way and
 reported ~$190B networks with no uncertainty.  Here:
 
 * Every segment has an alignment class (tunnel / elevated / at-grade) predicted by
-  a rule calibrated on WMATA's own built alignments (``network/candidates.py``).
+  a rule calibrated on the existing system's own built alignments
+  (``network/candidates.py``), and a mode (the design mode for new segments).
 * Unit costs per route-km and per station come from a *reference class* of recent
   US heavy-rail / light-rail projects (``data/reference/cost_params.yaml``, built from
   ``capital_costs_reference.csv``; Transit Costs Project + FTA CIG ratings), escalated
@@ -15,9 +16,13 @@ reported ~$190B networks with no uncertainty.  Here:
   class); a Monte Carlo propagates them and an optimism-bias uplift (Flyvbjerg 2004,
   rail: +40% at P50, +57% at P80 of the reference forecast-to-outturn distribution)
   is reported separately so the raw and bias-adjusted numbers are both visible.
-* O&M = annual train-hours × cars × cost per vehicle revenue hour (NTD, WMATA HR),
-  with vehicle revenue hours scaled so the existing WMATA network reproduces its
-  NTD-reported VRH (the uncalibrated fleet model overstates it by ~16%).
+* Modes: a multimodal region prices each existing segment, train and vehicle-hour by its
+  own mode's parameters (``per_km_musd_by_mode``, ``modes`` in cost_params.yaml); a mode
+  without its own parameters uses the design mode's (Washington: heavy rail throughout).
+  Existing express/limited segments that overlay all-stops track are not costed twice.
+* O&M = annual train-hours × cars × cost per vehicle revenue hour (NTD), with vehicle
+  revenue hours scaled, per mode, so the existing network reproduces its NTD-reported
+  VRH (Washington: the uncalibrated fleet model overstates it by ~16%).
 
 The optimizers need only the fast deterministic P50 (``CostModel.capex``); the
 Monte Carlo is run for the final reported networks.
@@ -115,6 +120,11 @@ class CostModel:
         self.align = e["align"].to_numpy()
         self.align_code = np.array([RANK[a] for a in self.align])
         self.existing_edge = e["existing"].to_numpy(bool)
+        dm = universe.cfg.design.get("mode", "heavy_rail")
+        self.edge_mode = e["mode"].to_numpy() if "mode" in e else np.full(len(e), dm)
+        self.overlay = e["overlay"].to_numpy(bool) if "overlay" in e else np.zeros(len(e), bool)
+        self.by_mode = self.p.get("per_km_musd_by_mode") or {}
+        self.mode_params = self.p.get("modes") or {}
         kinds = universe.stations["kind"].to_numpy()
         self.existing_station = kinds != "candidate"
         km = self.p["per_km_musd"]
@@ -122,27 +132,51 @@ class CostModel:
         self.unit_km = np.array([km[a]["p50"] for a in ALIGN])
         self.unit_st = np.array([st[a]["p50"] for a in ALIGN])
         wp = self.p["water_premium_musd_per_km"]["p50"]
-        self.edge_cost = self.km * self.unit_km[self.align_code] + self.water_km * wp
+        unit = self.unit_km[self.align_code].astype(float)
+        for m, tab in self.by_mode.items():
+            sel = self.edge_mode == m
+            unit[sel] = np.array([tab[a]["p50"] for a in ALIGN])[self.align_code[sel]]
+        self.edge_cost = self.km * unit + self.water_km * wp
+        self.edge_cost[self.overlay] = 0.0  # track already costed on the parallel all-stops edges
         if self.sunk:
             self.edge_cost[self.existing_edge] = 0.0
         self.vrh_factor = self._vrh_factor()
 
-    def _vrh_factor(self) -> float:
-        """Scale on modeled VRH that matches the existing network to NTD (cached per universe)."""
+    # ------------------------------------------------------------- mode groups
+    def group(self, mode: str) -> str:
+        """Parameter group of a line's mode: the mode itself if it has its own fleet/O&M
+        parameters, else 'default' (the design-mode scalars)."""
+        return mode if mode in self.mode_params else "default"
+
+    def gparam(self, group: str, key: str):
+        if group != "default" and key in self.mode_params[group]:
+            return self.mode_params[group][key]
+        return self.p[key]
+
+    def _vrh_factor(self) -> dict:
+        """Per-group scale on modeled VRH that matches the existing network to NTD (cached
+        per universe).  ``vrh_target_existing_network`` (default group) and
+        ``modes.<m>.vrh_target_existing_network`` give the NTD totals."""
         cached = getattr(self.U, "_vrh_factor", None)
         if cached is not None:
             return cached
-        target = self.p.get("vrh_target_existing_network")
-        f = paths.PROCESSED / "networks" / "wmata.json"
-        factor = 1.0
-        if target and f.exists():
+        from .config import existing_key
+
+        f = paths.PROCESSED / "networks" / f"{existing_key(self.U.cfg)}.json"
+        factor: dict = {}
+        if f.exists():
             import json
 
             net = self.U.compile_json(json.loads(f.read_text()))
-            self.vrh_factor = 1.0
-            raw = self.fleet(net)[1]
-            factor = float(target) / raw if raw > 0 else 1.0
-            log.info("O&M calibration: modeled VRH %.0f vs NTD %.0f → factor %.3f", raw, target, factor)
+            self.vrh_factor = {}
+            raw = self.fleet_by_group(net)
+            for g, (_, v) in raw.items():
+                target = self.gparam(g, "vrh_target_existing_network") if g != "default" else self.p.get(
+                    "vrh_target_existing_network"
+                )
+                if target and v > 0:
+                    factor[g] = float(target) / v
+                    log.info("O&M calibration [%s]: modeled VRH %.0f vs NTD %.0f → factor %.3f", g, v, target, factor[g])
         self.U._vrh_factor = factor
         return factor
 
@@ -172,24 +206,49 @@ class CostModel:
         act = net.active
         return act, np.where(best[act] == 99, RANK["at_grade"], best[act])
 
-    def fleet(self, net) -> tuple[int, float]:
-        """Peak trains required and annual vehicle (car) revenue hours."""
-        p = self.p
+    def _line_modes(self, net) -> list[str]:
+        dm = self.U.cfg.design.get("mode", "heavy_rail")
+        m = getattr(net, "modes", None) or []
+        return list(m) if len(m) == len(net.lines) else [dm] * len(net.lines)
+
+    def fleet_by_group(self, net) -> dict[str, tuple[int, float]]:
+        """Peak trains and annual vehicle (car) revenue hours per parameter group."""
+        sh = self.p["service_hours"]
         layover = 1.10  # +10% terminal recovery
-        trains = 0
-        vrh = 0.0
-        sh = p["service_hours"]
         off = float(self.U.cfg.service["default_offpeak_headway_min"])
-        for seg, hw in zip(net.seg_min, net.headway_min):
+        fac = getattr(self, "vrh_factor", {}) or {}
+        out: dict[str, list] = {}
+        for seg, hw, mode in zip(net.seg_min, net.headway_min, self._line_modes(net)):
+            g = self.group(mode)
             cycle = 2 * float(np.sum(seg)) * layover
-            trains += int(np.ceil(cycle / hw))
+            trains = int(np.ceil(cycle / hw))
             tph_peak, tph_off = 60 / hw, 60 / max(off, hw)
             train_hours_day = cycle / 60 * (tph_peak * sh["weekday_peak"] + tph_off * sh["weekday_offpeak"])
             train_hours_we = cycle / 60 * tph_off * sh["weekend_hours"]
-            vrh += p["cars_per_train"] * (
+            vrh = self.gparam(g, "cars_per_train") * (
                 train_hours_day * sh["weekdays"] + train_hours_we * sh["weekend_days"]
             )
-        return trains, vrh * getattr(self, "vrh_factor", 1.0)
+            acc = out.setdefault(g, [0, 0.0])
+            acc[0] += trains
+            acc[1] += vrh
+        return {g: (t, v * (fac.get(g, 1.0) if isinstance(fac, dict) else fac)) for g, (t, v) in out.items()}
+
+    def fleet(self, net) -> tuple[int, float]:
+        """Peak trains required and annual vehicle (car) revenue hours (all modes)."""
+        fb = self.fleet_by_group(net)
+        return sum(t for t, _ in fb.values()), sum(v for _, v in fb.values())
+
+    def _fleet_capex(self, net, car_key: str = "p50", draw=None) -> float:
+        """Rolling stock (M$): cars × unit cost per group; only the new lines' share when sunk."""
+        total = 0.0
+        fb = self.fleet_by_group(net)
+        for g, (trains, _) in fb.items():
+            cars = trains * self.gparam(g, "cars_per_train") * (1 + self.gparam(g, "spare_ratio"))
+            if self.sunk:  # only incremental fleet for new lines
+                cars *= self._new_line_fraction(net, g)
+            unit = self.gparam(g, "car_musd")
+            total += cars * (draw(unit) if draw is not None else unit[car_key])
+        return total
 
     # ---------------------------------------------------------------- fast path
     def capex(self, net) -> float:
@@ -199,24 +258,20 @@ class CostModel:
         act, ac = self.station_align(net, eids)
         new = ~self.existing_station[act] if self.sunk else np.ones(len(act), bool)
         stations = float(self.unit_st[ac[new]].sum())
-        trains, _ = self.fleet(net)
-        cars = trains * self.p["cars_per_train"] * (1 + self.p["spare_ratio"])
-        if self.sunk:  # only incremental fleet for new lines
-            cars *= self._new_line_fraction(net)
-        fleet = cars * self.p["car_musd"]["p50"]
-        return (civil + stations) * (1 + self.p["soft_cost_share"]) + fleet
+        return (civil + stations) * (1 + self.p["soft_cost_share"]) + self._fleet_capex(net)
 
     def om_musd(self, net) -> float:
         """Annual operating and maintenance cost (M$/yr) of the whole network."""
-        return self.fleet(net)[1] * self.p["om_usd_per_vehicle_revenue_hour"] / 1e6
+        return sum(
+            v * self.gparam(g, "om_usd_per_vehicle_revenue_hour") for g, (_, v) in self.fleet_by_group(net).items()
+        ) / 1e6
 
-    def _new_line_fraction(self, net) -> float:
-        tot = sum(float(np.sum(s)) for s in net.seg_min) or 1.0
-        new = sum(
-            float(np.sum(s))
-            for s, ex in zip(net.seg_min, getattr(net, "existing", [False] * len(net.lines)))
-            if not ex
-        )
+    def _new_line_fraction(self, net, group: str | None = None) -> float:
+        ex = getattr(net, "existing", None) or [False] * len(net.lines)
+        modes = self._line_modes(net)
+        sel = [group is None or self.group(m) == group for m in modes]
+        tot = sum(float(np.sum(s)) for s, k in zip(net.seg_min, sel) if k) or 1.0
+        new = sum(float(np.sum(s)) for s, e, k in zip(net.seg_min, ex, sel) if k and not e)
         return new / tot
 
     # ---------------------------------------------------------------- reporting
@@ -226,8 +281,14 @@ class CostModel:
         new_mask = ~self.existing_edge[eids]
         act, ac = self.station_align(net, eids)
         newst = ~self.existing_station[act] if self.sunk else np.ones(len(act), bool)
-        trains, vrh = self.fleet(net)
-        cars = int(round(trains * self.p["cars_per_train"] * (1 + self.p["spare_ratio"])))
+        fb = self.fleet_by_group(net)
+        trains = sum(t for t, _ in fb.values())
+        vrh = sum(v for _, v in fb.values())
+        cars = int(
+            round(
+                sum(t * self.gparam(g, "cars_per_train") * (1 + self.gparam(g, "spare_ratio")) for g, (t, _) in fb.items())
+            )
+        )
         return CostBreakdown(
             route_km=float(self.km[eids].sum()),
             new_route_km=float(self.km[eids][new_mask].sum()),
@@ -237,7 +298,7 @@ class CostModel:
             trains=trains,
             cars=cars,
             capex_p50_musd=self.capex(net),
-            om_musd_per_year=vrh * self.p["om_usd_per_vehicle_revenue_hour"] / 1e6,
+            om_musd_per_year=self.om_musd(net),
             vehicle_revenue_hours=vrh,
         )
 
@@ -252,19 +313,22 @@ class CostModel:
         newst = ~self.existing_station[act] if self.sunk else np.ones(len(act), bool)
         total = np.zeros(n)
         # perfectly correlated within a class, independent across classes (conservative middle ground)
+        eids = eids[~self.overlay[eids]]
+        emode = self.edge_mode[eids]
+        tables = {None: p["per_km_musd"], **self.by_mode}
         for i, a in enumerate(ALIGN):
-            km = self.km[eids][self.align_code[eids] == i].sum()
             ns = (ac[newst] == i).sum()
-            total += km * _lognormal(p["per_km_musd"][a]["p50"], p["per_km_musd"][a]["p80"], n, rng)
+            for m, tab in tables.items():
+                sel = self.align_code[eids] == i
+                sel &= ~np.isin(emode, list(self.by_mode)) if m is None else emode == m
+                km = self.km[eids][sel].sum()
+                if km > 0:
+                    total += km * _lognormal(tab[a]["p50"], tab[a]["p80"], n, rng)
             total += ns * _lognormal(p["per_station_musd"][a]["p50"], p["per_station_musd"][a]["p80"], n, rng)
         wp = p["water_premium_musd_per_km"]
         total += self.water_km[eids].sum() * _lognormal(wp["p50"], wp["p80"], n, rng)
         total *= 1 + p["soft_cost_share"]
-        trains, _ = self.fleet(net)
-        cars = trains * p["cars_per_train"] * (1 + p["spare_ratio"])
-        if self.sunk:
-            cars *= self._new_line_fraction(net)
-        total += cars * _lognormal(p["car_musd"]["p50"], p["car_musd"]["p80"], n, rng)
+        total += self._fleet_capex(net, draw=lambda u: _lognormal(u["p50"], u["p80"], n, rng))
         ob = p["optimism_bias"]
         q = lambda x: {f"p{k}": float(np.percentile(x, k)) for k in (10, 50, 80, 90)}  # noqa: E731
         return {

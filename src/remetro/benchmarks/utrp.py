@@ -336,7 +336,7 @@ def run_benchmarks(cfg, force: bool = False, workers: int | None = None, quick: 
     import os
     from concurrent.futures import ProcessPoolExecutor, as_completed
 
-    out = paths.OUTPUTS / "benchmarks"
+    out = paths.BENCHMARKS  # region-independent (shared across regions)
     out.mkdir(parents=True, exist_ok=True)
     f = out / "utrp_runs.parquet"
     b = cfg.get("benchmark", {})

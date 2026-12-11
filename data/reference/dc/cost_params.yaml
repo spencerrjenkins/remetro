@@ -19,6 +19,7 @@ per_km_detail:
     log_sd: 0.642
     n: 7
     n_excl_nyc: 4
+    n_projects: 4
   elevated:
     p50: 323.6
     p80: 492.9
@@ -26,6 +27,7 @@ per_km_detail:
     log_sd: 0.5
     n: 2
     n_excl_nyc: 2
+    n_projects: 2
   at_grade:
     p50: 222.9
     p80: 339.6
@@ -33,6 +35,7 @@ per_km_detail:
     log_sd: 0.5
     n: 2
     n_excl_nyc: 2
+    n_projects: 1
 per_station_musd:
   tunnel:
     p50: 0.0

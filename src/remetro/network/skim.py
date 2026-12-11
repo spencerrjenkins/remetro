@@ -49,6 +49,7 @@ class CompiledNetwork:
     )  # walking transfer links (a, b, minutes)
     existing: list[bool] = field(default_factory=list)  # per line: already built (sunk cost)
     names: list[str] = field(default_factory=list)
+    modes: list[str] = field(default_factory=list)  # per line: technology (costs, fleet, O&M)
 
     def node_meta(self) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         """Per graph node: (station idx, line idx or -1 for hubs, position on line or -1)."""

@@ -2,6 +2,7 @@
 data/raw/
 data/interim/
 outputs/logs/
+outputs/*/logs/
 # environments & caches
 .venv/
 __pycache__/

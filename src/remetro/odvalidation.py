@@ -1,32 +1,34 @@
-"""Validation of the modeled trip *pattern* against WMATA's observed station-to-station OD.
+"""Validation of the modeled trip *pattern* against an observed station-to-station OD.
 
-Source: WMATA PlanItMetro "Metrorail ridership by origin and destination", October 2015
-(fare-card tap-in/tap-out averages by day type, entry station, exit station and
-quarter hour), retrieved from the Internet Archive because planitmetro.com is offline
-and the current WMATA ridership portal publishes station totals only.  ``fetch_od``
-downloads the archive and reduces it to an average-weekday station-pair table
-(``data/reference/wmata_od_2015_10_avg_weekday.csv``) that ships with the repository.
+The observed table is named in the region config (``validation.od``): a CSV of average
+weekday trips by origin and destination station, matched to the existing network's
+stations either by station id (``id_prefix`` + code, e.g. BART's GTFS codes) or by name
+(with an optional alias file for renamed stations), restricted to the stations of
+``system`` when given.  Washington: WMATA PlanItMetro OD, October 2015 (fare-card
+tap-in/tap-out, Internet Archive copy; ``fetch_wmata_od_2015`` rebuilds the table).
+Bay Area: BART 2025 hourly OD files (afcweb.bart.gov), averaged over weekdays.
 
 What this can and cannot test
 -----------------------------
 * The model is calibrated on ACS mode shares (tract level) and a single systemwide
   scale factor; station pairs were **never** used in estimation, so pair-level
   agreement is genuinely out of sample.
-* 2015 is pre-pandemic and pre-Silver Line Phase 2; the model uses 2024 LODES jobs and
-  today's network.  Levels are therefore not comparable: both sides are normalized to
-  shares and compared on the 91 stations open in October 2015.
-* The published averages are rounded per quarter hour with a floor of 1 trip, so
-  about half the rows are exactly 1 and the table's total overstates ridership
-  (about 880,000 vs about 710,000 reported weekday trips).  Shares of the largest
-  flows, which dominate every metric below, are barely affected.
-* The model's OD is home end → work end (commute tours); the observed table is
+* Observed and modeled years differ (Washington: 2015 OD vs 2024 jobs).  Levels are
+  therefore not compared: both sides are normalized to shares over the stations that
+  appear in the observed table.
+* An observed table that covers one operator of a multi-operator network (BART in the
+  Bay Area) records fare-gate pairs of that operator: a trip that starts on another
+  system enters at its transfer station.  The modeled side is the station pair each
+  modeled trip *boards and alights the network at*, so trips that touch another
+  operator are compared at the wrong ends; the note in the output says so.
+* The model's OD is home end -> work end (commute tours); the observed table is
   directional by time of day.  Both are symmetrized before comparison.
 
-Metrics: Pearson r and Spearman ρ of pair shares, the coincidence ratio of the
+Metrics: Pearson r and Spearman rho of pair shares, the coincidence ratio of the
 trip-time distributions (TMIP's standard trip-length check; 1 = identical), mean trip
 time, and the transfers per trip implied when the *observed* OD is assigned to the same
-network — which isolates whether the model's very low transfer rate comes from where
-people travel (the OD pattern) or from how the model picks stations.
+network, which isolates whether the model's transfer rate comes from where people travel
+(the OD pattern) or from how the model picks stations.
 """
 
 from __future__ import annotations
@@ -46,59 +48,39 @@ from .config import Cfg
 log = logging.getLogger(__name__)
 
 WAYBACK_URL = "http://web.archive.org/web/20160804110925/http://planitmetro.com/uploads/2015-10-OD.zip"
-REF_FILE = "wmata_od_2015_10_avg_weekday.csv"
-
-# 2015 station names → names in today's GTFS where they differ (renamings since 2015).
-ALIASES = {
-    "Addison Road": "Addison Rd",
-    "Archives-Navy Memorial": "Archives",
-    "Ballston": "Ballston-MU",
-    "Benning Road": "Benning Rd",
-    "Braddock Road": "Braddock Rd",
-    "Branch Avenue": "Branch Av",
-    "Brookland": "Brookland-CUA",
-    "College Park-U of MD": "College Park-U of Md",
-    "Eisenhower Avenue": "Eisenhower Av",
-    "Foggy Bottom": "Foggy Bottom-GWU",
-    "Gallery Place-Chinatown": "Gallery Place",
-    "Georgia Avenue-Petworth": "Georgia Av-Petworth",
-    "Grosvenor": "Grosvenor-Strathmore",
-    "Judiciary Square": "Judiciary Sq",
-    "King Street": "King St-Old Town",
-    "Largo Town Center": "Downtown Largo",
-    "McPherson Square": "McPherson Sq",
-    "Minnesota Avenue": "Minnesota Av",
-    "Morgan Blvd.": "Morgan Blvd",
-    "Mt. Vernon Square-UDC": "Mt Vernon Sq",
-    "Navy Yard": "Navy Yard-Ballpark",
-    "Naylor Road": "Naylor Rd",
-    "New York Ave": "NoMa-Gallaudet U",
-    "Potomac Avenue": "Potomac Av",
-    "Prince George's Plaza": "Hyattsville Crossing",
-    "Reagan Washington National Airport": "Ronald Reagan Washington National Airport",
-    "Rhode Island Avenue": "Rhode Island Av",
-    "Shaw-Howard University": "Shaw-Howard U",
-    "Southern Avenue": "Southern Av",
-    "Tysons Corner": "Tysons",
-    "U Street-Cardozo": "U St",
-    "Van Dorn Street": "Van Dorn St",
-    "Virginia Square-GMU": "Virginia Sq-GMU",
-    "White Flint": "North Bethesda",
-    "Wiehle": "Wiehle-Reston East",
-    "Woodley Park-Zoo": "Woodley Park",
-}
+WMATA_2015_FILE = "wmata_od_2015_10_avg_weekday.csv"
 
 
-def fetch_od(force: bool = False) -> None:
-    """Download the October 2015 OD archive and write the average-weekday pair table."""
+def spec(cfg: Cfg | None = None) -> dict | None:
+    """The region's ``validation.od`` block, or None when the region has no observed OD."""
+    if cfg is None:
+        from .config import load_config
+
+        cfg = load_config(paths.CONFIGS / f"{paths.REGION}.yaml", activate=False)
+    sp = (cfg.get("validation") or {}).get("od")
+    if not sp or not paths.resolve(sp["file"]).exists():
+        return None
+    return sp
+
+
+def aliases(sp: dict) -> dict:
+    """Observed-table station names -> network station names (``aliases_file``)."""
+    import yaml
+
+    f = sp.get("aliases_file")
+    return (yaml.safe_load(paths.resolve(f).read_text()) or {}) if f else {}
+
+def fetch_wmata_od_2015(force: bool = False) -> None:
+    """Washington only: download WMATA's October 2015 OD archive and write the
+    average-weekday pair table (data/reference/dc/wmata_od_2015_10_avg_weekday.csv)."""
     from .provenance import fetch, record
 
-    out = paths.REFERENCE / REF_FILE
+    out = paths.REFERENCE / WMATA_2015_FILE
     if out.exists() and not force:
         return
     z = fetch(
         WAYBACK_URL,
-        paths.RAW / "wmata_od" / "2015-10-OD.zip",
+        paths.RAW_REGION / "wmata_od" / "2015-10-OD.zip",
         license="WMATA open data (PlanItMetro); see data/reference/README.md",
         description="WMATA Metrorail OD by quarter hour, October 2015 (Internet Archive copy)",
         force=force,
@@ -117,48 +99,57 @@ def fetch_od(force: bool = False) -> None:
     )
 
 
-def observed_matrix(stations: pd.DataFrame, act: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """Observed OD on the active-station index and a mask of stations open in 2015."""
-    od = pd.read_csv(paths.REFERENCE / REF_FILE)
+def observed_matrix(sp: dict, stations: pd.DataFrame, act: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Observed OD on the active-station index and a mask of the stations it covers."""
+    oc, dc, vc = sp.get("origin_col", "origin"), sp.get("destination_col", "destination"), sp.get("value_col", "trips")
+    od = pd.read_csv(paths.resolve(sp["file"]))
+    od[oc], od[dc] = od[oc].astype(str).str.strip(), od[dc].astype(str).str.strip()
     pos = {int(s): k for k, s in enumerate(act)}
-    # names are not unique in the universe (e.g. a MARC and a Metrorail "New Carrollton"):
-    # match against the network's active stations only
-    nm = stations["name"].to_numpy()
-    name2i = {str(nm[s]): int(s) for s in act}
+    system = sp.get("system")
+    sysc = stations["kind"].to_numpy() if "kind" in stations else None  # system id of fixed stations
+    act_sys = [int(s) for s in act if system is None or sysc is None or sysc[s] == system]
+    if "id_prefix" in sp:  # observed codes are station ids
+        ids = stations["id"].to_numpy()
+        key2i = {str(ids[s]): s for s in act_sys}
+        lookup = lambda c: key2i.get(sp["id_prefix"] + c)  # noqa: E731
+    else:
+        # names are not unique across systems (e.g. a MARC and a Metrorail "New
+        # Carrollton"): match against the network's active stations of the system only
+        nm = stations["name"].to_numpy()
+        key2i = {str(nm[s]): s for s in act_sys}
+        al = aliases(sp)
+        lookup = lambda c: key2i.get(al.get(c, c))  # noqa: E731
     idx = {}
-    for nm in set(od["entry_station"]) | set(od["exit_station"]):
-        u = name2i.get(ALIASES.get(nm, nm))
+    for c in set(od[oc]) | set(od[dc]):
+        u = lookup(c)
         if u is None or u not in pos:
-            log.warning("OD validation: no station for %r", nm)
+            log.warning("OD validation: no station for %r", c)
             continue
-        idx[nm] = pos[u]
-    od = od[od["entry_station"].isin(idx) & od["exit_station"].isin(idx)]
+        idx[c] = pos[u]
+    od = od[od[oc].isin(idx) & od[dc].isin(idx)]
     A = len(act)
     Obs = np.zeros((A, A))
-    np.add.at(
-        Obs,
-        (od["entry_station"].map(idx).to_numpy(), od["exit_station"].map(idx).to_numpy()),
-        od["avg_weekday_trips"].to_numpy(),
-    )
+    np.add.at(Obs, (od[oc].map(idx).to_numpy(), od[dc].map(idx).to_numpy()), od[vc].to_numpy(float))
     np.fill_diagonal(Obs, 0.0)  # entry = exit station (fare-gate artefacts)
-    open15 = np.zeros(A, bool)
-    open15[list(idx.values())] = True
-    return Obs, open15
+    covered = np.zeros(A, bool)
+    covered[list(idx.values())] = True
+    return Obs, covered
 
 
 BAND_EDGES = np.array([0, 10, 15, 20, 30, 40, 60, 1e9])
 
 
 def tld_moment(U, net) -> tuple[np.ndarray, np.ndarray] | None:
-    """Per-OD rail-time band on ``net`` and the observed 2015 band shares.
+    """Per-OD rail-time band on ``net`` and the observed band shares.
 
     Bands use the un-weighted station-to-station rail time (waits included) of the
-    station pair each OD flow is assigned to; flows touching a station not open in
-    October 2015 get band −1.  Used for the trip-length sensitivity case.
+    station pair each OD flow is assigned to; flows touching a station the observed
+    table does not cover get band -1.  Used for the trip-length sensitivity case.
     """
     from .network.skim import od_cost_arg, station_skim, zone_to_station_arg
 
-    if not (paths.REFERENCE / REF_FILE).exists():
+    sp = spec()
+    if sp is None:
         return None
     act, T = station_skim(net, U.w)
     orig, dest = U.access_for(act)
@@ -171,7 +162,7 @@ def tld_moment(U, net) -> tuple[np.ndarray, np.ndarray] | None:
     pos[act] = np.arange(len(act))
     apos = np.where(ok, pos[orig.idx[U.o, k]], -1)
     _, Tt = station_skim(net, U.w, generalized=False)
-    Obs, open15 = observed_matrix(U.stations, act)
+    Obs, open15 = observed_matrix(sp, U.stations, act)
     good = ok & (apos >= 0)
     good[good] &= open15[apos[good]] & open15[epos[good]]
     band = np.full(len(U.o), -1, dtype=np.int64)
@@ -194,17 +185,19 @@ def _coincidence(t: np.ndarray, w1: np.ndarray, w2: np.ndarray, width: float = 5
 def validate_od(cfg: Cfg) -> dict:
     from .evaluate import assign, load_matrix
     from .model import ChoiceParams, Universe
+    from .config import existing_key
     from .network.skim import station_skim
 
-    if not (paths.REFERENCE / REF_FILE).exists():
-        log.warning("OD validation skipped: %s missing (run `remetro fetch`)", REF_FILE)
+    sp = spec(cfg)
+    if sp is None:
+        log.warning("OD validation skipped: no validation.od table for region %s", paths.REGION)
         return {}
     U = Universe(cfg)
     params = ChoiceParams.load()
-    net = U.compile_json(json.loads((paths.PROCESSED / "networks" / "wmata.json").read_text()))
+    net = U.compile_json(json.loads((paths.PROCESSED / "networks" / f"{existing_key(cfg)}.json").read_text()))
     a = assign(U, net, params)
     act, M = a.act, a.od
-    Obs, open15 = observed_matrix(U.stations, act)
+    Obs, open15 = observed_matrix(sp, U.stations, act)
     keep = np.ix_(open15, open15)
     Ms, Os = (M + M.T)[keep], (Obs + Obs.T)[keep]
     iu = np.triu_indices(len(Ms), 1)
@@ -231,11 +224,12 @@ def validate_od(cfg: Cfg) -> dict:
     ).sort_values("observed_share", ascending=False)
     out = paths.OUTPUTS / "validation"
     out.mkdir(parents=True, exist_ok=True)
-    pairs.to_csv(out / "od_2015_pairs.csv", index=False)
+    pairs.to_csv(out / "od_observed_pairs.csv", index=False)
     ent_o = Os.sum(1) / Os.sum()
     ent_m = Ms.sum(1) / Ms.sum()
     res = {
-        "source": "WMATA PlanItMetro OD, October 2015 average weekday (Internet Archive)",
+        "source": sp.get("label", sp["file"]),
+        "system": sp.get("system"),
         "n_stations": int(open15.sum()),
         "n_pairs": int(len(o)),
         "pair_share_pearson_r": float(pearsonr(m, o)[0]),
@@ -246,8 +240,9 @@ def validate_od(cfg: Cfg) -> dict:
         "trip_time": tl,
         "transfers_per_trip_observed_od_on_model_network": obs_transfers,
         "transfers_per_trip_model": float(a.transfers / a.trips),
-        "note": "pattern comparison on shares; 2015 vs 2024 demand; see module docstring",
+        "observed_trips_covered": float(Obs.sum()),
+        "note": " ".join(str(sp.get("note", "pattern comparison on shares; see remetro.odvalidation")).split()),
     }
-    (out / "od_2015.json").write_text(json.dumps(res, indent=1))
+    (out / "od_observed.json").write_text(json.dumps(res, indent=1))
     log.info("OD validation: %s", json.dumps(res))
     return res

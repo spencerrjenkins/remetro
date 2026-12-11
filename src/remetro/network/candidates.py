@@ -6,7 +6,7 @@ row, plus every bus stop and POI), then contracted it with Louvain community
 detection — which places nodes at community centroids (sometimes in rivers) and has
 no transport meaning.  Here:
 
-1. **Fixed stations**: every existing Metrorail and (committed) Purple Line station.
+1. **Fixed stations**: every station of the existing system(s) and committed projects.
 2. **Greenfield candidates**: block internal points chosen greedily by activity
    density (residents + jobs within 800 m) with a density-dependent minimum spacing
    (≈0.9 km in the core → 2 km in suburbs; Vuchic 2007), excluding water and
@@ -16,7 +16,7 @@ no transport meaning.  Here:
    segment with its scheduled time.
 4. **Alignment type** (tunnel / elevated / at-grade-in-corridor, with water-crossing
    length) from a transparent rule whose tunnel-density threshold is *calibrated
-   against the actual WMATA alignment* (OpenStreetMap tunnel tags) and reported as
+   against the existing design-mode alignment* (OpenStreetMap tunnel tags) and reported as
    a confusion matrix.  (v1 labeled each new segment with the type of whatever OSM
    way happened to be nearest, so all 80 generated lines came out as "street".)
 """
@@ -35,8 +35,8 @@ from shapely import STRtree, linestrings, points
 from shapely.ops import unary_union
 
 from .. import paths
-from ..config import Cfg
-from ..geo import transformer
+from ..config import Cfg, committed_key
+from ..geo import haversine_m, transformer
 from .runtime import params_from_cfg, run_time_s
 
 log = logging.getLogger(__name__)
@@ -68,7 +68,7 @@ def _water(cfg: Cfg):
 
 def _osm_lines(cfg: Cfg) -> pd.DataFrame:
     """OSM rail/motorway ways as densified vertex arrays with tags (metric CRS)."""
-    src = paths.RAW / "osm" / "corridors.json"
+    src = paths.RAW_REGION / "osm" / "corridors.json"
     data = json.loads(src.read_text())
     t = transformer("EPSG:4326", cfg.region["crs_metric"])
     rows = []
@@ -141,15 +141,12 @@ def build_candidates(cfg: Cfg, force: bool = False) -> None:
     to_m = transformer("EPSG:4326", crs)
     to_ll = transformer(crs, "EPSG:4326")
     blocks = pd.read_parquet(paths.INTERIM / "blocks.parquet")
-    nets = {
-        k: json.loads((paths.PROCESSED / "networks" / f"{k}.json").read_text()) for k in ("wmata_purple",)
-    }
-    base = nets["wmata_purple"]
+    base = json.loads((paths.PROCESSED / "networks" / f"{committed_key(cfg)}.json").read_text())
 
-    # ---- fixed stations
+    # ---- fixed stations ('kind' = the system or committed project that serves them)
     fx = pd.DataFrame(base["stations"])
     fx["x"], fx["y"] = to_m.transform(fx["lon"].to_numpy(), fx["lat"].to_numpy())
-    fx["kind"] = np.where(fx["id"].str.startswith("PL_"), "purple", "wmata")
+    fx["kind"] = fx["id"].map(station_kinds(cfg, base))
 
     # ---- greenfield candidates
     water = _water(cfg)
@@ -203,13 +200,14 @@ def build_candidates(cfg: Cfg, force: bool = False) -> None:
     # ---- candidate edges: Gabriel graph + existing segments
     e = gabriel_edges(xy)
     L = np.linalg.norm(xy[e[:, 0]] - xy[e[:, 1]], axis=1)
-    e = e[(L >= c["min_edge_km"] * 1000) & (L <= c["max_edge_km"] * 1000)]
+    max_edge = max_edge_km(cfg, base)
+    e = e[(L >= c["min_edge_km"] * 1000) & (L <= max_edge * 1000)]
     id2i = {s: i for i, s in enumerate(st["id"])}
     existing = {}
     for ln in base["lines"]:
         ids = [id2i[s] for s in ln["stations"]]
         for a, b, t, tr in zip(ids[:-1], ids[1:], ln["seg_time_s"], ln["track_m"]):
-            existing[(min(a, b), max(a, b))] = (t, tr, ln["mode"])
+            existing[(min(a, b), max(a, b))] = (t, tr, ln.get("mode", "heavy_rail"), ln["id"])
     allpairs = {tuple(p) for p in map(tuple, np.sort(e, axis=1))} | set(existing)
     e = np.array(sorted(allpairs))
     crow = np.linalg.norm(xy[e[:, 0]] - xy[e[:, 1]], axis=1)
@@ -224,12 +222,17 @@ def build_candidates(cfg: Cfg, force: bool = False) -> None:
     edges = pd.DataFrame(
         {"u": e[:, 0], "v": e[:, 1], "crow_m": crow, "track_m": track, "time_s": time_s, "existing": is_exist}
     )
+    design_mode = cfg.design.get("mode", "heavy_rail")
+    edges["mode"] = [existing[p][2] if p in existing else design_mode for p in map(tuple, e)]
+    edges["line"] = [existing[p][3] if p in existing else "" for p in map(tuple, e)]
+    edges["overlay"] = express_overlays(edges, design_mode)
 
     # ---- alignment classification
-    edges = classify_alignment(cfg, st, edges, blocks, water)
+    edges = classify_alignment(cfg, st, edges, blocks, water, base)
     st.to_parquet(out / "stations.parquet", index=False)
     edges.to_parquet(out / "edges.parquet", index=False)
     build_access(cfg, st, K=int(cfg.access.get("k_universe", 32)))
+    log.info("max candidate edge %.1f km", max_edge)
     log.info(
         "edges: %d (%d existing); alignment mix (km): %s",
         len(edges),
@@ -238,8 +241,65 @@ def build_candidates(cfg: Cfg, force: bool = False) -> None:
     )
 
 
+def station_kinds(cfg: Cfg, net: dict) -> dict[str, str]:
+    """Station id → the system (or committed project, lower-case id) serving it."""
+    systems = cfg["networks"]["existing"]["systems"]
+    projects = {p["id"]: p for p in (cfg["networks"].get("committed") or {}).get("projects", [])}
+    single = systems[0]["id"] if len(systems) == 1 else "existing"
+    kinds: dict[str, str] = {}
+    for s in net["stations"]:
+        if s.get("system"):
+            kinds[s["id"]] = str(s["system"])
+    for ln in net["lines"]:
+        k = ln["id"].lower() if ln["id"] in projects else ln.get("system", single)
+        for sid in ln["stations"]:
+            kinds.setdefault(sid, k)
+    return kinds
+
+
+def max_edge_km(cfg: Cfg, net: dict) -> float:
+    """``candidates.max_edge_km``, or under ``auto`` the rule: max(floor, the longest
+    crow-fly hop between consecutive stations of an existing design-mode line)."""
+    c = cfg.candidates
+    if c["max_edge_km"] != "auto":
+        return float(c["max_edge_km"])
+    mode = cfg.design.get("mode", "heavy_rail")
+    xy = {s["id"]: (s["lon"], s["lat"]) for s in net["stations"]}
+    hop = 0.0
+    for ln in net["lines"]:
+        if ln.get("mode", "heavy_rail") != mode:
+            continue
+        for a, b in zip(ln["stations"][:-1], ln["stations"][1:]):
+            hop = max(hop, float(haversine_m(*xy[a], *xy[b])))
+    return max(float(c.get("max_edge_km_floor", 6.0)), hop / 1000)
+
+
+def express_overlays(edges: pd.DataFrame, design_mode: str) -> np.ndarray:
+    """Existing edges that skip stations of a parallel all-stops service (express /
+    limited patterns, e.g. Caltrain's) run on track that other existing edges already
+    provide: True where a path of other existing edges of the same mode joins the two
+    stations within 1.2 × the edge's track length.  Their track is not costed twice."""
+    from scipy.sparse import csr_matrix
+    from scipy.sparse.csgraph import dijkstra
+
+    ov = np.zeros(len(edges), bool)
+    ex = edges[edges["existing"]]
+    if ex.empty:
+        return ov
+    S = int(max(edges["u"].max(), edges["v"].max())) + 1
+    for mode, g in ex.groupby("mode"):
+        idx = g.index.to_numpy()
+        u, v, w = g["u"].to_numpy(), g["v"].to_numpy(), g["track_m"].to_numpy()
+        for k, i in enumerate(idx):
+            keep = np.arange(len(idx)) != k
+            G = csr_matrix((np.r_[w[keep], w[keep]], (np.r_[u[keep], v[keep]], np.r_[v[keep], u[keep]])), shape=(S, S))
+            d = dijkstra(G, indices=int(u[k]), limit=1.2 * w[k])[int(v[k])]
+            ov[i] = bool(np.isfinite(d) and d <= 1.2 * w[k])
+    return ov
+
+
 def classify_alignment(
-    cfg: Cfg, st: pd.DataFrame, edges: pd.DataFrame, blocks: pd.DataFrame, water: gpd.GeoDataFrame
+    cfg: Cfg, st: pd.DataFrame, edges: pd.DataFrame, blocks: pd.DataFrame, water: gpd.GeoDataFrame, base: dict
 ) -> pd.DataFrame:
     xy = st[["x", "y"]].to_numpy()
     e = edges[["u", "v"]].to_numpy()
@@ -262,30 +322,52 @@ def classify_alignment(
         wlen[a] += segs[a].intersection(water.geometry.values[b]).length
     edges["water_m"] = wlen
 
-    # Ground truth for existing WMATA segments: OSM subway ways' tunnel/bridge tags
-    sub = osm[osm["railway"] == "subway"]
-    sp, sown = _densify(sub, step=25)
-    d_sub, i_sub = cKDTree(sp).query(p, k=1, workers=-1)
-    tun = (sub["tunnel"].to_numpy() != "no")[sown[i_sub]]
-    brg = (sub["bridge"].to_numpy() != "no")[sown[i_sub]]
-    near = d_sub < 80
-    lab = np.where(~near, "", np.where(tun, "tunnel", np.where(brg, "elevated", "at_grade")))
-    truth = []
-    for k in range(len(e)):
-        labs = lab[eid == k]
-        labs = labs[labs != ""]
-        truth.append(pd.Series(labs).mode().iloc[0] if len(labs) else "")
+    # Ground truth for existing segments: tunnel/bridge tags of the OSM ways of their mode
+    # (design mode: alignment.truth_railway, e.g. railway=subway; other modes:
+    # alignment.osm_railway_by_mode, falling back to the design mode's ways).
+    al = cfg.get("alignment", {}) or {}
+    design_mode = cfg.design.get("mode", "heavy_rail")
+    design_ways = list(al.get("truth_railway", ["subway"]))
+    by_mode = {m: list(v) for m, v in (al.get("osm_railway_by_mode") or {}).items()}
+    mode_e = edges["mode"].to_numpy()
+    truth = np.array([""] * len(e), dtype=object)
+    groups: dict[tuple, list[int]] = {}
+    for k in np.where(edges["existing"].to_numpy())[0]:
+        ways = tuple(design_ways if mode_e[k] == design_mode else by_mode.get(mode_e[k], design_ways))
+        groups.setdefault(ways, []).append(int(k))
+    for ways, ks in groups.items():
+        sub = osm[osm["railway"].isin(ways)]
+        if sub.empty:
+            continue
+        sp, sown = _densify(sub, step=25)
+        sel = np.isin(eid, ks)
+        d_sub, i_sub = cKDTree(sp).query(p[sel], k=1, workers=-1)
+        tun = (sub["tunnel"].to_numpy() != "no")[sown[i_sub]]
+        brg = (sub["bridge"].to_numpy() != "no")[sown[i_sub]]
+        near = d_sub < 80
+        lab = np.where(~near, "", np.where(tun, "tunnel", np.where(brg, "elevated", "at_grade")))
+        eids = eid[sel]
+        for k in ks:
+            labs = lab[eids == k]
+            labs = labs[labs != ""]
+            truth[k] = pd.Series(labs).mode().iloc[0] if len(labs) else ""
     edges["align_truth"] = np.where(edges["existing"], truth, "")
 
-    # Calibrate the rule on Metrorail heavy-rail segments ("revealed design practice")
-    pl = st["kind"].to_numpy()
-    is_pl = (pl[edges["u"]] == "purple") & (pl[edges["v"]] == "purple")
-    wm = edges[edges["existing"] & (edges["align_truth"] != "") & ~is_pl]
+    # Calibrate the rule on the existing design-mode segments ("revealed design practice")
+    other = edges["existing"].to_numpy() & (mode_e != design_mode)
+    wm = edges[edges["existing"] & (edges["align_truth"] != "") & ~other]
     params, cv = fit_rule(wm)
     pred = rule(edges, *params)
     edges["align_model"] = pred
     edges["align"] = np.where(edges["align_truth"] != "", edges["align_truth"], pred)
-    edges.loc[is_pl & edges["existing"], "align"] = "at_grade"  # Purple Line: at-grade light rail
+    # Other modes without OSM truth take the mode's stated default (e.g. commuter rail at grade);
+    # committed projects take their stated alignment (e.g. the Purple Line: at-grade light rail).
+    for m, a in (al.get("default_by_mode") or {}).items():
+        edges.loc[other & (mode_e == m) & (edges["align_truth"] == ""), "align"] = a
+    projects = (cfg["networks"].get("committed") or {}).get("projects", [])
+    for proj in projects:
+        if proj.get("alignment") and proj.get("kind", "new_line") == "new_line":
+            edges.loc[edges["existing"] & (edges["line"] == proj["id"]), "align"] = proj["alignment"]
     yhat = pd.Series(pred, index=edges.index)[wm.index]
     cm = pd.crosstab(wm["align_truth"], yhat, rownames=["truth"], colnames=["model"])
     km_true = wm.groupby("align_truth")["track_m"].sum() / 1000
@@ -369,7 +451,7 @@ def compute_access(cfg: Cfg, st: pd.DataFrame, K: int = 32, zones: pd.DataFrame 
     res = {}
     for end, (cx, cy) in {"orig": ("x_res", "y_res"), "dest": ("x_job", "y_job")}.items():
         zxy = z[[cx, cy]].to_numpy()
-        d, idx = tree.query(zxy, k=K, distance_upper_bound=a["feeder_max_km"] * 1000, workers=-1)
+        d, idx = tree.query(zxy, k=K, distance_upper_bound=feeder_max_km(cfg) * 1000, workers=-1)
         valid = np.isfinite(d)
         walk_min = d * a["walk_circuity"] / (a["walk_speed_kmh"] * 1000 / 60)
         feed_min = d * a["feeder_circuity"] / (a["feeder_speed_kmh"] * 1000 / 60)
@@ -389,6 +471,20 @@ def compute_access(cfg: Cfg, st: pd.DataFrame, K: int = 32, zones: pd.DataFrame 
         idx, gc, tm = (np.take_along_axis(x, o, 1) for x in (idx, gc, tm))
         res[end] = (idx.astype(np.int32), gc.astype(np.float32), tm.astype(np.float32))
     return {f"{e}_{k}": v for e, t in res.items() for k, v in zip(("idx", "gc", "time"), t)}
+
+
+def feeder_max_km(cfg: Cfg) -> float:
+    """``access.feeder_max_km``; under ``auto`` the value chosen by the profile-likelihood
+    rule during calibration (``processed/<region>/feeder_choice.json``), else the largest
+    value below the profile's maximum as a provisional choice before calibration."""
+    v = cfg.access["feeder_max_km"]
+    if v != "auto":
+        return float(v)
+    f = paths.PROCESSED / "feeder_choice.json"
+    if f.exists():
+        return float(json.loads(f.read_text())["feeder_max_km"])
+    prof = sorted(float(k) for k in cfg.access.get("feeder_profile_km", [40.0]))
+    return prof[-2] if len(prof) > 1 else prof[0]
 
 
 def build_access(cfg: Cfg, st: pd.DataFrame, K: int = 32) -> None:

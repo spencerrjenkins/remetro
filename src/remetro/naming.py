@@ -2,8 +2,9 @@
 
 v1 named stations "<county> <n>" (e.g. "Potomac 12") and repeated names freely.
 Here, in priority order and within a search radius:
-  1. existing WMATA / Purple Line station names (never changed)
-  2. DC Office of Planning neighborhood labels and Arlington neighborhood areas
+  1. existing and committed station names (never changed)
+  2. local neighborhood layers listed in the region config (``naming.gazetteers``;
+     Washington: DC Office of Planning labels and Arlington neighborhood areas)
   3. OpenStreetMap place nodes (neighbourhood > quarter > suburb > village > hamlet > town > city)
   4. Census TIGER incorporated places / CDPs
 A name already taken gets the next nearest unused candidate; only if none exists
@@ -25,8 +26,6 @@ from .geo import transformer
 
 log = logging.getLogger(__name__)
 PRIORITY = {
-    "dc_op": 0,
-    "arlington": 0,
     "neighbourhood": 1,
     "quarter": 1,
     "suburb": 2,
@@ -55,17 +54,23 @@ def _gazetteer(cfg: Cfg) -> pd.DataFrame:
 
     crs = cfg.region["crs_metric"]
     rows = []
-    dc = gpd.read_file(paths.LEGACY / "dc_neighborhood_names.geojson").to_crs(crs)
-    rows += [
-        ("dc_op", str(n).strip().title() if str(n).isupper() else str(n).strip(), p.x, p.y)
-        for n, p in zip(dc["NAME"], dc.geometry)
-    ]
-    ar = gpd.read_file(paths.LEGACY / "arlington_neighborhoods.geojson").to_crs(crs)
-    rows += [
-        ("arlington", str(n).strip().title(), p.x, p.y)
-        for n, p in zip(ar["NEIGHBORHOOD"], ar.geometry.representative_point())
-    ]
-    f = paths.RAW / "osm" / "places.json"
+    for gz in cfg.get("naming", {}).get("gazetteers", []) or []:
+        f = paths.resolve(gz["file"])
+        if not f.exists():
+            log.warning("gazetteer missing: %s", f)
+            continue
+        layer = gpd.read_file(f).to_crs(crs)
+        pts = layer.geometry if (layer.geom_type == "Point").all() else layer.geometry.representative_point()
+
+        def fmt(n, gz=gz):
+            n = str(n).strip()
+            if gz.get("title_case") or (gz.get("title_case_upper") and n.isupper()):
+                return n.title()
+            return n
+
+        PRIORITY.setdefault(gz["source"], gz.get("priority", 0))
+        rows += [(gz["source"], fmt(n), p.x, p.y) for n, p in zip(layer[gz["field"]], pts)]
+    f = paths.RAW_REGION / "osm" / "places.json"
     if f.exists():
         el = [e for e in json.loads(f.read_text())["elements"] if "lat" in e]
         tr = transformer("EPSG:4326", crs)

@@ -11,7 +11,7 @@ behavioral model.
 
 The question asked is whether the *conclusions* are robust: the ranking of designs,
 the sign and rough size of each design's gain over its baseline, and the
-greenfield-vs-Metrorail comparison.  Output: outputs/validation/sensitivity.csv
+greenfield-vs-existing comparison.  Output: outputs/<region>/validation/sensitivity.csv
 and sensitivity.json.
 """
 
@@ -34,8 +34,13 @@ log = logging.getLogger(__name__)
 
 
 def _cases(cfg: Cfg) -> list[dict]:
+    """The one-at-a-time cases.  Region-dependent: worksite-supplement cases only where a
+    supplement is configured; the alternative ridership target from
+    ``sensitivity.scale_target_alt``; feeder ranges from the profile, minus the chosen one."""
+    from .network.candidates import feeder_max_km
+
     a = cfg.access
-    return [
+    cases = [
         {"case": "base"},
         {"case": "transfer_penalty=5", "weights": {"transfer_penalty": 5.0}},
         {"case": "transfer_penalty=15", "weights": {"transfer_penalty": 15.0}},
@@ -56,16 +61,25 @@ def _cases(cfg: Cfg) -> list[dict]:
                 "feeder_penalty_dest_min": a["feeder_penalty_dest_min"] * 1.5,
             },
         },
-        {"case": "no_worksite_supplement", "supplement": None},
-        {"case": "worksite_supplement_incl_low_conf", "supplement": "low"},
-        {"case": "scale_target=FY2019 (610k)", "scale_target": 610_000},
+    ]
+    if cfg.data.get("worksite_supplement"):
+        cases += [
+            {"case": "no_worksite_supplement", "supplement": None},
+            {"case": "worksite_supplement_incl_low_conf", "supplement": "low"},
+        ]
+    alt = (cfg.get("sensitivity") or {}).get("scale_target_alt")
+    if alt:
+        cases.append({"case": f"scale_target={alt['label']}", "scale_target": float(alt["value"])})
+    cases += [
         {"case": "station_choice_set_k=2", "cfg": {"access.k_active": 2}},
         {"case": "trip_length_calibrated", "cfg": {"choice.tld_n_eff": 200_000}},
-        {"case": "feeder_max_km=15", "access": {"feeder_max_km": 15.0}},
-        {"case": "feeder_max_km=25", "access": {"feeder_max_km": 25.0}},
-        {"case": "feeder_max_km=60", "access": {"feeder_max_km": 60.0}},
-        {"case": "unit_costs=P80", "cost": "p80"},
     ]
+    chosen = feeder_max_km(cfg)
+    for km in a.get("feeder_profile_km", [15, 25, 40, 60]):
+        if abs(float(km) - chosen) > 1e-9:
+            cases.append({"case": f"feeder_max_km={float(km):g}", "access": {"feeder_max_km": float(km)}})
+    cases.append({"case": "unit_costs=P80", "cost": "p80"})
+    return cases
 
 
 def _networks() -> dict[str, dict]:
@@ -105,7 +119,8 @@ def _od_variant(cfg: Cfg, supplement: str | None) -> tuple[pd.DataFrame, pd.Data
 
 
 def run_sensitivity(cfg: Cfg, force: bool = False) -> pd.DataFrame:
-    from .choice import Estimator, _wmata_reference
+    from .choice import Estimator, ridership_reference
+    from .config import existing_key, is_replacement
     from .cost import CostModel, load_params
     from .network.candidates import compute_access
 
@@ -115,7 +130,8 @@ def run_sensitivity(cfg: Cfg, force: bool = False) -> pd.DataFrame:
     nets = _networks()
     tracts = pd.read_parquet(paths.PROCESSED / "tract_modes.parquet")
     st = pd.read_parquet(paths.PROCESSED / "universe" / "stations.parquet")
-    target = (_wmata_reference() or {}).get("weekday_entries", 1.0)
+    ek = existing_key(cfg)
+    target = (ridership_reference() or {}).get("weekday_entries", 1.0)
     base_params = ChoiceParams.load()
     econ = cfg.get("economics", {})
     vot = float(econ.get("value_of_time_usd_per_hour", 20.10))
@@ -139,14 +155,19 @@ def run_sensitivity(cfg: Cfg, force: bool = False) -> pd.DataFrame:
         access = compute_access(c, st, int(c.access.get("k_universe", 32))) if "access" in case else None
         U = Universe(c, w, access=access, od=od, zones=zones)
         behavioral = any(k in case for k in ("access", "weights", "supplement", "cfg"))
+        if behavioral and "choice.tld_n_eff" in case.get("cfg", {}) and not (
+            (c.get("validation") or {}).get("od")
+        ):
+            log.info("sensitivity %s skipped: no observed OD for the trip-length moment", case["case"])
+            continue
         if behavioral:
-            gc = U.od_gc(U.compile_json(nets["wmata"]))
+            gc = U.od_gc(U.compile_json(nets[ek]))
             est = Estimator(U, gc, tracts)
             n_eff = float(c.get("choice", {}).get("tld_n_eff", 0) or 0)
             if n_eff > 0:  # trip-length-calibrated variant (docs/VALIDATION.md §5)
                 from .odvalidation import tld_moment
 
-                band, q = tld_moment(U, U.compile_json(nets["wmata"]))
+                band, q = tld_moment(U, U.compile_json(nets[ek]))
                 est.set_tld(band[est.mask], q, n_eff)
             beta = est.fit(x0=base_params.beta.copy())
             kappa = target / float(U.flow @ U.rail_prob(gc, beta))
@@ -157,19 +178,21 @@ def run_sensitivity(cfg: Cfg, force: bool = False) -> pd.DataFrame:
                 params.scale_trips *= case["scale_target"] / target
         cp = load_params()
         if case.get("cost") == "p80":
-            for grp in ("per_km_musd", "water_premium_musd_per_km", "car_musd"):
-                node = cp[grp]
-                if "p50" in node:
-                    node["p50"] = node["p80"]
-                else:
+            def _p80(node):
+                if isinstance(node, dict):
+                    if "p50" in node and "p80" in node:
+                        node["p50"] = node["p80"]
                     for v in node.values():
-                        v["p50"] = v["p80"]
+                        _p80(v)
+
+            for grp in ("per_km_musd", "water_premium_musd_per_km", "car_musd", "per_km_musd_by_mode", "modes"):
+                if grp in cp:
+                    _p80(cp[grp])
         for name, nj in nets.items():
             net = U.compile_json(nj)
             ob = U.objective_fast(net, params)
             trips, low = ob.trips, ob.low_wage
-            greenfield = name in ("wmata",) or name.startswith("greenfield")
-            capex = CostModel(U, cp, sunk_existing=not greenfield).capex(net)
+            capex = CostModel(U, cp, sunk_existing=not is_replacement(cfg, name)).capex(net)
             rows.append(
                 {
                     "case": case["case"],
@@ -191,13 +214,16 @@ def run_sensitivity(cfg: Cfg, force: bool = False) -> pd.DataFrame:
         )
     df = pd.DataFrame(rows)
     df.to_csv(out, index=False)
-    (paths.OUTPUTS / "validation" / "sensitivity.json").write_text(json.dumps(summarize(df), indent=1))
+    (paths.OUTPUTS / "validation" / "sensitivity.json").write_text(json.dumps(summarize(df, cfg), indent=1))
     return df
 
 
-def summarize(df: pd.DataFrame) -> dict:
+def summarize(df: pd.DataFrame, cfg: Cfg) -> dict:
     """Robustness of conclusions per case: design ranking and gains over the comparator,
     for both the primary measure (annual user benefit) and weekday trips."""
+    from .config import comparator, existing_key
+
+    ek = existing_key(cfg)
     res = {}
     measures = [m for m in ("user_benefit_musd_yr", "weekday_trips") if m in df]
     for case, g in df.groupby("case", sort=False):
@@ -209,14 +235,12 @@ def summarize(df: pd.DataFrame) -> dict:
             r[f"spearman_rank_vs_base_{tag}"] = (
                 float(stats.spearmanr(base.reindex(t.index), t).statistic) if len(t) > 2 else None
             )
-            if "wmata_purple" in t:
-                for n in t.index:
-                    if n.startswith("expansion"):
-                        r[f"{n}_{tag}_gain"] = float(t[n] - t["wmata_purple"])
-                        r[f"{n}_{tag}_gain_base"] = float(
-                            base.get(n, np.nan) - base.get("wmata_purple", np.nan)
-                        )
-            if "greenfield" in t and "wmata" in t:
-                r[f"greenfield_over_wmata_{tag}"] = float(t["greenfield"] / t["wmata"])
+            for n in t.index:
+                cmp_ = comparator(cfg, n) if n.startswith("expansion") else None
+                if cmp_ and cmp_ in t:
+                    r[f"{n}_{tag}_gain"] = float(t[n] - t[cmp_])
+                    r[f"{n}_{tag}_gain_base"] = float(base.get(n, np.nan) - base.get(cmp_, np.nan))
+            if "greenfield" in t and ek in t:
+                r[f"greenfield_over_{ek}_{tag}"] = float(t["greenfield"] / t[ek])
         res[case] = r
     return res

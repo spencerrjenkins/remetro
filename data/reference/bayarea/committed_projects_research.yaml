@@ -1,0 +1,176 @@
+# Bay Area rail projects: committed vs. not committed, as of 2026-12-11.
+# Companion to bayarea_context.md (narrative and sources).
+# A project is "committed" here if it is under physical construction and its funding is
+# described as full or secured (the Purple Line analog).
+# Coordinates: WGS84 decimal degrees. coord_source shows where each value came from.
+#   osm_node_<id>       = OpenStreetMap node read via api.openstreetmap.org on 2026-12-11
+#   wikipedia_infobox   = coordinates in the station's Wikipedia infobox
+# Station lists start with the existing anchor station (existing: true) so edges can be built.
+# null = not found in any source I read. I did not make up any value.
+
+as_of: "2026-12-11"
+scope_counties: [San Francisco, San Mateo, Santa Clara, Alameda, Contra Costa, Solano, Napa, Sonoma, Marin]
+
+committed:
+
+  - id: smart_healdsburg
+    name: "SMART Windsor-Healdsburg extension"
+    operator: SMART
+    mode: commuter_rail            # OSM: railway=rail (SMART mainline is tagged railway=rail, usage=main)
+    status: under_construction
+    funding_status: "fully funded per SMART ($269M in grant dollars secured)"
+    construction: "field work began 2026-03-30; $190.5M design-build contract (Stacy and Witbeck/Herzog) approved Oct 2026; railyard fencing from 2026-12-14; main construction Jan/Spring 2027"
+    cost_usd: 269000000
+    cost_basis: "SMART-reported total; nominal dollars"
+    length_mi: 9.0                 # SMART says "about nine miles of new track"; contract text says ~4.75 mi of rail infrastructure to Front St -> UNRESOLVED
+    length_note: "About 9 mi per SMART. The Oct 2026 contract covers about 4.75 mi of rail infrastructure. Treat the edge length as the measured distance between station coordinates."
+    alignment: at_grade            # reuses the existing NWP right-of-way; includes a new Russian River bridge
+    expected_opening: "late 2028 (SMART: Dec 2028 / 'end of 2028')"
+    service_frequency: "unpublished; assume the current SMART pattern (48 weekday trips from Apr 2026, ~32 min peak, ~64 min midday)"
+    stations:
+      - name: Windsor
+        existing: true
+        lat: 38.5488598
+        lon: -122.8182495
+        coord_source: osm_node_12682429102
+        alignment: at_grade
+      - name: Healdsburg
+        existing: false
+        lat: 38.607
+        lon: -122.8655
+        coord_source: "wikipedia_infobox (Healdsburg station; 300 Hudson St historic depot). PROVISIONAL: as of Oct 2026 the site is not final (Hudson St vs Vine St between North and W Matheson). No OSM node."
+        alignment: at_grade
+    model_recommendation: committed
+
+  - id: vta_ebrc
+    name: "VTA Eastridge to BART Regional Connector (Capitol Expressway light rail)"
+    operator: VTA
+    mode: light_rail               # OSM: railway=construction + construction=light_rail (ways 496650323/324/330)
+    status: under_construction
+    funding_status: "fully funded (Wikipedia: full funding in early 2023)"
+    construction: "groundbreaking 2024-06-08; Alum Rock tie-in done Sept 2026 (16-day shutdown); superstructure >=90% complete by 2026-09-14 (from search-result snippet)"
+    cost_usd: null
+    cost_note: "Sources disagree: $653M (VTA, from search snippet) vs $453M (Wikipedia). Not resolved."
+    length_mi: 2.4                 # Wikipedia gives 2.4 in its table and 2.5 in the text
+    alignment: "mostly elevated (viaduct in the Capitol Expressway median); at-grade near the Eastridge end"
+    expected_opening: "VTA: early 2028 completion; Wikipedia: revenue service 2029"
+    service_frequency: "extends the Orange Line (Mountain View-Alum Rock). Current VTA LRT runs about 15 min weekday daytime, 20 min weekends."
+    stations:
+      - name: Alum Rock
+        existing: true
+        lat: null
+        lon: null
+        coord_source: "existing station; take from the base network"
+        alignment: at_grade
+      - name: Story
+        existing: false
+        lat: 37.3504298
+        lon: -121.8267151
+        coord_source: "osm_node_4883304537 (railway=proposed); Wikipedia infobox 37.3507,-121.8270"
+        alignment: elevated
+      - name: Eastridge
+        existing: false
+        lat: 37.3282829
+        lon: -121.8112288
+        coord_source: "osm_node_4883304615 (railway=proposed); Wikipedia infobox for Eastridge Transit Center 37.327922,-121.810935"
+        alignment: at_grade
+    model_recommendation: committed
+
+# Under construction with major construction contracts signed, but no FFGA and an open funding gap.
+committed_conditional:
+
+  - id: vta_bsvii
+    name: "BART Silicon Valley Phase II (VTA)"
+    operator: "VTA (owner/builder); BART (operator)"
+    mode: heavy_rail_metro         # existing BART tracks are tagged railway=subway in OSM; BSVII ways are railway=proposed, tunnel=proposed
+    status: under_construction_early_works
+    funding_status: >-
+      NOT fully funded. FTA capped its commitment at $5.1B (Aug 2024, New Starts Engineering), but the FFGA is not
+      signed. VTA planned to apply by the end of 2026 (Grand Jury, June 2026); FTA monitoring report (Mar 2026) still
+      lists "FTA, VTA Execute FFGA" as upcoming. As of Apr 2026 the outstanding gap was $1.075B: $700M TBD plus $375M
+      assumed from the regional measure. The regional measure passed Nov 2026. Whether the $375M is actually allocated to BSVII is
+      UNVERIFIED. San Jose Spotlight (Nov 2026) reports the gap will likely grow and that VTA may consider delaying some stations.
+    construction: >-
+      KST (Kiewit Shea Traylor) CP2 tunnel and trackwork contract. In June 2025 the Board voted to seek a new tunnel contractor.
+      This was reversed: the contract was converted to target-price form, $400M of early works was authorized (July 2026), and the
+      Amended & Restated agreement was signed 2026-08-12. The 83-ft-deep launch shaft was excavated Sept 2026 and concrete poured
+      late Oct 2026. The TBM (53-ft diameter, single bore) is still to be shipped from Germany. Tunnelling is expected to begin
+      early 2028 and take about 40 months.
+    cost_usd: 12745606000
+    cost_basis: "YOE total project cost (CTC baseline agreement, Jan 2026, from search snippet; $12.7B everywhere). PBA2050+ draft lists $13.9B YOE including O&M."
+    length_mi: 6.0
+    tunnel_length_mi: 5.0          # single-bore tunnel, about 5 mi
+    alignment: "about 5 mi single-bore tunnel (Berryessa portal to west of Diridon), then at grade to Santa Clara / Newhall yard"
+    expected_opening: "VTA target 2037; FTA PMOC forecast 2039 (Grand Jury, June 2026); FTA profile Feb 2039 (search snippet)"
+    service_frequency: "Green and Orange lines extended per Wikipedia. Current BART base: 20 min per line (3 tph each), so 6 tph on the extension. No published opening-day plan found."
+    stations:
+      - name: "Berryessa/North San José"
+        existing: true
+        lat: 37.3684396
+        lon: -121.874677
+        coord_source: osm_node_6955370556
+        alignment: at_grade
+      - name: "28th Street/Little Portugal"
+        existing: false
+        lat: 37.3509187
+        lon: -121.8649108
+        coord_source: "osm_node_3458730195 (railway=proposed)"
+        alignment: tunnel
+      - name: "Downtown San José"
+        existing: false
+        lat: 37.3359328
+        lon: -121.8910932
+        coord_source: "osm_node_7070554809 (railway=proposed)"
+        alignment: tunnel
+      - name: "Diridon"
+        existing: false
+        lat: 37.3319728
+        lon: -121.9017255
+        coord_source: "osm_node_3317443475 (railway=proposed)"
+        alignment: tunnel
+      - name: "Santa Clara"
+        existing: false
+        lat: 37.3541722
+        lon: -121.9372961
+        coord_source: "osm_node_3317406790 (railway=proposed); next to Santa Clara Caltrain (osm_node_2160213359)"
+        alignment: at_grade
+    yard:
+      name: "Newhall Maintenance Facility"
+      description: "about 40-acre BART yard on former UP land just south/east of Santa Clara station (Wikipedia). No coordinates found; OSM BSVII proposed ways run through about 37.345,-121.925."
+    model_recommendation: >-
+      Run two scenarios. Base: committed (sunk-cost analog to the Purple Line; tunnel contract signed, shaft built,
+      in PBA2050+ and FTA Engineering). Sensitivity: exclude it, because there is no FFGA and the federal decision is
+      uncertain. Unlike the Purple Line, it lacks an FFGA.
+
+# Funded state-of-good-repair or capacity programs. They change capacity, not topology.
+committed_capacity_programs:
+  - id: bart_core_capacity
+    name: "BART Transbay Corridor Core Capacity Program (CBTC, Fleet of the Future, Hayward Maintenance Complex, traction power)"
+    effect: "Transbay Tube limit rises from 24 to 30 trains/hour/direction once CBTC is complete"
+    status: "CBTC installation under way (first leg on the Peninsula, Millbrae/SFO/San Bruno closures 2026). New substations (Civic Center, Montgomery, Oakland tube portal) in service Jan-Jun 2026. Fleet 1,070 cars Jan 2026, final (1,129th) car due summer 2026."
+    timing: "No official date found for 28 or 30 tph. A third-party blog (cbtcbook.com, unofficial) says 28 tph by 2030 and 30 by 2032."
+    cost_note: "$5.3B (PBA2050) / $7.1B (PBA2050+ draft, YOE incl. O&M)"
+  - id: muni_tcup
+    name: "SFMTA Train Control Upgrade Project (Hitachi CBTC)"
+    effect: "about +20% Muni Metro subway capacity when complete"
+    status: "Phase 1 (Embarcadero-Mission Bay surface) to 2028; Phase 2 (subway) late 2026-2030; remaining surface phases to 2032 (Oct 2024 schedule; 2026 progress not verified)"
+
+not_committed:
+  - {id: portal_dtx, name: "The Portal / Caltrain Downtown Rail Extension (DTX)", mode: commuter_rail, length_mi: 1.3, status: "FTA CIG Engineering since May 2024; FFGA NOT executed; funding gap; TJPA evaluating FFGA/RSD schedule scenarios (Feb 2026)", cost: "$8.25B (2023); PBA2050+ draft $8.3B YOE", target_opening: "2036 subject to funding (SFCTA Feb 2026)", stations: ["4th & Townsend (underground)", "Salesforce Transit Center (train box already built)"]}
+  - {id: valley_link, name: "Valley Link (Dublin/Pleasanton BART - Vasco Rd ACE, Phase 1A)", mode: hybrid_rail_BEMU, status: "design; first phase cut to Dublin/Pleasanton-Vasco Rd (June 2025); about $800M secured, about $2B more needed; construction 2028 at earliest; service target about 2032", cost: "$4.4B for the earlier 22-mi phase (2025)"}
+  - {id: link21, name: "Link21 second transbay crossing", mode: standard_gauge_regional_rail, status: "June 2025: BART and CCJPA boards chose standard gauge; BART will not build a second BART tube; leadership moving to state/CCJPA; planning only", cost: "$28.8B (PBA2050) / $58.9B (PBA2050+ draft, YOE incl. O&M); SFGATE about $29B, 2040"}
+  - {id: bart_irvington, name: "BART Irvington infill station (Fremont)", mode: heavy_rail_metro, lat: 37.5318, lon: -121.9537, coord_source: wikipedia_infobox, status: "design about 90%; NOT under construction; BART said Jan 2026 it is not a priority for the foreseeable future and declined to seek TIRCP; $120M Measure BB only; nominal opening 2031"}
+  - {id: smart_cloverdale, name: "SMART Healdsburg-Cloverdale", status: "not funded (SMART); about $651M Windsor-Cloverdale program cost in an SCTA packet (column meaning unclear)"}
+  - {id: geary_19th_subway, name: "Geary/19th Ave subway", status: "SFCTA study adopted 2026; alternatives analysis about 10% funded; $20-30B; not shovel-ready until about 2050 (search snippet)"}
+  - {id: dumbarton_rail, name: "Dumbarton rail", status: "rail dropped for now; SamTrans busway (Reimagine Dumbarton) instead; PBA2050 'Group Rapid Transit' $3.8-4.5B Tier 2"}
+  - {id: bart_livermore, name: "BART to Livermore (Isabel)", status: "cancelled 2018-05-24 (5-4 board vote); replaced by Valley Link"}
+  - {id: central_subway_ext, name: "Central Subway extension (North Beach/Fisherman's Wharf)", status: "study/project-development only (PBA2050+ programmatic)"}
+  - {id: caltrain_south_of_tamien_electrification, name: "Caltrain electrification Tamien-Gilroy", status: "PBA2050+ programmatic; not funded"}
+  - {id: vta_stevens_creek_lrt, name: "VTA Stevens Creek light rail", status: "PBA2050 Tier 2 ($2.8-3.5B)"}
+
+already_open_do_not_double_count:
+  - "SMART Windsor station (opened 2025-05-31)"
+  - "Caltrain electrification (full electric service 2024-09-21)"
+  - "Muni Central Subway (full service 2023-01-07)"
+  - "BART Berryessa (2020-06-13); eBART Antioch (2018, OSM railway=light_rail)"
+  - "Caltrain South San Francisco rebuilt station (pre-2024; verify the date if needed)"

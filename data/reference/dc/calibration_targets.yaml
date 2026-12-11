@@ -1,4 +1,4 @@
-wmata_rail_weekday:
+rail_weekday:
   weekday_entries: 438000
   period: WMATA FY2025 (Jul 2024 - Jun 2025)
   source_url: https://www.wmata.com/content/dam/wmata-com/migrated-assets/about/board/meetings/board-pdfs/upload/3b-fy2025-annual-service-excellence-report.pdf
@@ -6,11 +6,12 @@ wmata_rail_weekday:
   sensitivity:
     fy2019: 610000
     fy2026_q1_q3: 456000
-wmata_boardings_per_entry:
+boardings_per_entry:
   value: 1.2957
   unlinked_boardings_ntd: 179589512
   station_entries_wmata: 138600000
   period: FY2025 (NTD report year 2025 = WMATA FY2025)
   definition: NTD unlinked passenger trips (each line boarding, incl. in-system transfers)
     per WMATA station entry; minus 1 = transfers per trip
+  source: NTD 2025 unlinked trips / WMATA FY2025 entries
   use: validation of route/station choice (not a fitted target)

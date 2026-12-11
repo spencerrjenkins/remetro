@@ -368,3 +368,36 @@ cost_escalation_index:
   annual_avg: {2010: 218.055, 2011: 224.939, 2012: 229.594, 2013: 232.957, 2014: 236.736, 2015: 237.017, 2016: 240.007, 2017: 245.120, 2018: 251.107, 2019: 255.657, 2020: 258.811, 2021: 270.970, 2022: 292.655, 2023: 304.702, 2024: 313.689, 2025: 321.943}
   note_2025: October 2025 not collected (shutdown); BLS computes the 2025 annual average from 11 months = 321.943 (https://www.bls.gov/cpi/additional-resources/2025-federal-government-shutdown-impact-cpi-faq.htm).
   alternative_not_used: FHWA National Highway Construction Cost Index (NHCCI) - construction-specific; would give larger escalation for 2021-2023.
+
+# ---------------------------------------------------------------------------
+# model_targets — the values remetro uses (same schema in every region; read by
+# remetro.reference).  Each value restates a sourced figure above.
+# ---------------------------------------------------------------------------
+model_targets:
+  ridership:                       # calibration target (scale κ): linked trips = station entries
+    weekday_entries: 438000        # wmata_rail_ridership.fy2025.avg_weekday_trips
+    period: WMATA FY2025 (Jul 2024 - Jun 2025)
+    source_url: https://www.wmata.com/content/dam/wmata-com/migrated-assets/about/board/meetings/board-pdfs/upload/3b-fy2025-annual-service-excellence-report.pdf
+    definition: average weekday station entries (WMATA 'rail trips')
+    sensitivity:
+      fy2019: 610000
+      fy2026_q1_q3: 456000
+  boardings_per_entry:             # validation of route choice (not fitted)
+    value: 1.2957                  # = 179,589,512 NTD UPT / 138,600,000 WMATA entries (FY2025)
+    unlinked_boardings_ntd: 179589512
+    station_entries_wmata: 138600000
+    period: FY2025 (NTD report year 2025 = WMATA FY2025)
+    definition: NTD unlinked passenger trips (each line boarding, incl. in-system transfers)
+      per WMATA station entry; minus 1 = transfers per trip
+    source: NTD 2025 unlinked trips / WMATA FY2025 entries
+    use: validation of route/station choice (not a fitted target)
+  operations:
+    default:                       # design mode (heavy rail)
+      om_usd_per_vehicle_revenue_hour: 438.12   # ntd_wmata_heavy_rail.report_year_2025.opex_per_vrh_usd
+      vrh_target_existing_network: 4093662      # ntd_wmata_heavy_rail.report_year_2025.vehicle_revenue_hours
+      cars_per_train: 8
+      # ASSUMPTION: heavy-rail car $3.5M (2025 $), from WMATA 7000-series (~$2.4M/car, 2010-15
+      # deliveries) escalated by CPI; P80 $4.2M.
+      car_musd: {p50: 3.5, p80: 4.2}
+      spare_ratio: 0.20
+    modes: {}                      # the existing network is heavy rail only

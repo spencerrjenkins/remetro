@@ -1,7 +1,7 @@
 """Exports: the static web-app data bundle, GTFS feeds of designed networks, and
 paper tables/figures.
 
-Web bundle (web/public/data/), all plain JSON so the app is a static site:
+Web bundle (web/public/data/<region>/), all plain JSON so the app is a static site:
   meta.json                 region, scenarios, model summary, provenance
   networks/<name>.json      stations, lines (with geometry), evaluation results
   zones.geojson             block groups: demographics + jobs-within-45-min per network
@@ -13,10 +13,12 @@ Web bundle (web/public/data/), all plain JSON so the app is a static site:
 from __future__ import annotations
 
 import json
+import re
 import logging
 import zipfile
 from datetime import UTC, datetime
 
+import numpy as np
 import pandas as pd
 
 from . import paths
@@ -30,6 +32,12 @@ def _r(x, n=5):
 
 
 # ------------------------------------------------------------------------ networks
+def _is_candidate(sid: str) -> bool:
+    """Greenfield candidate stations are C0000, C0001, ...; existing ids carry a system
+    prefix (which may itself start with C, e.g. Caltrain's CT_)."""
+    return re.fullmatch(r"C\d+", sid) is not None
+
+
 def _network_bundle(cfg: Cfg, name: str, net: dict, ev: dict | None, names: dict) -> dict:
     st = {s["id"]: s for s in net["stations"]}
     entries = (ev or {}).get("station_entries", {})
@@ -39,7 +47,7 @@ def _network_bundle(cfg: Cfg, name: str, net: dict, ev: dict | None, names: dict
             "name": names.get(s["id"], s["name"]),
             "lon": _r(s["lon"]),
             "lat": _r(s["lat"]),
-            "kind": s.get("kind", "existing" if not s["id"].startswith("C") else "candidate"),
+            "kind": s.get("kind", "candidate" if _is_candidate(s["id"]) else "existing"),
             "entries": round(entries.get(s["id"], 0.0)),
         }
         for s in net["stations"]
@@ -274,6 +282,7 @@ def network_to_gtfs(net: dict, out: zipfile.ZipFile, service_date: str = "202701
 
 # --------------------------------------------------------------------------- main
 def export_all(cfg: Cfg, force: bool = False) -> None:
+    from .config import baseline_keys, committed_key, existing_key
     from .naming import station_names
 
     names = station_names(cfg)
@@ -296,7 +305,7 @@ def export_all(cfg: Cfg, force: bool = False) -> None:
                 "id": name,
                 "title": b["title"],
                 "kind": "baseline"
-                if name in ("wmata", "wmata_purple")
+                if name in baseline_keys(cfg)
                 else ("greenfield" if name.startswith("greenfield") else "expansion"),
                 "weekday_trips": s.get("weekday_trips"),
                 "capex_p50_musd": s.get("cost", {}).get("capex_p50_musd"),
@@ -340,13 +349,13 @@ def export_all(cfg: Cfg, force: bool = False) -> None:
     sv = vdir / "station_entries.csv"
     if sv.exists():
         val["station_entries"] = pd.read_csv(sv).to_dict("records")
-    if (vdir / "od_2015.json").exists():
-        val["od_2015"] = json.loads((vdir / "od_2015.json").read_text())
-        pairs = pd.read_csv(vdir / "od_2015_pairs.csv")
+    if (vdir / "od_observed.json").exists():
+        val["od_observed"] = json.loads((vdir / "od_observed.json").read_text())
+        pairs = pd.read_csv(vdir / "od_observed_pairs.csv")
         bands = [0, 10, 15, 20, 30, 40, 60, 1e9]
         pairs["band"] = pd.cut(pairs["rail_time_min"], bands, labels=False, right=True)
         g = pairs.groupby("band")[["observed_share", "model_share"]].sum()
-        val["od_2015"]["bands"] = [
+        val["od_observed"]["bands"] = [
             {
                 "label": (f"{bands[i]}–{bands[i + 1]:.0f} min" if bands[i + 1] < 1e8 else f"{bands[i]}+ min"),
                 "observed": float(g["observed_share"].get(i, 0.0)),
@@ -354,19 +363,20 @@ def export_all(cfg: Cfg, force: bool = False) -> None:
             }
             for i in range(len(bands) - 1)
         ]
-        val["od_2015"]["top_pairs"] = pairs.head(200).round(6).to_dict("records")
+        val["od_observed"]["top_pairs"] = pairs.head(200).round(6).to_dict("records")
     if (vdir / "choice_set_selection.csv").exists():
         val["choice_set"] = pd.read_csv(vdir / "choice_set_selection.csv").to_dict("records")
     if (vdir / "sensitivity.csv").exists():
         val["sensitivity"] = pd.read_csv(vdir / "sensitivity.csv").to_dict("records")
-    bdir = paths.OUTPUTS / "benchmarks"
+    bdir = paths.BENCHMARKS
     if (bdir / "utrp_summary.csv").exists():
         val["benchmarks"] = pd.read_csv(bdir / "utrp_summary.csv").to_dict("records")
     (web / "validation.json").write_text(json.dumps(val, separators=(",", ":"), default=float))
     choice = json.loads((paths.PROCESSED / "choice_params.json").read_text())
     meta = {
         "generated_utc": datetime.now(UTC).isoformat(timespec="seconds"),
-        "region": {"id": cfg.region["id"], "name": cfg.region.get("name", cfg.region["id"])},
+        "region": _region_meta(cfg, nets),
+        "roles": {"existing": existing_key(cfg), "committed": committed_key(cfg)},
         "networks": index,
         "model": {
             "beta": choice["beta"],
@@ -384,6 +394,7 @@ def export_all(cfg: Cfg, force: bool = False) -> None:
         "sources": _sources(),
     }
     (web / "meta.json").write_text(json.dumps(meta, indent=1, default=float))
+    _write_region_index()
     from .figures import make_figures
 
     make_figures(cfg)
@@ -393,15 +404,56 @@ def export_all(cfg: Cfg, force: bool = False) -> None:
     log.info("exported %d networks to %s", len(nets), web)
 
 
+def _region_meta(cfg: Cfg, nets: dict[str, dict]) -> dict:
+    """Region identity and map view (centre and bounds of the existing network)."""
+    from .config import existing_key
+
+    st = nets.get(existing_key(cfg), {}).get("stations", [])
+    lon = [s["lon"] for s in st] or [0.0]
+    lat = [s["lat"] for s in st] or [0.0]
+    return {
+        "id": cfg.region["id"],
+        "name": cfg.region.get("name", cfg.region["id"]),
+        "metro_name": cfg.region.get("metro_name", "Metro"),
+        "center": [float(np.median(lon)), float(np.median(lat))],
+        "bounds": [[min(lon), min(lat)], [max(lon), max(lat)]],
+        "validation_labels": {
+            "od": ((cfg.get("validation") or {}).get("od") or {}).get("label"),
+            "station_counts": [
+                s.get("label")
+                for s in (
+                    lambda v: v if isinstance(v, list) else ([v] if v else [])
+                )((cfg.get("validation") or {}).get("station_counts"))
+            ],
+        },
+    }
+
+
+def _write_region_index() -> None:
+    """web/public/data/regions.json: every region with an export, for the app's selector."""
+    regs = []
+    for d in sorted(p for p in paths.WEB_DATA_ROOT.iterdir() if p.is_dir()):
+        m = d / "meta.json"
+        if m.exists():
+            r = json.loads(m.read_text()).get("region", {})
+            regs.append({"id": d.name, "name": r.get("name", d.name), "metro_name": r.get("metro_name")})
+    (paths.WEB_DATA_ROOT / "regions.json").write_text(json.dumps({"default": paths.DEFAULT_REGION, "regions": regs}, indent=1))
+
+
 def _sources() -> list[dict]:
+    """Data sources of this region (manifest entries outside other regions' folders)."""
     m = paths.MANIFEST
     if not m.exists():
         return []
     d = json.loads(m.read_text())
     items = d.get("files", d) if isinstance(d, dict) else d
+    others = {p.name for p in paths.CONFIGS.glob("*.yaml")} - {f"{paths.REGION}.yaml"}
+    others = {o.removesuffix(".yaml") for o in others}
     out = []
     seen = set()
     for _k, v in items.items() if isinstance(items, dict) else enumerate(items):
+        if isinstance(_k, str) and any(f"/{o}/" in f"/{_k}" for o in others):
+            continue
         lic = v.get("license") or v.get("license")
         desc = v.get("description", "")
         key = (desc.split(":")[0], lic)

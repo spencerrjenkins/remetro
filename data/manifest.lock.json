@@ -1,148 +1,5 @@
 {
  "files": {
-  "data/legacy/arlington_neighborhoods.geojson": {
-   "url": "v1 project file data/neighborhoods/Arlington_Neighborhoods_Program_Areas.geojson",
-   "sha256": "03cd63d3af84f0eb02984be7f75e743d34382422babdcb61aea85f996f741d2a",
-   "bytes": 391506,
-   "retrieved_utc": "2026-12-10T22:57:17Z",
-   "license": "see v1 data_manifest / originating open-data portal",
-   "description": "v1 input: data/neighborhoods/Arlington_Neighborhoods_Program_Areas.geojson",
-   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/neighborhoods/Arlington_Neighborhoods_Program_Areas.geojson"
-  },
-  "data/legacy/bus_stops_v1.parquet": {
-   "url": "v1 bus stop layers (WMATA, Ride On, MTA, TheBus, VA statewide)",
-   "sha256": "29ca48ee8363ecd462ab6399f043611d55a1b72905b3814129a536754d845546",
-   "bytes": 857428,
-   "retrieved_utc": "2026-12-10T22:57:35Z",
-   "license": "agency open data",
-   "description": "bus stops compacted from v1"
-  },
-  "data/legacy/dc_neighborhood_names.geojson": {
-   "url": "v1 project file data/neighborhoods/neighborhood-names-centroid.geojson",
-   "sha256": "ee644897692c32e398cb16bc36f0b55287aa8f2dcd8b1e35c5566b43493af9ee",
-   "bytes": 36673,
-   "retrieved_utc": "2026-12-10T22:57:17Z",
-   "license": "see v1 data_manifest / originating open-data portal",
-   "description": "v1 input: data/neighborhoods/neighborhood-names-centroid.geojson",
-   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/neighborhoods/neighborhood-names-centroid.geojson"
-  },
-  "data/legacy/dc_pois_v1.geojson": {
-   "url": "v1 project file data/dc/non-population-points/combined_df.geojson",
-   "sha256": "2e67ae91f25a54dc45bd218ee1bf83c6522a6e032d009897c7240bba6b60f095",
-   "bytes": 3208177,
-   "retrieved_utc": "2026-12-10T22:57:17Z",
-   "license": "see v1 data_manifest / originating open-data portal",
-   "description": "v1 input: data/dc/non-population-points/combined_df.geojson",
-   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/dc/non-population-points/combined_df.geojson"
-  },
-  "data/legacy/dc_streetcar_routes.geojson": {
-   "url": "v1 project file data/real_transit/dcs/DC_Streetcar_Routes.geojson",
-   "sha256": "950621f4f0ed9c329f6f1cbcde8dadceecdda013e02f75586be39d3845218c1f",
-   "bytes": 4353,
-   "retrieved_utc": "2026-12-10T22:57:17Z",
-   "license": "see v1 data_manifest / originating open-data portal",
-   "description": "v1 input: data/real_transit/dcs/DC_Streetcar_Routes.geojson",
-   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/real_transit/dcs/DC_Streetcar_Routes.geojson"
-  },
-  "data/legacy/dc_streetcar_stops.geojson": {
-   "url": "v1 project file data/real_transit/dcs/dc-streetcar-stops.geojson",
-   "sha256": "4f7b3a250b7f37ff5b9bd8a127ed1b371a637337991d69acfdec604bba6e9f87",
-   "bytes": 6025,
-   "retrieved_utc": "2026-12-10T22:57:17Z",
-   "license": "see v1 data_manifest / originating open-data portal",
-   "description": "v1 input: data/real_transit/dcs/dc-streetcar-stops.geojson",
-   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/real_transit/dcs/dc-streetcar-stops.geojson"
-  },
-  "data/legacy/marc_lines.geojson": {
-   "url": "v1 project file data/real_transit/marc/Maryland_Transit_-_MARC_Train_Lines.geojson",
-   "sha256": "54ecdc7a114942db456908a31289eb8ba885179789a51e6f92a130a8aa5e614e",
-   "bytes": 557590,
-   "retrieved_utc": "2026-12-10T22:57:17Z",
-   "license": "see v1 data_manifest / originating open-data portal",
-   "description": "v1 input: data/real_transit/marc/Maryland_Transit_-_MARC_Train_Lines.geojson",
-   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/real_transit/marc/Maryland_Transit_-_MARC_Train_Lines.geojson"
-  },
-  "data/legacy/marc_stations.geojson": {
-   "url": "v1 project file data/real_transit/marc/Maryland_Transit_-_MARC_Train_Stations.geojson",
-   "sha256": "ae122c685db15405829775b6ffd9f727ed9d337509e32caec7b6654ceaa5f10d",
-   "bytes": 18140,
-   "retrieved_utc": "2026-12-10T22:57:17Z",
-   "license": "see v1 data_manifest / originating open-data portal",
-   "description": "v1 input: data/real_transit/marc/Maryland_Transit_-_MARC_Train_Stations.geojson",
-   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/real_transit/marc/Maryland_Transit_-_MARC_Train_Stations.geojson"
-  },
-  "data/legacy/md_pois_v1.geojson": {
-   "url": "v1 project file data/md/non-population-points/combined_df.geojson",
-   "sha256": "ef2065e09ec65356c8cc1a6dcc475092ec9ba490325dfdb420ccc40f7ff6d91d",
-   "bytes": 4207703,
-   "retrieved_utc": "2026-12-10T22:57:17Z",
-   "license": "see v1 data_manifest / originating open-data portal",
-   "description": "v1 input: data/md/non-population-points/combined_df.geojson",
-   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/md/non-population-points/combined_df.geojson"
-  },
-  "data/legacy/purple_line_alignment.geojson": {
-   "url": "v1 project file data/real_transit/pl/PurpleLineAlignment.geojson",
-   "sha256": "216af493848ff23287df3f856c0be5e4e772d41d134ea20cf11837d27a299b72",
-   "bytes": 1100578,
-   "retrieved_utc": "2026-12-10T22:57:17Z",
-   "license": "see v1 data_manifest / originating open-data portal",
-   "description": "v1 input: data/real_transit/pl/PurpleLineAlignment.geojson",
-   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/real_transit/pl/PurpleLineAlignment.geojson"
-  },
-  "data/legacy/purple_line_stations.geojson": {
-   "url": "v1 project file data/real_transit/pl/Purple_Line_Stations.geojson",
-   "sha256": "1499820b3df03729e128614bc8a02281896e479d74b79923a53a372a544c9a69",
-   "bytes": 3943,
-   "retrieved_utc": "2026-12-10T22:57:17Z",
-   "license": "see v1 data_manifest / originating open-data portal",
-   "description": "v1 input: data/real_transit/pl/Purple_Line_Stations.geojson",
-   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/real_transit/pl/Purple_Line_Stations.geojson"
-  },
-  "data/legacy/v1_arcgis_source_manifest.json": {
-   "url": "v1 project file data/data_manifest.json",
-   "sha256": "1627911a9b306276152d623253ba32998bff49be7318675041594b446843b375",
-   "bytes": 8002,
-   "retrieved_utc": "2026-12-10T22:57:17Z",
-   "license": "see v1 data_manifest / originating open-data portal",
-   "description": "v1 input: data/data_manifest.json",
-   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/data_manifest.json"
-  },
-  "data/legacy/vre_lines.geojson": {
-   "url": "v1 project file data/real_transit/vre/Virginia_Railway_Express_Routes.geojson",
-   "sha256": "efbfec93b1f472642837fb772574507d16e5be4cce1ea4787d77c8c79c147450",
-   "bytes": 135152,
-   "retrieved_utc": "2026-12-10T22:57:17Z",
-   "license": "see v1 data_manifest / originating open-data portal",
-   "description": "v1 input: data/real_transit/vre/Virginia_Railway_Express_Routes.geojson",
-   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/real_transit/vre/Virginia_Railway_Express_Routes.geojson"
-  },
-  "data/legacy/vre_stations.geojson": {
-   "url": "v1 project file data/real_transit/vre/vre-stations.geojson",
-   "sha256": "8670e86c2359b325a190fc2b37a2eb5de6ba629da47c8dec484f775e255a6465",
-   "bytes": 3262,
-   "retrieved_utc": "2026-12-10T22:57:17Z",
-   "license": "see v1 data_manifest / originating open-data portal",
-   "description": "v1 input: data/real_transit/vre/vre-stations.geojson",
-   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/real_transit/vre/vre-stations.geojson"
-  },
-  "data/legacy/wmata_lines.geojson": {
-   "url": "v1 project file data/real_transit/wmata/Metro_Lines_Regional.geojson",
-   "sha256": "bd11dd114a0ce2a1e2ad292c1b860134137c6f59b0c127a5f20f8ac43bf65e58",
-   "bytes": 2279088,
-   "retrieved_utc": "2026-12-10T22:57:17Z",
-   "license": "see v1 data_manifest / originating open-data portal",
-   "description": "v1 input: data/real_transit/wmata/Metro_Lines_Regional.geojson",
-   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/real_transit/wmata/Metro_Lines_Regional.geojson"
-  },
-  "data/legacy/wmata_stations.geojson": {
-   "url": "v1 project file data/real_transit/wmata/Metro_Stations_Regional.geojson",
-   "sha256": "313b90379cc58834bd706d2739b791be2afd3f8219cf6801c6231580f76f9ef0",
-   "bytes": 63628,
-   "retrieved_utc": "2026-12-10T22:57:17Z",
-   "license": "see v1 data_manifest / originating open-data portal",
-   "description": "v1 input: data/real_transit/wmata/Metro_Stations_Regional.geojson",
-   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/real_transit/wmata/Metro_Stations_Regional.geojson"
-  },
   "data/raw/acs/ACS20245YR_Table_Shells.txt": {
    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/documentation/ACS20245YR_Table_Shells.txt",
    "sha256": "5b46f4af873744a415c4974204010db976e2a61ff916674732f81c496a6b517d",
@@ -199,7 +56,71 @@
    "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
    "description": "ACS 2020-2024 5-year C17002: Ratio of income to poverty level (all U.S. geographies)"
   },
-  "data/raw/gtfs/marc.zip": {
+  "data/raw/bayarea/gtfs/bart.zip": {
+   "url": "https://files.mobilitydatabase.org/mdb-53/latest.zip",
+   "sha256": "4615d50a164acc8e6e99fee42b74ffd9663e9db40aa9cdb7c556d62a9beefd05",
+   "bytes": 1048189,
+   "retrieved_utc": "2026-12-11T18:43:09Z",
+   "license": "BART developer license (mirrored by MobilityData Mobility Database)",
+   "description": "GTFS static feed: bart"
+  },
+  "data/raw/bayarea/gtfs/caltrain.zip": {
+   "url": "https://files.mobilitydatabase.org/mdb-54/latest.zip",
+   "sha256": "a045808f6fecfd7d8679ee73d03e8c98670145c7fa7eae84fc86d94f65c87eda",
+   "bytes": 173654,
+   "retrieved_utc": "2026-12-11T18:43:09Z",
+   "license": "Caltrain open GTFS (mirrored by MobilityData Mobility Database)",
+   "description": "GTFS static feed: caltrain"
+  },
+  "data/raw/bayarea/gtfs/muni.zip": {
+   "url": "https://files.mobilitydatabase.org/mdb-2886/latest.zip",
+   "sha256": "83902acaa5964eb07784ee5e6def5ac66a121a0fd05c1b126b62cd025f9d3f9e",
+   "bytes": 8826905,
+   "retrieved_utc": "2026-12-11T18:43:10Z",
+   "license": "SFMTA Transit Data License Agreement (mirrored by MobilityData Mobility Database)",
+   "description": "GTFS static feed: muni"
+  },
+  "data/raw/bayarea/gtfs/smart.zip": {
+   "url": "https://files.mobilitydatabase.org/mdb-3222/latest.zip",
+   "sha256": "b866bf1f553cba15f0ba3752d36815389141c0f1542ac744b27b6ac7586c6c03",
+   "bytes": 51746,
+   "retrieved_utc": "2026-12-11T18:43:11Z",
+   "license": "SMART open GTFS via 511 SF Bay (mirrored by MobilityData Mobility Database)",
+   "description": "GTFS static feed: smart"
+  },
+  "data/raw/bayarea/gtfs/vta.zip": {
+   "url": "https://files.mobilitydatabase.org/mdb-57/latest.zip",
+   "sha256": "815b448ad640c55f626cef9dbc46d7ed62ba69e0396087b1f4bcb233f203287e",
+   "bytes": 4704248,
+   "retrieved_utc": "2026-12-11T18:43:11Z",
+   "license": "VTA open GTFS (mirrored by MobilityData Mobility Database)",
+   "description": "GTFS static feed: vta"
+  },
+  "data/raw/bayarea/osm/corridors.json": {
+   "url": "https://overpass-api.de/api/interpreter (query: [out:json][timeout:900];(way[\"railway\"~\"^(rail|subway|light_rail)$\"](36.147,-123.584,38.914,-120.547);way[\"highway\"~\"^(motorway|trunk)$\"](36.147,-123.584,38.914,-120.547););out geom tags;)",
+   "sha256": "482fa0e82be90fabd50c6c28fc1b492162a332b289f0858ae9fba895aa512e29",
+   "bytes": 23951772,
+   "retrieved_utc": "2026-12-11T18:49:46Z",
+   "license": "ODbL 1.0 (\u00a9 OpenStreetMap contributors)",
+   "description": "OpenStreetMap extract: corridors"
+  },
+  "data/raw/bayarea/osm/places.json": {
+   "url": "https://overpass-api.de/api/interpreter (query: [out:json][timeout:300];(node[\"place\"~\"^(city|town|village|suburb|neighbourhood|quarter|hamlet)$\"][\"name\"](36.843,-123.584,38.914,-121.158););out body;)",
+   "sha256": "287d89a3653459077dae15467f5533f7e1a7945ad4277a38a53005305d06c47d",
+   "bytes": 382176,
+   "retrieved_utc": "2026-12-11T18:48:33Z",
+   "license": "ODbL 1.0 (\u00a9 OpenStreetMap contributors)",
+   "description": "OpenStreetMap extract: places"
+  },
+  "data/raw/bayarea/osm/pois.json": {
+   "url": "https://overpass.kumi.systems/api/interpreter (query: [out:json][timeout:600];(nwr[\"amenity\"~\"^(school|college|university|hospital|clinic|library|community_centre|townhall|courthouse|social_facility|place_of_worship|marketplace|theatre|arts_centre)$\"](36.843,-123.584,38.914,-121.158);nwr[\"shop\"~\"^(supermarket|mall|department_store)$\"](36.843,-123.584,38.914,-121.158);nwr[\"tourism\"~\"^(museum|attraction|zoo|aquarium)$\"](36.843,-123.584,38.914,-121.158);nwr[\"leisure\"~\"^(stadium|sports_centre)$\"](36.843,-123.584,38.914,-121.158);nwr[\"aeroway\"=\"aerodrome\"][\"iata\"](36.843,-123.584,38.914,-121.158););out center tags;)",
+   "sha256": "afa80eb2e0112d3a6e5427d6f0ed402b6cb2c0a25fa648a128cdd04bd08e22ec",
+   "bytes": 634,
+   "retrieved_utc": "2026-12-11T18:47:36Z",
+   "license": "ODbL 1.0 (\u00a9 OpenStreetMap contributors)",
+   "description": "OpenStreetMap extract: pois"
+  },
+  "data/raw/dc/gtfs/marc.zip": {
    "url": "https://files.mobilitydatabase.org/mdb-468/latest.zip",
    "sha256": "abfef0a980903baf55fad38d90f73a52615050745f2be0ff6e7129df949651e5",
    "bytes": 263035,
@@ -207,7 +128,7 @@
    "license": "MDOT MTA open data (mirrored by MobilityData Mobility Database)",
    "description": "GTFS static feed: marc"
   },
-  "data/raw/gtfs/vre.zip": {
+  "data/raw/dc/gtfs/vre.zip": {
    "url": "https://files.mobilitydatabase.org/tld-61/latest.zip",
    "sha256": "cbb1879a8ee3e129f201b8df5257d03f2df548ea2af24ef43d98a5c0dcbab2b6",
    "bytes": 26905,
@@ -215,13 +136,77 @@
    "license": "VRE open GTFS (mirrored by MobilityData Mobility Database)",
    "description": "GTFS static feed: vre"
   },
-  "data/raw/gtfs/wmata_rail.zip": {
+  "data/raw/dc/gtfs/wmata_rail.zip": {
    "url": "https://files.mobilitydatabase.org/mdb-1847/latest.zip",
    "sha256": "21908a7de9bc695f4b05ef7fd2d680f3b51d9be6d93310b64ea804c3583915fc",
    "bytes": 1901086,
    "retrieved_utc": "2026-12-10T22:57:35Z",
    "license": "WMATA Transit Data Terms of Use (mirrored by MobilityData Mobility Database)",
    "description": "GTFS static feed: wmata_rail"
+  },
+  "data/raw/dc/osm/corridors.json": {
+   "url": "https://overpass-api.de/api/interpreter (query: [out:json][timeout:900];(way[\"railway\"~\"^(rail|subway|light_rail)$\"](38.3,-78.05,39.75,-76.35);way[\"highway\"~\"^(motorway|trunk)$\"](38.3,-78.05,39.75,-76.35););out geom tags;)",
+   "sha256": "6b0e7bb816034afd2a2b977e85333733bb109e097762e453e0f14d63843de788",
+   "bytes": 22617975,
+   "retrieved_utc": "2026-12-10T23:02:21Z",
+   "license": "ODbL 1.0 (\u00a9 OpenStreetMap contributors)",
+   "description": "OpenStreetMap extract: corridors"
+  },
+  "data/raw/dc/osm/places.json": {
+   "url": "https://overpass-api.de/api/interpreter (query: [out:json][timeout:300];(node[\"place\"~\"^(city|town|village|suburb|neighbourhood|quarter|hamlet)$\"][\"name\"](38.68,-77.7,39.36,-76.82););out body;)",
+   "sha256": "66032701b5511d1a857175a58d72885654318bcb9ca809bebd5c3a6fc9d21568",
+   "bytes": 521637,
+   "retrieved_utc": "2026-12-10T23:25:28Z",
+   "license": "ODbL 1.0 (\u00a9 OpenStreetMap contributors)",
+   "description": "OpenStreetMap extract: places"
+  },
+  "data/raw/dc/osm/pois.json": {
+   "url": "https://overpass-api.de/api/interpreter (query: [out:json][timeout:600];(nwr[\"amenity\"~\"^(school|college|university|hospital|clinic|library|community_centre|townhall|courthouse|social_facility|place_of_worship|marketplace|theatre|arts_centre)$\"](38.68,-77.7,39.36,-76.82);nwr[\"shop\"~\"^(supermarket|mall|department_store)$\"](38.68,-77.7,39.36,-76.82);nwr[\"tourism\"~\"^(museum|attraction|zoo|aquarium)$\"](38.68,-77.7,39.36,-76.82);nwr[\"leisure\"~\"^(stadium|sports_centre)$\"](38.68,-77.7,39.36,-76.82);nwr[\"aeroway\"=\"aerodrome\"][\"iata\"](38.68,-77.7,39.36,-76.82););out center tags;)",
+   "sha256": "10c2cebc7ae4f0305349f28eaf270b42113013d86280f85512ecbffb7ebf1fac",
+   "bytes": 3430853,
+   "retrieved_utc": "2026-12-10T23:00:27Z",
+   "license": "ODbL 1.0 (\u00a9 OpenStreetMap contributors)",
+   "description": "OpenStreetMap extract: pois"
+  },
+  "data/raw/lodes/ca_od_aux_JT01_2024.csv.gz": {
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_aux_JT01_2024.csv.gz",
+   "sha256": "a007c14e3e18089c9c122107b4e6138129a8ffcde3f1967a05455197c1f87dcf",
+   "bytes": 1624831,
+   "retrieved_utc": "2026-12-11T18:45:46Z",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "LEHD LODES8 2024 CA: OD, workplace in state, residence out of state"
+  },
+  "data/raw/lodes/ca_od_main_JT01_2024.csv.gz": {
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_main_JT01_2024.csv.gz",
+   "sha256": "034fbbf280d57770f8b284792676d14d779a326e647c6f037e12cfd4f67908bc",
+   "bytes": 87959087,
+   "retrieved_utc": "2026-12-11T18:45:43Z",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "LEHD LODES8 2024 CA: OD, residence and workplace in state"
+  },
+  "data/raw/lodes/ca_rac_S000_JT01_2024.csv.gz": {
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/rac/ca_rac_S000_JT01_2024.csv.gz",
+   "sha256": "2a551ee7691e80ec41457da6221040cfe5c066a10fb2df5a154c70fa15d68005",
+   "bytes": 11217807,
+   "retrieved_utc": "2026-12-11T18:46:12Z",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "LEHD LODES8 2024 CA: Residence area characteristics (workers by earnings)"
+  },
+  "data/raw/lodes/ca_wac_S000_JT01_2024.csv.gz": {
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/wac/ca_wac_S000_JT01_2024.csv.gz",
+   "sha256": "bcadf953f9bad45149deffa748fcdc9140358ffb803ce61bae690f012dcaa05e",
+   "bytes": 6022984,
+   "retrieved_utc": "2026-12-11T18:45:55Z",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "LEHD LODES8 2024 CA: Workplace area characteristics (jobs by sector/earnings)"
+  },
+  "data/raw/lodes/ca_xwalk.csv.gz": {
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/ca_xwalk.csv.gz",
+   "sha256": "5c1feb223ac39baf870844847063aba0be3db22f3b222856fcac989aac654412",
+   "bytes": 9295375,
+   "retrieved_utc": "2026-12-11T18:46:26Z",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "LEHD LODES8 2024 CA: Geography crosswalk (2020 blocks; internal points)"
   },
   "data/raw/lodes/dc_od_aux_JT01_2024.csv.gz": {
    "url": "https://lehd.ces.census.gov/data/lodes/LODES8/dc/od/dc_od_aux_JT01_2024.csv.gz",
@@ -343,29 +328,189 @@
    "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
    "description": "LEHD LODES8 2024 VA: Geography crosswalk (2020 blocks; internal points)"
   },
-  "data/raw/osm/corridors.json": {
-   "url": "https://overpass-api.de/api/interpreter (query: [out:json][timeout:900];(way[\"railway\"~\"^(rail|subway|light_rail)$\"](38.3,-78.05,39.75,-76.35);way[\"highway\"~\"^(motorway|trunk)$\"](38.3,-78.05,39.75,-76.35););out geom tags;)",
-   "sha256": "6b0e7bb816034afd2a2b977e85333733bb109e097762e453e0f14d63843de788",
-   "bytes": 22617975,
-   "retrieved_utc": "2026-12-10T23:02:21Z",
-   "license": "ODbL 1.0 (\u00a9 OpenStreetMap contributors)",
-   "description": "OpenStreetMap extract: corridors"
+  "data/raw/tiger/areawater/tl_2024_06001_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06001_areawater.zip",
+   "sha256": "a16ca66f80e7c24c818218faa068de01fee9da6bd5628f51a529058d3da8d310",
+   "bytes": 211657,
+   "retrieved_utc": "2026-12-11T18:46:52Z",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 06001"
   },
-  "data/raw/osm/places.json": {
-   "url": "https://overpass-api.de/api/interpreter (query: [out:json][timeout:300];(node[\"place\"~\"^(city|town|village|suburb|neighbourhood|quarter|hamlet)$\"][\"name\"](38.68,-77.7,39.36,-76.82););out body;)",
-   "sha256": "66032701b5511d1a857175a58d72885654318bcb9ca809bebd5c3a6fc9d21568",
-   "bytes": 521637,
-   "retrieved_utc": "2026-12-10T23:25:28Z",
-   "license": "ODbL 1.0 (\u00a9 OpenStreetMap contributors)",
-   "description": "OpenStreetMap extract: places"
+  "data/raw/tiger/areawater/tl_2024_06009_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06009_areawater.zip",
+   "sha256": "fbca44445d2ce524a4c88d314fb5908eb6aaf15a41ed4e6ec1b290ace2cb02f4",
+   "bytes": 109412,
+   "retrieved_utc": "2026-12-11T18:52:43Z",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 06009"
   },
-  "data/raw/osm/pois.json": {
-   "url": "https://overpass-api.de/api/interpreter (query: [out:json][timeout:600];(nwr[\"amenity\"~\"^(school|college|university|hospital|clinic|library|community_centre|townhall|courthouse|social_facility|place_of_worship|marketplace|theatre|arts_centre)$\"](38.68,-77.7,39.36,-76.82);nwr[\"shop\"~\"^(supermarket|mall|department_store)$\"](38.68,-77.7,39.36,-76.82);nwr[\"tourism\"~\"^(museum|attraction|zoo|aquarium)$\"](38.68,-77.7,39.36,-76.82);nwr[\"leisure\"~\"^(stadium|sports_centre)$\"](38.68,-77.7,39.36,-76.82);nwr[\"aeroway\"=\"aerodrome\"][\"iata\"](38.68,-77.7,39.36,-76.82););out center tags;)",
-   "sha256": "10c2cebc7ae4f0305349f28eaf270b42113013d86280f85512ecbffb7ebf1fac",
-   "bytes": 3430853,
-   "retrieved_utc": "2026-12-10T23:00:27Z",
-   "license": "ODbL 1.0 (\u00a9 OpenStreetMap contributors)",
-   "description": "OpenStreetMap extract: pois"
+  "data/raw/tiger/areawater/tl_2024_06013_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06013_areawater.zip",
+   "sha256": "3e76a5d19e04ba1945a1de34416b9b08715e69ad3f9187b9aa6204c0d7ef09c4",
+   "bytes": 313410,
+   "retrieved_utc": "2026-12-11T18:46:52Z",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 06013"
+  },
+  "data/raw/tiger/areawater/tl_2024_06017_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06017_areawater.zip",
+   "sha256": "6b35979858add75e30a8fd4635e68251454b4ddeab6aebdfe3b0cb1bb893c27f",
+   "bytes": 283509,
+   "retrieved_utc": "2026-12-11T18:52:41Z",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 06017"
+  },
+  "data/raw/tiger/areawater/tl_2024_06033_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06033_areawater.zip",
+   "sha256": "12eb1b45b4fdebdc204f5368f59aa717b09ebb7edba2ffae6668019d9077e4be",
+   "bytes": 333244,
+   "retrieved_utc": "2026-12-11T18:52:44Z",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 06033"
+  },
+  "data/raw/tiger/areawater/tl_2024_06041_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06041_areawater.zip",
+   "sha256": "c83402e6421b0346319f442ed34df8c172bcdbe7248f9595db9d690948b634a4",
+   "bytes": 271221,
+   "retrieved_utc": "2026-12-11T18:46:53Z",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 06041"
+  },
+  "data/raw/tiger/areawater/tl_2024_06045_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06045_areawater.zip",
+   "sha256": "3a8194eb9032447b6f9e466ddbf24d8fc2e0b4d9920000ef9d3569754de5c224",
+   "bytes": 359852,
+   "retrieved_utc": "2026-12-11T18:52:43Z",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 06045"
+  },
+  "data/raw/tiger/areawater/tl_2024_06047_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06047_areawater.zip",
+   "sha256": "881af4e1f8d034b49a838e91f6f2448b7dbcac6336790b4834478f14c7451c23",
+   "bytes": 354717,
+   "retrieved_utc": "2026-12-11T18:52:40Z",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 06047"
+  },
+  "data/raw/tiger/areawater/tl_2024_06053_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06053_areawater.zip",
+   "sha256": "12daf6cca5039ab43b08b4fb34dd3fc7e423c517e9b638ffbaf1d7d3de28e10b",
+   "bytes": 400413,
+   "retrieved_utc": "2026-12-11T18:52:39Z",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 06053"
+  },
+  "data/raw/tiger/areawater/tl_2024_06055_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06055_areawater.zip",
+   "sha256": "5737aee5535c797bd700f1d3192fc70a4de19dc3660b8a73b446dfa34178bbd7",
+   "bytes": 605074,
+   "retrieved_utc": "2026-12-11T18:46:54Z",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 06055"
+  },
+  "data/raw/tiger/areawater/tl_2024_06061_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06061_areawater.zip",
+   "sha256": "c3cee4f1947ba155531077c1905ddbf0e0ba1621100f4e3ae3393a6a8fa48c4a",
+   "bytes": 166610,
+   "retrieved_utc": "2026-12-11T18:52:40Z",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 06061"
+  },
+  "data/raw/tiger/areawater/tl_2024_06067_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06067_areawater.zip",
+   "sha256": "ffbba9b1ea36f22c2d58c4a93012c81532587b425adc6fdcf9f78a220911fa2c",
+   "bytes": 226190,
+   "retrieved_utc": "2026-12-11T18:52:39Z",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 06067"
+  },
+  "data/raw/tiger/areawater/tl_2024_06069_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06069_areawater.zip",
+   "sha256": "c60f91fb1889608c2f6abc6be535766c239cbebb842ab316d413a9e1ce3f5c10",
+   "bytes": 57530,
+   "retrieved_utc": "2026-12-11T18:46:56Z",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 06069"
+  },
+  "data/raw/tiger/areawater/tl_2024_06075_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06075_areawater.zip",
+   "sha256": "794b8c23203671724ed227edf568c262a0b716502f43a0a507a10169666bf401",
+   "bytes": 83784,
+   "retrieved_utc": "2026-12-11T18:46:54Z",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 06075"
+  },
+  "data/raw/tiger/areawater/tl_2024_06077_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06077_areawater.zip",
+   "sha256": "0d20fe4b68ed40129ae32288b3807cddcdc998b7563aaf080cede9c1ce8677d3",
+   "bytes": 838358,
+   "retrieved_utc": "2026-12-11T18:46:55Z",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 06077"
+  },
+  "data/raw/tiger/areawater/tl_2024_06081_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06081_areawater.zip",
+   "sha256": "dd6037c678b6b065b13b5fcb3c5a316af9ecaeea2e3c817d22e3e83df0941f6f",
+   "bytes": 190284,
+   "retrieved_utc": "2026-12-11T18:46:54Z",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 06081"
+  },
+  "data/raw/tiger/areawater/tl_2024_06085_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06085_areawater.zip",
+   "sha256": "b35cf2eeab1836f1328201d8761bd7cc80adc22bb4f32104280d00372d8fd6f0",
+   "bytes": 143421,
+   "retrieved_utc": "2026-12-11T18:46:54Z",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 06085"
+  },
+  "data/raw/tiger/areawater/tl_2024_06087_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06087_areawater.zip",
+   "sha256": "514b37267f7704c0efa5433a27c209a90fee35ba5016efe627af4656284c49ff",
+   "bytes": 100524,
+   "retrieved_utc": "2026-12-11T18:46:56Z",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 06087"
+  },
+  "data/raw/tiger/areawater/tl_2024_06095_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06095_areawater.zip",
+   "sha256": "ef2e274bf64d0f5874ea2ae685b0b4be1401cbaacc0f400d5a0540a7af6638a0",
+   "bytes": 1141164,
+   "retrieved_utc": "2026-12-11T18:46:54Z",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 06095"
+  },
+  "data/raw/tiger/areawater/tl_2024_06097_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06097_areawater.zip",
+   "sha256": "f126de9281e5204641ad67a06dccdc1d9c84017b5e5836c365f3bfd92943b72c",
+   "bytes": 272847,
+   "retrieved_utc": "2026-12-11T18:46:55Z",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 06097"
+  },
+  "data/raw/tiger/areawater/tl_2024_06099_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06099_areawater.zip",
+   "sha256": "343aa6e33ca5b59df8f72704edb65af25c78b3c634da7fdf488251fb1a6c5e3e",
+   "bytes": 441900,
+   "retrieved_utc": "2026-12-11T18:52:39Z",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 06099"
+  },
+  "data/raw/tiger/areawater/tl_2024_06109_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06109_areawater.zip",
+   "sha256": "5f8896acc7eb2db2bd0e7209b29a36849a73b2ff5240345746ef9f9d366f3067",
+   "bytes": 1333019,
+   "retrieved_utc": "2026-12-11T18:52:42Z",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 06109"
+  },
+  "data/raw/tiger/areawater/tl_2024_06113_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06113_areawater.zip",
+   "sha256": "fe24eb59e9deb4f3c9aa87af782eceb4f9e1a26d7bb629e7ee02bb1effa61e3b",
+   "bytes": 276554,
+   "retrieved_utc": "2026-12-11T18:52:40Z",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 06113"
   },
   "data/raw/tiger/areawater/tl_2024_11001_areawater.zip": {
    "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_11001_areawater.zip",
@@ -511,6 +656,30 @@
    "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
    "description": "TIGER area hydrography county 51685"
   },
+  "data/raw/tiger/cb_2024_06_bg_500k.zip": {
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_06_bg_500k.zip",
+   "sha256": "69e888639d2ea9f2820931025e13b047f17f68e856a50c4b9e3af71d288e6c72",
+   "bytes": 7024144,
+   "retrieved_utc": "2026-12-11T18:46:51Z",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "Cartographic boundary bg (CA) 2024"
+  },
+  "data/raw/tiger/cb_2024_06_place_500k.zip": {
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_06_place_500k.zip",
+   "sha256": "15d186d09949afa83779933a5c70439a9dd4bd20f22ca41d02d5745617b39c20",
+   "bytes": 1402089,
+   "retrieved_utc": "2026-12-11T18:46:52Z",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "Cartographic boundary place (CA) 2024"
+  },
+  "data/raw/tiger/cb_2024_06_tract_500k.zip": {
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_06_tract_500k.zip",
+   "sha256": "0590a3db4d9dce1f93ca9c7c3b80abb5e00a6b7b1091ba8b871435b93758a2d8",
+   "bytes": 4283145,
+   "retrieved_utc": "2026-12-11T18:46:51Z",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "Cartographic boundary tract (CA) 2024"
+  },
   "data/raw/tiger/cb_2024_11_bg_500k.zip": {
    "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_11_bg_500k.zip",
    "sha256": "cc9b7e8c099b001d2161abc50cf3f15bc7242433edb9da36e24c6aad4d5f0d7e",
@@ -590,6 +759,14 @@
    "retrieved_utc": "2026-12-10T22:59:19Z",
    "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
    "description": "Cartographic boundary counties 2024"
+  },
+  "data/raw/tiger/tabblock20/tl_2023_06_tabblock20.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_06_tabblock20.zip",
+   "sha256": "897787a14efdf070abbb922f204a082d7aba2acc8f309f47533854df818439d1",
+   "bytes": 367708307,
+   "retrieved_utc": "2026-12-11T18:46:50Z",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "2020 Census blocks with POP20 (CA)"
   },
   "data/raw/tiger/tabblock20/tl_2023_11_tabblock20.cpg": {
    "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_11_tabblock20.zip",
@@ -725,6 +902,149 @@
    "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
    "description": "2020 Census blocks with POP20 (VA), shx component (from v1 project)",
    "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/va/tl_2023_51_tabblock20.shx"
+  },
+  "data/reference/dc/legacy/arlington_neighborhoods.geojson": {
+   "url": "v1 project file data/neighborhoods/Arlington_Neighborhoods_Program_Areas.geojson",
+   "sha256": "03cd63d3af84f0eb02984be7f75e743d34382422babdcb61aea85f996f741d2a",
+   "bytes": 391506,
+   "retrieved_utc": "2026-12-10T22:57:17Z",
+   "license": "see v1 data_manifest / originating open-data portal",
+   "description": "v1 input: data/neighborhoods/Arlington_Neighborhoods_Program_Areas.geojson",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/neighborhoods/Arlington_Neighborhoods_Program_Areas.geojson"
+  },
+  "data/reference/dc/legacy/bus_stops_v1.parquet": {
+   "url": "v1 bus stop layers (WMATA, Ride On, MTA, TheBus, VA statewide)",
+   "sha256": "29ca48ee8363ecd462ab6399f043611d55a1b72905b3814129a536754d845546",
+   "bytes": 857428,
+   "retrieved_utc": "2026-12-10T22:57:35Z",
+   "license": "agency open data",
+   "description": "bus stops compacted from v1"
+  },
+  "data/reference/dc/legacy/dc_neighborhood_names.geojson": {
+   "url": "v1 project file data/neighborhoods/neighborhood-names-centroid.geojson",
+   "sha256": "ee644897692c32e398cb16bc36f0b55287aa8f2dcd8b1e35c5566b43493af9ee",
+   "bytes": 36673,
+   "retrieved_utc": "2026-12-10T22:57:17Z",
+   "license": "see v1 data_manifest / originating open-data portal",
+   "description": "v1 input: data/neighborhoods/neighborhood-names-centroid.geojson",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/neighborhoods/neighborhood-names-centroid.geojson"
+  },
+  "data/reference/dc/legacy/dc_pois_v1.geojson": {
+   "url": "v1 project file data/dc/non-population-points/combined_df.geojson",
+   "sha256": "2e67ae91f25a54dc45bd218ee1bf83c6522a6e032d009897c7240bba6b60f095",
+   "bytes": 3208177,
+   "retrieved_utc": "2026-12-10T22:57:17Z",
+   "license": "see v1 data_manifest / originating open-data portal",
+   "description": "v1 input: data/dc/non-population-points/combined_df.geojson",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/dc/non-population-points/combined_df.geojson"
+  },
+  "data/reference/dc/legacy/dc_streetcar_routes.geojson": {
+   "url": "v1 project file data/real_transit/dcs/DC_Streetcar_Routes.geojson",
+   "sha256": "950621f4f0ed9c329f6f1cbcde8dadceecdda013e02f75586be39d3845218c1f",
+   "bytes": 4353,
+   "retrieved_utc": "2026-12-10T22:57:17Z",
+   "license": "see v1 data_manifest / originating open-data portal",
+   "description": "v1 input: data/real_transit/dcs/DC_Streetcar_Routes.geojson",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/real_transit/dcs/DC_Streetcar_Routes.geojson"
+  },
+  "data/reference/dc/legacy/dc_streetcar_stops.geojson": {
+   "url": "v1 project file data/real_transit/dcs/dc-streetcar-stops.geojson",
+   "sha256": "4f7b3a250b7f37ff5b9bd8a127ed1b371a637337991d69acfdec604bba6e9f87",
+   "bytes": 6025,
+   "retrieved_utc": "2026-12-10T22:57:17Z",
+   "license": "see v1 data_manifest / originating open-data portal",
+   "description": "v1 input: data/real_transit/dcs/dc-streetcar-stops.geojson",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/real_transit/dcs/dc-streetcar-stops.geojson"
+  },
+  "data/reference/dc/legacy/marc_lines.geojson": {
+   "url": "v1 project file data/real_transit/marc/Maryland_Transit_-_MARC_Train_Lines.geojson",
+   "sha256": "54ecdc7a114942db456908a31289eb8ba885179789a51e6f92a130a8aa5e614e",
+   "bytes": 557590,
+   "retrieved_utc": "2026-12-10T22:57:17Z",
+   "license": "see v1 data_manifest / originating open-data portal",
+   "description": "v1 input: data/real_transit/marc/Maryland_Transit_-_MARC_Train_Lines.geojson",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/real_transit/marc/Maryland_Transit_-_MARC_Train_Lines.geojson"
+  },
+  "data/reference/dc/legacy/marc_stations.geojson": {
+   "url": "v1 project file data/real_transit/marc/Maryland_Transit_-_MARC_Train_Stations.geojson",
+   "sha256": "ae122c685db15405829775b6ffd9f727ed9d337509e32caec7b6654ceaa5f10d",
+   "bytes": 18140,
+   "retrieved_utc": "2026-12-10T22:57:17Z",
+   "license": "see v1 data_manifest / originating open-data portal",
+   "description": "v1 input: data/real_transit/marc/Maryland_Transit_-_MARC_Train_Stations.geojson",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/real_transit/marc/Maryland_Transit_-_MARC_Train_Stations.geojson"
+  },
+  "data/reference/dc/legacy/md_pois_v1.geojson": {
+   "url": "v1 project file data/md/non-population-points/combined_df.geojson",
+   "sha256": "ef2065e09ec65356c8cc1a6dcc475092ec9ba490325dfdb420ccc40f7ff6d91d",
+   "bytes": 4207703,
+   "retrieved_utc": "2026-12-10T22:57:17Z",
+   "license": "see v1 data_manifest / originating open-data portal",
+   "description": "v1 input: data/md/non-population-points/combined_df.geojson",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/md/non-population-points/combined_df.geojson"
+  },
+  "data/reference/dc/legacy/purple_line_alignment.geojson": {
+   "url": "v1 project file data/real_transit/pl/PurpleLineAlignment.geojson",
+   "sha256": "216af493848ff23287df3f856c0be5e4e772d41d134ea20cf11837d27a299b72",
+   "bytes": 1100578,
+   "retrieved_utc": "2026-12-10T22:57:17Z",
+   "license": "see v1 data_manifest / originating open-data portal",
+   "description": "v1 input: data/real_transit/pl/PurpleLineAlignment.geojson",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/real_transit/pl/PurpleLineAlignment.geojson"
+  },
+  "data/reference/dc/legacy/purple_line_stations.geojson": {
+   "url": "v1 project file data/real_transit/pl/Purple_Line_Stations.geojson",
+   "sha256": "1499820b3df03729e128614bc8a02281896e479d74b79923a53a372a544c9a69",
+   "bytes": 3943,
+   "retrieved_utc": "2026-12-10T22:57:17Z",
+   "license": "see v1 data_manifest / originating open-data portal",
+   "description": "v1 input: data/real_transit/pl/Purple_Line_Stations.geojson",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/real_transit/pl/Purple_Line_Stations.geojson"
+  },
+  "data/reference/dc/legacy/v1_arcgis_source_manifest.json": {
+   "url": "v1 project file data/data_manifest.json",
+   "sha256": "1627911a9b306276152d623253ba32998bff49be7318675041594b446843b375",
+   "bytes": 8002,
+   "retrieved_utc": "2026-12-10T22:57:17Z",
+   "license": "see v1 data_manifest / originating open-data portal",
+   "description": "v1 input: data/data_manifest.json",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/data_manifest.json"
+  },
+  "data/reference/dc/legacy/vre_lines.geojson": {
+   "url": "v1 project file data/real_transit/vre/Virginia_Railway_Express_Routes.geojson",
+   "sha256": "efbfec93b1f472642837fb772574507d16e5be4cce1ea4787d77c8c79c147450",
+   "bytes": 135152,
+   "retrieved_utc": "2026-12-10T22:57:17Z",
+   "license": "see v1 data_manifest / originating open-data portal",
+   "description": "v1 input: data/real_transit/vre/Virginia_Railway_Express_Routes.geojson",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/real_transit/vre/Virginia_Railway_Express_Routes.geojson"
+  },
+  "data/reference/dc/legacy/vre_stations.geojson": {
+   "url": "v1 project file data/real_transit/vre/vre-stations.geojson",
+   "sha256": "8670e86c2359b325a190fc2b37a2eb5de6ba629da47c8dec484f775e255a6465",
+   "bytes": 3262,
+   "retrieved_utc": "2026-12-10T22:57:17Z",
+   "license": "see v1 data_manifest / originating open-data portal",
+   "description": "v1 input: data/real_transit/vre/vre-stations.geojson",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/real_transit/vre/vre-stations.geojson"
+  },
+  "data/reference/dc/legacy/wmata_lines.geojson": {
+   "url": "v1 project file data/real_transit/wmata/Metro_Lines_Regional.geojson",
+   "sha256": "bd11dd114a0ce2a1e2ad292c1b860134137c6f59b0c127a5f20f8ac43bf65e58",
+   "bytes": 2279088,
+   "retrieved_utc": "2026-12-10T22:57:17Z",
+   "license": "see v1 data_manifest / originating open-data portal",
+   "description": "v1 input: data/real_transit/wmata/Metro_Lines_Regional.geojson",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/real_transit/wmata/Metro_Lines_Regional.geojson"
+  },
+  "data/reference/dc/legacy/wmata_stations.geojson": {
+   "url": "v1 project file data/real_transit/wmata/Metro_Stations_Regional.geojson",
+   "sha256": "313b90379cc58834bd706d2739b791be2afd3f8219cf6801c6231580f76f9ef0",
+   "bytes": 63628,
+   "retrieved_utc": "2026-12-10T22:57:17Z",
+   "license": "see v1 data_manifest / originating open-data portal",
+   "description": "v1 input: data/real_transit/wmata/Metro_Stations_Regional.geojson",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/real_transit/wmata/Metro_Stations_Regional.geojson"
   }
  }
 }

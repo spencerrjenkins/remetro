@@ -393,13 +393,11 @@ def phasing(U: Universe, net_json: dict, params: ChoiceParams, cost: CostModel) 
     return stages
 
 
-def comparator(name: str) -> str | None:
-    """The network a design is measured against (its 'do-minimum')."""
-    if name == "wmata":
-        return None
-    if name == "wmata_purple" or name.startswith("greenfield"):
-        return "wmata"
-    return "wmata_purple"  # expansions and user sketches build on the committed network
+def comparator(cfg: Cfg, name: str) -> str | None:
+    """The network a design is measured against (its 'do-minimum'); see config.comparator."""
+    from .config import comparator as _cmp
+
+    return _cmp(cfg, name)
 
 
 def add_increments(rep: dict, base: dict, cfg: Cfg) -> None:
@@ -437,7 +435,9 @@ def add_increments(rep: dict, base: dict, cfg: Cfg) -> None:
     # its capital is counted.  A committed project (capital sunk, e.g. the Purple Line
     # under construction) would get an O&M-only "BCR"; a cheaper-and-better alternative
     # gets a negative ratio.  Both are flagged instead of reported as ratios.
-    committed = rep.get("key") == "wmata_purple"
+    from .config import committed_key, existing_key
+
+    committed = rep.get("key") == committed_key(cfg) and committed_key(cfg) != existing_key(cfg)
     ratios_ok = annual > 0 and not committed
     inc["capital_sunk"] = committed
     inc["usd_per_new_trip"] = annual / (d_trips * ann) if d_trips > 0 and ratios_ok else None
@@ -480,17 +480,19 @@ def evaluate_all(cfg: Cfg, force: bool = False, draws: int = 200) -> None:
     boot = np.array(d.get("beta_boot_draws", []))[:draws] if draws else None
     out = paths.OUTPUTS / "evaluation"
     out.mkdir(parents=True, exist_ok=True)
+    from .config import committed_key, existing_key, is_replacement
+
     nets = _scenario_networks()
     access_rows = {}
     reps: dict[str, dict] = {}
     zones = None
-    for name in sorted(nets, key=lambda n: (n != "wmata", n != "wmata_purple", n)):
+    ek, ck = existing_key(cfg), committed_key(cfg)
+    for name in sorted(nets, key=lambda n: (n != ek, n != ck, n)):
         f = out / f"{name}.json"
         if f.exists() and not force:
             reps[name] = json.loads(f.read_text())
             continue
-        greenfield = name.startswith("greenfield") or name == "wmata"
-        cm = CostModel(U, sunk_existing=not greenfield)
+        cm = CostModel(U, sunk_existing=not is_replacement(cfg, name))
         rep = evaluate_network(U, nets[name], params, cost=cm, draws=boot)
         rep["key"] = name
         if name.startswith("expansion"):
@@ -508,7 +510,7 @@ def evaluate_all(cfg: Cfg, force: bool = False, draws: int = 200) -> None:
         )
     for name, rep in reps.items():
         rep["key"] = name
-        cmp = comparator(name)
+        cmp = comparator(cfg, name)
         if cmp in reps and "cost" in rep:
             add_increments(rep, reps[cmp], cfg)
         (out / f"{name}.json").write_text(json.dumps(rep, indent=1))
@@ -563,7 +565,7 @@ def _summary_row(name: str, rep: dict) -> dict:
     }
 
 
-def evaluate_file(cfg: Cfg, path: str, base: str | None = "wmata_purple", draws: int = 200) -> dict:
+def evaluate_file(cfg: Cfg, path: str, base: str | None = "committed", draws: int = 200) -> dict:
     """Evaluate a user-supplied network (e.g. a web-app sketch) added to ``base``.
 
     Lines reference universe station ids; segment times come from the candidate graph
@@ -572,6 +574,9 @@ def evaluate_file(cfg: Cfg, path: str, base: str | None = "wmata_purple", draws:
     """
     from pathlib import Path
 
+    from .config import resolve_network
+
+    base = resolve_network(cfg, base) if base else None
     U = Universe(cfg)
     params = ChoiceParams.load()
     user = json.loads(Path(path).read_text())

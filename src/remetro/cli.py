@@ -1,4 +1,4 @@
-"""Command-line interface: ``remetro <command> [--config configs/dc.yaml]``.
+"""Command-line interface: ``remetro <command> [--region dc | --config configs/<region>.yaml]``.
 
 Stages are cached on disk and can be re-run with ``--force``.  ``remetro all`` runs
 the complete, reproducible pipeline from raw downloads to the web bundle.
@@ -18,7 +18,7 @@ STAGES = [
     "fetch",  # download raw data with provenance
     "zones",  # analysis zones + attributes
     "demand",  # commute OD from LODES main+aux
-    "baseline",  # WMATA (and Purple Line) networks from GTFS/legacy
+    "baseline",  # existing (and committed) networks from GTFS + committed-project definitions
     "runtime",  # fit kinematic run-time model to GTFS
     "candidates",  # candidate station/segment graph
     "reference",  # derive unit costs + calibration targets from sourced reference data
@@ -60,7 +60,7 @@ def _run(stage: str, cfg, force: bool, args) -> None:
         from .naming import station_names
         from .reference import build_reference_params
 
-        build_reference_params(force=force)
+        build_reference_params(cfg, force=force)
         station_names(cfg, force=force)
     elif stage == "calibrate":
         from .choice import calibrate
@@ -82,6 +82,10 @@ def _run(stage: str, cfg, force: bool, args) -> None:
         from .benchmarks.utrp import run_benchmarks
 
         run_benchmarks(cfg, force=force, workers=args.workers or None, quick=args.quick)
+    elif stage == "commute-shed":
+        from .demand import commute_shed
+
+        commute_shed(cfg)
     elif stage == "export":
         from .export import export_all
 
@@ -96,7 +100,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     p.add_argument(
         "command",
-        choices=STAGES + ["all", "verify", "evaluate-network"],
+        choices=STAGES + ["all", "verify", "evaluate-network", "commute-shed"],
         help="pipeline stage to run (or evaluate-network FILE)",
     )
     p.add_argument(
@@ -104,10 +108,12 @@ def main(argv: list[str] | None = None) -> int:
     )
     p.add_argument(
         "--base",
-        default="wmata_purple",
-        help="evaluate-network: existing network the new lines are added to ('none' for standalone)",
+        default="committed",
+        help="evaluate-network: network the new lines are added to: a role (committed, existing), "
+        "a network key, or 'none' for standalone",
     )
-    p.add_argument("--config", default=str(paths.ROOT / "configs" / "dc.yaml"))
+    p.add_argument("--region", help="region id: shorthand for --config configs/<region>.yaml")
+    p.add_argument("--config", default=None, help="region config (default: configs/dc.yaml)")
     p.add_argument("--force", action="store_true", help="recompute even if cached outputs exist")
     p.add_argument("--workers", type=int, default=0, help="parallel worker processes (0 = cpu_count-1)")
     p.add_argument("--quick", action="store_true", help="small evaluation budget (smoke test)")
@@ -119,7 +125,10 @@ def main(argv: list[str] | None = None) -> int:
         format="%(asctime)s %(levelname)-7s %(name)s: %(message)s",
         datefmt="%H:%M:%S",
     )
-    cfg = load_config(args.config)
+    if args.region and args.config:
+        p.error("give --region or --config, not both")
+    cfg_path = args.config or str(paths.CONFIGS / f"{args.region or paths.DEFAULT_REGION}.yaml")
+    cfg = load_config(cfg_path)
     paths.ensure_dirs()
     if args.command == "verify":
         from .provenance import verify_manifest
