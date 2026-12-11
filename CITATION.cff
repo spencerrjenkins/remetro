@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: "remetro: data-driven design and evaluation of urban rail networks"
+message: "If you use this software or its results, please cite it as below."
+type: software
+version: 2.0.0
+date-released: 2026-12-10
+license: MIT
+authors:
+  - name: "remetro contributors"
+keywords:
+  - transit network design
+  - metaheuristics
+  - mode choice
+  - accessibility
+  - transport equity
+  - Washington Metro

@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "remetro"
+version = "2.0.0"
+description = "Calibrated, reproducible sketch-planning framework for designing and evaluating rapid transit (metro) networks, demonstrated on the Washington, DC region."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Spencer Jenkins" }]
+keywords = ["transit network design", "metro", "TNDP", "accessibility", "LODES", "GTFS", "NSGA-II", "ant colony optimization"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: GIS",
+  "License :: OSI Approved :: MIT License",
+]
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "geopandas>=1.0",
+  "shapely>=2.0",
+  "pyproj>=3.6",
+  "pyogrio>=0.9",
+  "scipy>=1.12",
+  "pyarrow>=15",
+  "pyyaml>=6",
+  "requests>=2.31",
+  "matplotlib>=3.8",
+  "numba>=0.60",       # fused parallel objective kernel (pure-NumPy fallback if unavailable)
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5", "pytest-cov>=5"]
+# High-fidelity multimodal validation (requires Java 21)
+r5 = ["r5py>=0.1.2"]
+
+[project.scripts]
+remetro = "remetro.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/spencerrjenkins/remaking_wmata"
+Documentation = "https://github.com/spencerrjenkins/remaking_wmata/tree/main/docs"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/remetro"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY"]
+ignore = ["E501", "B905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

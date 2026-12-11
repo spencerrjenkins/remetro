@@ -1,0 +1,30 @@
+Transit Costs Project dataset - license and provenance note (accessed 2026-12-10)
+
+Files in this folder:
+  transitcosts_raw.csv               = "Merged-Costs-1-4.csv", the OFFICIAL archived version on NYU UltraViolet
+                                        (884 rows; costs in 2023 dollars), downloaded from
+                                        https://ultraviolet.library.nyu.edu/api/records/9wnjp-kez15/files/Merged-Costs-1-4.csv/content
+  transitcosts_raw_README_ultraviolet.md = README/data dictionary from the same record
+  transitcosts_live_gsheet_raw.csv   = CSV export of the live, continuously-updated public Google Sheet linked from
+                                        https://transitcosts.com/data/ and the UltraViolet README:
+                                        https://docs.google.com/spreadsheets/d/16GoHcbW-eVzHUUP_XCWVXS1s_i3ZBnmZh4kvdSX7muU/export?format=csv
+                                        (~1,216 rows; costs in 2025 dollars; row 1 is a stray header cell, row 2 is the header)
+
+License: Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
+  - Stated in the UltraViolet record metadata (rights id "cc-by-nc-4.0") and in the README
+    ("Licenses/restrictions placed on the data: CC BY-NC 4.0").
+  - https://creativecommons.org/licenses/by-nc/4.0/
+  - Redistribution is permitted for NON-COMMERCIAL use with attribution. If this project becomes commercial,
+    remove these raw files and re-download under appropriate terms.
+  - The live Google Sheet carries no separate license statement; it is the same project's dataset and is linked
+    from the CC BY-NC record as the "public database ... updated on an ongoing basis", so we treat it as
+    covered by the same CC BY-NC 4.0 terms (ASSUMPTION).
+
+Required citation:
+  Levy, A., Goldwyn, E., Ensari, E., & Chitti, M. (2025). Construction costs of urban rail projects worldwide
+  [Data set]. New York University. https://doi.org/10.58153/9wnjp-kez15
+
+Method notes from the TCP README: costs generally exclude rolling stock (see Comments column); converted to USD at
+PPP (World Bank PA.NUS.PPP) for the cost "Year" (usually construction midpoint), then inflated with BLS CPI-U
+(CUUR0000SA0). Length is route (corridor) length. Tunnel/TunnelPer are more reliable than Elevated/Atgrade
+(the latter often measured from OpenStreetMap).

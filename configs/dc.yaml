@@ -1,0 +1,141 @@
+# remetro region configuration — Washington, DC metropolitan core
+# Every parameter here is either (a) sourced (see data/reference/README.md and
+# docs/METHODS.md for the citation) or (b) an explicit ASSUMPTION that is
+# exercised in the sensitivity analysis.  Nothing is silently hard-coded.
+
+region:
+  id: dc
+  name: Washington, DC metropolitan core
+  # Metric CRS for all distance/area computations: NAD83 / UTM zone 18N.
+  # (v1 used Web Mercator, which inflates distances by 1/cos(38.9°) ≈ 1.29 here.)
+  crs_metric: "EPSG:26918"
+  # Jurisdictions where new rail infrastructure may be built (WMATA Compact
+  # members plus Loudoun County, which joined via the Silver Line).
+  design_counties:
+    "11001": District of Columbia
+    "24031": Montgomery County, MD
+    "24033": Prince George's County, MD
+    "51013": Arlington County, VA
+    "51059": Fairfax County, VA
+    "51107": Loudoun County, VA
+    "51510": Alexandria city, VA
+    "51600": Fairfax city, VA
+    "51610": Falls Church city, VA
+  # Additional commute-shed jurisdictions whose residents/jobs generate trips
+  # on the network (access by feeder/park-and-ride).  Not eligible for new lines.
+  ring_counties:
+    "24003": Anne Arundel County, MD
+    "24009": Calvert County, MD
+    "24017": Charles County, MD
+    "24021": Frederick County, MD
+    "24027": Howard County, MD
+    "51153": Prince William County, VA
+    "51179": Stafford County, VA
+    "51683": Manassas city, VA
+    "51685": Manassas Park city, VA
+  states: {"11": dc, "24": md, "51": va}
+  # Station-placement exclusions (security perimeters).  v1 used 900 m buffers,
+  # which would exclude existing stations (Capitol South is ~350 m from the
+  # Capitol; Farragut West / McPherson Sq. are ~400 m from the White House).
+  restricted_zones:
+    - {name: White House complex, lon: -77.0365, lat: 38.8977, radius_m: 250}
+    - {name: U.S. Capitol, lon: -77.0091, lat: 38.8899, radius_m: 200}
+
+data:
+  lodes_version: LODES8
+  lodes_year: 2024            # LODES8 2024 (latest; verified available for DC, MD, VA)
+  lodes_job_type: JT01        # primary jobs (avoids double-counting multiple job holders; v1 used JT00)
+  acs_year: 2024              # ACS 2020-2024 5-year, table-based summary file (no API key needed)
+  tiger_year: 2024
+  # LODES omits military / DoD-intelligence / legislative-branch workplaces; add the sourced
+  # supplement rows at or above this confidence (data/reference/federal_worksites_supplement.csv).
+  # 'low' adds 36k more (incl. Fort Belvoir, possibly overlapping contractors) — a sensitivity case.
+  worksite_supplement_min_confidence: medium
+  gtfs:
+    wmata_rail: https://files.mobilitydatabase.org/mdb-1847/latest.zip
+    marc: https://files.mobilitydatabase.org/mdb-468/latest.zip
+    vre: https://files.mobilitydatabase.org/tld-61/latest.zip
+  # Stations that opened during the ACS 2020-2024 window are kept (they were
+  # open for most of it); see docs/VALIDATION.md for the sensitivity check.
+
+zones:
+  level: block_group          # analysis zones (2020 Census geography)
+
+access:
+  walk_speed_kmh: 4.8         # 80 m/min (TCQSM 3rd ed.)
+  walk_circuity: 1.30         # network/crow-fly ratio for urban street grids (ASSUMPTION; sensitivity ±0.15)
+  walk_max_km: 2.0            # beyond this, walking access probability is negligible (El-Geneidy et al. 2014)
+  feeder_speed_kmh: 25.0      # door-to-station speed by bus feeder / drive incl. circuity (ASSUMPTION)
+  feeder_circuity: 1.25
+  feeder_max_km: 15.0
+  feeder_ivt_weight: 1.5      # feeder (bus/drive) minute vs rail in-vehicle minute (Wardman 2004: bus IVT 1.2-1.6×)
+  feeder_penalty_origin_min: 12.0  # park-and-ride / bus wait at the home end (ASSUMPTION; sensitivity)
+  feeder_penalty_dest_min: 18.0    # bus only at the work end: wait + walk to stop (ASSUMPTION; sensitivity)
+  k_universe: 32              # nearest universe stations stored per zone end (sorted by access cost)
+  k_active: 32                # station choice set: the k cheapest-access ACTIVE stations at each zone end.
+                              # 32 (= k_universe) keeps all, so GC is exactly monotone in added service.
+                              # Smaller k raises transfers towards the observed 0.30/trip but makes added
+                              # service LOSE riders (adding the Purple Line: -5.9k trips at k=2); see
+                              # outputs/validation/choice_set_selection.csv and docs/VALIDATION.md §4.
+                              # Sensitivity: k=2.
+
+runtime:
+  # Kinematic run-time model; defaults are replaced by values fitted to the
+  # WMATA GTFS schedule (remetro calibrate-runtime).
+  accel_ms2: 0.9
+  decel_ms2: 0.9
+  vmax_kmh: 90
+  dwell_s: 30
+  schedule_padding: 1.05
+
+service:
+  default_peak_headway_min: 6.0     # new lines
+  default_offpeak_headway_min: 10.0
+  wait_cap_min: 10.0                # wait = min(headway/2, cap)
+  transfer_walk_min: 3.0
+  track_capacity_tph: 26            # WMATA core segments (Rosslyn tunnel) operate ~26 tph
+  train_capacity_pax: 800           # 8 cars × 100 pax/car, WMATA planning standard (data/reference/operations_reference.yaml)
+  peak_hour_share: 0.12             # share of daily entries in the busiest hour (ASSUMPTION; sensitivity)
+
+candidates:
+  min_spacing_core_m: 900
+  min_spacing_suburb_m: 2000
+  density_core_per_km2: 12000       # (pop + jobs) per km² at which spacing reaches core value
+  density_floor_per_km2: 1500       # below this (pop+jobs)/km² no greenfield candidate is created
+  max_candidates: 750
+  max_edge_km: 6.0
+  min_edge_km: 0.6
+
+design:
+  max_lines: 10
+  min_line_km: 8
+  max_line_km: 45
+  min_turn_angle_deg: 110           # interior angle at a station (straight = 180)
+  max_stations_per_line: 40
+
+optimize:
+  evaluations: 3000                 # equal budget (unique model evaluations) for every algorithm
+  # 12 seeds: smallest attainable two-sided Wilcoxon p = 2/2^12 ≈ 0.0005 (Holm-safe for 5 comparisons).
+  # Fewer than the ≥30 often recommended (Derrac et al. 2011) because of compute (≈90 min on 8 cores);
+  # effect sizes (Â12) are reported alongside p-values. Raise freely: runs are cached per seed.
+  seeds: [11, 23, 37, 51, 73, 97, 101, 131, 163, 197, 229, 263]
+
+cost:
+  base_year: 2025
+  ae_contingency_note: "Concept screening (AACE Class 5): expected accuracy -50%/+100%"
+
+# Experimental design (docs/METHODS.md §Optimisation).  Every algorithm gets the same
+# route pool, the same evaluation budget and the same seeds.
+scenarios:
+  expansion:
+    base_network: wmata_purple      # committed network; its cost is sunk
+    budgets_busd: [10, 25, 50]
+  greenfield:
+    baseline_network: wmata         # budget = modelled replacement cost of this network
+    max_line_km: 70                 # admits WMATA's longest line (Silver, 69.8 km) for a fair comparison
+    max_stations_per_line: 40
+algorithms: [random, greedy, sa, mmas, ga, nsga2]
+economics:
+  discount_rate: 0.07               # USDOT BCA guidance (OMB A-94 1992, reinstated by M-25-23); 3.1% as sensitivity
+  asset_life_years: 50
+  annualization_factor: 300         # weekday-equivalent days per year (ASSUMPTION; NTD ratio)

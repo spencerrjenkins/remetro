@@ -1,0 +1,49 @@
+# Changelog
+
+## 2.0.0 — complete rewrite
+
+A from-scratch reimplementation following the audit in `docs/AUDIT.md`. Nothing
+from v1's code is reused. Some v1 data inputs are carried forward with their
+provenance (`data/legacy/`).
+
+### Data
+- LODES8 2024 JT01 **main + aux** files (v1 dropped interstate commuters, 23% of
+  the commute shed), aggregated to block groups.
+- Sourced supplement for federal and legislative worksites that LODES omits
+  (+102k jobs at 11 sites at medium confidence or better).
+- ACS 2020–24 mode shares, vehicle availability, poverty and race/ethnicity.
+- Current WMATA GTFS; NTD operating costs; WMATA ridership reports and
+  station-entry data; Transit Costs Project reference class.
+- Every download is hashed and recorded in `data/manifest.lock.json`.
+
+### Model
+- Binary logit mode-choice model **estimated** on ACS tract shares (v1 used
+  hand-set weights), with a cluster bootstrap and leave-one-county-out
+  cross-validation, then validated out of sample against WMATA station entries.
+- Generalised cost on a line-expanded graph with explicit waits, transfers, and
+  walk or feeder access.
+- Kinematic run-time model fitted to GTFS segment times.
+- Capital cost from a US reference class, split by alignment with P50/P80 and
+  optimism bias; O&M cost from NTD. Discounting follows OMB A-94 and USDOT.
+- Accessibility (jobs within 30/45/60 min) and equity (Palma ratio, by group).
+
+### Optimisation
+- Six algorithms: random search, greedy, SA, MMAS, GA and NSGA-II. They share an
+  evaluation budget, route pool and seeds, and are compared with Friedman,
+  Holm–Wilcoxon and Vargha–Delaney Â12 tests.
+- Scenarios: budget-constrained expansion ($10B/$25B/$50B) and a greenfield redesign
+  at the modelled replacement cost of Metrorail.
+- Hard constraints with Deb's feasibility rules: budget, track capacity, line
+  geometry.
+
+### Performance
+- The objective is evaluated by a fused Numba kernel (about 15 ms per evaluation)
+  instead of v1's Python loops over KDE grids, and runs in parallel across
+  processes. See `docs/PERFORMANCE.md`.
+
+### Outputs
+- Rebuilt web app (Vite, TypeScript, MapLibre): network A/B comparison, trip
+  planner, isochrones, line sketcher, algorithm and validation dashboards, light
+  and dark themes, mobile layout, WCAG-oriented.
+- GTFS export of every designed network, figures and LaTeX tables, and a sensitivity
+  analysis over every flagged assumption.

@@ -1,0 +1,730 @@
+{
+ "files": {
+  "data/legacy/arlington_neighborhoods.geojson": {
+   "url": "v1 project file data/neighborhoods/Arlington_Neighborhoods_Program_Areas.geojson",
+   "sha256": "03cd63d3af84f0eb02984be7f75e743d34382422babdcb61aea85f996f741d2a",
+   "bytes": 391506,
+   "retrieved_utc": "2026-12-10T22:57:17Z",
+   "licence": "see v1 data_manifest / originating open-data portal",
+   "description": "v1 input: data/neighborhoods/Arlington_Neighborhoods_Program_Areas.geojson",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/neighborhoods/Arlington_Neighborhoods_Program_Areas.geojson"
+  },
+  "data/legacy/bus_stops_v1.parquet": {
+   "url": "v1 bus stop layers (WMATA, Ride On, MTA, TheBus, VA statewide)",
+   "sha256": "29ca48ee8363ecd462ab6399f043611d55a1b72905b3814129a536754d845546",
+   "bytes": 857428,
+   "retrieved_utc": "2026-12-10T22:57:35Z",
+   "licence": "agency open data",
+   "description": "bus stops compacted from v1"
+  },
+  "data/legacy/dc_neighborhood_names.geojson": {
+   "url": "v1 project file data/neighborhoods/neighborhood-names-centroid.geojson",
+   "sha256": "ee644897692c32e398cb16bc36f0b55287aa8f2dcd8b1e35c5566b43493af9ee",
+   "bytes": 36673,
+   "retrieved_utc": "2026-12-10T22:57:17Z",
+   "licence": "see v1 data_manifest / originating open-data portal",
+   "description": "v1 input: data/neighborhoods/neighborhood-names-centroid.geojson",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/neighborhoods/neighborhood-names-centroid.geojson"
+  },
+  "data/legacy/dc_pois_v1.geojson": {
+   "url": "v1 project file data/dc/non-population-points/combined_df.geojson",
+   "sha256": "2e67ae91f25a54dc45bd218ee1bf83c6522a6e032d009897c7240bba6b60f095",
+   "bytes": 3208177,
+   "retrieved_utc": "2026-12-10T22:57:17Z",
+   "licence": "see v1 data_manifest / originating open-data portal",
+   "description": "v1 input: data/dc/non-population-points/combined_df.geojson",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/dc/non-population-points/combined_df.geojson"
+  },
+  "data/legacy/dc_streetcar_routes.geojson": {
+   "url": "v1 project file data/real_transit/dcs/DC_Streetcar_Routes.geojson",
+   "sha256": "950621f4f0ed9c329f6f1cbcde8dadceecdda013e02f75586be39d3845218c1f",
+   "bytes": 4353,
+   "retrieved_utc": "2026-12-10T22:57:17Z",
+   "licence": "see v1 data_manifest / originating open-data portal",
+   "description": "v1 input: data/real_transit/dcs/DC_Streetcar_Routes.geojson",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/real_transit/dcs/DC_Streetcar_Routes.geojson"
+  },
+  "data/legacy/dc_streetcar_stops.geojson": {
+   "url": "v1 project file data/real_transit/dcs/dc-streetcar-stops.geojson",
+   "sha256": "4f7b3a250b7f37ff5b9bd8a127ed1b371a637337991d69acfdec604bba6e9f87",
+   "bytes": 6025,
+   "retrieved_utc": "2026-12-10T22:57:17Z",
+   "licence": "see v1 data_manifest / originating open-data portal",
+   "description": "v1 input: data/real_transit/dcs/dc-streetcar-stops.geojson",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/real_transit/dcs/dc-streetcar-stops.geojson"
+  },
+  "data/legacy/marc_lines.geojson": {
+   "url": "v1 project file data/real_transit/marc/Maryland_Transit_-_MARC_Train_Lines.geojson",
+   "sha256": "54ecdc7a114942db456908a31289eb8ba885179789a51e6f92a130a8aa5e614e",
+   "bytes": 557590,
+   "retrieved_utc": "2026-12-10T22:57:17Z",
+   "licence": "see v1 data_manifest / originating open-data portal",
+   "description": "v1 input: data/real_transit/marc/Maryland_Transit_-_MARC_Train_Lines.geojson",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/real_transit/marc/Maryland_Transit_-_MARC_Train_Lines.geojson"
+  },
+  "data/legacy/marc_stations.geojson": {
+   "url": "v1 project file data/real_transit/marc/Maryland_Transit_-_MARC_Train_Stations.geojson",
+   "sha256": "ae122c685db15405829775b6ffd9f727ed9d337509e32caec7b6654ceaa5f10d",
+   "bytes": 18140,
+   "retrieved_utc": "2026-12-10T22:57:17Z",
+   "licence": "see v1 data_manifest / originating open-data portal",
+   "description": "v1 input: data/real_transit/marc/Maryland_Transit_-_MARC_Train_Stations.geojson",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/real_transit/marc/Maryland_Transit_-_MARC_Train_Stations.geojson"
+  },
+  "data/legacy/md_pois_v1.geojson": {
+   "url": "v1 project file data/md/non-population-points/combined_df.geojson",
+   "sha256": "ef2065e09ec65356c8cc1a6dcc475092ec9ba490325dfdb420ccc40f7ff6d91d",
+   "bytes": 4207703,
+   "retrieved_utc": "2026-12-10T22:57:17Z",
+   "licence": "see v1 data_manifest / originating open-data portal",
+   "description": "v1 input: data/md/non-population-points/combined_df.geojson",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/md/non-population-points/combined_df.geojson"
+  },
+  "data/legacy/purple_line_alignment.geojson": {
+   "url": "v1 project file data/real_transit/pl/PurpleLineAlignment.geojson",
+   "sha256": "216af493848ff23287df3f856c0be5e4e772d41d134ea20cf11837d27a299b72",
+   "bytes": 1100578,
+   "retrieved_utc": "2026-12-10T22:57:17Z",
+   "licence": "see v1 data_manifest / originating open-data portal",
+   "description": "v1 input: data/real_transit/pl/PurpleLineAlignment.geojson",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/real_transit/pl/PurpleLineAlignment.geojson"
+  },
+  "data/legacy/purple_line_stations.geojson": {
+   "url": "v1 project file data/real_transit/pl/Purple_Line_Stations.geojson",
+   "sha256": "1499820b3df03729e128614bc8a02281896e479d74b79923a53a372a544c9a69",
+   "bytes": 3943,
+   "retrieved_utc": "2026-12-10T22:57:17Z",
+   "licence": "see v1 data_manifest / originating open-data portal",
+   "description": "v1 input: data/real_transit/pl/Purple_Line_Stations.geojson",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/real_transit/pl/Purple_Line_Stations.geojson"
+  },
+  "data/legacy/v1_arcgis_source_manifest.json": {
+   "url": "v1 project file data/data_manifest.json",
+   "sha256": "1627911a9b306276152d623253ba32998bff49be7318675041594b446843b375",
+   "bytes": 8002,
+   "retrieved_utc": "2026-12-10T22:57:17Z",
+   "licence": "see v1 data_manifest / originating open-data portal",
+   "description": "v1 input: data/data_manifest.json",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/data_manifest.json"
+  },
+  "data/legacy/vre_lines.geojson": {
+   "url": "v1 project file data/real_transit/vre/Virginia_Railway_Express_Routes.geojson",
+   "sha256": "efbfec93b1f472642837fb772574507d16e5be4cce1ea4787d77c8c79c147450",
+   "bytes": 135152,
+   "retrieved_utc": "2026-12-10T22:57:17Z",
+   "licence": "see v1 data_manifest / originating open-data portal",
+   "description": "v1 input: data/real_transit/vre/Virginia_Railway_Express_Routes.geojson",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/real_transit/vre/Virginia_Railway_Express_Routes.geojson"
+  },
+  "data/legacy/vre_stations.geojson": {
+   "url": "v1 project file data/real_transit/vre/vre-stations.geojson",
+   "sha256": "8670e86c2359b325a190fc2b37a2eb5de6ba629da47c8dec484f775e255a6465",
+   "bytes": 3262,
+   "retrieved_utc": "2026-12-10T22:57:17Z",
+   "licence": "see v1 data_manifest / originating open-data portal",
+   "description": "v1 input: data/real_transit/vre/vre-stations.geojson",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/real_transit/vre/vre-stations.geojson"
+  },
+  "data/legacy/wmata_lines.geojson": {
+   "url": "v1 project file data/real_transit/wmata/Metro_Lines_Regional.geojson",
+   "sha256": "bd11dd114a0ce2a1e2ad292c1b860134137c6f59b0c127a5f20f8ac43bf65e58",
+   "bytes": 2279088,
+   "retrieved_utc": "2026-12-10T22:57:17Z",
+   "licence": "see v1 data_manifest / originating open-data portal",
+   "description": "v1 input: data/real_transit/wmata/Metro_Lines_Regional.geojson",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/real_transit/wmata/Metro_Lines_Regional.geojson"
+  },
+  "data/legacy/wmata_stations.geojson": {
+   "url": "v1 project file data/real_transit/wmata/Metro_Stations_Regional.geojson",
+   "sha256": "313b90379cc58834bd706d2739b791be2afd3f8219cf6801c6231580f76f9ef0",
+   "bytes": 63628,
+   "retrieved_utc": "2026-12-10T22:57:17Z",
+   "licence": "see v1 data_manifest / originating open-data portal",
+   "description": "v1 input: data/real_transit/wmata/Metro_Stations_Regional.geojson",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/real_transit/wmata/Metro_Stations_Regional.geojson"
+  },
+  "data/raw/acs/ACS20245YR_Table_Shells.txt": {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/documentation/ACS20245YR_Table_Shells.txt",
+   "sha256": "5b46f4af873744a415c4974204010db976e2a61ff916674732f81c496a6b517d",
+   "bytes": 5622840,
+   "retrieved_utc": "2026-12-10T22:59:12Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "ACS table shells (line definitions)"
+  },
+  "data/raw/acs/acsdt5y2024-b01003.dat": {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat",
+   "sha256": "38d1a992bb058d184009b10b9b34987279aee575e4323165cfb5706c69b6ca90",
+   "bytes": 18313708,
+   "retrieved_utc": "2026-12-10T22:59:12Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "ACS 2020-2024 5-year B01003: Total population (all U.S. geographies)"
+  },
+  "data/raw/acs/acsdt5y2024-b03002.dat": {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b03002.dat",
+   "sha256": "ef1a9310905393bf477820de8edb2935c1e9bdb356be65b5ee5fb6fceda911c1",
+   "bytes": 83256772,
+   "retrieved_utc": "2026-12-10T22:59:11Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "ACS 2020-2024 5-year B03002: Hispanic or Latino origin by race (all U.S. geographies)"
+  },
+  "data/raw/acs/acsdt5y2024-b08301.dat": {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08301.dat",
+   "sha256": "552b24c135b6e7c566910914a861cda6fc798ba0cd47801b1eb64295a128c2ee",
+   "bytes": 88492616,
+   "retrieved_utc": "2026-12-10T22:58:53Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "ACS 2020-2024 5-year B08301: Means of transportation to work (workers 16+) (all U.S. geographies)"
+  },
+  "data/raw/acs/acsdt5y2024-b19013.dat": {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat",
+   "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+   "bytes": 17917916,
+   "retrieved_utc": "2026-12-10T22:58:58Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "ACS 2020-2024 5-year B19013: Median household income (all U.S. geographies)"
+  },
+  "data/raw/acs/acsdt5y2024-b25044.dat": {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25044.dat",
+   "sha256": "db636e7d249d1f5c83aae67589b47f199827e2969ba6128cae101ac0d1c3e86e",
+   "bytes": 63372481,
+   "retrieved_utc": "2026-12-10T22:58:57Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "ACS 2020-2024 5-year B25044: Tenure by vehicles available (households) (all U.S. geographies)"
+  },
+  "data/raw/acs/acsdt5y2024-c17002.dat": {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-c17002.dat",
+   "sha256": "dc3dc675113683ec3ff2a0e29a840f43e03268151d7f14b922658d7306da5187",
+   "bytes": 42027042,
+   "retrieved_utc": "2026-12-10T22:59:02Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "ACS 2020-2024 5-year C17002: Ratio of income to poverty level (all U.S. geographies)"
+  },
+  "data/raw/gtfs/marc.zip": {
+   "url": "https://files.mobilitydatabase.org/mdb-468/latest.zip",
+   "sha256": "abfef0a980903baf55fad38d90f73a52615050745f2be0ff6e7129df949651e5",
+   "bytes": 263035,
+   "retrieved_utc": "2026-12-10T22:57:36Z",
+   "licence": "MDOT MTA open data (mirrored by MobilityData Mobility Database)",
+   "description": "GTFS static feed: marc"
+  },
+  "data/raw/gtfs/vre.zip": {
+   "url": "https://files.mobilitydatabase.org/tld-61/latest.zip",
+   "sha256": "cbb1879a8ee3e129f201b8df5257d03f2df548ea2af24ef43d98a5c0dcbab2b6",
+   "bytes": 26905,
+   "retrieved_utc": "2026-12-10T22:57:37Z",
+   "licence": "VRE open GTFS (mirrored by MobilityData Mobility Database)",
+   "description": "GTFS static feed: vre"
+  },
+  "data/raw/gtfs/wmata_rail.zip": {
+   "url": "https://files.mobilitydatabase.org/mdb-1847/latest.zip",
+   "sha256": "21908a7de9bc695f4b05ef7fd2d680f3b51d9be6d93310b64ea804c3583915fc",
+   "bytes": 1901086,
+   "retrieved_utc": "2026-12-10T22:57:35Z",
+   "licence": "WMATA Transit Data Terms of Use (mirrored by MobilityData Mobility Database)",
+   "description": "GTFS static feed: wmata_rail"
+  },
+  "data/raw/lodes/dc_od_aux_JT01_2024.csv.gz": {
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/dc/od/dc_od_aux_JT01_2024.csv.gz",
+   "sha256": "cf772769dbc5b604dc7a414d87f094aada2d5b7ac22a11c7b8d892745117bdd4",
+   "bytes": 2181444,
+   "retrieved_utc": "2026-12-10T22:57:42Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "LEHD LODES8 2024 DC: OD, workplace in state, residence out of state"
+  },
+  "data/raw/lodes/dc_od_main_JT01_2024.csv.gz": {
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/dc/od/dc_od_main_JT01_2024.csv.gz",
+   "sha256": "e5039546289ecc734815a79a73763f6026d117a70c850470fc192e8b956f1028",
+   "bytes": 860472,
+   "retrieved_utc": "2026-12-10T22:57:38Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "LEHD LODES8 2024 DC: OD, residence and workplace in state"
+  },
+  "data/raw/lodes/dc_rac_S000_JT01_2024.csv.gz": {
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/dc/rac/dc_rac_S000_JT01_2024.csv.gz",
+   "sha256": "a5ae07d5e6dfb4977d6c68607918175a649d8f68f501b6418e1cef4cf36c6ba6",
+   "bytes": 150788,
+   "retrieved_utc": "2026-12-10T22:57:43Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "LEHD LODES8 2024 DC: Residence area characteristics (workers by earnings)"
+  },
+  "data/raw/lodes/dc_wac_S000_JT01_2024.csv.gz": {
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/dc/wac/dc_wac_S000_JT01_2024.csv.gz",
+   "sha256": "1441c0992a6ba85a5e3f131f9af296393ab0c893ad2d4b714969a8be07f46033",
+   "bytes": 111492,
+   "retrieved_utc": "2026-12-10T22:57:42Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "LEHD LODES8 2024 DC: Workplace area characteristics (jobs by sector/earnings)"
+  },
+  "data/raw/lodes/dc_xwalk.csv.gz": {
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/dc/dc_xwalk.csv.gz",
+   "sha256": "566e6843880a351153e1ea2b88c11a4be0e47efaabb5235aac81dc762b3b7cc2",
+   "bytes": 106902,
+   "retrieved_utc": "2026-12-10T22:57:44Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "LEHD LODES8 2024 DC: Geography crosswalk (2020 blocks; internal points)"
+  },
+  "data/raw/lodes/md_od_aux_JT01_2024.csv.gz": {
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/md/od/md_od_aux_JT01_2024.csv.gz",
+   "sha256": "42953b96a616554e491de5032a68e09c5a76851aeced1409a420d90cadca562a",
+   "bytes": 1958691,
+   "retrieved_utc": "2026-12-10T22:58:02Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "LEHD LODES8 2024 MD: OD, workplace in state, residence out of state"
+  },
+  "data/raw/lodes/md_od_main_JT01_2024.csv.gz": {
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/md/od/md_od_main_JT01_2024.csv.gz",
+   "sha256": "07fffea98675359a68c5b8fe1b19553b74a9ebefd427a0535cda797ce48bf932",
+   "bytes": 11132869,
+   "retrieved_utc": "2026-12-10T22:57:59Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "LEHD LODES8 2024 MD: OD, residence and workplace in state"
+  },
+  "data/raw/lodes/md_rac_S000_JT01_2024.csv.gz": {
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/md/rac/md_rac_S000_JT01_2024.csv.gz",
+   "sha256": "f6bfc305fe7c506d617d1692160507209b9b7b066e89c1022de12dd38716d8db",
+   "bytes": 1875303,
+   "retrieved_utc": "2026-12-10T22:58:06Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "LEHD LODES8 2024 MD: Residence area characteristics (workers by earnings)"
+  },
+  "data/raw/lodes/md_wac_S000_JT01_2024.csv.gz": {
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/md/wac/md_wac_S000_JT01_2024.csv.gz",
+   "sha256": "9e103cda9d8fd3a590bddeac7e79e95199ce8a978f647ea092fe305f1f8e3d21",
+   "bytes": 781562,
+   "retrieved_utc": "2026-12-10T22:58:03Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "LEHD LODES8 2024 MD: Workplace area characteristics (jobs by sector/earnings)"
+  },
+  "data/raw/lodes/md_xwalk.csv.gz": {
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/md/md_xwalk.csv.gz",
+   "sha256": "3b4da2274d6d6c738ed19d906a1fd137c635999622bec2bb2fbe451f61036bb0",
+   "bytes": 1531596,
+   "retrieved_utc": "2026-12-10T22:58:09Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "LEHD LODES8 2024 MD: Geography crosswalk (2020 blocks; internal points)"
+  },
+  "data/raw/lodes/va_od_aux_JT01_2024.csv.gz": {
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/va/od/va_od_aux_JT01_2024.csv.gz",
+   "sha256": "0b567179bf24d18da4cd0bf870950192fc6f7a24b3cbb72e3368df1f2405d2f2",
+   "bytes": 2221664,
+   "retrieved_utc": "2026-12-10T22:58:35Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "LEHD LODES8 2024 VA: OD, workplace in state, residence out of state"
+  },
+  "data/raw/lodes/va_od_main_JT01_2024.csv.gz": {
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/va/od/va_od_main_JT01_2024.csv.gz",
+   "sha256": "3a1ea68a292e72ae055b54f2a2cc625509c57599483eecd7e5021b068d810089",
+   "bytes": 17220269,
+   "retrieved_utc": "2026-12-10T22:58:31Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "LEHD LODES8 2024 VA: OD, residence and workplace in state"
+  },
+  "data/raw/lodes/va_rac_S000_JT01_2024.csv.gz": {
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/va/rac/va_rac_S000_JT01_2024.csv.gz",
+   "sha256": "97dc27cb82312f4b85069a99d64dade49501a72598e87e67ec42d1d8b88d1dac",
+   "bytes": 3061627,
+   "retrieved_utc": "2026-12-10T22:58:42Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "LEHD LODES8 2024 VA: Residence area characteristics (workers by earnings)"
+  },
+  "data/raw/lodes/va_wac_S000_JT01_2024.csv.gz": {
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/va/wac/va_wac_S000_JT01_2024.csv.gz",
+   "sha256": "f4c8c5336fe062236f6da3db1c29ce7569de6014a7bc8eb3283c1a4484419614",
+   "bytes": 1315162,
+   "retrieved_utc": "2026-12-10T22:58:37Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "LEHD LODES8 2024 VA: Workplace area characteristics (jobs by sector/earnings)"
+  },
+  "data/raw/lodes/va_xwalk.csv.gz": {
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/va/va_xwalk.csv.gz",
+   "sha256": "3f52879e2878cc72e0b8e7e6db70d3f2a938240ee4b53155d58e8daacab10d97",
+   "bytes": 2927769,
+   "retrieved_utc": "2026-12-10T22:58:46Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "LEHD LODES8 2024 VA: Geography crosswalk (2020 blocks; internal points)"
+  },
+  "data/raw/osm/corridors.json": {
+   "url": "https://overpass-api.de/api/interpreter (query: [out:json][timeout:900];(way[\"railway\"~\"^(rail|subway|light_rail)$\"](38.3,-78.05,39.75,-76.35);way[\"highway\"~\"^(motorway|trunk)$\"](38.3,-78.05,39.75,-76.35););out geom tags;)",
+   "sha256": "6b0e7bb816034afd2a2b977e85333733bb109e097762e453e0f14d63843de788",
+   "bytes": 22617975,
+   "retrieved_utc": "2026-12-10T23:02:21Z",
+   "licence": "ODbL 1.0 (\u00a9 OpenStreetMap contributors)",
+   "description": "OpenStreetMap extract: corridors"
+  },
+  "data/raw/osm/places.json": {
+   "url": "https://overpass-api.de/api/interpreter (query: [out:json][timeout:300];(node[\"place\"~\"^(city|town|village|suburb|neighbourhood|quarter|hamlet)$\"][\"name\"](38.68,-77.7,39.36,-76.82););out body;)",
+   "sha256": "66032701b5511d1a857175a58d72885654318bcb9ca809bebd5c3a6fc9d21568",
+   "bytes": 521637,
+   "retrieved_utc": "2026-12-10T23:25:28Z",
+   "licence": "ODbL 1.0 (\u00a9 OpenStreetMap contributors)",
+   "description": "OpenStreetMap extract: places"
+  },
+  "data/raw/osm/pois.json": {
+   "url": "https://overpass-api.de/api/interpreter (query: [out:json][timeout:600];(nwr[\"amenity\"~\"^(school|college|university|hospital|clinic|library|community_centre|townhall|courthouse|social_facility|place_of_worship|marketplace|theatre|arts_centre)$\"](38.68,-77.7,39.36,-76.82);nwr[\"shop\"~\"^(supermarket|mall|department_store)$\"](38.68,-77.7,39.36,-76.82);nwr[\"tourism\"~\"^(museum|attraction|zoo|aquarium)$\"](38.68,-77.7,39.36,-76.82);nwr[\"leisure\"~\"^(stadium|sports_centre)$\"](38.68,-77.7,39.36,-76.82);nwr[\"aeroway\"=\"aerodrome\"][\"iata\"](38.68,-77.7,39.36,-76.82););out center tags;)",
+   "sha256": "10c2cebc7ae4f0305349f28eaf270b42113013d86280f85512ecbffb7ebf1fac",
+   "bytes": 3430853,
+   "retrieved_utc": "2026-12-10T23:00:27Z",
+   "licence": "ODbL 1.0 (\u00a9 OpenStreetMap contributors)",
+   "description": "OpenStreetMap extract: pois"
+  },
+  "data/raw/tiger/areawater/tl_2024_11001_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_11001_areawater.zip",
+   "sha256": "59c456ca5784c103c90ca2d682de176b9758bf9ed3682bc5f3ceb5883f5d9e2a",
+   "bytes": 356151,
+   "retrieved_utc": "2026-12-10T22:59:19Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 11001"
+  },
+  "data/raw/tiger/areawater/tl_2024_24003_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_24003_areawater.zip",
+   "sha256": "0ae2f49717f193dc97c3a813ae4532b303843be9d462e84dcd206b0a6bee8b0e",
+   "bytes": 418671,
+   "retrieved_utc": "2026-12-10T22:59:23Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 24003"
+  },
+  "data/raw/tiger/areawater/tl_2024_24009_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_24009_areawater.zip",
+   "sha256": "aff8395f3e2fad0cbdfd2de0dc09967fd166f9c9f0ef1084e3433c3866971cf0",
+   "bytes": 517716,
+   "retrieved_utc": "2026-12-10T22:59:24Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 24009"
+  },
+  "data/raw/tiger/areawater/tl_2024_24017_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_24017_areawater.zip",
+   "sha256": "11733be7b8846e20681555970f762dc86b8482b61a354d6bd1df7c1723d477cb",
+   "bytes": 498063,
+   "retrieved_utc": "2026-12-10T22:59:25Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 24017"
+  },
+  "data/raw/tiger/areawater/tl_2024_24021_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_24021_areawater.zip",
+   "sha256": "9494c126614e08023231d99b6639a24cda6d6a754b9ee2915e7336728a39c7b3",
+   "bytes": 276791,
+   "retrieved_utc": "2026-12-10T22:59:26Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 24021"
+  },
+  "data/raw/tiger/areawater/tl_2024_24027_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_24027_areawater.zip",
+   "sha256": "74ebc289345ad8ea2bf38c4f253a16315f3ac2369a2abe8c4061c4f50351ecc3",
+   "bytes": 243395,
+   "retrieved_utc": "2026-12-10T22:59:26Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 24027"
+  },
+  "data/raw/tiger/areawater/tl_2024_24031_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_24031_areawater.zip",
+   "sha256": "3d9aafb83f1e65dd6cffb475e142eab2cb61de8224236981a08f737393cd86f1",
+   "bytes": 619218,
+   "retrieved_utc": "2026-12-10T22:59:20Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 24031"
+  },
+  "data/raw/tiger/areawater/tl_2024_24033_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_24033_areawater.zip",
+   "sha256": "d2d27b676c7ff77d06c39dba83a9b433c2cdb63e6c4183812488744313fdf53c",
+   "bytes": 519091,
+   "retrieved_utc": "2026-12-10T22:59:20Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 24033"
+  },
+  "data/raw/tiger/areawater/tl_2024_51013_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51013_areawater.zip",
+   "sha256": "adaab25a32325f99f6741bd34a02a23c63bb3c7348e3455d129fc4ebd376c888",
+   "bytes": 13846,
+   "retrieved_utc": "2026-12-10T22:59:21Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 51013"
+  },
+  "data/raw/tiger/areawater/tl_2024_51059_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51059_areawater.zip",
+   "sha256": "35408f6ee9f1a50451ccc66c0df83c70b1edd169e670ab6a1b005a5fe6d04c3a",
+   "bytes": 1711928,
+   "retrieved_utc": "2026-12-10T22:59:21Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 51059"
+  },
+  "data/raw/tiger/areawater/tl_2024_51107_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51107_areawater.zip",
+   "sha256": "32c00472e1a670c3757f8a21c0aa3d00c83aace61e53931bc041abcc368723f3",
+   "bytes": 2359400,
+   "retrieved_utc": "2026-12-10T22:59:21Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 51107"
+  },
+  "data/raw/tiger/areawater/tl_2024_51153_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51153_areawater.zip",
+   "sha256": "fa33049c3dea22bbb2fae1ff2c1b941117acd5a9036b6047ebf57c6dc00ba070",
+   "bytes": 499904,
+   "retrieved_utc": "2026-12-10T22:59:27Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 51153"
+  },
+  "data/raw/tiger/areawater/tl_2024_51179_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51179_areawater.zip",
+   "sha256": "c8c132dba5096056046cebc761651ad1a3e6db385898e0256c5c754aad198744",
+   "bytes": 280139,
+   "retrieved_utc": "2026-12-10T22:59:27Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 51179"
+  },
+  "data/raw/tiger/areawater/tl_2024_51510_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51510_areawater.zip",
+   "sha256": "baad099d765526d60504a7715885fd77f53da9d5f8ff68019cdb21654882e854",
+   "bytes": 53671,
+   "retrieved_utc": "2026-12-10T22:59:22Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 51510"
+  },
+  "data/raw/tiger/areawater/tl_2024_51600_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51600_areawater.zip",
+   "sha256": "b33b4bee426c67eb4c72c480fd5698516f738997571ad0f11aaa152954bf6862",
+   "bytes": 46110,
+   "retrieved_utc": "2026-12-10T22:59:22Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 51600"
+  },
+  "data/raw/tiger/areawater/tl_2024_51610_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51610_areawater.zip",
+   "sha256": "11d0142749a79b87383932066ac1aaa9ed442a0e73bf5dca0630e426cfe474c6",
+   "bytes": 9884,
+   "retrieved_utc": "2026-12-10T22:59:23Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 51610"
+  },
+  "data/raw/tiger/areawater/tl_2024_51683_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51683_areawater.zip",
+   "sha256": "df102dc991efa4aa62b2cc9b908438b318cfbf33878b39d158bb9999bd9b20a8",
+   "bytes": 18876,
+   "retrieved_utc": "2026-12-10T22:59:27Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 51683"
+  },
+  "data/raw/tiger/areawater/tl_2024_51685_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51685_areawater.zip",
+   "sha256": "c66495203f447e925d045f9402bdf45f27076a768b152a9c42e4a663a2311dfd",
+   "bytes": 10274,
+   "retrieved_utc": "2026-12-10T22:59:28Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 51685"
+  },
+  "data/raw/tiger/cb_2024_11_bg_500k.zip": {
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_11_bg_500k.zip",
+   "sha256": "cc9b7e8c099b001d2161abc50cf3f15bc7242433edb9da36e24c6aad4d5f0d7e",
+   "bytes": 73132,
+   "retrieved_utc": "2026-12-10T22:59:12Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "Cartographic boundary bg (DC) 2024"
+  },
+  "data/raw/tiger/cb_2024_11_place_500k.zip": {
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_11_place_500k.zip",
+   "sha256": "c49946d127e910bab7cb828fe621032a0249d204fc599775b9b7d8770bda8311",
+   "bytes": 14252,
+   "retrieved_utc": "2026-12-10T22:59:13Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "Cartographic boundary place (DC) 2024"
+  },
+  "data/raw/tiger/cb_2024_11_tract_500k.zip": {
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_11_tract_500k.zip",
+   "sha256": "4043ba8aff11d67ed3deb0008d77c390f74d31f28a248b36b8787af689478971",
+   "bytes": 46352,
+   "retrieved_utc": "2026-12-10T22:59:13Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "Cartographic boundary tract (DC) 2024"
+  },
+  "data/raw/tiger/cb_2024_24_bg_500k.zip": {
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_24_bg_500k.zip",
+   "sha256": "60f0232974c6a1760e671d601148d0913a44458c4d4211a67deb772197628808",
+   "bytes": 1332848,
+   "retrieved_utc": "2026-12-10T22:59:14Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "Cartographic boundary bg (MD) 2024"
+  },
+  "data/raw/tiger/cb_2024_24_place_500k.zip": {
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_24_place_500k.zip",
+   "sha256": "83416611211528d7eebdb158319d6ad5580f8827b23cf7ac4702d7a599598f2e",
+   "bytes": 362389,
+   "retrieved_utc": "2026-12-10T22:59:15Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "Cartographic boundary place (MD) 2024"
+  },
+  "data/raw/tiger/cb_2024_24_tract_500k.zip": {
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_24_tract_500k.zip",
+   "sha256": "335df5cbcad1b4718853e183c71d8db05c4e04f1e0e1fa06d15bb9e557e1fb33",
+   "bytes": 808434,
+   "retrieved_utc": "2026-12-10T22:59:15Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "Cartographic boundary tract (MD) 2024"
+  },
+  "data/raw/tiger/cb_2024_51_bg_500k.zip": {
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_51_bg_500k.zip",
+   "sha256": "2680e6ccf1144f2f9f436ab1f27a8f3945965c1e978bbf1bfce21307ec705330",
+   "bytes": 2930089,
+   "retrieved_utc": "2026-12-10T22:59:17Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "Cartographic boundary bg (VA) 2024"
+  },
+  "data/raw/tiger/cb_2024_51_place_500k.zip": {
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_51_place_500k.zip",
+   "sha256": "c8319201470815f8b633bf5964f09f791b3b3aac2d238aa89562adad5d38b235",
+   "bytes": 416464,
+   "retrieved_utc": "2026-12-10T22:59:18Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "Cartographic boundary place (VA) 2024"
+  },
+  "data/raw/tiger/cb_2024_51_tract_500k.zip": {
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_51_tract_500k.zip",
+   "sha256": "6e3476bfd6380dc12e98544462395909239abf7f236f2a3a9dc0ce14775af247",
+   "bytes": 1773476,
+   "retrieved_utc": "2026-12-10T22:59:17Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "Cartographic boundary tract (VA) 2024"
+  },
+  "data/raw/tiger/cb_2024_us_county_500k.zip": {
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_500k.zip",
+   "sha256": "da4051717caec55c75e3748c3608c2a3dbde8d1ff401bbaf4f952e3c3fb63ef1",
+   "bytes": 11626066,
+   "retrieved_utc": "2026-12-10T22:59:19Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "Cartographic boundary counties 2024"
+  },
+  "data/raw/tiger/tabblock20/tl_2023_11_tabblock20.cpg": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_11_tabblock20.zip",
+   "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+   "bytes": 5,
+   "retrieved_utc": "2026-12-10T22:59:12Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "2020 Census blocks with POP20 (DC), cpg component (from v1 project)",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/dc/tl_2023_11_tabblock20.cpg"
+  },
+  "data/raw/tiger/tabblock20/tl_2023_11_tabblock20.dbf": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_11_tabblock20.zip",
+   "sha256": "9e50949f03206ce0344dffde49d5bf488abf5fb33a1e9aa07a464361fd2a707c",
+   "bytes": 914402,
+   "retrieved_utc": "2026-12-10T22:59:12Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "2020 Census blocks with POP20 (DC), dbf component (from v1 project)",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/dc/tl_2023_11_tabblock20.dbf"
+  },
+  "data/raw/tiger/tabblock20/tl_2023_11_tabblock20.prj": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_11_tabblock20.zip",
+   "sha256": "0b9041e921d9ebb43247d314608fe9e38a0b008ee793067fc1806199ea1fb9dd",
+   "bytes": 165,
+   "retrieved_utc": "2026-12-10T22:59:12Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "2020 Census blocks with POP20 (DC), prj component (from v1 project)",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/dc/tl_2023_11_tabblock20.prj"
+  },
+  "data/raw/tiger/tabblock20/tl_2023_11_tabblock20.shp": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_11_tabblock20.zip",
+   "sha256": "1a01f35d3cc045ac72b583711e1fd8fe3e1e8ed28beac49ca4d1a03baa387a24",
+   "bytes": 3751800,
+   "retrieved_utc": "2026-12-10T22:59:12Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "2020 Census blocks with POP20 (DC), shp component (from v1 project)",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/dc/tl_2023_11_tabblock20.shp"
+  },
+  "data/raw/tiger/tabblock20/tl_2023_11_tabblock20.shx": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_11_tabblock20.zip",
+   "sha256": "1ed1e95fdd19a900a4a1366ea465b0000f9950ab9c1ff804aa53f2fec91ef5ec",
+   "bytes": 48196,
+   "retrieved_utc": "2026-12-10T22:59:12Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "2020 Census blocks with POP20 (DC), shx component (from v1 project)",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/dc/tl_2023_11_tabblock20.shx"
+  },
+  "data/raw/tiger/tabblock20/tl_2023_24_tabblock20.cpg": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_24_tabblock20.zip",
+   "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+   "bytes": 5,
+   "retrieved_utc": "2026-12-10T22:59:13Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "2020 Census blocks with POP20 (MD), cpg component (from v1 project)",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/md/tl_2023_24_tabblock20.cpg"
+  },
+  "data/raw/tiger/tabblock20/tl_2023_24_tabblock20.dbf": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_24_tabblock20.zip",
+   "sha256": "cee0278ce05d202a30affc331dc96d2000c90aea4951f7d9a9e7e799db6668ab",
+   "bytes": 12742282,
+   "retrieved_utc": "2026-12-10T22:59:13Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "2020 Census blocks with POP20 (MD), dbf component (from v1 project)",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/md/tl_2023_24_tabblock20.dbf"
+  },
+  "data/raw/tiger/tabblock20/tl_2023_24_tabblock20.prj": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_24_tabblock20.zip",
+   "sha256": "0b9041e921d9ebb43247d314608fe9e38a0b008ee793067fc1806199ea1fb9dd",
+   "bytes": 165,
+   "retrieved_utc": "2026-12-10T22:59:13Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "2020 Census blocks with POP20 (MD), prj component (from v1 project)",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/md/tl_2023_24_tabblock20.prj"
+  },
+  "data/raw/tiger/tabblock20/tl_2023_24_tabblock20.shp": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_24_tabblock20.zip",
+   "sha256": "3bbcf740e506ed17fba044cf696b941af020d2bd14dc4d9c3c05e2143f82f587",
+   "bytes": 97400296,
+   "retrieved_utc": "2026-12-10T22:59:13Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "2020 Census blocks with POP20 (MD), shp component (from v1 project)",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/md/tl_2023_24_tabblock20.shp"
+  },
+  "data/raw/tiger/tabblock20/tl_2023_24_tabblock20.shx": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_24_tabblock20.zip",
+   "sha256": "dc0528f301e384fc3aa3588d9d0f247a8b27340afaaacc43759f9ba1f2031c13",
+   "bytes": 670716,
+   "retrieved_utc": "2026-12-10T22:59:13Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "2020 Census blocks with POP20 (MD), shx component (from v1 project)",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/md/tl_2023_24_tabblock20.shx"
+  },
+  "data/raw/tiger/tabblock20/tl_2023_51_tabblock20.cpg": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_51_tabblock20.zip",
+   "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+   "bytes": 5,
+   "retrieved_utc": "2026-12-10T22:59:16Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "2020 Census blocks with POP20 (VA), cpg component (from v1 project)",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/va/tl_2023_51_tabblock20.cpg"
+  },
+  "data/raw/tiger/tabblock20/tl_2023_51_tabblock20.dbf": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_51_tabblock20.zip",
+   "sha256": "7e9d488cbf6b768608c06ae9238a453d6ad54c34022c8dfc34fed920421518ff",
+   "bytes": 24851210,
+   "retrieved_utc": "2026-12-10T22:59:16Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "2020 Census blocks with POP20 (VA), dbf component (from v1 project)",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/va/tl_2023_51_tabblock20.dbf"
+  },
+  "data/raw/tiger/tabblock20/tl_2023_51_tabblock20.prj": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_51_tabblock20.zip",
+   "sha256": "0b9041e921d9ebb43247d314608fe9e38a0b008ee793067fc1806199ea1fb9dd",
+   "bytes": 165,
+   "retrieved_utc": "2026-12-10T22:59:16Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "2020 Census blocks with POP20 (VA), prj component (from v1 project)",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/va/tl_2023_51_tabblock20.prj"
+  },
+  "data/raw/tiger/tabblock20/tl_2023_51_tabblock20.shp": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_51_tabblock20.zip",
+   "sha256": "0c175c61135098b1b6e19038a31559ab6013a5dbba4c13e03e07e8fd35d2211f",
+   "bytes": 287256132,
+   "retrieved_utc": "2026-12-10T22:59:16Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "2020 Census blocks with POP20 (VA), shp component (from v1 project)",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/va/tl_2023_51_tabblock20.shp"
+  },
+  "data/raw/tiger/tabblock20/tl_2023_51_tabblock20.shx": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_51_tabblock20.zip",
+   "sha256": "b64a5b6ebf6f059ff3d836cad63e8ec1f76463aed0fb5deae2aa5a2dd28428c5",
+   "bytes": 1308028,
+   "retrieved_utc": "2026-12-10T22:59:16Z",
+   "licence": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "2020 Census blocks with POP20 (VA), shx component (from v1 project)",
+   "copied_from_local": "/Users/spencerrjenkins/Documents/dataannotation/byop/data/va/tl_2023_51_tabblock20.shx"
+  }
+ }
+}

@@ -1,0 +1,370 @@
+# operations_reference.yaml
+# Sourced operating parameters for a DC-region metro sketch-planning model.
+# All sources accessed 2026-12-10 unless noted. "pdf_page" = page index of the PDF file as fetched
+# (not the printed page number). Values marked ASSUMPTION are not directly sourced.
+# Fiscal-year note: WMATA FY runs July 1 - June 30 (FY2025 = Jul 2024 - Jun 2025). WMATA reports to the
+# NTD on its fiscal year, so NTD "report_year 2025" = WMATA FY2025.
+
+meta:
+  access_date: 2026-12-10
+  compiled_by: automated research pass (Claude), every value tied to a fetched URL
+  conventions:
+    currency: nominal USD unless stated
+    ntd_mode: HR = heavy rail, type_of_service DO = directly operated
+
+# ---------------------------------------------------------------------------
+# (a) WMATA Metrorail average weekday ridership (WMATA "trips" = faregate entries)
+# ---------------------------------------------------------------------------
+wmata_rail_ridership:
+  definition_note: >
+    WMATA's own "rail trips"/"average weekday trips" count station entries (one per journey,
+    regardless of line transfers). Since January 2023 these include tap AND non-tap (fare-evasion,
+    gate-counted) entries; earlier figures are tap-only, so FY2023 is a mixed series and pre-2023
+    values are not strictly comparable. NTD UPT (section b) counts unlinked boardings and is ~30% higher.
+  fy2019:
+    avg_weekday_trips: 610000
+    annual_trips: 175200000
+    avg_weekend_day_trips: 202000
+    source_url: https://www.wmata.com/about/records/scorecard/upload/Q4FY19-Metro-Performance-Report.pdf
+    location: pdf_page 7, ridership table ("Metrorail 175.2 +1.0% 610,00 -0.5% 202,000 +0.3%")
+    confidence: high
+    note: PDF text reads "610,00" (trailing digit truncated in the source); interpreted as 610,000.
+  calendar_2019:
+    avg_weekday_trips: 626000
+    annual_trips: 182000000
+    source_url: https://www.masstransitmag.com/rail/press-release/21121847/wmata-washington-metropolitan-area-transit-authority-wmatas-metrorail-ridership-grew-by-20000-trips-per-weekday-in-2019
+    note: Republished WMATA press release (2020-01-17); original wmata.com/about/news/2019-Metrorail-ridership.cfm now returns 404.
+    confidence: medium-high
+  fy2023:
+    avg_weekday_trips: 303000
+    annual_trips: 95800000
+    avg_weekend_day_trips: 176000
+    source_url: https://www.wmata.com/about/records/upload/MetroPerformanceReport_FY23Q4_1Report_20230922.pdf
+    location: pdf_page 9 ("In FY23, Metrorail ridership was 95.8 million ... Average weekday ridership in FY23 was 303,000")
+    confidence: high
+    note: Mixed tap-only (Jul-Dec 2022) and tap+non-tap (Jan-Jun 2023) counting.
+  fy2024:
+    avg_weekday_trips: 389000
+    annual_trips: 123300000
+    source_url: https://www.wmata.com/content/dam/wmata-com/migrated-assets/about/board/meetings/board-pdfs/upload/3a-fy24-annual-service-excellence-report.pdf
+    location: pdf_page 15 ("123.3 million trips on Metrorail ... 389,000 average weekday customers")
+    confidence: high
+  fy2025:
+    avg_weekday_trips: 438000
+    annual_trips: 138600000
+    source_url: https://www.wmata.com/content/dam/wmata-com/migrated-assets/about/board/meetings/board-pdfs/upload/3b-fy2025-annual-service-excellence-report.pdf
+    location: pdf_page 10 ("138.6 million rail trips in FY25 ... 438,000 average weekday trips")
+    confidence: high
+  fy2026_q1_q3:   # Jul 2025 - Mar 2026; full-year FY2026 report not found online as of 2026-12-10
+    avg_weekday_trips: 456000
+    trips_q1_q3: 108900000
+    source_url: https://www.wmata.com/content/dam/wmata-com/board-affairs/execcommtgs_ba_2026/may%202026%20meetings/3A-FY-26-Q3-Service-Excellence-Report-vF.pdf
+    location: pdf_page 10 ("108.9 million rail trips in FY26Q1-Q3 ... 456,000 average weekday trips")
+    confidence: high
+    note: Includes Oct-Nov 2025 federal shutdown (WMATA estimated -40k to -50k trips/day, per FY26 Q2 report).
+  monthly_points:
+    - month: 2025-06
+      avg_weekday_rail_entries: 512000
+      source_url: https://www.wmata.com/initiatives/ridership-portal/upload/June-2025-Ridership-Snapshot.pdf
+      location: pdf_page 5
+    - month: 2025-12
+      avg_weekday_rail_entries: 417000
+      source_url: https://www.wmata.com/content/dam/wmata-com/migrated-assets/initiatives/ridership-portal/upload/December%202025%20Ridership%20Snapshot.pdf
+      location: Metrorail section ("417,000 rides on weekdays")
+    - month: 2026-06
+      avg_weekday_rail_entries: 543900
+      source_url: https://www.wmata.com/content/dam/wmata-com/about/open-data-hub/Ridership%20Data%20Portal/June%202026%20Ridership%20Snapshot.pdf
+      location: Metrorail section ("543,900 rides on weekdays")
+    - period: portal default view (weekday filter; "Showing Data Through 12/3/2026"; averaging window not stated, appears to be ~89 weekdays, likely mid-Aug to early Dec 2026 - UNVERIFIED)
+      avg_weekday_rail_entries: 495724   # sum over 98 stations of "Avg Daily Entries"
+      tapped: 471006
+      non_tapped: 24716
+      source_url: https://exttabanalytics.wmata.com/views/RidershipDataPortal-MetroRailRidershipSummary/AvgTotalDailyEntriesbyStation.csv
+      saved_copy: wmata_portal_avg_weekday_entries_by_station_snapshot_2026-12-10.csv
+      confidence: medium (window ambiguous)
+  calendar_2025_full_year: NOT FOUND (no WMATA calendar-2025 average-weekday figure located; NTD/APTA figures use unlinked trips)
+  calendar_2026_ytd: NOT FOUND as a single published figure; use monthly snapshots / portal view above.
+
+# ---------------------------------------------------------------------------
+# (b) FTA National Transit Database - WMATA heavy rail (NTD ID 30030, mode HR, TOS DO)
+# ---------------------------------------------------------------------------
+ntd_wmata_heavy_rail:
+  source_datasets:
+    ts21: {id: npsm-38gk, name: "2025 NTD Annual Data - Service Data and Operating Expenses by Mode (Time Series 2.1)", api: "https://data.transportation.gov/resource/npsm-38gk.json?$where=mode='HR' AND ntd_id in('30030','40022','90003','10003','30019','50066','20008')&$limit=5000"}
+    service: {id: wwdp-t4re, name: "2022 - 2025 NTD Annual Data - Service (by Mode and Time Period)", api: "https://data.transportation.gov/resource/wwdp-t4re.json?$where=_5_digit_ntd_id='30030' AND mode='HR'&$limit=100"}
+    stations: {id: k9se-yvyg, name: "2025 NTD Annual Data - Transit Stations", api: "https://data.transportation.gov/resource/k9se-yvyg.json?$where=ntd_id='30030'"}
+    facilities: {id: wfz2-eft6, name: "2022 - 2025 NTD Annual Data - Stations and Facilities (by Mode and Age)", api: "https://data.transportation.gov/resource/wfz2-eft6.json?$where=ntd_id='30030' AND modes='HR'"}
+  saved_extract: ntd_ts21_heavy_rail_extract.csv
+  note_field_names: "TS2.1 uses ntd_id; the Service dataset uses _5_digit_ntd_id (querying ntd_id there returns a no-such-column error)."
+  report_year_2025:   # = WMATA FY2025 (Jul 2024 - Jun 2025); most recent NTD year available
+    unlinked_passenger_trips: 179589512
+    passenger_miles: 959561506
+    vehicle_revenue_miles: 95577792
+    vehicle_revenue_hours: 4093662
+    operating_expenses_usd: 1793514936
+    opex_per_vrh_usd: 438.12          # derived = opex / VRH
+    opex_per_vrm_usd: 18.76           # derived
+    opex_per_upt_usd: 9.99            # derived
+    fares_usd: 402023925
+    directional_route_miles: 256.2    # ~128.1 two-way route miles
+    vehicles_operated_max_service: 896
+    avg_typical_weekday_upt: 567314   # Service dataset, time_period "Average Typical Weekday"
+    avg_typical_saturday_upt: 385065
+    avg_typical_sunday_upt: 273078
+    weekday_days_operated: 250
+    avg_speed_mph: 23.35              # Service dataset Annual Total row
+    avg_passenger_trip_length_mi: 5.34
+    trains_in_operation_weekday_am_peak: 113
+    trains_in_operation_weekday_midday: 98
+    stations_total: 98                # k9se-yvyg: 98 total, all ADA accessible; 642 escalators, 322 elevators
+    stations_underground: 47          # wfz2-eft6 facility counts, report_year 2025
+    stations_at_grade: 43
+    stations_elevated: 8
+    confidence: high
+  report_year_2024:
+    unlinked_passenger_trips: 143537550
+    passenger_miles: 795207355
+    vehicle_revenue_miles: 98625151
+    vehicle_revenue_hours: 4283925
+    operating_expenses_usd: 1712057631
+    opex_per_vrh_usd: 399.65
+    directional_route_miles: 256.2
+    avg_typical_weekday_upt: 453198
+    confidence: high
+  report_year_2023:
+    unlinked_passenger_trips: 126773716
+    vehicle_revenue_hours: 3185833
+    operating_expenses_usd: 1483819870
+    opex_per_vrh_usd: 465.76
+    avg_typical_weekday_upt: 400055
+    note: VRH depressed by 7000-series sidelining (Oct 2021 onward) - inflates opex/VRH.
+  report_year_2019:   # = WMATA FY2019
+    unlinked_passenger_trips: 228974810
+    passenger_miles: 1313511151
+    vehicle_revenue_miles: 85106645
+    vehicle_revenue_hours: 3667616
+    operating_expenses_usd: 1112675403
+    opex_per_vrh_usd: 303.38
+    fares_usd: 533518013
+    directional_route_miles: 234.2
+    vehicles_operated_max_service: 920
+    stations_total: 91                # NTD station table for 2019 not queried; from WMATA Fleet Mgmt Plan Table 1-1 (2020)
+    stations_source_url: https://www.wmata.com/content/dam/wmata-com/migrated-assets/initiatives/plans/upload/metrorail-fleet-management-plan.pdf
+    confidence: "high (stations: high, from WMATA)"
+  ntd_vs_wmata_counts: >
+    NTD FY2025 UPT 179.6M vs WMATA-reported 138.6M rail trips (ratio 1.30); NTD avg weekday 567k vs WMATA 438k.
+    NTD counts unlinked boardings (line-to-line transfers inside fare control counted again, via sampling);
+    WMATA counts entries. Use WMATA entries to calibrate an entries/OD model; use NTD for cost-per-unit comparisons.
+
+# ---------------------------------------------------------------------------
+# (c) Rolling stock
+# ---------------------------------------------------------------------------
+rolling_stock:
+  car_length_ft: 75.0          # all series
+  car_width_ft_in: "10' 1.75\""
+  car_height_ft_in: "10' 10\""
+  source_dimensions:
+    url: https://www.wmata.com/content/dam/wmata-com/migrated-assets/initiatives/plans/upload/metrorail-fleet-management-plan.pdf
+    location: Metrorail Fleet Management Plan Rev. 6 (Dec 2021), Figure 3-2 table, pdf_page 39
+  series_7000:
+    builder: Kawasaki
+    cars: 748
+    seats_a_car: 62
+    seats_b_car: 68
+    seats_avg: 65
+    seats_source: Fleet Management Plan Rev.6 Figure 3-2 (pdf_page 39); 65 avg also used in LTK capacity white paper Table 11
+    max_capacity_per_car: 232     # "Maximum Capacity 232 passengers" (crush) - simulation spec
+    max_speed_mph_vehicle: 80     # vehicle spec used in simulation
+    max_atc_speed_command_mph: 75 # highest WMATA ATC speed command (0,15,22,28,35,40,45,50,55,65,75)
+    initial_acceleration_mphps: 2.8   # = 1.25 m/s^2
+    service_brake_rate_mphps: 2.2     # = 0.98 m/s^2
+    signal_safe_braking_rate_mphps: "1.65 (0-50 mph), tapering to 1.24 at 75 mph"
+    weight_lb: 85000
+    continuous_power_hp: 884
+    source_url: https://web.archive.org/web/20200618112925/https://planitmetro.com/wp-content/uploads/2016/12/C3788_WMATA-Core-Capacity_20151130.pdf
+    source_note: "LTK, WMATA Metrorail Capacity White Paper (Nov 11 2015), Table 11 '7K Series Specifications for Simulation' pdf_page 40; ATC speeds & braking pdf_page ~28-29. planitmetro.com no longer resolves; fetched via Wayback."
+    confidence: high (WMATA-commissioned engineering study)
+  series_8000:
+    builder: Hitachi Rail USA (Hagerstown MD)
+    base_order_cars: 256
+    options: "Opt1 104 (3000-series replacement, due Dec 2026); Opt2 104 (expansion, due Jun 2027); Opt3 120; up to 216 more as required"
+    open_gangways: true
+    first_pilot_cars: June 2027
+    revenue_service_ready: "80 cars in 2028"
+    car_length_ft: "75 (ASSUMPTION - must berth 8 cars on 600-ft platforms; not stated in fetched doc)"
+    seats_per_car: NOT FOUND (doc mentions 'hybrid seating arrangement', +24 handholds)
+    crush_capacity: NOT FOUND - ASSUMPTION use 7000-series 232 (open gangways may add a few %)
+    performance: NOT FOUND - ASSUMPTION same as 7000-series (must run in same ATC system)
+    source_url: https://www.wmata.com/content/dam/wmata-com/migrated-assets/about/board/meetings/board-pdfs/upload/3b-8000-series-update.pdf
+    confidence: medium (programme facts), low (performance assumptions)
+  max_train_length_cars: 8
+  platform_length_ft: 600
+  train_length_source: Fleet Management Plan Rev.6 pdf_page 10 ("All station platforms are 600 feet long ... trains up to eight-cars") and pdf_page 29 ("maximum of eight, 75-foot cars")
+  loading_standards:
+    planning_standard_ppc: 100     # peak-hour average passengers per car at max load point; ~ all seats + half as many standing
+    crowding_bands_ppc: {optimal: "80-100", crowded: "101-120", very_crowded: ">=121"}
+    source_url: https://www.wmata.com/content/dam/wmata-com/migrated-assets/initiatives/plans/upload/metrorail-fleet-management-plan.pdf
+    location: pdf_page 23 (Board resolution 2012-29); bands from WMATA board summary https://www.wmata.com/content/dam/wmata-com/migrated-assets/about/board/meetings/board-pdfs/upload/11b-bus-and-rail-fleet-plans-rail-service-standards-finalized.pdf (not re-fetched; via search snippet - MEDIUM confidence)
+  derived_train_capacity:
+    planning_8car: 800             # 8 x 100 ppc
+    crush_8car: 1856               # 8 x 232
+    seated_8car: 520               # 4 A + 4 B cars x (62+68)/2
+
+# ---------------------------------------------------------------------------
+# (d) Dwell times
+# ---------------------------------------------------------------------------
+dwell_times:
+  wmata_observed_90th_pct_s: {transfer_stations: 39.8, non_transfer_stations: 30.3}
+  wmata_simulation_assumption_s: {transfer_stations: 45, other_stations: 30}
+  base_door_cycle_component_s: 20
+  core_peak_typical_s: 60        # white paper discusses a "60 second dwell time" at busy core stations
+  peer_observations_s: {mbta_downtown_crossing_orange_avg: 58, mbta_downtown_crossing_red_avg: 45, mbta_park_st_red_avg: 50}
+  source_url: https://web.archive.org/web/20200618112925/https://planitmetro.com/wp-content/uploads/2016/12/C3788_WMATA-Core-Capacity_20151130.pdf
+  location: pdf_page 45 (Table 12 text), pdf_page 6 (60 s / 20 s door cycle), pdf_page 34 (MBTA)
+  recommended_model_values_s: {ordinary: 30, transfer_or_major_core: 45, terminal: "N/A (use layover)"}
+  confidence: high
+
+# ---------------------------------------------------------------------------
+# (e) WMATA system facts (Dec 2026)
+# ---------------------------------------------------------------------------
+system_facts:
+  stations: 98
+  lines: 6                      # Red, Orange, Silver, Blue, Yellow, Green
+  route_miles: 128              # WMATA: "128 miles of track across six rail lines"; NTD DRM 256.2 / 2 = 128.1
+  railcars: ">1,200"
+  stations_by_type: {underground: 47, at_grade: 43, elevated: 8}   # NTD 2025 facilities
+  source_url: https://www.wmata.com/about/all-about-metro.html
+  corroboration: NTD k9se-yvyg (98 stations), wwdp-t4re (256.2 directional route miles)
+  last_station_opened: Potomac Yard (2023-05-19); no openings 2024-2026 found
+  line_lengths_2020_pre_silver2:   # Fleet Mgmt Plan Table 1-1 (pdf_page 10); 91 stations, 117 mi
+    red: {mi: 31.9, stations: 27, peak_headway_min: 4}
+    yellow: {mi: 15.1, stations: 17}
+    green: {mi: 23.0, stations: 21}
+    blue: {mi: 30.3, stations: 27}
+    orange: {mi: 26.4, stations: 26}
+    silver: {mi: 29.6, stations: 28}
+  confidence: high
+
+# ---------------------------------------------------------------------------
+# (f) Trip purpose and weekday-to-annual ratio
+# ---------------------------------------------------------------------------
+trip_purpose:
+  source: WMATA 2022 Metrorail passenger survey, as charted in WMATA report "Maryland's Use of Metro Services" (2025) submitted to MD legislature
+  source_url: https://dlslibrary.state.md.us/publications/Exec/MDOT/TR7-708_2025.pdf
+  location: pdf_page 7
+  systemwide_weekday_all_day_destination_purpose_pct: {home: 47, work: 35, personal_sightseeing: 7, groceries_meal: 5, school: 3, doctor_pharmacy: 2, childcare_eldercare: 0.2, religious: 0.1}
+  systemwide_weekday_am_peak_destination_purpose_pct: {work: 83, school: 3, home: 3, personal: 2, doctor: 2, groceries_meal: 0.9}
+  interpretation: >
+    These are DESTINATION purposes. "Home" (47%) mostly consists of return legs of work trips, so the
+    home-based-work (commute, both directions) share of weekday rail trips is higher than 35%.
+    ASSUMPTION: home-based work ~ 60-70% of weekday Metrorail trips (35% to work + roughly 0.6-0.75 of
+    the 47% home-bound legs). LOW-MEDIUM confidence; obtain WMATA 2022 survey microdata or MWCOG RTS for a direct value.
+  mwcog_regional_travel_survey_2017_2018: NOT EXTRACTED (MWCOG site returns 403 to scripted clients)
+  confidence: high (destination shares), low (HBW derivation)
+weekday_to_annual_ratio:
+  definition: annual trips / average weekday trips (annualization factor)
+  values:
+    fy2019_wmata: 287.2      # 175.2M / 610k
+    fy2023_wmata: 316.2      # 95.8M / 303k
+    fy2024_wmata: 317.0      # 123.3M / 389k
+    fy2025_wmata: 316.4      # 138.6M / 438k
+    ntd_2025: 316.6          # 179,589,512 / 567,314
+    ntd_2024: 316.7
+  recommended: {post_pandemic: 316, pre_pandemic: 287}
+  confidence: high (derived from sourced figures above)
+
+# ---------------------------------------------------------------------------
+# (g) Time-of-day distribution of rail entries
+# ---------------------------------------------------------------------------
+time_of_day_entries:
+  source_url: https://exttabanalytics.wmata.com/views/RidershipDataPortal-MetroRailRidershipSummary/AvgDailyEntriesbyStation.csv
+  source_note: WMATA Ridership Data Portal (Tableau) CSV export; default view = weekdays, data through 2026-12-03 (window not stated). Station values rounded to 0.1K in the export; shares computed by summing 98 stations.
+  saved_copy: wmata_portal_avg_weekday_entries_by_station_by_period_snapshot_2026-12-10.csv
+  weekday_share_pct:
+    am_peak_open_to_0930: 29.8
+    midday_0930_1500: 20.9
+    pm_peak_1500_1900: 36.9
+    evening_1900_2400: 12.2
+    late_night_0000_close: 0.3
+  sum_entries_weekday: 496900
+  confidence: medium (official source, but rounding and unstated averaging window)
+
+# ---------------------------------------------------------------------------
+# (h) NTD heavy-rail operating cost per vehicle revenue hour, peers (TS2.1, HR, DO)
+# ---------------------------------------------------------------------------
+ntd_peer_heavy_rail_opex_per_vrh_usd:
+  source_url: "https://data.transportation.gov/resource/npsm-38gk.json?$where=mode='HR' AND ntd_id in('30030','40022','90003','10003','30019','50066','20008')&$limit=5000"
+  derivation: Operating Expenses / Vehicle Revenue Hours (nominal $ of each report year)
+  table:   # report_year: opex_per_vrh
+    WMATA_30030: {2019: 303.38, 2023: 465.76, 2024: 399.65, 2025: 438.12}
+    MARTA_40022: {2019: 243.89, 2023: 370.28, 2024: 391.67, 2025: 417.31}
+    BART_90003:  {2019: 292.59, 2023: 282.52, 2024: 374.50, 2025: 408.81}
+    MBTA_10003:  {2019: 199.57, 2023: 303.09, 2024: 278.56, 2025: 308.58}
+    SEPTA_30019: {2019: 214.80, 2023: 216.21, 2024: 257.72, 2025: 246.26}
+    CTA_50066:   {2019: 153.36, 2023: 198.28, 2024: 203.81, 2025: 185.00}
+    NYCT_20008:  {2019: 267.97, 2023: 280.36, 2024: 295.07, 2025: 298.49}
+  report_year_2025_raw:
+    MARTA: {opex: 325654807, vrh: 780362, vrm: 20795427, upt: 30374183}
+    BART:  {opex: 885628745, vrh: 2166352, vrm: 67749001, upt: 56592868}
+    MBTA:  {opex: 461458581, vrh: 1495442, vrm: 22084550, upt: 93891610}
+    SEPTA: {opex: 270113635, vrh: 1096885, vrm: 14800469, upt: 61580169}
+    CTA:   {opex: 890281711, vrh: 4812397, vrm: 81729034, upt: 138392897}
+  recommended_model_value_usd_per_car_rev_hour_2025: 438   # WMATA FY2025; median of the 5 requested peers (MARTA,BART,MBTA,SEPTA,CTA) 2025 = 308.58 (MBTA); incl. NYCT = 303.5; range 185-417
+  confidence: high
+
+# ---------------------------------------------------------------------------
+# (i) Economic appraisal parameters
+# ---------------------------------------------------------------------------
+value_of_travel_time:
+  usdot_bca_2026:
+    document: USDOT "Benefit-Cost Analysis Guidance for Discretionary Grant Programs", 2026 Update (Dec 2025)
+    official_url: https://www.transportation.gov/sites/dot.gov/files/2025-12/Benefit%20Cost%20Analysis%20Guidance%202026%20Update%20(Final).pdf
+    fetched_copy_url: https://connect.ncdot.gov/resources/BIP2026-Div04/Documents/Benefit%20Cost%20Analysis%20Guidance%202026%20Update%20(Final).pdf
+    fetch_note: transportation.gov returns HTTP 403 to scripted clients; identical-titled copy fetched from NCDOT.
+    location: Appendix A, Table A-2 (pdf_page 40)
+    dollar_year: 2024
+    personal_in_vehicle_usd_per_person_hour: 20.10    # commuting is valued at the personal rate
+    business_usd_per_person_hour: 34.60
+    all_purposes_usd_per_person_hour: 21.80
+    walk_wait_transfer_standing_usd_per_person_hour: 40.20   # = 2x personal
+    long_distance_intercity_personal: 28.20
+    transit_rail_operator_usd_per_hour: 59.50
+    transfer_penalty: "5 minutes of all-purpose local travel time per transfer avoided"
+    confidence: high
+  usdot_vtts_guidance_latest:
+    document: "Revised Departmental Guidance on Valuation of Travel Time in Economic Analysis (Revision 2, 2016 Update)"
+    url: https://www.transportation.gov/sites/dot.gov/files/docs/2016%20Revised%20Value%20of%20Travel%20Time%20Guidance.pdf
+    fetched_copy_url: https://web.archive.org/web/20231224210604id_/https://www.transportation.gov/sites/dot.gov/files/docs/2016%20Revised%20Value%20of%20Travel%20Time%20Guidance.pdf
+    local_personal_usd_per_hour_2015: 13.60     # 50% of hourly median household income ($56,516/2,080 = $27.20)
+    local_personal_pct_of_hourly_income: 50
+    plausible_range_pct: "35-60"
+    walk_wait_pct_of_hourly_income: 100
+    note: No newer stand-alone VTTS revision found; USDOT BCA guidance (above) carries the updated dollar values.
+    confidence: high
+discount_rates:
+  usdot_bca_2026:
+    real_discount_rate: 0.07
+    base_year_for_discounting: 2024
+    text: '"In accordance with OMB Circular A-94, applicants ... should use a real discount rate ... of 7 percent per year" (pdf_page 13)'
+    url: https://connect.ncdot.gov/resources/BIP2026-Div04/Documents/Benefit%20Cost%20Analysis%20Guidance%202026%20Update%20(Final).pdf
+    confidence: high
+  omb_a94_2023_revision:
+    status: REVOKED on 2025-04-08 by OMB Memorandum M-25-23, which reinstated the 1992 Circular A-94 (7% real base rate).
+    real_discount_rate_non_certainty_equivalent: 0.031
+    real_discount_rate_certainty_equivalent: 0.020
+    derivation: 1.7% real 10-yr Treasury (30-yr avg) + 0.3% PCE adj = 2.0% risk-free; + 1.1% default risk premium = 3.1%
+    url: https://www.whitehouse.gov/wp-content/uploads/2023/11/CircularA-94AppendixD.pdf
+    circular_url: https://www.whitehouse.gov/wp-content/uploads/2023/11/CircularA-94.pdf
+    confidence: high
+  omb_m_25_23:
+    url: https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-23-Rescission-and-Reinstatement-of-Circular-No.-A-94.pdf
+    text: '"I revoke ... Circular No. A-94 of November 9, 2023 ... I reinstate Circular No. A-94 of October 29, 1992" (dated April 8, 2025)'
+  omb_a94_1992_base_rate: 0.07
+  recommended_model_use: "Base case 7% real (current federal guidance); sensitivity at 3.1% (2023 A-94) and 2.0%."
+
+cost_escalation_index:
+  index: BLS CPI-U, U.S. city average, all items, NSA (series CUUR0000SA0), annual averages
+  api_url: https://api.bls.gov/publicAPI/v1/timeseries/data/   # POST {"seriesid":["CUUR0000SA0"],"startyear":..,"endyear":..}
+  annual_avg: {2010: 218.055, 2011: 224.939, 2012: 229.594, 2013: 232.957, 2014: 236.736, 2015: 237.017, 2016: 240.007, 2017: 245.120, 2018: 251.107, 2019: 255.657, 2020: 258.811, 2021: 270.970, 2022: 292.655, 2023: 304.702, 2024: 313.689, 2025: 321.943}
+  note_2025: October 2025 not collected (shutdown); BLS computes the 2025 annual average from 11 months = 321.943 (https://www.bls.gov/cpi/additional-resources/2025-federal-government-shutdown-impact-cpi-faq.htm).
+  alternative_not_used: FHWA National Highway Construction Cost Index (NHCCI) - construction-specific; would give larger escalation for 2021-2023.

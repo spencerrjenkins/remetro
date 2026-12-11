@@ -1,0 +1,925 @@
+ntd_id,agency_name,mode,type_of_service,report_year,field,value
+10003,Massachusetts Bay Transportation Authority (MBTA) - Treasurer Controller,HR,DO,2015,Directional Route Miles,76.3
+10003,Massachusetts Bay Transportation Authority,HR,DO,2015,Fares,215473184
+10003,Massachusetts Bay Transportation Authority,HR,DO,2015,Operating Expenses,349443873
+10003,Massachusetts Bay Transportation Authority,HR,DO,2015,Operating Expenses - Facility Maintenance,89646998
+10003,Massachusetts Bay Transportation Authority,HR,DO,2015,Operating Expenses - General Administration,50559654
+10003,Massachusetts Bay Transportation Authority,HR,DO,2015,Operating Expenses - Vehicle Maintenance,66786750
+10003,Massachusetts Bay Transportation Authority,HR,DO,2015,Operating Expenses - Vehicle Operations,142450471
+10003,Massachusetts Bay Transportation Authority,HR,DO,2015,Passenger Miles Traveled,578656509
+10003,Massachusetts Bay Transportation Authority,HR,DO,2015,Unlinked Passenger Trips,174943647
+10003,Massachusetts Bay Transportation Authority,HR,DO,2015,Vehicle Revenue Hours,1392206
+10003,Massachusetts Bay Transportation Authority,HR,DO,2015,Vehicle Revenue Miles,22437774
+10003,Massachusetts Bay Transportation Authority,HR,DO,2015,Vehicles Operated in Maximum Service,336
+10003,Massachusetts Bay Transportation Authority (MBTA) - Treasurer Controller,HR,DO,2016,Directional Route Miles,76.3
+10003,Massachusetts Bay Transportation Authority,HR,DO,2016,Fares,222241032
+10003,Massachusetts Bay Transportation Authority,HR,DO,2016,Operating Expenses,353373437
+10003,Massachusetts Bay Transportation Authority,HR,DO,2016,Operating Expenses - Facility Maintenance,90655097
+10003,Massachusetts Bay Transportation Authority,HR,DO,2016,Operating Expenses - General Administration,51128208
+10003,Massachusetts Bay Transportation Authority,HR,DO,2016,Operating Expenses - Vehicle Maintenance,67537780
+10003,Massachusetts Bay Transportation Authority,HR,DO,2016,Operating Expenses - Vehicle Operations,144052352
+10003,Massachusetts Bay Transportation Authority,HR,DO,2016,Passenger Miles Traveled,612346781
+10003,Massachusetts Bay Transportation Authority,HR,DO,2016,Unlinked Passenger Trips,174517352
+10003,Massachusetts Bay Transportation Authority,HR,DO,2016,Vehicle Revenue Hours,1521944
+10003,Massachusetts Bay Transportation Authority,HR,DO,2016,Vehicle Revenue Miles,23247288
+10003,Massachusetts Bay Transportation Authority,HR,DO,2016,Vehicles Operated in Maximum Service,336
+10003,Massachusetts Bay Transportation Authority (MBTA) - Treasurer Controller,HR,DO,2017,Directional Route Miles,76.3
+10003,Massachusetts Bay Transportation Authority,HR,DO,2017,Fares,228678232
+10003,Massachusetts Bay Transportation Authority,HR,DO,2017,Operating Expenses,355050078
+10003,Massachusetts Bay Transportation Authority,HR,DO,2017,Operating Expenses - Facility Maintenance,99147916
+10003,Massachusetts Bay Transportation Authority,HR,DO,2017,Operating Expenses - General Administration,49085650
+10003,Massachusetts Bay Transportation Authority,HR,DO,2017,Operating Expenses - Vehicle Maintenance,71428264
+10003,Massachusetts Bay Transportation Authority,HR,DO,2017,Operating Expenses - Vehicle Operations,135388248
+10003,Massachusetts Bay Transportation Authority,HR,DO,2017,Passenger Miles Traveled,557734891
+10003,Massachusetts Bay Transportation Authority,HR,DO,2017,Unlinked Passenger Trips,164102709
+10003,Massachusetts Bay Transportation Authority,HR,DO,2017,Vehicle Revenue Hours,1539889
+10003,Massachusetts Bay Transportation Authority,HR,DO,2017,Vehicle Revenue Miles,23634793
+10003,Massachusetts Bay Transportation Authority,HR,DO,2017,Vehicles Operated in Maximum Service,336
+10003,Massachusetts Bay Transportation Authority (MBTA) - Treasurer Controller,HR,DO,2018,Directional Route Miles,76.3
+10003,Massachusetts Bay Transportation Authority,HR,DO,2018,Fares,223384553
+10003,Massachusetts Bay Transportation Authority,HR,DO,2018,Operating Expenses,301638488
+10003,Massachusetts Bay Transportation Authority,HR,DO,2018,Operating Expenses - Facility Maintenance,24819920
+10003,Massachusetts Bay Transportation Authority,HR,DO,2018,Operating Expenses - General Administration,70913205
+10003,Massachusetts Bay Transportation Authority,HR,DO,2018,Operating Expenses - Vehicle Maintenance,52059159
+10003,Massachusetts Bay Transportation Authority,HR,DO,2018,Operating Expenses - Vehicle Operations,153846204
+10003,Massachusetts Bay Transportation Authority,HR,DO,2018,Passenger Miles Traveled,576500980
+10003,Massachusetts Bay Transportation Authority,HR,DO,2018,Unlinked Passenger Trips,163515168
+10003,Massachusetts Bay Transportation Authority,HR,DO,2018,Vehicle Revenue Hours,1564423
+10003,Massachusetts Bay Transportation Authority,HR,DO,2018,Vehicle Revenue Miles,23313396
+10003,Massachusetts Bay Transportation Authority,HR,DO,2018,Vehicles Operated in Maximum Service,336
+10003,Massachusetts Bay Transportation Authority (MBTA) - Treasurer Controller,HR,DO,2019,Directional Route Miles,76.3
+10003,Massachusetts Bay Transportation Authority,HR,DO,2019,Fares,224415154
+10003,Massachusetts Bay Transportation Authority,HR,DO,2019,Operating Expenses,304267766
+10003,Massachusetts Bay Transportation Authority,HR,DO,2019,Operating Expenses - Facility Maintenance,103378755
+10003,Massachusetts Bay Transportation Authority,HR,DO,2019,Operating Expenses - General Administration,38981353
+10003,Massachusetts Bay Transportation Authority,HR,DO,2019,Operating Expenses - Vehicle Maintenance,61823126
+10003,Massachusetts Bay Transportation Authority,HR,DO,2019,Operating Expenses - Vehicle Operations,100084532
+10003,Massachusetts Bay Transportation Authority,HR,DO,2019,Passenger Miles Traveled,572046325
+10003,Massachusetts Bay Transportation Authority,HR,DO,2019,Unlinked Passenger Trips,160351814
+10003,Massachusetts Bay Transportation Authority,HR,DO,2019,Vehicle Revenue Hours,1524626
+10003,Massachusetts Bay Transportation Authority,HR,DO,2019,Vehicle Revenue Miles,23062016
+10003,Massachusetts Bay Transportation Authority,HR,DO,2019,Vehicles Operated in Maximum Service,338
+10003,Massachusetts Bay Transportation Authority (MBTA) - Treasurer Controller,HR,DO,2020,Directional Route Miles,76.3
+10003,Massachusetts Bay Transportation Authority,HR,DO,2020,Fares,177898047
+10003,Massachusetts Bay Transportation Authority,HR,DO,2020,Operating Expenses,323930534
+10003,Massachusetts Bay Transportation Authority,HR,DO,2020,Operating Expenses - Facility Maintenance,116772720
+10003,Massachusetts Bay Transportation Authority,HR,DO,2020,Operating Expenses - General Administration,39233154
+10003,Massachusetts Bay Transportation Authority,HR,DO,2020,Operating Expenses - Vehicle Maintenance,64442448
+10003,Massachusetts Bay Transportation Authority,HR,DO,2020,Operating Expenses - Vehicle Operations,103482212
+10003,Massachusetts Bay Transportation Authority,HR,DO,2020,Passenger Miles Traveled,407181618
+10003,Massachusetts Bay Transportation Authority,HR,DO,2020,Unlinked Passenger Trips,115683733
+10003,Massachusetts Bay Transportation Authority,HR,DO,2020,Vehicle Revenue Hours,1328990
+10003,Massachusetts Bay Transportation Authority,HR,DO,2020,Vehicle Revenue Miles,22203578
+10003,Massachusetts Bay Transportation Authority,HR,DO,2020,Vehicles Operated in Maximum Service,338
+10003,Massachusetts Bay Transportation Authority (MBTA) - Treasurer Controller,HR,DO,2021,Directional Route Miles,76.3
+10003,Massachusetts Bay Transportation Authority,HR,DO,2021,Fares,68286616
+10003,Massachusetts Bay Transportation Authority,HR,DO,2021,Operating Expenses,339406955
+10003,Massachusetts Bay Transportation Authority,HR,DO,2021,Operating Expenses - Facility Maintenance,116387368
+10003,Massachusetts Bay Transportation Authority,HR,DO,2021,Operating Expenses - General Administration,44489828
+10003,Massachusetts Bay Transportation Authority,HR,DO,2021,Operating Expenses - Vehicle Maintenance,72255971
+10003,Massachusetts Bay Transportation Authority,HR,DO,2021,Operating Expenses - Vehicle Operations,106273788
+10003,Massachusetts Bay Transportation Authority,HR,DO,2021,Passenger Miles Traveled,146795474
+10003,Massachusetts Bay Transportation Authority,HR,DO,2021,Unlinked Passenger Trips,44823236
+10003,Massachusetts Bay Transportation Authority,HR,DO,2021,Vehicle Revenue Hours,1482732
+10003,Massachusetts Bay Transportation Authority,HR,DO,2021,Vehicle Revenue Miles,22284336
+10003,Massachusetts Bay Transportation Authority,HR,DO,2021,Vehicles Operated in Maximum Service,336
+10003,Massachusetts Bay Transportation Authority (MBTA) - Treasurer Controller,HR,DO,2022,Directional Route Miles,76.3
+10003,Massachusetts Bay Transportation Authority,HR,DO,2022,Fares,125112804
+10003,Massachusetts Bay Transportation Authority,HR,DO,2022,Operating Expenses,333756435
+10003,Massachusetts Bay Transportation Authority,HR,DO,2022,Operating Expenses - Facility Maintenance,93397640
+10003,Massachusetts Bay Transportation Authority,HR,DO,2022,Operating Expenses - General Administration,45024917
+10003,Massachusetts Bay Transportation Authority,HR,DO,2022,Operating Expenses - Vehicle Maintenance,74168390
+10003,Massachusetts Bay Transportation Authority,HR,DO,2022,Operating Expenses - Vehicle Operations,121165488
+10003,Massachusetts Bay Transportation Authority,HR,DO,2022,Passenger Miles Traveled,266054405
+10003,Massachusetts Bay Transportation Authority,HR,DO,2022,Unlinked Passenger Trips,78861897
+10003,Massachusetts Bay Transportation Authority,HR,DO,2022,Vehicle Revenue Hours,1507475
+10003,Massachusetts Bay Transportation Authority,HR,DO,2022,Vehicle Revenue Miles,22214025
+10003,Massachusetts Bay Transportation Authority,HR,DO,2022,Vehicles Operated in Maximum Service,312
+10003,Massachusetts Bay Transportation Authority (MBTA) - Treasurer Controller,HR,DO,2023,Directional Route Miles,76.3
+10003,Massachusetts Bay Transportation Authority,HR,DO,2023,Fares,128794748
+10003,Massachusetts Bay Transportation Authority,HR,DO,2023,Operating Expenses,377944589
+10003,Massachusetts Bay Transportation Authority,HR,DO,2023,Operating Expenses - Facility Maintenance,88941488
+10003,Massachusetts Bay Transportation Authority,HR,DO,2023,Operating Expenses - General Administration,93988763
+10003,Massachusetts Bay Transportation Authority,HR,DO,2023,Operating Expenses - Vehicle Maintenance,74110293
+10003,Massachusetts Bay Transportation Authority,HR,DO,2023,Operating Expenses - Vehicle Operations,120904045
+10003,Massachusetts Bay Transportation Authority,HR,DO,2023,Passenger Miles Traveled,275137442
+10003,Massachusetts Bay Transportation Authority,HR,DO,2023,Unlinked Passenger Trips,84030235
+10003,Massachusetts Bay Transportation Authority,HR,DO,2023,Vehicle Revenue Hours,1246958
+10003,Massachusetts Bay Transportation Authority,HR,DO,2023,Vehicle Revenue Miles,16777587
+10003,Massachusetts Bay Transportation Authority,HR,DO,2023,Vehicles Operated in Maximum Service,312
+10003,Massachusetts Bay Transportation Authority (MBTA) - Treasurer Controller,HR,DO,2024,Directional Route Miles,76.3
+10003,Massachusetts Bay Transportation Authority,HR,DO,2024,Fares,137016233
+10003,Massachusetts Bay Transportation Authority,HR,DO,2024,Operating Expenses,406567583
+10003,Massachusetts Bay Transportation Authority,HR,DO,2024,Operating Expenses - Facility Maintenance,81868897
+10003,Massachusetts Bay Transportation Authority,HR,DO,2024,Operating Expenses - General Administration,127921661
+10003,Massachusetts Bay Transportation Authority,HR,DO,2024,Operating Expenses - Vehicle Maintenance,70558232
+10003,Massachusetts Bay Transportation Authority,HR,DO,2024,Operating Expenses - Vehicle Operations,126218793
+10003,Massachusetts Bay Transportation Authority,HR,DO,2024,Passenger Miles Traveled,285908256
+10003,Massachusetts Bay Transportation Authority,HR,DO,2024,Unlinked Passenger Trips,84772414
+10003,Massachusetts Bay Transportation Authority,HR,DO,2024,Vehicle Revenue Hours,1459546
+10003,Massachusetts Bay Transportation Authority,HR,DO,2024,Vehicle Revenue Miles,17431213
+10003,Massachusetts Bay Transportation Authority,HR,DO,2024,Vehicles Operated in Maximum Service,288
+10003,Massachusetts Bay Transportation Authority (MBTA) - Treasurer Controller,HR,DO,2025,Directional Route Miles,76.3
+10003,Massachusetts Bay Transportation Authority,HR,DO,2025,Fares,143424468
+10003,Massachusetts Bay Transportation Authority,HR,DO,2025,Operating Expenses,461458581
+10003,Massachusetts Bay Transportation Authority,HR,DO,2025,Operating Expenses - Facility Maintenance,79498015
+10003,Massachusetts Bay Transportation Authority,HR,DO,2025,Operating Expenses - General Administration,161044030
+10003,Massachusetts Bay Transportation Authority,HR,DO,2025,Operating Expenses - Vehicle Maintenance,80666762
+10003,Massachusetts Bay Transportation Authority,HR,DO,2025,Operating Expenses - Vehicle Operations,140249774
+10003,Massachusetts Bay Transportation Authority,HR,DO,2025,Passenger Miles Traveled,301404977
+10003,Massachusetts Bay Transportation Authority,HR,DO,2025,Unlinked Passenger Trips,93891610
+10003,Massachusetts Bay Transportation Authority,HR,DO,2025,Vehicle Revenue Hours,1495442
+10003,Massachusetts Bay Transportation Authority,HR,DO,2025,Vehicle Revenue Miles,22084550
+10003,Massachusetts Bay Transportation Authority,HR,DO,2025,Vehicles Operated in Maximum Service,302
+20008,MTA New York City Transit (NYCT),HR,DO,2015,Directional Route Miles,489.42
+20008,MTA New York City Transit,HR,DO,2015,Fares,3313600123
+20008,MTA New York City Transit,HR,DO,2015,Operating Expenses,5200211879
+20008,MTA New York City Transit,HR,DO,2015,Operating Expenses - Facility Maintenance,1538976738
+20008,MTA New York City Transit,HR,DO,2015,Operating Expenses - General Administration,845108951
+20008,MTA New York City Transit,HR,DO,2015,Operating Expenses - Vehicle Maintenance,776673215
+20008,MTA New York City Transit,HR,DO,2015,Operating Expenses - Vehicle Operations,2039452975
+20008,MTA New York City Transit,HR,DO,2015,Passenger Miles Traveled,10870498442
+20008,MTA New York City Transit,HR,DO,2015,Unlinked Passenger Trips,2662421226
+20008,MTA New York City Transit,HR,DO,2015,Vehicle Revenue Hours,18935408
+20008,MTA New York City Transit,HR,DO,2015,Vehicle Revenue Miles,345386041
+20008,MTA New York City Transit,HR,DO,2015,Vehicles Operated in Maximum Service,5282
+20008,MTA New York City Transit (NYCT),HR,DO,2016,Directional Route Miles,489.42
+20008,MTA New York City Transit,HR,DO,2016,Fares,3351083122
+20008,MTA New York City Transit,HR,DO,2016,Operating Expenses,5558943117
+20008,MTA New York City Transit,HR,DO,2016,Operating Expenses - Facility Maintenance,1644317531
+20008,MTA New York City Transit,HR,DO,2016,Operating Expenses - General Administration,959270181
+20008,MTA New York City Transit,HR,DO,2016,Operating Expenses - Vehicle Maintenance,836289940
+20008,MTA New York City Transit,HR,DO,2016,Operating Expenses - Vehicle Operations,2119065465
+20008,MTA New York City Transit,HR,DO,2016,Passenger Miles Traveled,11009026066
+20008,MTA New York City Transit,HR,DO,2016,Unlinked Passenger Trips,2673282334
+20008,MTA New York City Transit,HR,DO,2016,Vehicle Revenue Hours,19040477
+20008,MTA New York City Transit,HR,DO,2016,Vehicle Revenue Miles,347091534
+20008,MTA New York City Transit,HR,DO,2016,Vehicles Operated in Maximum Service,5324
+20008,MTA New York City Transit (NYCT),HR,DO,2017,Directional Route Miles,493.68
+20008,MTA New York City Transit,HR,DO,2017,Fares,3500448144
+20008,MTA New York City Transit,HR,DO,2017,Operating Expenses,4788183315
+20008,MTA New York City Transit,HR,DO,2017,Operating Expenses - Facility Maintenance,1944051886
+20008,MTA New York City Transit,HR,DO,2017,Operating Expenses - General Administration,539522927
+20008,MTA New York City Transit,HR,DO,2017,Operating Expenses - Vehicle Maintenance,821805600
+20008,MTA New York City Transit,HR,DO,2017,Operating Expenses - Vehicle Operations,1482802902
+20008,MTA New York City Transit,HR,DO,2017,Passenger Miles Traveled,10683847750
+20008,MTA New York City Transit,HR,DO,2017,Unlinked Passenger Trips,2699537600
+20008,MTA New York City Transit,HR,DO,2017,Vehicle Revenue Hours,19176403
+20008,MTA New York City Transit,HR,DO,2017,Vehicle Revenue Miles,349479185
+20008,MTA New York City Transit,HR,DO,2017,Vehicles Operated in Maximum Service,5342
+20008,MTA New York City Transit (NYCT),HR,DO,2018,Directional Route Miles,493.68
+20008,MTA New York City Transit,HR,DO,2018,Fares,3503324236
+20008,MTA New York City Transit,HR,DO,2018,Operating Expenses,5068977553
+20008,MTA New York City Transit,HR,DO,2018,Operating Expenses - Facility Maintenance,1927848762
+20008,MTA New York City Transit,HR,DO,2018,Operating Expenses - General Administration,580373300
+20008,MTA New York City Transit,HR,DO,2018,Operating Expenses - Vehicle Maintenance,982165613
+20008,MTA New York City Transit,HR,DO,2018,Operating Expenses - Vehicle Operations,1578589878
+20008,MTA New York City Transit,HR,DO,2018,Passenger Miles Traveled,9989099073
+20008,MTA New York City Transit,HR,DO,2018,Unlinked Passenger Trips,2628355851
+20008,MTA New York City Transit,HR,DO,2018,Vehicle Revenue Hours,19108654
+20008,MTA New York City Transit,HR,DO,2018,Vehicle Revenue Miles,348452183
+20008,MTA New York City Transit,HR,DO,2018,Vehicles Operated in Maximum Service,5364
+20008,MTA New York City Transit (NYCT),HR,DO,2019,Directional Route Miles,493.68
+20008,MTA New York City Transit,HR,DO,2019,Fares,3643213720
+20008,MTA New York City Transit,HR,DO,2019,Operating Expenses,5206727193
+20008,MTA New York City Transit,HR,DO,2019,Operating Expenses - Facility Maintenance,2044658336
+20008,MTA New York City Transit,HR,DO,2019,Operating Expenses - General Administration,654395040
+20008,MTA New York City Transit,HR,DO,2019,Operating Expenses - Vehicle Maintenance,931717827
+20008,MTA New York City Transit,HR,DO,2019,Operating Expenses - Vehicle Operations,1575955990
+20008,MTA New York City Transit,HR,DO,2019,Passenger Miles Traveled,10462782577
+20008,MTA New York City Transit,HR,DO,2019,Unlinked Passenger Trips,2712521697
+20008,MTA New York City Transit,HR,DO,2019,Vehicle Revenue Hours,19430373
+20008,MTA New York City Transit,HR,DO,2019,Vehicle Revenue Miles,354616371
+20008,MTA New York City Transit,HR,DO,2019,Vehicles Operated in Maximum Service,5413
+20008,MTA New York City Transit (NYCT),HR,DO,2020,Directional Route Miles,493.68
+20008,MTA New York City Transit,HR,DO,2020,Fares,1609953703
+20008,MTA New York City Transit,HR,DO,2020,Operating Expenses,4936965252
+20008,MTA New York City Transit,HR,DO,2020,Operating Expenses - Facility Maintenance,1752393143
+20008,MTA New York City Transit,HR,DO,2020,Operating Expenses - General Administration,463087220
+20008,MTA New York City Transit,HR,DO,2020,Operating Expenses - Vehicle Maintenance,931460974
+20008,MTA New York City Transit,HR,DO,2020,Operating Expenses - Vehicle Operations,1790023915
+20008,MTA New York City Transit,HR,DO,2020,Passenger Miles Traveled,4676670633
+20008,MTA New York City Transit,HR,DO,2020,Unlinked Passenger Trips,1112653405
+20008,MTA New York City Transit,HR,DO,2020,Vehicle Revenue Hours,17829918
+20008,MTA New York City Transit,HR,DO,2020,Vehicle Revenue Miles,324782077
+20008,MTA New York City Transit,HR,DO,2020,Vehicles Operated in Maximum Service,5413
+20008,MTA New York City Transit (NYCT),HR,DO,2021,Directional Route Miles,493.68
+20008,MTA New York City Transit,HR,DO,2021,Fares,1773543424
+20008,MTA New York City Transit,HR,DO,2021,Operating Expenses,5027256304
+20008,MTA New York City Transit,HR,DO,2021,Operating Expenses - Facility Maintenance,1961674584
+20008,MTA New York City Transit,HR,DO,2021,Operating Expenses - General Administration,586148442
+20008,MTA New York City Transit,HR,DO,2021,Operating Expenses - Vehicle Maintenance,928527640
+20008,MTA New York City Transit,HR,DO,2021,Operating Expenses - Vehicle Operations,1550905638
+20008,MTA New York City Transit,HR,DO,2021,Passenger Miles Traveled,5668693486
+20008,MTA New York City Transit,HR,DO,2021,Unlinked Passenger Trips,1311224575
+20008,MTA New York City Transit,HR,DO,2021,Vehicle Revenue Hours,18327790
+20008,MTA New York City Transit,HR,DO,2021,Vehicle Revenue Miles,331253516
+20008,MTA New York City Transit,HR,DO,2021,Vehicles Operated in Maximum Service,5410
+20008,MTA New York City Transit (NYCT),HR,DO,2022,Directional Route Miles,493.68
+20008,MTA New York City Transit,HR,DO,2022,Fares,2326782567
+20008,MTA New York City Transit,HR,DO,2022,Operating Expenses,5349756161
+20008,MTA New York City Transit,HR,DO,2022,Operating Expenses - Facility Maintenance,2147369235
+20008,MTA New York City Transit,HR,DO,2022,Operating Expenses - General Administration,591798903
+20008,MTA New York City Transit,HR,DO,2022,Operating Expenses - Vehicle Maintenance,997007541
+20008,MTA New York City Transit,HR,DO,2022,Operating Expenses - Vehicle Operations,1613580482
+20008,MTA New York City Transit,HR,DO,2022,Passenger Miles Traveled,7055402031
+20008,MTA New York City Transit,HR,DO,2022,Unlinked Passenger Trips,1788363060
+20008,MTA New York City Transit,HR,DO,2022,Vehicle Revenue Hours,20848895
+20008,MTA New York City Transit,HR,DO,2022,Vehicle Revenue Miles,338199451
+20008,MTA New York City Transit,HR,DO,2022,Vehicles Operated in Maximum Service,5410
+20008,MTA New York City Transit (NYCT),HR,DO,2023,Directional Route Miles,493.68
+20008,MTA New York City Transit,HR,DO,2023,Fares,2703907746
+20008,MTA New York City Transit,HR,DO,2023,Operating Expenses,6047953647
+20008,MTA New York City Transit,HR,DO,2023,Operating Expenses - Facility Maintenance,2363284046
+20008,MTA New York City Transit,HR,DO,2023,Operating Expenses - General Administration,1014596199
+20008,MTA New York City Transit,HR,DO,2023,Operating Expenses - Vehicle Maintenance,1045988898
+20008,MTA New York City Transit,HR,DO,2023,Operating Expenses - Vehicle Operations,1624084504
+20008,MTA New York City Transit,HR,DO,2023,Passenger Miles Traveled,8001949426
+20008,MTA New York City Transit,HR,DO,2023,Unlinked Passenger Trips,2017881703
+20008,MTA New York City Transit,HR,DO,2023,Vehicle Revenue Hours,21572297
+20008,MTA New York City Transit,HR,DO,2023,Vehicle Revenue Miles,343813756
+20008,MTA New York City Transit,HR,DO,2023,Vehicles Operated in Maximum Service,5384
+20008,MTA New York City Transit (NYCT),HR,DO,2024,Directional Route Miles,493.68
+20008,MTA New York City Transit,HR,DO,2024,Fares,2891420498
+20008,MTA New York City Transit,HR,DO,2024,Operating Expenses,6500549691
+20008,MTA New York City Transit,HR,DO,2024,Operating Expenses - Facility Maintenance,2315823305
+20008,MTA New York City Transit,HR,DO,2024,Operating Expenses - General Administration,1486736519
+20008,MTA New York City Transit,HR,DO,2024,Operating Expenses - Vehicle Maintenance,973711508
+20008,MTA New York City Transit,HR,DO,2024,Operating Expenses - Vehicle Operations,1724278359
+20008,MTA New York City Transit,HR,DO,2024,Passenger Miles Traveled,7794511321
+20008,MTA New York City Transit,HR,DO,2024,Unlinked Passenger Trips,2207269846
+20008,MTA New York City Transit,HR,DO,2024,Vehicle Revenue Hours,22030472
+20008,MTA New York City Transit,HR,DO,2024,Vehicle Revenue Miles,348953066
+20008,MTA New York City Transit,HR,DO,2024,Vehicles Operated in Maximum Service,5415
+20008,MTA New York City Transit (NYCT),HR,DO,2025,Directional Route Miles,493.68
+20008,MTA New York City Transit,HR,DO,2025,Fares,3001178299
+20008,MTA New York City Transit,HR,DO,2025,Operating Expenses,6676814205
+20008,MTA New York City Transit,HR,DO,2025,Operating Expenses - Facility Maintenance,2390697122
+20008,MTA New York City Transit,HR,DO,2025,Operating Expenses - General Administration,1396693571
+20008,MTA New York City Transit,HR,DO,2025,Operating Expenses - Vehicle Maintenance,1050032568
+20008,MTA New York City Transit,HR,DO,2025,Operating Expenses - Vehicle Operations,1839390944
+20008,MTA New York City Transit,HR,DO,2025,Passenger Miles Traveled,8111715207
+20008,MTA New York City Transit,HR,DO,2025,Unlinked Passenger Trips,2315209369
+20008,MTA New York City Transit,HR,DO,2025,Vehicle Revenue Hours,22368996
+20008,MTA New York City Transit,HR,DO,2025,Vehicle Revenue Miles,357809273
+20008,MTA New York City Transit,HR,DO,2025,Vehicles Operated in Maximum Service,5489
+30019,Southeastern Pennsylvania Transportation Authority (SEPTA),HR,DO,2015,Directional Route Miles,74.9
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2015,Fares,107075638
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2015,Operating Expenses,188649160
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2015,Operating Expenses - Facility Maintenance,37323548
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2015,Operating Expenses - General Administration,20718121
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2015,Operating Expenses - Vehicle Maintenance,37354954
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2015,Operating Expenses - Vehicle Operations,93252537
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2015,Passenger Miles Traveled,443501707
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2015,Unlinked Passenger Trips,100747758
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2015,Vehicle Revenue Hours,880519
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2015,Vehicle Revenue Miles,17112209
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2015,Vehicles Operated in Maximum Service,287
+30019,Southeastern Pennsylvania Transportation Authority (SEPTA),HR,DO,2016,Directional Route Miles,74.9
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2016,Fares,107112684
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2016,Operating Expenses,197091759
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2016,Operating Expenses - Facility Maintenance,39186510
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2016,Operating Expenses - General Administration,20318012
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2016,Operating Expenses - Vehicle Maintenance,41979345
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2016,Operating Expenses - Vehicle Operations,95607892
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2016,Passenger Miles Traveled,452194921
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2016,Unlinked Passenger Trips,101883835
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2016,Vehicle Revenue Hours,932000
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2016,Vehicle Revenue Miles,17265382
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2016,Vehicles Operated in Maximum Service,284
+30019,Southeastern Pennsylvania Transportation Authority (SEPTA),HR,DO,2017,Directional Route Miles,74.9
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2017,Fares,101684198
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2017,Operating Expenses,202060773
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2017,Operating Expenses - Facility Maintenance,39694173
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2017,Operating Expenses - General Administration,23078233
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2017,Operating Expenses - Vehicle Maintenance,43013852
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2017,Operating Expenses - Vehicle Operations,96274515
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2017,Passenger Miles Traveled,344859706
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2017,Unlinked Passenger Trips,93879889
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2017,Vehicle Revenue Hours,906207
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2017,Vehicle Revenue Miles,16799585
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2017,Vehicles Operated in Maximum Service,286
+30019,Southeastern Pennsylvania Transportation Authority (SEPTA),HR,DO,2018,Directional Route Miles,74.9
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2018,Fares,113037368
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2018,Operating Expenses,200674425
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2018,Operating Expenses - Facility Maintenance,42105115
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2018,Operating Expenses - General Administration,22411167
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2018,Operating Expenses - Vehicle Maintenance,42990423
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2018,Operating Expenses - Vehicle Operations,93167720
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2018,Passenger Miles Traveled,359405111
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2018,Unlinked Passenger Trips,94005114
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2018,Vehicle Revenue Hours,927014
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2018,Vehicle Revenue Miles,16971260
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2018,Vehicles Operated in Maximum Service,285
+30019,Southeastern Pennsylvania Transportation Authority (SEPTA),HR,DO,2019,Directional Route Miles,74.9
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2019,Fares,113235243
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2019,Operating Expenses,200486444
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2019,Operating Expenses - Facility Maintenance,43124135
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2019,Operating Expenses - General Administration,22372786
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2019,Operating Expenses - Vehicle Maintenance,44917116
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2019,Operating Expenses - Vehicle Operations,90072407
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2019,Passenger Miles Traveled,399537395
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2019,Unlinked Passenger Trips,90754189
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2019,Vehicle Revenue Hours,933376
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2019,Vehicle Revenue Miles,17078643
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2019,Vehicles Operated in Maximum Service,287
+30019,Southeastern Pennsylvania Transportation Authority (SEPTA),HR,DO,2020,Directional Route Miles,74.9
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2020,Fares,86166256
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2020,Operating Expenses,200558724
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2020,Operating Expenses - Facility Maintenance,43359790
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2020,Operating Expenses - General Administration,21535559
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2020,Operating Expenses - Vehicle Maintenance,45670073
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2020,Operating Expenses - Vehicle Operations,89993302
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2020,Passenger Miles Traveled,314489396
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2020,Unlinked Passenger Trips,71064786
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2020,Vehicle Revenue Hours,941080
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2020,Vehicle Revenue Miles,16089713
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2020,Vehicles Operated in Maximum Service,286
+30019,Southeastern Pennsylvania Transportation Authority (SEPTA),HR,DO,2021,Directional Route Miles,74.9
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2021,Fares,34560566
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2021,Operating Expenses,206672297
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2021,Operating Expenses - Facility Maintenance,44747519
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2021,Operating Expenses - General Administration,23839884
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2021,Operating Expenses - Vehicle Maintenance,53139067
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2021,Operating Expenses - Vehicle Operations,84945827
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2021,Passenger Miles Traveled,126097585
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2021,Unlinked Passenger Trips,28642836
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2021,Vehicle Revenue Hours,962155
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2021,Vehicle Revenue Miles,16213547
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2021,Vehicles Operated in Maximum Service,286
+30019,Southeastern Pennsylvania Transportation Authority (SEPTA),HR,DO,2022,Directional Route Miles,74.9
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2022,Fares,53638079
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2022,Operating Expenses,212247719
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2022,Operating Expenses - Facility Maintenance,50317410
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2022,Operating Expenses - General Administration,26135512
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2022,Operating Expenses - Vehicle Maintenance,51970237
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2022,Operating Expenses - Vehicle Operations,83824560
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2022,Passenger Miles Traveled,219803311
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2022,Unlinked Passenger Trips,52499263
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2022,Vehicle Revenue Hours,1024991
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2022,Vehicle Revenue Miles,15691660
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2022,Vehicles Operated in Maximum Service,238
+30019,Southeastern Pennsylvania Transportation Authority (SEPTA),HR,DO,2023,Directional Route Miles,74.9
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2023,Fares,51017856
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2023,Operating Expenses,240404145
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2023,Operating Expenses - Facility Maintenance,66970622
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2023,Operating Expenses - General Administration,29096689
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2023,Operating Expenses - Vehicle Maintenance,56446681
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2023,Operating Expenses - Vehicle Operations,87890153
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2023,Passenger Miles Traveled,242101133
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2023,Unlinked Passenger Trips,57976426
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2023,Vehicle Revenue Hours,1111894
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2023,Vehicle Revenue Miles,15034666
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2023,Vehicles Operated in Maximum Service,238
+30019,Southeastern Pennsylvania Transportation Authority (SEPTA),HR,DO,2024,Directional Route Miles,74.9
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2024,Fares,48484114
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2024,Operating Expenses,288544426
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2024,Operating Expenses - Facility Maintenance,102677654
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2024,Operating Expenses - General Administration,27935192
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2024,Operating Expenses - Vehicle Maintenance,65893361
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2024,Operating Expenses - Vehicle Operations,92038219
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2024,Passenger Miles Traveled,223995150
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2024,Unlinked Passenger Trips,54877338
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2024,Vehicle Revenue Hours,1119586
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2024,Vehicle Revenue Miles,14833229
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2024,Vehicles Operated in Maximum Service,215
+30019,Southeastern Pennsylvania Transportation Authority (SEPTA),HR,DO,2025,Directional Route Miles,74.9
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2025,Fares,53635059
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2025,Operating Expenses,270113635
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2025,Operating Expenses - Facility Maintenance,66996744
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2025,Operating Expenses - General Administration,33266870
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2025,Operating Expenses - Vehicle Maintenance,71981644
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2025,Operating Expenses - Vehicle Operations,97868377
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2025,Passenger Miles Traveled,217329873
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2025,Unlinked Passenger Trips,61580169
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2025,Vehicle Revenue Hours,1096885
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2025,Vehicle Revenue Miles,14800469
+30019,Southeastern Pennsylvania Transportation Authority,HR,DO,2025,Vehicles Operated in Maximum Service,215
+30030,Washington Metropolitan Area Transit Authority (WMATA),HR,DO,2015,Directional Route Miles,234.2
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2015,Fares,626964769
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2015,Operating Expenses,983937590
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2015,Operating Expenses - Facility Maintenance,279296304
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2015,Operating Expenses - General Administration,227601899
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2015,Operating Expenses - Vehicle Maintenance,158907502
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2015,Operating Expenses - Vehicle Operations,318131885
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2015,Passenger Miles Traveled,1590762766
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2015,Unlinked Passenger Trips,270162145
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2015,Vehicle Revenue Hours,3424083
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2015,Vehicle Revenue Miles,85523746
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2015,Vehicles Operated in Maximum Service,954
+30030,Washington Metropolitan Area Transit Authority (WMATA),HR,DO,2016,Directional Route Miles,234.2
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2016,Fares,574350853
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2016,Operating Expenses,1002200678
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2016,Operating Expenses - Facility Maintenance,285775731
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2016,Operating Expenses - General Administration,233025921
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2016,Operating Expenses - Vehicle Maintenance,167649193
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2016,Operating Expenses - Vehicle Operations,315749833
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2016,Passenger Miles Traveled,1475685198
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2016,Unlinked Passenger Trips,249173213
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2016,Vehicle Revenue Hours,3169674
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2016,Vehicle Revenue Miles,77967423
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2016,Vehicles Operated in Maximum Service,954
+30030,Washington Metropolitan Area Transit Authority (WMATA),HR,DO,2017,Directional Route Miles,234.2
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2017,Fares,521845597
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2017,Operating Expenses,992646766
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2017,Operating Expenses - Facility Maintenance,173440450
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2017,Operating Expenses - General Administration,236694369
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2017,Operating Expenses - Vehicle Maintenance,159300943
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2017,Operating Expenses - Vehicle Operations,423211004
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2017,Passenger Miles Traveled,1326262650
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2017,Unlinked Passenger Trips,227053037
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2017,Vehicle Revenue Hours,3208614
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2017,Vehicle Revenue Miles,78379605
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2017,Vehicles Operated in Maximum Service,954
+30030,Washington Metropolitan Area Transit Authority (WMATA),HR,DO,2018,Directional Route Miles,234.2
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2018,Fares,536496025
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2018,Operating Expenses,1044384320
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2018,Operating Expenses - Facility Maintenance,254851617
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2018,Operating Expenses - General Administration,329757708
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2018,Operating Expenses - Vehicle Maintenance,103286064
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2018,Operating Expenses - Vehicle Operations,356488931
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2018,Passenger Miles Traveled,1314002629
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2018,Unlinked Passenger Trips,229233254
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2018,Vehicle Revenue Hours,3537625
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2018,Vehicle Revenue Miles,81751483
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2018,Vehicles Operated in Maximum Service,888
+30030,Washington Metropolitan Area Transit Authority (WMATA),HR,DO,2019,Directional Route Miles,234.2
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2019,Fares,533518013
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2019,Operating Expenses,1112675403
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2019,Operating Expenses - Facility Maintenance,254074835
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2019,Operating Expenses - General Administration,368559791
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2019,Operating Expenses - Vehicle Maintenance,121564662
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2019,Operating Expenses - Vehicle Operations,368476115
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2019,Passenger Miles Traveled,1313511151
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2019,Unlinked Passenger Trips,228974810
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2019,Vehicle Revenue Hours,3667616
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2019,Vehicle Revenue Miles,85106645
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2019,Vehicles Operated in Maximum Service,920
+30030,Washington Metropolitan Area Transit Authority (WMATA),HR,DO,2020,Directional Route Miles,234.2
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2020,Fares,402762189
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2020,Operating Expenses,1153775048
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2020,Operating Expenses - Facility Maintenance,231978502
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2020,Operating Expenses - General Administration,414328366
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2020,Operating Expenses - Vehicle Maintenance,127305621
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2020,Operating Expenses - Vehicle Operations,380162559
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2020,Passenger Miles Traveled,985922295
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2020,Unlinked Passenger Trips,174540714
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2020,Vehicle Revenue Hours,3421264
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2020,Vehicle Revenue Miles,79847615
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2020,Vehicles Operated in Maximum Service,998
+30030,Washington Metropolitan Area Transit Authority (WMATA),HR,DO,2021,Directional Route Miles,234.2
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2021,Fares,77256463
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2021,Operating Expenses,1244974967
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2021,Operating Expenses - Facility Maintenance,283991607
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2021,Operating Expenses - General Administration,396775426
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2021,Operating Expenses - Vehicle Maintenance,176795624
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2021,Operating Expenses - Vehicle Operations,387412310
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2021,Passenger Miles Traveled,199671853
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2021,Unlinked Passenger Trips,36550201
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2021,Vehicle Revenue Hours,3142911
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2021,Vehicle Revenue Miles,72843843
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2021,Vehicles Operated in Maximum Service,998
+30030,Washington Metropolitan Area Transit Authority (WMATA),HR,DO,2022,Directional Route Miles,234.2
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2022,Fares,161575682
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2022,Operating Expenses,1221960685
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2022,Operating Expenses - Facility Maintenance,274162416
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2022,Operating Expenses - General Administration,366252130
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2022,Operating Expenses - Vehicle Maintenance,156702810
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2022,Operating Expenses - Vehicle Operations,424843329
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2022,Passenger Miles Traveled,404715396
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2022,Unlinked Passenger Trips,76077714
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2022,Vehicle Revenue Hours,2302036
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2022,Vehicle Revenue Miles,53126512
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2022,Vehicles Operated in Maximum Service,998
+30030,Washington Metropolitan Area Transit Authority (WMATA),HR,DO,2023,Directional Route Miles,256.2
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2023,Fares,231416666
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2023,Operating Expenses,1483819870
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2023,Operating Expenses - Facility Maintenance,455494513
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2023,Operating Expenses - General Administration,320690155
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2023,Operating Expenses - Vehicle Maintenance,200729788
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2023,Operating Expenses - Vehicle Operations,506905414
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2023,Passenger Miles Traveled,589321101
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2023,Unlinked Passenger Trips,126773716
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2023,Vehicle Revenue Hours,3185833
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2023,Vehicle Revenue Miles,72468652
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2023,Vehicles Operated in Maximum Service,904
+30030,Washington Metropolitan Area Transit Authority (WMATA),HR,DO,2024,Directional Route Miles,256.2
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2024,Fares,301439948
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2024,Operating Expenses,1712057631
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2024,Operating Expenses - Facility Maintenance,504526444
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2024,Operating Expenses - General Administration,357512662
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2024,Operating Expenses - Vehicle Maintenance,240597976
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2024,Operating Expenses - Vehicle Operations,609420549
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2024,Passenger Miles Traveled,795207355
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2024,Unlinked Passenger Trips,143537550
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2024,Vehicle Revenue Hours,4283925
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2024,Vehicle Revenue Miles,98625151
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2024,Vehicles Operated in Maximum Service,992
+30030,Washington Metropolitan Area Transit Authority (WMATA),HR,DO,2025,Directional Route Miles,256.2
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2025,Fares,402023925
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2025,Operating Expenses,1793514936
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2025,Operating Expenses - Facility Maintenance,569465627
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2025,Operating Expenses - General Administration,351283392
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2025,Operating Expenses - Vehicle Maintenance,243156517
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2025,Operating Expenses - Vehicle Operations,629609400
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2025,Passenger Miles Traveled,959561506
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2025,Unlinked Passenger Trips,179589512
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2025,Vehicle Revenue Hours,4093662
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2025,Vehicle Revenue Miles,95577792
+30030,Washington Metropolitan Area Transit Authority,HR,DO,2025,Vehicles Operated in Maximum Service,896
+40022,Metropolitan Atlanta Rapid Transit Authority (MARTA),HR,DO,2015,Directional Route Miles,96.06
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2015,Fares,78182100
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2015,Operating Expenses,213020863
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2015,Operating Expenses - Facility Maintenance,50195372
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2015,Operating Expenses - General Administration,56313127
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2015,Operating Expenses - Vehicle Maintenance,32965219
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2015,Operating Expenses - Vehicle Operations,73547145
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2015,Passenger Miles Traveled,472764484
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2015,Unlinked Passenger Trips,72536510
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2015,Vehicle Revenue Hours,836278
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2015,Vehicle Revenue Miles,22215414
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2015,Vehicles Operated in Maximum Service,224
+40022,Metropolitan Atlanta Rapid Transit Authority (MARTA),HR,DO,2016,Directional Route Miles,96.06
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2016,Fares,75717593
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2016,Operating Expenses,226438652
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2016,Operating Expenses - Facility Maintenance,56434259
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2016,Operating Expenses - General Administration,57468266
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2016,Operating Expenses - Vehicle Maintenance,36430778
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2016,Operating Expenses - Vehicle Operations,76105349
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2016,Passenger Miles Traveled,477298793
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2016,Unlinked Passenger Trips,71945326
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2016,Vehicle Revenue Hours,838398
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2016,Vehicle Revenue Miles,22267826
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2016,Vehicles Operated in Maximum Service,208
+40022,Metropolitan Atlanta Rapid Transit Authority (MARTA),HR,DO,2017,Directional Route Miles,96.06
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2017,Fares,76503453
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2017,Operating Expenses,189912832
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2017,Operating Expenses - Facility Maintenance,46559570
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2017,Operating Expenses - General Administration,37261089
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2017,Operating Expenses - Vehicle Maintenance,34167568
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2017,Operating Expenses - Vehicle Operations,71924605
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2017,Passenger Miles Traveled,468811412
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2017,Unlinked Passenger Trips,68280860
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2017,Vehicle Revenue Hours,840494
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2017,Vehicle Revenue Miles,22334168
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2017,Vehicles Operated in Maximum Service,210
+40022,Metropolitan Atlanta Rapid Transit Authority (MARTA),HR,DO,2018,Directional Route Miles,96.06
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2018,Fares,80253269
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2018,Operating Expenses,203912692
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2018,Operating Expenses - Facility Maintenance,47012761
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2018,Operating Expenses - General Administration,45629026
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2018,Operating Expenses - Vehicle Maintenance,35105760
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2018,Operating Expenses - Vehicle Operations,76165145
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2018,Passenger Miles Traveled,449895831
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2018,Unlinked Passenger Trips,65086630
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2018,Vehicle Revenue Hours,839670
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2018,Vehicle Revenue Miles,22334099
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2018,Vehicles Operated in Maximum Service,212
+40022,Metropolitan Atlanta Rapid Transit Authority (MARTA),HR,DO,2019,Directional Route Miles,96.06
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2019,Fares,77048839
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2019,Operating Expenses,206202856
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2019,Operating Expenses - Facility Maintenance,49871256
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2019,Operating Expenses - General Administration,44690736
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2019,Operating Expenses - Vehicle Maintenance,37353460
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2019,Operating Expenses - Vehicle Operations,74287404
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2019,Passenger Miles Traveled,450023139
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2019,Unlinked Passenger Trips,65217325
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2019,Vehicle Revenue Hours,845478
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2019,Vehicle Revenue Miles,22511413
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2019,Vehicles Operated in Maximum Service,212
+40022,Metropolitan Atlanta Rapid Transit Authority (MARTA),HR,DO,2020,Directional Route Miles,96.06
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2020,Fares,64069974
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2020,Operating Expenses,206682269
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2020,Operating Expenses - Facility Maintenance,52324464
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2020,Operating Expenses - General Administration,44934597
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2020,Operating Expenses - Vehicle Maintenance,36325998
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2020,Operating Expenses - Vehicle Operations,73097210
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2020,Passenger Miles Traveled,329631085
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2020,Unlinked Passenger Trips,45302714
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2020,Vehicle Revenue Hours,771146
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2020,Vehicle Revenue Miles,20430752
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2020,Vehicles Operated in Maximum Service,212
+40022,Metropolitan Atlanta Rapid Transit Authority (MARTA),HR,DO,2021,Directional Route Miles,96.06
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2021,Fares,27194191
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2021,Operating Expenses,216940651
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2021,Operating Expenses - Facility Maintenance,52316088
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2021,Operating Expenses - General Administration,54750026
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2021,Operating Expenses - Vehicle Maintenance,37692190
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2021,Operating Expenses - Vehicle Operations,72182347
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2021,Passenger Miles Traveled,125036911
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2021,Unlinked Passenger Trips,18533621
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2021,Vehicle Revenue Hours,649313
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2021,Vehicle Revenue Miles,17210772
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2021,Vehicles Operated in Maximum Service,210
+40022,Metropolitan Atlanta Rapid Transit Authority (MARTA),HR,DO,2022,Directional Route Miles,96.06
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2022,Fares,35871984
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2022,Operating Expenses,223351192
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2022,Operating Expenses - Facility Maintenance,54995119
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2022,Operating Expenses - General Administration,51886278
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2022,Operating Expenses - Vehicle Maintenance,40637147
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2022,Operating Expenses - Vehicle Operations,75832648
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2022,Passenger Miles Traveled,180808729
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2022,Unlinked Passenger Trips,26079792
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2022,Vehicle Revenue Hours,674818
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2022,Vehicle Revenue Miles,17937424
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2022,Vehicles Operated in Maximum Service,210
+40022,Metropolitan Atlanta Rapid Transit Authority (MARTA),HR,DO,2023,Directional Route Miles,96.06
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2023,Fares,43621639
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2023,Operating Expenses,250901225
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2023,Operating Expenses - Facility Maintenance,55317944
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2023,Operating Expenses - General Administration,69802753
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2023,Operating Expenses - Vehicle Maintenance,40941859
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2023,Operating Expenses - Vehicle Operations,84838669
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2023,Passenger Miles Traveled,213500276
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2023,Unlinked Passenger Trips,30395534
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2023,Vehicle Revenue Hours,677598
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2023,Vehicle Revenue Miles,17970296
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2023,Vehicles Operated in Maximum Service,160
+40022,Metropolitan Atlanta Rapid Transit Authority (MARTA),HR,DO,2024,Directional Route Miles,96.06
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2024,Fares,41025989
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2024,Operating Expenses,276701180
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2024,Operating Expenses - Facility Maintenance,57420383
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2024,Operating Expenses - General Administration,82854724
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2024,Operating Expenses - Vehicle Maintenance,43709144
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2024,Operating Expenses - Vehicle Operations,92716929
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2024,Passenger Miles Traveled,221342039
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2024,Unlinked Passenger Trips,31126899
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2024,Vehicle Revenue Hours,706474
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2024,Vehicle Revenue Miles,18883430
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2024,Vehicles Operated in Maximum Service,152
+40022,Metropolitan Atlanta Rapid Transit Authority (MARTA),HR,DO,2025,Directional Route Miles,96.06
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2025,Fares,43396438
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2025,Operating Expenses,325654807
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2025,Operating Expenses - Facility Maintenance,64660000
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2025,Operating Expenses - General Administration,115732390
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2025,Operating Expenses - Vehicle Maintenance,52621120
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2025,Operating Expenses - Vehicle Operations,92641297
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2025,Passenger Miles Traveled,218288913
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2025,Unlinked Passenger Trips,30374183
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2025,Vehicle Revenue Hours,780362
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2025,Vehicle Revenue Miles,20795427
+40022,Metropolitan Atlanta Rapid Transit Authority,HR,DO,2025,Vehicles Operated in Maximum Service,178
+50066,Chicago Transit Authority (CTA),HR,DO,2015,Directional Route Miles,207.84
+50066,Chicago Transit Authority,HR,DO,2015,Fares,299295661
+50066,Chicago Transit Authority,HR,DO,2015,Operating Expenses,569066664
+50066,Chicago Transit Authority,HR,DO,2015,Operating Expenses - Facility Maintenance,152616666
+50066,Chicago Transit Authority,HR,DO,2015,Operating Expenses - General Administration,99899335
+50066,Chicago Transit Authority,HR,DO,2015,Operating Expenses - Vehicle Maintenance,85381383
+50066,Chicago Transit Authority,HR,DO,2015,Operating Expenses - Vehicle Operations,231169280
+50066,Chicago Transit Authority,HR,DO,2015,Passenger Miles Traveled,1477398126
+50066,Chicago Transit Authority,HR,DO,2015,Unlinked Passenger Trips,241676065
+50066,Chicago Transit Authority,HR,DO,2015,Vehicle Revenue Hours,3963892
+50066,Chicago Transit Authority,HR,DO,2015,Vehicle Revenue Miles,71297563
+50066,Chicago Transit Authority,HR,DO,2015,Vehicles Operated in Maximum Service,1134
+50066,Chicago Transit Authority (CTA),HR,DO,2016,Directional Route Miles,207.84
+50066,Chicago Transit Authority,HR,DO,2016,Fares,301110125
+50066,Chicago Transit Authority,HR,DO,2016,Operating Expenses,593105156
+50066,Chicago Transit Authority,HR,DO,2016,Operating Expenses - Facility Maintenance,170750519
+50066,Chicago Transit Authority,HR,DO,2016,Operating Expenses - General Administration,83228876
+50066,Chicago Transit Authority,HR,DO,2016,Operating Expenses - Vehicle Maintenance,89103539
+50066,Chicago Transit Authority,HR,DO,2016,Operating Expenses - Vehicle Operations,250022222
+50066,Chicago Transit Authority,HR,DO,2016,Passenger Miles Traveled,1445244645
+50066,Chicago Transit Authority,HR,DO,2016,Unlinked Passenger Trips,238645812
+50066,Chicago Transit Authority,HR,DO,2016,Vehicle Revenue Hours,4004874
+50066,Chicago Transit Authority,HR,DO,2016,Vehicle Revenue Miles,71811535
+50066,Chicago Transit Authority,HR,DO,2016,Vehicles Operated in Maximum Service,1140
+50066,Chicago Transit Authority (CTA),HR,DO,2017,Directional Route Miles,207.84
+50066,Chicago Transit Authority,HR,DO,2017,Fares,294492127
+50066,Chicago Transit Authority,HR,DO,2017,Operating Expenses,604098753
+50066,Chicago Transit Authority,HR,DO,2017,Operating Expenses - Facility Maintenance,181592089
+50066,Chicago Transit Authority,HR,DO,2017,Operating Expenses - General Administration,74723012
+50066,Chicago Transit Authority,HR,DO,2017,Operating Expenses - Vehicle Maintenance,94796822
+50066,Chicago Transit Authority,HR,DO,2017,Operating Expenses - Vehicle Operations,252986830
+50066,Chicago Transit Authority,HR,DO,2017,Passenger Miles Traveled,1359029663
+50066,Chicago Transit Authority,HR,DO,2017,Unlinked Passenger Trips,230204047
+50066,Chicago Transit Authority,HR,DO,2017,Vehicle Revenue Hours,4089367
+50066,Chicago Transit Authority,HR,DO,2017,Vehicle Revenue Miles,73612276
+50066,Chicago Transit Authority,HR,DO,2017,Vehicles Operated in Maximum Service,1140
+50066,Chicago Transit Authority (CTA),HR,DO,2018,Directional Route Miles,207.84
+50066,Chicago Transit Authority,HR,DO,2018,Fares,314065224
+50066,Chicago Transit Authority,HR,DO,2018,Operating Expenses,617865221
+50066,Chicago Transit Authority,HR,DO,2018,Operating Expenses - Facility Maintenance,154451603
+50066,Chicago Transit Authority,HR,DO,2018,Operating Expenses - General Administration,80941429
+50066,Chicago Transit Authority,HR,DO,2018,Operating Expenses - Vehicle Maintenance,99130680
+50066,Chicago Transit Authority,HR,DO,2018,Operating Expenses - Vehicle Operations,283341509
+50066,Chicago Transit Authority,HR,DO,2018,Passenger Miles Traveled,1401502999
+50066,Chicago Transit Authority,HR,DO,2018,Unlinked Passenger Trips,225894953
+50066,Chicago Transit Authority,HR,DO,2018,Vehicle Revenue Hours,4068066
+50066,Chicago Transit Authority,HR,DO,2018,Vehicle Revenue Miles,73461555
+50066,Chicago Transit Authority,HR,DO,2018,Vehicles Operated in Maximum Service,1142
+50066,Chicago Transit Authority (CTA),HR,DO,2019,Directional Route Miles,207.84
+50066,Chicago Transit Authority,HR,DO,2019,Fares,309516440
+50066,Chicago Transit Authority,HR,DO,2019,Operating Expenses,623416178
+50066,Chicago Transit Authority,HR,DO,2019,Operating Expenses - Facility Maintenance,157639565
+50066,Chicago Transit Authority,HR,DO,2019,Operating Expenses - General Administration,68510787
+50066,Chicago Transit Authority,HR,DO,2019,Operating Expenses - Vehicle Maintenance,95377768
+50066,Chicago Transit Authority,HR,DO,2019,Operating Expenses - Vehicle Operations,301888058
+50066,Chicago Transit Authority,HR,DO,2019,Passenger Miles Traveled,1378128437
+50066,Chicago Transit Authority,HR,DO,2019,Unlinked Passenger Trips,218467141
+50066,Chicago Transit Authority,HR,DO,2019,Vehicle Revenue Hours,4065132
+50066,Chicago Transit Authority,HR,DO,2019,Vehicle Revenue Miles,73574040
+50066,Chicago Transit Authority,HR,DO,2019,Vehicles Operated in Maximum Service,1164
+50066,Chicago Transit Authority (CTA),HR,DO,2020,Directional Route Miles,207.84
+50066,Chicago Transit Authority,HR,DO,2020,Fares,102541273
+50066,Chicago Transit Authority,HR,DO,2020,Operating Expenses,632460361
+50066,Chicago Transit Authority,HR,DO,2020,Operating Expenses - Facility Maintenance,164511249
+50066,Chicago Transit Authority,HR,DO,2020,Operating Expenses - General Administration,67155715
+50066,Chicago Transit Authority,HR,DO,2020,Operating Expenses - Vehicle Maintenance,99486355
+50066,Chicago Transit Authority,HR,DO,2020,Operating Expenses - Vehicle Operations,301307042
+50066,Chicago Transit Authority,HR,DO,2020,Passenger Miles Traveled,480210760
+50066,Chicago Transit Authority,HR,DO,2020,Unlinked Passenger Trips,76049871
+50066,Chicago Transit Authority,HR,DO,2020,Vehicle Revenue Hours,3855798
+50066,Chicago Transit Authority,HR,DO,2020,Vehicle Revenue Miles,69510641
+50066,Chicago Transit Authority,HR,DO,2020,Vehicles Operated in Maximum Service,1148
+50066,Chicago Transit Authority (CTA),HR,DO,2021,Directional Route Miles,207.84
+50066,Chicago Transit Authority,HR,DO,2021,Fares,108906840
+50066,Chicago Transit Authority,HR,DO,2021,Operating Expenses,673135185
+50066,Chicago Transit Authority,HR,DO,2021,Operating Expenses - Facility Maintenance,184007507
+50066,Chicago Transit Authority,HR,DO,2021,Operating Expenses - General Administration,62587519
+50066,Chicago Transit Authority,HR,DO,2021,Operating Expenses - Vehicle Maintenance,111032301
+50066,Chicago Transit Authority,HR,DO,2021,Operating Expenses - Vehicle Operations,315507858
+50066,Chicago Transit Authority,HR,DO,2021,Passenger Miles Traveled,501767758
+50066,Chicago Transit Authority,HR,DO,2021,Unlinked Passenger Trips,78623048
+50066,Chicago Transit Authority,HR,DO,2021,Vehicle Revenue Hours,4032851
+50066,Chicago Transit Authority,HR,DO,2021,Vehicle Revenue Miles,72369642
+50066,Chicago Transit Authority,HR,DO,2021,Vehicles Operated in Maximum Service,1160
+50066,Chicago Transit Authority (CTA),HR,DO,2022,Directional Route Miles,207.84
+50066,Chicago Transit Authority,HR,DO,2022,Fares,137120529
+50066,Chicago Transit Authority,HR,DO,2022,Operating Expenses,623607857
+50066,Chicago Transit Authority,HR,DO,2022,Operating Expenses - Facility Maintenance,172241041
+50066,Chicago Transit Authority,HR,DO,2022,Operating Expenses - General Administration,58217824
+50066,Chicago Transit Authority,HR,DO,2022,Operating Expenses - Vehicle Maintenance,107115511
+50066,Chicago Transit Authority,HR,DO,2022,Operating Expenses - Vehicle Operations,286033481
+50066,Chicago Transit Authority,HR,DO,2022,Passenger Miles Traveled,615259223
+50066,Chicago Transit Authority,HR,DO,2022,Unlinked Passenger Trips,103524858
+50066,Chicago Transit Authority,HR,DO,2022,Vehicle Revenue Hours,3742178
+50066,Chicago Transit Authority,HR,DO,2022,Vehicle Revenue Miles,66984263
+50066,Chicago Transit Authority,HR,DO,2022,Vehicles Operated in Maximum Service,906
+50066,Chicago Transit Authority (CTA),HR,DO,2023,Directional Route Miles,207.84
+50066,Chicago Transit Authority,HR,DO,2023,Fares,154677879
+50066,Chicago Transit Authority,HR,DO,2023,Operating Expenses,725296800
+50066,Chicago Transit Authority,HR,DO,2023,Operating Expenses - Facility Maintenance,185986819
+50066,Chicago Transit Authority,HR,DO,2023,Operating Expenses - General Administration,79485065
+50066,Chicago Transit Authority,HR,DO,2023,Operating Expenses - Vehicle Maintenance,122003547
+50066,Chicago Transit Authority,HR,DO,2023,Operating Expenses - Vehicle Operations,337821369
+50066,Chicago Transit Authority,HR,DO,2023,Passenger Miles Traveled,686884473
+50066,Chicago Transit Authority,HR,DO,2023,Unlinked Passenger Trips,117447140
+50066,Chicago Transit Authority,HR,DO,2023,Vehicle Revenue Hours,3658027
+50066,Chicago Transit Authority,HR,DO,2023,Vehicle Revenue Miles,62562093
+50066,Chicago Transit Authority,HR,DO,2023,Vehicles Operated in Maximum Service,838
+50066,Chicago Transit Authority (CTA),HR,DO,2024,Directional Route Miles,206.04
+50066,Chicago Transit Authority,HR,DO,2024,Fares,163965644
+50066,Chicago Transit Authority,HR,DO,2024,Operating Expenses,835264922
+50066,Chicago Transit Authority,HR,DO,2024,Operating Expenses - Facility Maintenance,226625462
+50066,Chicago Transit Authority,HR,DO,2024,Operating Expenses - General Administration,92742156
+50066,Chicago Transit Authority,HR,DO,2024,Operating Expenses - Vehicle Maintenance,134676399
+50066,Chicago Transit Authority,HR,DO,2024,Operating Expenses - Vehicle Operations,381220905
+50066,Chicago Transit Authority,HR,DO,2024,Passenger Miles Traveled,773721242
+50066,Chicago Transit Authority,HR,DO,2024,Unlinked Passenger Trips,127463409
+50066,Chicago Transit Authority,HR,DO,2024,Vehicle Revenue Hours,4098288
+50066,Chicago Transit Authority,HR,DO,2024,Vehicle Revenue Miles,69571292
+50066,Chicago Transit Authority,HR,DO,2024,Vehicles Operated in Maximum Service,1000
+50066,Chicago Transit Authority (CTA),HR,DO,2025,Directional Route Miles,204.82
+50066,Chicago Transit Authority,HR,DO,2025,Fares,168495800
+50066,Chicago Transit Authority,HR,DO,2025,Operating Expenses,890281711
+50066,Chicago Transit Authority,HR,DO,2025,Operating Expenses - Facility Maintenance,244009549
+50066,Chicago Transit Authority,HR,DO,2025,Operating Expenses - General Administration,96150792
+50066,Chicago Transit Authority,HR,DO,2025,Operating Expenses - Vehicle Maintenance,145993571
+50066,Chicago Transit Authority,HR,DO,2025,Operating Expenses - Vehicle Operations,404127799
+50066,Chicago Transit Authority,HR,DO,2025,Passenger Miles Traveled,871706809
+50066,Chicago Transit Authority,HR,DO,2025,Unlinked Passenger Trips,138392897
+50066,Chicago Transit Authority,HR,DO,2025,Vehicle Revenue Hours,4812397
+50066,Chicago Transit Authority,HR,DO,2025,Vehicle Revenue Miles,81729034
+50066,Chicago Transit Authority,HR,DO,2025,Vehicles Operated in Maximum Service,1011
+90003,San Francisco Bay Area Rapid Transit District (BART),HR,DO,2015,Directional Route Miles,209.04
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2015,Fares,459041781
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2015,Operating Expenses,575457469
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2015,Operating Expenses - Facility Maintenance,112459822
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2015,Operating Expenses - General Administration,105023031
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2015,Operating Expenses - Vehicle Maintenance,106380988
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2015,Operating Expenses - Vehicle Operations,251593628
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2015,Passenger Miles Traveled,1791366239
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2015,Unlinked Passenger Trips,134660058
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2015,Vehicle Revenue Hours,1905466
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2015,Vehicle Revenue Miles,67269149
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2015,Vehicles Operated in Maximum Service,534
+90003,San Francisco Bay Area Rapid Transit District (BART),HR,DO,2016,Directional Route Miles,209.04
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2016,Fares,482050036
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2016,Operating Expenses,618454856
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2016,Operating Expenses - Facility Maintenance,120123112
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2016,Operating Expenses - General Administration,112970355
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2016,Operating Expenses - Vehicle Maintenance,119559715
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2016,Operating Expenses - Vehicle Operations,265801674
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2016,Passenger Miles Traveled,1844823552
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2016,Unlinked Passenger Trips,136627121
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2016,Vehicle Revenue Hours,2032292
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2016,Vehicle Revenue Miles,71628728
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2016,Vehicles Operated in Maximum Service,541
+90003,San Francisco Bay Area Rapid Transit District (BART),HR,DO,2017,Directional Route Miles,218.32
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2017,Fares,479276684
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2017,Operating Expenses,618691516
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2017,Operating Expenses - Facility Maintenance,118048599
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2017,Operating Expenses - General Administration,123512161
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2017,Operating Expenses - Vehicle Maintenance,114707425
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2017,Operating Expenses - Vehicle Operations,262423331
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2017,Passenger Miles Traveled,1808935691
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2017,Unlinked Passenger Trips,131810212
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2017,Vehicle Revenue Hours,2143892
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2017,Vehicle Revenue Miles,75237775
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2017,Vehicles Operated in Maximum Service,556
+90003,San Francisco Bay Area Rapid Transit District (BART),HR,DO,2018,Directional Route Miles,219.56
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2018,Fares,474796843
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2018,Operating Expenses,644126076
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2018,Operating Expenses - Facility Maintenance,123591075
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2018,Operating Expenses - General Administration,131797233
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2018,Operating Expenses - Vehicle Maintenance,118170620
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2018,Operating Expenses - Vehicle Operations,270567148
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2018,Passenger Miles Traveled,1784699309
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2018,Unlinked Passenger Trips,127874512
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2018,Vehicle Revenue Hours,2189422
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2018,Vehicle Revenue Miles,77291768
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2018,Vehicles Operated in Maximum Service,556
+90003,San Francisco Bay Area Rapid Transit District (BART),HR,DO,2019,Directional Route Miles,219.56
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2019,Fares,469865645
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2019,Operating Expenses,651029953
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2019,Operating Expenses - Facility Maintenance,119596562
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2019,Operating Expenses - General Administration,135293332
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2019,Operating Expenses - Vehicle Maintenance,121948846
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2019,Operating Expenses - Vehicle Operations,274191213
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2019,Passenger Miles Traveled,1756364558
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2019,Unlinked Passenger Trips,125105460
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2019,Vehicle Revenue Hours,2225056
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2019,Vehicle Revenue Miles,77986155
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2019,Vehicles Operated in Maximum Service,588
+90003,San Francisco Bay Area Rapid Transit District (BART),HR,DO,2020,Directional Route Miles,239.42
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2020,Fares,332443427
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2020,Operating Expenses,658199898
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2020,Operating Expenses - Facility Maintenance,114045203
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2020,Operating Expenses - General Administration,135552208
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2020,Operating Expenses - Vehicle Maintenance,121230712
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2020,Operating Expenses - Vehicle Operations,287371775
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2020,Passenger Miles Traveled,1238506222
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2020,Unlinked Passenger Trips,88698878
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2020,Vehicle Revenue Hours,2004002
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2020,Vehicle Revenue Miles,69799195
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2020,Vehicles Operated in Maximum Service,599
+90003,San Francisco Bay Area Rapid Transit District (BART),HR,DO,2021,Directional Route Miles,239.42
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2021,Fares,59980709
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2021,Operating Expenses,611176963
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2021,Operating Expenses - Facility Maintenance,96057135
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2021,Operating Expenses - General Administration,143948991
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2021,Operating Expenses - Vehicle Maintenance,102886469
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2021,Operating Expenses - Vehicle Operations,268284368
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2021,Passenger Miles Traveled,233787844
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2021,Unlinked Passenger Trips,17125273
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2021,Vehicle Revenue Hours,1650674
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2021,Vehicle Revenue Miles,49113169
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2021,Vehicles Operated in Maximum Service,496
+90003,San Francisco Bay Area Rapid Transit District (BART),HR,DO,2022,Directional Route Miles,239.42
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2022,Fares,130240843
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2022,Operating Expenses,659542867
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2022,Operating Expenses - Facility Maintenance,99331638
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2022,Operating Expenses - General Administration,149092510
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2022,Operating Expenses - Vehicle Maintenance,124335847
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2022,Operating Expenses - Vehicle Operations,286782872
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2022,Passenger Miles Traveled,514304342
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2022,Unlinked Passenger Trips,36774619
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2022,Vehicle Revenue Hours,2427363
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2022,Vehicle Revenue Miles,77158833
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2022,Vehicles Operated in Maximum Service,566
+90003,San Francisco Bay Area Rapid Transit District (BART),HR,DO,2023,Directional Route Miles,233.8
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2023,Fares,181243024
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2023,Operating Expenses,754188006
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2023,Operating Expenses - Facility Maintenance,130137184
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2023,Operating Expenses - General Administration,182266981
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2023,Operating Expenses - Vehicle Maintenance,125932243
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2023,Operating Expenses - Vehicle Operations,315851598
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2023,Passenger Miles Traveled,670728256
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2023,Unlinked Passenger Trips,49043322
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2023,Vehicle Revenue Hours,2669501
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2023,Vehicle Revenue Miles,83783824
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2023,Vehicles Operated in Maximum Service,566
+90003,San Francisco Bay Area Rapid Transit District (BART),HR,DO,2024,Directional Route Miles,233.8
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2024,Fares,211709150
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2024,Operating Expenses,851562085
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2024,Operating Expenses - Facility Maintenance,135756091
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2024,Operating Expenses - General Administration,224625581
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2024,Operating Expenses - Vehicle Maintenance,140188464
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2024,Operating Expenses - Vehicle Operations,350991949
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2024,Passenger Miles Traveled,740857064
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2024,Unlinked Passenger Trips,53222212
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2024,Vehicle Revenue Hours,2273862
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2024,Vehicle Revenue Miles,71858025
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2024,Vehicles Operated in Maximum Service,566
+90003,San Francisco Bay Area Rapid Transit District (BART),HR,DO,2025,Directional Route Miles,233.8
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2025,Fares,236627027
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2025,Operating Expenses,885628745
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2025,Operating Expenses - Facility Maintenance,156740458
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2025,Operating Expenses - General Administration,237636974
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2025,Operating Expenses - Vehicle Maintenance,142257956
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2025,Operating Expenses - Vehicle Operations,348993357
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2025,Passenger Miles Traveled,793272603
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2025,Unlinked Passenger Trips,56592868
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2025,Vehicle Revenue Hours,2166352
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2025,Vehicle Revenue Miles,67749001
+90003,San Francisco Bay Area Rapid Transit District,HR,DO,2025,Vehicles Operated in Maximum Service,380

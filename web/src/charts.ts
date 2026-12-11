@@ -1,0 +1,225 @@
+// Dependency-free SVG charts with hover tooltips and table fallbacks.
+// Conventions: thin marks, recessive grid, one axis, text in ink colours (never series colours).
+
+import { esc, fmt } from "./data";
+
+const NS = "http://www.w3.org/2000/svg";
+const tip = () => document.getElementById("tooltip") as HTMLDivElement;
+
+export function showTip(html: string, x: number, y: number): void {
+  const t = tip();
+  t.innerHTML = html;
+  t.hidden = false;
+  const r = t.getBoundingClientRect();
+  const px = Math.min(window.innerWidth - r.width - 8, x + 14);
+  const py = y + r.height + 18 > window.innerHeight ? y - r.height - 10 : y + 14;
+  t.style.left = `${Math.max(8, px)}px`;
+  t.style.top = `${py}px`;
+}
+export const hideTip = () => (tip().hidden = true);
+
+function el<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number>, parent?: Element): SVGElementTagNameMap[K] {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
+  parent?.appendChild(e);
+  return e;
+}
+
+interface Frame {
+  svg: SVGSVGElement;
+  x: (v: number) => number;
+  y: (v: number) => number;
+  W: number;
+  H: number;
+  m: { l: number; r: number; t: number; b: number };
+}
+
+function niceTicks(lo: number, hi: number, n = 4): number[] {
+  if (!(hi > lo)) return [lo];
+  const step0 = (hi - lo) / n;
+  const p = Math.pow(10, Math.floor(Math.log10(step0)));
+  const step = [1, 2, 2.5, 5, 10].map((k) => k * p).find((s) => s >= step0) ?? step0;
+  const out = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(10));
+  return out;
+}
+
+function frame(opts: { W?: number; H?: number; xr: [number, number]; yr: [number, number]; xlab?: string; ylab?: string; title: string; xfmt?: (v: number) => string; yfmt?: (v: number) => string; logx?: boolean; logy?: boolean; categorical?: string[] }): Frame {
+  const W = opts.W ?? 400;
+  const H = opts.H ?? 240;
+  const m = { l: 52, r: 14, t: 26, b: opts.categorical ? 58 : 38 };
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart", role: "img", "aria-label": opts.title });
+  el("title", {}, svg).textContent = opts.title;
+  const tx = (v: number) => (opts.logx ? Math.log10(Math.max(v, 1e-9)) : v);
+  const ty = (v: number) => (opts.logy ? Math.log10(Math.max(v, 1e-9)) : v);
+  const [x0, x1] = opts.xr.map(tx);
+  const [y0, y1] = opts.yr.map(ty);
+  const x = (v: number) => m.l + ((tx(v) - x0) / (x1 - x0 || 1)) * (W - m.l - m.r);
+  const y = (v: number) => H - m.b - ((ty(v) - y0) / (y1 - y0 || 1)) * (H - m.t - m.b);
+  const t = el("text", { x: 0, y: 14, class: "title" }, svg);
+  t.textContent = opts.title;
+  const yt = opts.logy ? logTicks(opts.yr) : niceTicks(opts.yr[0], opts.yr[1]);
+  for (const v of yt) {
+    el("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: "gridline" }, svg);
+    const l = el("text", { x: m.l - 6, y: y(v) + 4, "text-anchor": "end" }, svg);
+    l.textContent = (opts.yfmt ?? fmt.k)(v);
+  }
+  el("line", { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, class: "axis" }, svg);
+  if (!opts.categorical) {
+    const xt = opts.logx ? logTicks(opts.xr) : niceTicks(opts.xr[0], opts.xr[1]);
+    for (const v of xt) {
+      const l = el("text", { x: x(v), y: H - m.b + 15, "text-anchor": "middle" }, svg);
+      l.textContent = (opts.xfmt ?? fmt.k)(v);
+    }
+  }
+  if (opts.xlab) el("text", { x: (m.l + W - m.r) / 2, y: H - 4, "text-anchor": "middle" }, svg).textContent = opts.xlab;
+  if (opts.ylab) el("text", { x: -(m.t + H - m.b) / 2, y: 12, transform: "rotate(-90)", "text-anchor": "middle" }, svg).textContent = opts.ylab;
+  return { svg, x, y, W, H, m };
+}
+
+function logTicks([lo, hi]: [number, number]): number[] {
+  const out = [];
+  for (let e = Math.floor(Math.log10(lo)); e <= Math.ceil(Math.log10(hi)); e++) {
+    const v = Math.pow(10, e);
+    if (v >= lo * 0.999 && v <= hi * 1.001) out.push(v);
+  }
+  return out;
+}
+
+function hover(target: SVGElement, html: () => string): void {
+  target.addEventListener("pointermove", (e) => showTip(html(), e.clientX, e.clientY));
+  target.addEventListener("pointerleave", hideTip);
+  target.addEventListener("focus", () => {
+    const r = target.getBoundingClientRect();
+    showTip(html(), r.right, r.top);
+  });
+  target.addEventListener("blur", hideTip);
+}
+
+export function tableView(headers: string[], rows: (string | number)[][]): HTMLDetailsElement {
+  const d = document.createElement("details");
+  d.className = "table-view";
+  d.innerHTML = `<summary>Show as table</summary><table><thead><tr>${headers.map((h, i) => `<th${i ? ' class="num"' : ""}>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows
+    .map((r) => `<tr>${r.map((c, i) => `<td${i ? ' class="num"' : ""}>${typeof c === "number" ? fmt.int(c) : esc(c)}</td>`).join("")}</tr>`)
+    .join("")}</tbody></table>`;
+  return d;
+}
+
+// ------------------------------------------------------------ strip (dot) chart
+export function stripChart(title: string, groups: { label: string; values: number[] }[], ylab: string): SVGSVGElement {
+  const all = groups.flatMap((g) => g.values);
+  const lo = Math.min(...all);
+  const hi = Math.max(...all);
+  const pad = (hi - lo) * 0.1 || hi * 0.02;
+  const f = frame({ title, xr: [-0.5, groups.length - 0.5], yr: [lo - pad, hi + pad], ylab, categorical: groups.map((g) => g.label) });
+  groups.forEach((g, i) => {
+    const cx = f.x(i);
+    const lab = el("text", { x: cx, y: f.H - f.m.b + 12, "text-anchor": "end", transform: `rotate(-35 ${cx} ${f.H - f.m.b + 12})` }, f.svg);
+    lab.textContent = g.label;
+    const sorted = [...g.values].sort((a, b) => a - b);
+    const med = sorted[Math.floor(sorted.length / 2)];
+    if (g.values.length) el("line", { x1: cx - 14, x2: cx + 14, y1: f.y(med), y2: f.y(med), stroke: "var(--ink)", "stroke-width": 2, "stroke-linecap": "round" }, f.svg);
+    g.values.forEach((v, j) => {
+      const c = el("circle", { cx: cx + (j - (g.values.length - 1) / 2) * 4, cy: f.y(v), r: 4, fill: "var(--s1)", stroke: "var(--surface)", "stroke-width": 2, tabindex: 0 }, f.svg);
+      hover(c, () => `<b>${esc(g.label)}</b><br>${fmt.int(v)} weekday trips<br><span class="muted">median ${fmt.int(med)}</span>`);
+    });
+  });
+  return f.svg;
+}
+
+// ----------------------------------------------------------------- line chart
+export function lineChart(title: string, series: { name: string; color: string; pts: [number, number][] }[], xlab: string, ylab: string, opts: { step?: boolean; marker?: { x: number; y: number; label: string } } = {}): SVGSVGElement {
+  const xs = series.flatMap((s) => s.pts.map((p) => p[0])).concat(opts.marker ? [opts.marker.x] : []);
+  const ys = series.flatMap((s) => s.pts.map((p) => p[1])).concat(opts.marker ? [opts.marker.y] : []);
+  const ylo = Math.min(...ys);
+  const yhi = Math.max(...ys);
+  const pad = (yhi - ylo) * 0.08 || yhi * 0.02;
+  const f = frame({ title, xr: [Math.min(...xs), Math.max(...xs)], yr: [ylo - pad, yhi + pad], xlab, ylab });
+  for (const s of series) {
+    if (!s.pts.length) continue;
+    let d = `M${f.x(s.pts[0][0])},${f.y(s.pts[0][1])}`;
+    for (let i = 1; i < s.pts.length; i++) d += opts.step ? `H${f.x(s.pts[i][0])}V${f.y(s.pts[i][1])}` : `L${f.x(s.pts[i][0])},${f.y(s.pts[i][1])}`;
+    el("path", { d, fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, f.svg);
+    if (opts.step) for (const p of s.pts) el("circle", { cx: f.x(p[0]), cy: f.y(p[1]), r: 2.5, fill: s.color }, f.svg);
+  }
+  if (opts.marker) {
+    const mk = opts.marker;
+    el("rect", { x: f.x(mk.x) - 5, y: f.y(mk.y) - 5, width: 10, height: 10, rx: 2, fill: "var(--s2)", stroke: "var(--surface)", "stroke-width": 2 }, f.svg);
+    el("text", { x: f.x(mk.x) + 9, y: f.y(mk.y) + 4, fill: "var(--ink)" }, f.svg).textContent = mk.label;
+  }
+  if (series.length > 1 && series.length <= 8) {
+    // legend row (identity never colour-alone: names are always listed)
+    let lx = f.m.l;
+    const ly = 24;
+    f.svg.setAttribute("viewBox", `0 -${16} ${f.W} ${f.H + 16}`);
+    for (const s of series) {
+      el("rect", { x: lx, y: ly - 36, width: 10, height: 3, rx: 1.5, fill: s.color }, f.svg);
+      const t = el("text", { x: lx + 13, y: ly - 32 }, f.svg);
+      t.textContent = s.name;
+      lx += 18 + s.name.length * 6;
+    }
+  }
+  // crosshair
+  const hit = el("rect", { x: f.m.l, y: f.m.t, width: f.W - f.m.l - f.m.r, height: f.H - f.m.t - f.m.b, class: "hit" }, f.svg);
+  const vline = el("line", { y1: f.m.t, y2: f.H - f.m.b, stroke: "var(--axis)", "stroke-dasharray": "3 3", visibility: "hidden" }, f.svg);
+  hit.addEventListener("pointermove", (e) => {
+    const r = f.svg.getBoundingClientRect();
+    const px = ((e.clientX - r.left) / r.width) * f.W;
+    let best: [number, number] | null = null;
+    const rows: string[] = [];
+    for (const s of series) {
+      let pt: [number, number] | null = null;
+      for (const p of s.pts) if (!pt || Math.abs(f.x(p[0]) - px) < Math.abs(f.x(pt[0]) - px)) pt = p;
+      if (pt) {
+        rows.push(`<span style="color:${s.color}">■</span> ${esc(s.name)}: <b>${fmt.int(pt[1])}</b>`);
+        best = pt;
+      }
+    }
+    if (!best) return;
+    vline.setAttribute("x1", String(f.x(best[0])));
+    vline.setAttribute("x2", String(f.x(best[0])));
+    vline.setAttribute("visibility", "visible");
+    showTip(`<b>${esc(xlab)} ${fmt.k(best[0])}</b><br>${rows.join("<br>")}`, e.clientX, e.clientY);
+  });
+  hit.addEventListener("pointerleave", () => {
+    vline.setAttribute("visibility", "hidden");
+    hideTip();
+  });
+  return f.svg;
+}
+
+// --------------------------------------------------------------- log scatter
+export function scatterLog(title: string, pts: { x: number; y: number; label: string }[], xlab: string, ylab: string): SVGSVGElement {
+  const v = pts.flatMap((p) => [p.x, p.y]).filter((z) => z > 0);
+  const lo = Math.pow(10, Math.floor(Math.log10(Math.min(...v))));
+  const hi = Math.pow(10, Math.ceil(Math.log10(Math.max(...v))));
+  const f = frame({ title, xr: [lo, hi], yr: [lo, hi], xlab, ylab, logx: true, logy: true, H: 280 });
+  el("line", { x1: f.x(lo), y1: f.y(lo), x2: f.x(hi), y2: f.y(hi), stroke: "var(--axis)", "stroke-dasharray": "4 3" }, f.svg);
+  for (const p of pts) {
+    const c = el("circle", { cx: f.x(Math.max(p.x, lo)), cy: f.y(Math.max(p.y, lo)), r: 4, fill: "var(--s1)", "fill-opacity": 0.85, stroke: "var(--surface)", "stroke-width": 1.5, tabindex: 0 }, f.svg);
+    hover(c, () => `<b>${esc(p.label)}</b><br>observed ${fmt.int(p.y)}<br>modelled ${fmt.int(p.x)}<br>ratio ${(p.x / p.y).toFixed(2)}`);
+  }
+  return f.svg;
+}
+
+// ------------------------------------------------------------- load profile
+export function loadProfile(title: string, names: string[], load: number[][], capacity: number, color: string): SVGSVGElement {
+  const n = load[0]?.length ?? 0;
+  const mx = Math.max(capacity, ...load[0], ...load[1]) * 1.05 || 1;
+  const f = frame({ title, xr: [-0.5, n - 0.5], yr: [-mx, mx], H: 220, yfmt: (v) => fmt.k(Math.abs(v)), ylab: "peak-hour riders" });
+  const bw = Math.max(2, ((f.W - f.m.l - f.m.r) / Math.max(n, 1)) * 0.8);
+  for (let i = 0; i < n; i++) {
+    for (const [dir, sign] of [[0, 1], [1, -1]] as const) {
+      const v = load[dir][i];
+      const y0 = f.y(0);
+      const y1 = f.y(sign * v);
+      const r = el("rect", { x: f.x(i) - bw / 2, y: Math.min(y0, y1), width: bw, height: Math.max(1, Math.abs(y1 - y0)), rx: 2, fill: color, "fill-opacity": dir ? 0.55 : 1, tabindex: 0 }, f.svg);
+      hover(r, () => `<b>${esc(names[i])} → ${esc(names[i + 1])}</b><br>${dir ? "inbound ← " : "outbound → "}${fmt.int(v)} riders in the peak hour<br><span class="muted">capacity ${fmt.int(capacity)} (${fmt.pct(v / capacity, 0)})</span>`);
+    }
+  }
+  for (const s of [1, -1]) el("line", { x1: f.m.l, x2: f.W - f.m.r, y1: f.y(s * capacity), y2: f.y(s * capacity), stroke: "var(--s8)", "stroke-dasharray": "5 3", "stroke-width": 1.2 }, f.svg);
+  el("text", { x: f.W - f.m.r, y: f.y(capacity) - 4, "text-anchor": "end", fill: "var(--ink)" }, f.svg).textContent = "capacity";
+  el("text", { x: f.m.l + 4, y: f.m.t + 10 }, f.svg).textContent = `↑ toward ${names[names.length - 1]}`;
+  el("text", { x: f.m.l + 4, y: f.H - f.m.b - 4 }, f.svg).textContent = `↓ toward ${names[0]}`;
+  return f.svg;
+}

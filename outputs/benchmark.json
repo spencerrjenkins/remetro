@@ -1,0 +1,13 @@
+{
+ "machine": "arm64 / arm / Python 3.12.16",
+ "od_pairs": 1235637,
+ "active_stations": 119,
+ "universe_load_ms": 602.1,
+ "station_skim_ms": 2.5,
+ "objective_numpy_ms": 33.1,
+ "objective_fused_kernel_ms": 7.5,
+ "capex_ms": 0.12,
+ "assignment_ms": 88.9,
+ "full_report_ms": 709.0,
+ "evaluations_per_second_single_process": 131.2
+}

@@ -1,0 +1,54 @@
+# remetro — reproducible pipeline.  `make all` rebuilds everything from raw data.
+PY ?= python
+CFG ?= configs/dc.yaml
+
+.PHONY: install data model optimize evaluate export web all quick test lint bench clean-outputs
+
+install:            ## create the environment (uv recommended)
+	uv venv --python 3.12 && uv pip install -e ".[dev]"
+	cd web && npm ci
+
+data:               ## download raw data (with provenance) and build zones, demand, networks
+	$(PY) -m remetro fetch --config $(CFG)
+	$(PY) -m remetro zones --config $(CFG)
+	$(PY) -m remetro demand --config $(CFG)
+	$(PY) -m remetro baseline --config $(CFG)
+	$(PY) -m remetro runtime --config $(CFG)
+	$(PY) -m remetro candidates --config $(CFG)
+	$(PY) -m remetro reference --config $(CFG)
+
+model:              ## estimate and validate the mode-choice model
+	$(PY) -m remetro calibrate --config $(CFG)
+
+optimize:           ## all scenarios × algorithms × seeds (≈1 h on 8 cores)
+	$(PY) -m remetro optimize --config $(CFG)
+
+evaluate:           ## evaluate designs with uncertainty, then the sensitivity analysis
+	$(PY) -m remetro evaluate --config $(CFG)
+	$(PY) -m remetro sensitivity --config $(CFG)
+
+export:             ## web bundle, GTFS feeds, figures, tables
+	$(PY) -m remetro export --config $(CFG)
+
+web:                ## build the static site into web/dist
+	cd web && npm run build
+
+all: data model optimize evaluate export web
+
+quick:              ## smoke test of the downstream pipeline (minutes)
+	$(PY) -m remetro optimize --quick --config $(CFG)
+	$(PY) -m remetro evaluate --config $(CFG) --draws 50
+	$(PY) -m remetro export --config $(CFG)
+
+test:
+	$(PY) -m pytest -q
+
+lint:
+	ruff check src tests && ruff format --check src tests
+	cd web && npm run typecheck
+
+bench:              ## evaluation-speed benchmark (see docs/PERFORMANCE.md)
+	$(PY) -m remetro.bench
+
+clean-outputs:
+	rm -rf outputs/optimization outputs/evaluation outputs/networks outputs/figures outputs/tables outputs/gtfs

@@ -1,0 +1,147 @@
+currency_year: 2025
+source: derived by remetro.reference from data/reference/capital_costs_reference.csv
+  (TCP CC BY-NC 4.0 + agency docs) and operations_reference.yaml
+per_km_musd:
+  tunnel:
+    p50: 792.2
+    p80: 1359.5
+  elevated:
+    p50: 323.6
+    p80: 492.9
+  at_grade:
+    p50: 222.9
+    p80: 339.6
+per_km_detail:
+  tunnel:
+    p50: 792.2
+    p80: 1359.5
+    p50_us_all: 1270.8
+    log_sd: 0.642
+    n: 7
+    n_excl_nyc: 4
+  elevated:
+    p50: 323.6
+    p80: 492.9
+    p50_us_all: 323.6
+    log_sd: 0.5
+    n: 2
+    n_excl_nyc: 2
+  at_grade:
+    p50: 222.9
+    p80: 339.6
+    p50_us_all: 222.9
+    log_sd: 0.5
+    n: 2
+    n_excl_nyc: 2
+per_station_musd:
+  tunnel:
+    p50: 0.0
+    p80: 0.0
+  elevated:
+    p50: 0.0
+    p80: 0.0
+  at_grade:
+    p50: 0.0
+    p80: 0.0
+soft_cost_share: 0.0
+water_premium_musd_per_km:
+  p50: 396.1
+  p80: 679.8
+car_musd:
+  p50: 3.5
+  p80: 4.2
+cars_per_train: 8
+spare_ratio: 0.2
+optimism_bias:
+  p50: 0.447
+  p80: 0.6258
+om_usd_per_vehicle_revenue_hour: 438.12
+service_hours:
+  weekday_peak: 6
+  weekday_offpeak: 13
+  weekdays: 255
+  weekend_days: 110
+  weekend_hours: 18
+discount_rate: 0.07
+discount_rate_sensitivity: 0.031
+reference_projects:
+  tunnel:
+  - project: Purple Line - Purple Phase 1
+    city: Los Angeles
+    length_km: 6.3
+    tunnel_km: 6.3
+    elevated_km: 0.0
+    cost_2025_musd_per_km: 569.8
+    data_source: Transit Costs Project live Google Sheet (CC BY-NC 4.0 dataset)
+  - project: Purple Line - Purple Phase 2
+    city: Los Angeles
+    length_km: 4.2
+    tunnel_km: 4.2
+    elevated_km: 0.0
+    cost_2025_musd_per_km: 678.9
+    data_source: Transit Costs Project live Google Sheet (CC BY-NC 4.0 dataset)
+  - project: Purple Line - Purple Phase 3
+    city: Los Angeles
+    length_km: 4.2
+    tunnel_km: 4.2
+    elevated_km: 0.0
+    cost_2025_musd_per_km: 905.6
+    data_source: Transit Costs Project live Google Sheet (CC BY-NC 4.0 dataset)
+  - project: Line 7 - 7 extension
+    city: New York
+    length_km: 1.6
+    tunnel_km: 1.6
+    elevated_km: 0.0
+    cost_2025_musd_per_km: 2214.6
+    data_source: Transit Costs Project live Google Sheet (CC BY-NC 4.0 dataset)
+  - project: Second Avenue - Second Avenue Phase 1
+    city: New York
+    length_km: 2.7
+    tunnel_km: 2.7
+    elevated_km: 0.0
+    cost_2025_musd_per_km: 2438.9
+    data_source: Transit Costs Project live Google Sheet (CC BY-NC 4.0 dataset)
+  - project: Second Avenue - Second Avenue Phase 2
+    city: New York
+    length_km: 2.6
+    tunnel_km: 2.6
+    elevated_km: 0.0
+    cost_2025_musd_per_km: 2743.0
+    data_source: Transit Costs Project live Google Sheet (CC BY-NC 4.0 dataset)
+  - project: BART to San Jose
+    city: San Francisco
+    length_km: 9.6
+    tunnel_km: 8.0
+    elevated_km: 0.0
+    cost_2025_musd_per_km: 1270.8
+    data_source: Transit Costs Project live Google Sheet (CC BY-NC 4.0 dataset)
+  elevated:
+  - project: HART
+    city: Honolulu
+    length_km: 32.0
+    tunnel_km: 0.0
+    elevated_km: 0.0
+    cost_2025_musd_per_km: 455.6
+    data_source: Transit Costs Project live Google Sheet (CC BY-NC 4.0 dataset)
+  - project: Metrorail extension to MIA
+    city: Miami
+    length_km: 3.9
+    tunnel_km: 0.0
+    elevated_km: 3.9
+    cost_2025_musd_per_km: 191.6
+    data_source: Transit Costs Project live Google Sheet (CC BY-NC 4.0 dataset)
+  at_grade:
+  - project: Silver Line - Silver Line Phase 1
+    city: Washington
+    length_km: 18.8
+    tunnel_km: 0.7
+    elevated_km: 0.0
+    cost_2025_musd_per_km: 227.0
+    data_source: Transit Costs Project live Google Sheet (CC BY-NC 4.0 dataset)
+  - project: Silver Line - Silver Line Phase 2
+    city: Washington
+    length_km: 18.3
+    tunnel_km: 0.0
+    elevated_km: 0.0
+    cost_2025_musd_per_km: 218.9
+    data_source: Transit Costs Project live Google Sheet (CC BY-NC 4.0 dataset)

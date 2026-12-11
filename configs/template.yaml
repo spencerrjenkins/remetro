@@ -1,0 +1,29 @@
+# Template for a new region.  Copy to configs/<region>.yaml, fill in the region and data
+# sections, and run `make all CFG=configs/<region>.yaml`.  Everything not stated here is
+# inherited from dc.yaml (behavioural weights, run-time defaults, optimiser settings) —
+# review each inherited value for your context (docs/ADAPTING.md lists which ones matter).
+inherit: dc.yaml
+
+region:
+  id: myregion
+  name: My Region
+  crs_metric: "EPSG:269xx"        # a metric CRS (UTM zone) covering the region — never Web Mercator
+  design_counties:                # 5-digit county FIPS where new lines may be built
+    "00000": Example County
+  ring_counties: {}               # commute-shed counties (trips only, no new infrastructure)
+  states: {"00": xx}              # state FIPS → lower-case postal code (LODES file prefix)
+  restricted_zones: []            # [{name, lon, lat, radius_m}] security perimeters, if any
+
+data:
+  gtfs:
+    # the existing rapid-transit system to evaluate and extend (Mobility Database mirror URL)
+    wmata_rail: https://files.mobilitydatabase.org/mdb-XXXX/latest.zip
+
+scenarios:
+  expansion:
+    base_network: wmata           # name of the baseline network JSON built by `remetro baseline`
+    budgets_busd: [5, 10, 20]
+  greenfield:
+    baseline_network: wmata
+    max_line_km: 60
+    max_stations_per_line: 40

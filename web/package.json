@@ -1,0 +1,22 @@
+{
+  "name": "remetro-web",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Interactive explorer for remetro transit network designs",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "maplibre-gl": "^5.24.1"
+  },
+  "devDependencies": {
+    "@types/geojson": "^7946.0.16",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}

@@ -1,0 +1,179 @@
+# data_sources.yaml - verified download endpoints (tested with curl on 2026-12-10)
+# "tested" = HTTP status / content observed on 2026-12-10. Counts are from returnCountOnly queries.
+# ArcGIS GeoJSON pattern: <layer_url>/query?where=1%3D1&outFields=*&f=geojson  (page with resultOffset when count > maxRecordCount)
+
+meta:
+  access_date: 2026-12-10
+  gotchas:
+    - Overpass API (overpass-api.de) rejects curl's default User-Agent; send a descriptive -A header.
+    - Census API data queries now redirect to missing_key.html without a key (metadata endpoints still work keyless).
+    - www.mwcog.org returns 403 to scripted clients; the MWCOG ArcGIS server (gis.mwcog.org) works.
+    - logis.loudoun.gov fails Python urllib SSL verification on this machine (curl OK) - use certifi/requests.
+    - transportation.gov and transit.dot.gov return 403 to scripted clients (use browser or Wayback id_ copies).
+
+# (a) MWCOG Regional Activity Centers
+mwcog_activity_centers:
+  vintage: Round 10.0 Activity Centers (approved by COG Board 2025-05-14)
+  layer_url: https://gis.mwcog.org/wa/rest/services/DCPS/Regional_Activity_Centers/MapServer/0
+  geojson_url: https://gis.mwcog.org/wa/rest/services/DCPS/Regional_Activity_Centers/MapServer/0/query?where=1%3D1&outFields=*&f=geojson
+  count_url: https://gis.mwcog.org/wa/rest/services/DCPS/Regional_Activity_Centers/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  tested: {status: 200, content_type: application/geo+json, bytes: 1225340, features: 145, crs: WGS84 output (native EPSG:2248)}
+  fields: [OBJECTID, RAC_Number, RAC_Name, Jurisdiction, Shape_Length, Shape_Area]
+  caveat: Layer description says polygons are symbolic half-mile circles marking approximate location with "no analytic value" - use centroids as points, not as analysis boundaries.
+  older_2013_set:
+    layer_url: https://gis.mwcog.org/wa/rest/services/BikePed/BikePed_Plan2021/MapServer/17
+    features: 140
+    note: TAZ-based 2013 Activity Center polygons; joined layer, so omit resultRecordCount ("Pagination is not supported").
+  not_public: https://gis.mwcog.org/wa/rest/services/RTDC/ActivityCenters_TAZ/MapServer (499 Token Required)
+  bonus_metro_stations: https://gis.mwcog.org/wa/rest/services/RTDC/MetroRail/MapServer/0  # Station_Name, LINE, Jurisdiction, Year_Opened; supports geoJSON
+  confidence: high
+
+# (b) MWCOG Cooperative Forecasts
+mwcog_cooperative_forecasts:
+  vintage: Round 10.1 (approved 2025-10-08; no Round 10.2 found)
+  layer_url: https://gis.mwcog.org/wa/rest/services/RTDC/CooperativeForecast/MapServer/0
+  layer_name: "Cooperative Forecast - Round 10.1"
+  geojson_url_page1: https://gis.mwcog.org/wa/rest/services/RTDC/CooperativeForecast/MapServer/0/query?where=1%3D1&outFields=*&f=geojson&resultOffset=0&resultRecordCount=2000
+  geojson_url_page2: https://gis.mwcog.org/wa/rest/services/RTDC/CooperativeForecast/MapServer/0/query?where=1%3D1&outFields=*&f=geojson&resultOffset=2000&resultRecordCount=2000
+  attributes_only_url: https://gis.mwcog.org/wa/rest/services/RTDC/CooperativeForecast/MapServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json&resultOffset=0&resultRecordCount=2000
+  tested: {count: 3675, unit: TPB TAZ, maxRecordCount: 2000, page2_rows: 1675}
+  fields: [TAZ, NAME, JUR, STATE, STFIPS, CNTYFIPS, FIPSSTCO, REGION, ACRES, SQMI, HH2020, POP2020, EMP2020, HH2025, POP2025, EMP2025, HH2030, POP2030, EMP2030, HH2035, POP2035, EMP2035, HH2040, POP2040, EMP2040, HH2045, POP2045, EMP2045, HH2050, POP2050, EMP2050]
+  coverage_note: Full TPB modeled area (22 jurisdictions incl. Baltimore-area and outer counties such as Anne Arundel, Howard, Carroll, Spotsylvania, Jefferson WV). Area-wide sums POP2020 7,499,654; POP2050 9,467,173; EMP2050 5,303,360. Filter on NAME/FIPSSTCO for COG members.
+  excel_download_page: https://www.mwcog.org/documents/2026/03/09/cooperative-forecasts-employment-population-and-household-forecasts-by-transportation-analysis-zone-cooperative-forecast-demographics-housing-population/
+  excel_download_status: NOT VERIFIED (mwcog.org returns 403 to scripts; open in a browser)
+  confidence: high (REST layer)
+
+# (c) Point-of-interest layers (all return GeoJSON; tested with returnCountOnly and f=geojson&resultRecordCount=1)
+poi_layers:
+  fairfax_county:
+    base: https://services1.arcgis.com/ioennV6PpG5Xodq0/ArcGIS/rest/services
+    schools: {url: https://services1.arcgis.com/ioennV6PpG5Xodq0/ArcGIS/rest/services/OpenData_S1/FeatureServer/10, count: 279, name_field: SCHOOL_NAME, note: "SCH_YR 2025_26; SCHOOL_TYPE, GRADES"}
+    libraries: {url: https://services1.arcgis.com/ioennV6PpG5Xodq0/ArcGIS/rest/services/OpenData_S1/FeatureServer/2, count: 25, name_field: DESCRIPTION}
+    hospitals_urgent_care: {url: https://services1.arcgis.com/ioennV6PpG5Xodq0/ArcGIS/rest/services/OpenData_S1/FeatureServer/5, count: 77, name_field: DESCRIPTION, note: "TYPE='HOSP' for hospitals"}
+    colleges: {url: https://services1.arcgis.com/ioennV6PpG5Xodq0/ArcGIS/rest/services/OpenData_S1/FeatureServer/4, count: 2, name_field: DESCRIPTION, note: INCOMPLETE - supplement with OSM}
+    community_centers: {url: https://services1.arcgis.com/ioennV6PpG5Xodq0/ArcGIS/rest/services/OpenData_S1/FeatureServer/9, count: 60, name_field: DESCRIPTION}
+    county_parks: {url: https://services1.arcgis.com/ioennV6PpG5Xodq0/ArcGIS/rest/services/OpenData_A1/FeatureServer/5, count: 424, name_field: PARK_NAME, geometry: MultiPolygon}
+    non_county_parks: {url: https://services1.arcgis.com/ioennV6PpG5Xodq0/ArcGIS/rest/services/OpenData_A1/FeatureServer/6, count: 161, name_field: NAME}
+    cultural_venues: {url: https://services1.arcgis.com/ioennV6PpG5Xodq0/ArcGIS/rest/services/Community_and_Cultural_Venues/FeatureServer/0, count: 93, name_field: PRIMARY_FACILITY}
+    content_type: application/json (ArcGIS Online returns GeoJSON body with this type)
+  arlington_county:
+    base: https://arlgis.arlingtonva.us/arcgis/rest/services
+    facility_points: {url: https://arlgis.arlingtonva.us/arcgis/rest/services/Open_Data/od_County_Facility_Points/FeatureServer/0, count: 146, name_field: NAME, type_field: SYMBOL, codes: "ES/AES/MS/AMS/HS=schools, LB=libraries (8), CC=community centers (15), H=hospital (1)"}
+    schools: {url: https://arlgis.arlingtonva.us/arcgis/rest/services/Public_Maps/School_Boundary_Locator_v2/MapServer/8, count: 44, name_field: Official_Name}
+    parks: {url: https://arlgis.arlingtonva.us/arcgis/rest/services/Open_Data/od_Park_Polygons/FeatureServer/0, count: 205, name_field: ParkName, note: "first geometry request timed out at 60 s; retry succeeded"}
+    colleges: NONE in county services - use OSM
+  city_of_alexandria:
+    base: https://maps.alexandriava.gov/arcgis/rest/services
+    schools: {url: https://maps.alexandriava.gov/arcgis/rest/services/alxMyNeighborhoodWm/MapServer/4, count: 19, name_field: NAME}
+    libraries: {url: https://maps.alexandriava.gov/arcgis/rest/services/alxMyNeighborhoodWm/MapServer/3, count: 5, name_field: LIBRARYNAME}
+    hospitals: {url: https://maps.alexandriava.gov/arcgis/rest/services/alxMyNeighborhoodWm/MapServer/0, count: 1, name_field: HOSP_NAME}
+    recreation_centers: {url: https://maps.alexandriava.gov/arcgis/rest/services/alxMyNeighborhoodWm/MapServer/16, count: 10, name_field: BUILDING_NAME, geometry: polygon}
+    parks: {url: https://maps.alexandriava.gov/arcgis/rest/services/alxParksNearMe/MapServer/1, count: 195, name_field: "none usable (Location is null); use Address/Typologies/FacilityID"}
+    colleges: NONE found - use OSM
+  loudoun_county:
+    base: https://logis.loudoun.gov/gis/rest/services/COL
+    schools: {url: https://logis.loudoun.gov/gis/rest/services/COL/Schools/MapServer/0, count: 106, name_field: NAME}
+    libraries: {url: https://logis.loudoun.gov/gis/rest/services/COL/CommunityResources/MapServer/0, count: 12, name_field: LR_NAME}
+    hospitals_urgent_care: {url: https://logis.loudoun.gov/gis/rest/services/COL/HospitalsUrgentCare/MapServer/0, count: 44, name_field: FACILITY_NAME, note: "FACILITY='H' hospital, 'U' urgent care"}
+    prcs_buildings_community_centers: {url: https://logis.loudoun.gov/gis/rest/services/COL/PRCSbuildings/MapServer/0, count: 21, name_field: NAME, note: "CATEGORY includes Community"}
+    parks: {url: https://logis.loudoun.gov/gis/rest/services/COL/PRCSbuildings/MapServer/1, count: 140, name_field: PR_FACNAM}
+    colleges: NONE found - use OSM
+  district_of_columbia_bonus:
+    base: https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA
+    public_schools: {url: https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Education_WebMercator/MapServer/5, count: 123}
+    charter_schools: {url: https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Education_WebMercator/MapServer/1, count: 149}
+    independent_schools: {url: https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Education_WebMercator/MapServer/3, count: 80}
+    universities_colleges: {url: https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Education_WebMercator/MapServer/12, count: 39}
+    libraries: {url: https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Cultural_and_Society_WebMercator/MapServer/4, count: 28}
+    hospitals: {url: https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Health_WebMercator/MapServer/4, count: 15}
+    recreation_facilities: {url: https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Recreation_WebMercator/MapServer/4, count: 70}
+    dc_parks: {url: https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Recreation_WebMercator/MapServer/9, count: 252}
+    national_parks: {url: https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Recreation_WebMercator/MapServer/10, count: 456}
+    name_field: NAME
+  montgomery_county_md_bonus:
+    base: https://gis3.montgomerycountymd.gov/arcgis/rest/services/ploi/ploi_all/MapServer
+    layers: {1: "Elementary School (137)", 2: "Middle School (40)", 3: "High School (26)", 5: "Private schools (258)", 6: "College or University (10)", 15: "Libraries (23)", 18: "Recreation Centers (42)"}
+    parks: {url: https://montgomeryplans.org/server/rest/services/Overlays/Parks_by_Owners/FeatureServer/0, count: 682, name_field: PARK_NAME}
+    hospitals: NOT TESTED
+  prince_georges_county_md_bonus:
+    base: https://gisent.princegeorgescountymd.gov/arcgis/rest/services/DATA311/PGMD_Data311/MapServer
+    layers: {7: "Private/Public Schools (278)", 5: "Libraries (51)", 8: "University/College (48)", 15: "M-NCPPC Parks (582)"}
+    hospitals_community_centers: NOT TESTED
+  confidence: high (all listed layers returned valid GeoJSON on 2026-12-10)
+
+# (d) WMATA station-level ridership
+wmata_station_ridership:
+  open_data_portal_status: No CSV/API dataset of station ridership on opendata.dc.gov; WMATA developer API (api.wmata.com) needs a key and has no ridership endpoint.
+  tableau_csv_exports:   # WMATA Ridership Data Portal (Tableau) - .csv view export works without login
+    avg_daily_entries_by_station: https://exttabanalytics.wmata.com/views/RidershipDataPortal-MetroRailRidershipSummary/AvgTotalDailyEntriesbyStation.csv
+    avg_daily_entries_by_station_and_time_period: https://exttabanalytics.wmata.com/views/RidershipDataPortal-MetroRailRidershipSummary/AvgDailyEntriesbyStation.csv
+    tested: {status: 200, content_type: text/csv, stations: 98}
+    columns_station: [Measure Names (Avg Daily Tapped Entries / Avg Daily NonTapped Entries / Avg Daily Entries), Station Name, Measure Values]
+    columns_period: [Station Name, Time Period (AM Peak Open-9:30am, Midday 9:30am-3pm, PM Peak 3pm-7pm, Evening 7pm-12am, Late Night 12am-Close), Avg Daily Entries (rounded, e.g. "9.5K")]
+    filters: "?Day%20of%20Week=Sat,Sun works (default = weekdays); ?Year=2024 or 2025 returns empty - historic years not retrievable this way"
+    caveat: Default averaging window not stated ("Showing Data Through 12/3/2026"); appears to be ~89 weekdays.
+    saved_copies: [wmata_portal_avg_weekday_entries_by_station_snapshot_2026-12-10.csv, wmata_portal_avg_weekday_entries_by_station_by_period_snapshot_2026-12-10.csv]
+  metadata_pdf: https://www.wmata.com/initiatives/ridership-portal/upload/RDP-Metadata.pdf
+  monthly_snapshots_pdf_pattern: https://www.wmata.com/content/dam/wmata-com/about/open-data-hub/Ridership%20Data%20Portal/<Month>%20<YYYY>%20Ridership%20Snapshot.pdf  # June 2026 tested 200; Jul-Nov 2026 404 under this name
+  historic_2010_2015: PlanItMetro station-by-month xlsx (found via search; planitmetro.com no longer resolves - use Wayback) - NOT TESTED
+  confidence: medium (works, but undocumented export; window ambiguous)
+
+# (e) OpenStreetMap fallback (Overpass)
+osm_overpass:
+  endpoint: https://overpass-api.de/api/interpreter
+  mirror: https://maps.mail.ru/osm/tools/overpass/api/interpreter   # tested, identical counts
+  failed_mirrors: [overpass.kumi.systems, overpass.private.coffee]   # returned XML runtime errors on test date
+  method: "POST, form field data=<query>; curl -s -A 'transit-planning-research/0.1' --data-urlencode \"data=$Q\" https://overpass-api.de/api/interpreter"
+  bbox_dc_region: "38.70,-77.60,39.15,-76.85"   # south,west,north,east
+  count_query: '[out:json][timeout:90];(nwr["amenity"~"^(school|library|hospital|college|university|community_centre)$"](38.70,-77.60,39.15,-76.85);nwr["leisure"="park"](38.70,-77.60,39.15,-76.85););out count;'
+  tested_count_result: {nodes: 687, ways: 3825, relations: 419, total: 4931}
+  feature_query: '[out:json][timeout:180];(nwr["amenity"~"^(school|library|hospital|college|university|community_centre)$"](38.70,-77.60,39.15,-76.85);nwr["leisure"="park"](38.70,-77.60,39.15,-76.85););out center tags;'
+  license: ODbL 1.0 (attribution "© OpenStreetMap contributors")
+  confidence: high
+
+# (f) Census TIGER/Line (all 18 combinations tested: HTTP 200 application/zip)
+tiger_line:
+  latest_year: 2025
+  pattern: https://www2.census.gov/geo/tiger/TIGER{YEAR}/{TRACT|BG|PLACE}/tl_{YEAR}_{11|24|51}_{tract|bg|place}.zip
+  files_2025:
+    dc_11: {tract: https://www2.census.gov/geo/tiger/TIGER2025/TRACT/tl_2025_11_tract.zip, bg: https://www2.census.gov/geo/tiger/TIGER2025/BG/tl_2025_11_bg.zip, place: https://www2.census.gov/geo/tiger/TIGER2025/PLACE/tl_2025_11_place.zip}
+    md_24: {tract: https://www2.census.gov/geo/tiger/TIGER2025/TRACT/tl_2025_24_tract.zip, bg: https://www2.census.gov/geo/tiger/TIGER2025/BG/tl_2025_24_bg.zip, place: https://www2.census.gov/geo/tiger/TIGER2025/PLACE/tl_2025_24_place.zip}
+    va_51: {tract: https://www2.census.gov/geo/tiger/TIGER2025/TRACT/tl_2025_51_tract.zip, bg: https://www2.census.gov/geo/tiger/TIGER2025/BG/tl_2025_51_bg.zip, place: https://www2.census.gov/geo/tiger/TIGER2025/PLACE/tl_2025_51_place.zip}
+  sizes_bytes_2025: {dc: {tract: 373458, bg: 568010, place: 86364}, md: {tract: 5881762, bg: 9772368, place: 2730658}, va: {tract: 16834457, bg: 27439674, place: 3860419}}
+  files_2024: same pattern with TIGER2024 / tl_2024_ (all 200)
+  note: ACS 2020-2024 tabulates on 2020-census tract/BG geography, which TIGER 2024/2025 tract and BG files also use (ASSUMPTION - no DC/MD/VA tract redefinitions checked).
+  confidence: high
+
+# (g) ACS 5-year table-based summary file
+acs_summary_file:
+  latest_5yr_release: 2020-2024 (folder 2024/table-based-SF/data/5YRData/, 1,199 files). summary_file/2025 has only 1YRData -> 2021-2025 5-year NOT yet released as of 2026-12-10.
+  base_url: https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/
+  format: pipe-delimited .dat, one national file per table, all summary levels; header GEO_ID|<TABLE>_E001|<TABLE>_M001|...
+  tables:   # all tested HTTP 200
+    B08301: {url: https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08301.dat, bytes: 88492616, topic: means of transportation to work}
+    B08201: {url: https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08201.dat, bytes: 65043091, topic: household size by vehicles available}
+    B25044: {url: https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25044.dat, bytes: 63372481, topic: tenure by vehicles available}
+    B19013: {url: https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat, bytes: 17917916, topic: median household income}
+    C17002: {url: https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-c17002.dat, bytes: 42027042, topic: ratio of income to poverty level}
+    B03002: {url: https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b03002.dat, bytes: 83256772, topic: Hispanic origin by race}
+    C18108: {url: https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-c18108.dat, bytes: 34424487, topic: age by number of disabilities}
+    B18101: {url: https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b18101.dat, bytes: 86298310, topic: sex by age by disability status}
+    B01003: {url: https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat, bytes: 18313708, topic: total population}
+  geography_file: {url: https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/documentation/Geos20245YR.txt, bytes_approx: 90700000, format: pipe-delimited, join_key: GEO_ID, columns_include: [FILEID, STUSAB, SUMLEVEL, STATE, COUNTY, TRACT, BLKGRP, GEO_ID, NAME]}
+  geo_id_prefixes: {county: "0500000US", tract: "1400000US", block_group: "1500000US"}
+  table_shells: https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/documentation/ACS20245YR_Table_Shells.txt
+  b08301_codes_2024:   # from https://api.census.gov/data/2024/acs/acs5/groups/B08301.json (keyless metadata; re-verified 2026-12-10)
+    total: B08301_001E
+    public_transportation_excl_taxi: B08301_010E
+    bus: B08301_011E
+    subway_or_elevated_rail: B08301_012E
+    long_distance_train_or_commuter_rail: B08301_013E
+    light_rail_streetcar_or_trolley: B08301_014E
+    ferryboat: B08301_015E
+    worked_from_home: B08301_021E
+    others: {car_truck_van: B08301_002E, drove_alone: B08301_003E, carpooled: B08301_004E, taxi_or_ridehail: B08301_016E, motorcycle: B08301_017E, bicycle: B08301_018E, walked: B08301_019E, other: B08301_020E}
+    summary_file_column_names: "B08301_E012 (estimate), B08301_M012 (MOE), etc."
+  census_api_alternative:
+    example: https://api.census.gov/data/2024/acs/acs5?get=NAME,B08301_001E&for=county:*&in=state:11
+    status: 302 -> https://api.census.gov/data/missing_key.html without &key= ; requires a free API key for data queries.
+  confidence: high
