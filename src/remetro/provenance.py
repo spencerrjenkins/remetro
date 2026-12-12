@@ -63,6 +63,17 @@ def record(dest: Path, url: str, license: str, description: str, local_source: s
     return entry
 
 
+class _LegacyCipherAdapter(requests.adapters.HTTPAdapter):
+    """Also offers RSA-key-exchange AES-GCM, the only suite some agency servers speak (NCTD)
+    and which current OpenSSL leaves out by default.  Certificates are still verified."""
+
+    def init_poolmanager(self, *a, **kw):
+        ctx = requests.packages.urllib3.util.ssl_.create_urllib3_context()
+        ctx.set_ciphers("DEFAULT:AES256-GCM-SHA384:AES128-GCM-SHA256")
+        ctx.load_default_certs()
+        return super().init_poolmanager(*a, **{**kw, "ssl_context": ctx})
+
+
 def fetch(
     url: str,
     dest: Path,
@@ -89,10 +100,11 @@ def fetch(
             record(dest, url, license, description, local_source=str(cand))
             return dest
     tmp = dest.with_suffix(dest.suffix + ".part")
+    session = requests.Session()
     for attempt in range(1, retries + 1):
         try:
             log.info("GET %s", url)
-            with requests.get(url, stream=True, timeout=timeout, headers={"User-Agent": USER_AGENT}) as r:
+            with session.get(url, stream=True, timeout=timeout, headers={"User-Agent": USER_AGENT}) as r:
                 r.raise_for_status()
                 with tmp.open("wb") as fh:
                     for block in r.iter_content(1 << 20):
@@ -102,6 +114,8 @@ def fetch(
             return dest
         except (requests.RequestException, OSError) as exc:
             log.warning("download failed (%s/%s) %s: %s", attempt, retries, url, exc)
+            if isinstance(exc, requests.ConnectionError):
+                session.mount("https://", _LegacyCipherAdapter())
             time.sleep(2**attempt)
     raise RuntimeError(f"could not download {url}")
 

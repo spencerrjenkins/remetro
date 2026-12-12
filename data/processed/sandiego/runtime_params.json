@@ -1,0 +1,94 @@
+{
+ "r2_excluding_outliers": 0.6069198403243024,
+ "n_outliers_5mad": 0,
+ "params": {
+  "vmax_kmh": 82.30888869431362,
+  "accel": 1.599841094524129,
+  "decel": 1.599841094524129,
+  "dwell_s": 71.75462980374506,
+  "padding": 1.0
+ },
+ "n_segments": 62,
+ "r2": 0.6069198403243024,
+ "mae_s": 29.003730688660312,
+ "mape": 0.1967067385424326,
+ "implied_avg_speed_kmh": 37.52174957153079,
+ "observed_avg_speed_kmh": 36.27937627551053,
+ "circuity_track_over_crowfly": 1.0275527288172874,
+ "design_mode": "light_rail",
+ "by_mode": {
+  "commuter_rail": {
+   "r2_excluding_outliers": 0.9552732247494339,
+   "n_outliers_5mad": 0,
+   "params": {
+    "vmax_kmh": 73.26721480075433,
+    "accel": 1.2428438328265414,
+    "decel": 1.2428438328265414,
+    "dwell_s": 34.302450974883804,
+    "padding": 1.0
+   },
+   "n_segments": 14,
+   "r2": 0.9552732247494339,
+   "mae_s": 48.75692958433624,
+   "mape": 0.11389723814646803,
+   "implied_avg_speed_kmh": 65.98418361037935,
+   "observed_avg_speed_kmh": 63.81559239804879,
+   "circuity_track_over_crowfly": 1.006384493497945
+  },
+  "hybrid_rail": {
+   "r2_excluding_outliers": 0.7428074171502921,
+   "n_outliers_5mad": 0,
+   "params": {
+    "vmax_kmh": 46.0057676243182,
+    "accel": 1.2979336974700924,
+    "decel": 1.2979336974700924,
+    "dwell_s": 22.31363234613899,
+    "padding": 1.0
+   },
+   "n_segments": 21,
+   "r2": 0.7428074171502921,
+   "mae_s": 28.027489102726978,
+   "mape": 0.14075492438266318,
+   "implied_avg_speed_kmh": 39.53983797503459,
+   "observed_avg_speed_kmh": 39.58262035200002,
+   "circuity_track_over_crowfly": 1.0375351778354556
+  },
+  "light_rail": {
+   "r2_excluding_outliers": 0.6069198403243024,
+   "n_outliers_5mad": 0,
+   "params": {
+    "vmax_kmh": 82.30888869431362,
+    "accel": 1.599841094524129,
+    "decel": 1.599841094524129,
+    "dwell_s": 71.75462980374506,
+    "padding": 1.0
+   },
+   "n_segments": 62,
+   "r2": 0.6069198403243024,
+   "mae_s": 29.003730688660312,
+   "mape": 0.1967067385424326,
+   "implied_avg_speed_kmh": 37.52174957153079,
+   "observed_avg_speed_kmh": 36.27937627551053,
+   "circuity_track_over_crowfly": 1.0275527288172874
+  },
+  "heavy_rail": {
+   "r2_excluding_outliers": 0.8514519706353129,
+   "n_outliers_5mad": 1,
+   "params": {
+    "vmax_kmh": 105.21597725404028,
+    "accel": 0.5601455073719599,
+    "decel": 0.5601455073719599,
+    "dwell_s": 53.76550916975187,
+    "padding": 1.0
+   },
+   "n_segments": 50,
+   "r2": 0.6171587210420053,
+   "mae_s": 38.60873730172181,
+   "mape": 0.1506153182391516,
+   "implied_avg_speed_kmh": 60.37247350575755,
+   "observed_avg_speed_kmh": 57.61365609729572,
+   "circuity_track_over_crowfly": 1.0281940949349067,
+   "borrowed_from": "bayarea"
+  }
+ }
+}

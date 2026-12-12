@@ -1,0 +1,113 @@
+{
+ "beta": {
+  "asc": -5.35963821065513,
+  "gc": -0.07800208078493118,
+  "ln_dist": 2.8949618508420416,
+  "zero_veh": 1.7162759117221689,
+  "ln_jobdens_d": 0.0
+ },
+ "beta_boot_sd": {
+  "asc": 0.8840894511210811,
+  "gc": 0.01062077516589665,
+  "ln_dist": 0.3608450079937571,
+  "zero_veh": 0.7462152633222695,
+  "ln_jobdens_d": 0.015651278989502304
+ },
+ "scale_trips": 19.36729610215064,
+ "scale_source": {
+  "weekday_entries": 136733,
+  "period": "FY2025 (Jul 2024 - Jun 2025), all three systems",
+  "source_url": "see weekday_ridership (this file)",
+  "definition": "Sum of average-weekday UNLINKED BOARDINGS.  A change between Trolley lines, or between systems, counts again, so this OVERSTATES linked rail trips (upper bound).  It also includes residents of Mexico and visitors, whom LODES-based demand does not contain (San Ysidro alone: about 13,400 boardings; planning_context.md).",
+  "sensitivity": {
+   "fy2019_sum": 127378,
+   "fy2026_trolley_fy2025_nctd": 131851
+  }
+ },
+ "modeled_rail_commuters_baseline": 7059.994295477131,
+ "fit": {
+  "n_tracts": 774,
+  "cv_scheme": "leave-one-of-10-spatial-blocks-out",
+  "sign_constrained": [
+   "ln_jobdens_d"
+  ],
+  "mean_nll": 64.59722422289398,
+  "weighted_r2_in_sample": 0.27038801171557114,
+  "weighted_r2_leave_one_county_out": 0.1992584865289062,
+  "dispersion": 36.495072793829074,
+  "share_obs_in_unserved_tracts": 0.020511638626411616,
+  "observed_metro_share_total": 0.006259747042164929,
+  "predicted_metro_share_total": 0.0061945457889149005,
+  "station_validation": {
+   "source": "San Diego Trolley average weekday boardings, FY2025 (mean of three service periods); SPRINTER average weekday boardings, 2025; COASTER average weekday boardings, 2025 (estimates scaled from an FY2023 sample)",
+   "all": {
+    "n_stations": 87,
+    "observed_total": 125134.90000000001,
+    "modeled_total": 138209.9501750586,
+    "pearson_r": 0.19318212301078946,
+    "spearman_rho": 0.32277465918203685,
+    "r2_log": -1.0556658355778752,
+    "median_abs_pct_error": 0.7263278818180077,
+    "share_within_50pct": 0.2988505747126437
+   },
+   "excluding_pattern": {
+    "n_stations": 86,
+    "observed_total": 111651.6,
+    "modeled_total": 137430.1865304879,
+    "pearson_r": 0.2949328516444216,
+    "spearman_rho": 0.33487428652294915,
+    "r2_log": -1.1595931662600014,
+    "median_abs_pct_error": 0.7246927321823078,
+    "share_within_50pct": 0.3023255813953488
+   },
+   "excluding_airports": {
+    "n_stations": 86,
+    "observed_total": 111651.6,
+    "modeled_total": 137430.1865304879,
+    "pearson_r": 0.2949328516444216,
+    "spearman_rho": 0.33487428652294915,
+    "r2_log": -1.1595931662600014,
+    "median_abs_pct_error": 0.7246927321823078,
+    "share_within_50pct": 0.3023255813953488
+   },
+   "by_source": {
+    "COASTER average weekday boardings, 2025 (estimates scaled from an FY2023 sample)": {
+     "n_stations": 8,
+     "observed_total": 2759.0,
+     "modeled_total": 13647.492287933706,
+     "pearson_r": -0.07522621199215156,
+     "spearman_rho": 0.09523809523809526,
+     "r2_log": -10.603626464010915,
+     "median_abs_pct_error": 5.760800459094611,
+     "share_within_50pct": 0.125
+    },
+    "SPRINTER average weekday boardings, 2025": {
+     "n_stations": 15,
+     "observed_total": 5940.0,
+     "modeled_total": 7627.364194295416,
+     "pearson_r": 0.5228322651681349,
+     "spearman_rho": 0.24642857142857136,
+     "r2_log": -1.1178948667196806,
+     "median_abs_pct_error": 0.5387927577460172,
+     "share_within_50pct": 0.4666666666666667
+    },
+    "San Diego Trolley average weekday boardings, FY2025 (mean of three service periods)": {
+     "n_stations": 64,
+     "observed_total": 116435.90000000001,
+     "modeled_total": 116935.09369282945,
+     "pearson_r": 0.13644121763291298,
+     "spearman_rho": 0.2973901098901099,
+     "r2_log": -1.9325561307325927,
+     "median_abs_pct_error": 0.7246927321823078,
+     "share_within_50pct": 0.28125
+    }
+   }
+  },
+  "transfers": {
+   "modeled_transfers_per_trip": 0.01080170971937045,
+   "observed_transfers_per_trip": null,
+   "source": null
+  },
+  "od_observed": {}
+ }
+}

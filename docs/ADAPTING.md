@@ -16,6 +16,7 @@ defaults from `configs/defaults.yaml`; state only what is specific to the region
 
 - **Region:**
   - a metric CRS (the region's UTM zone);
+  - the time zone (`region.timezone`), used by the map's train clock;
   - the design counties (where lines may be built);
   - the state FIPS codes.
 - **Commute shed.** Leave `ring_counties` empty, run `remetro fetch`, then
@@ -49,6 +50,14 @@ defaults from `configs/defaults.yaml`; state only what is specific to the region
   The Bay Area shows why this matters. Without the rule, ACE, Capitol Corridor and
   Sacramento light-rail commuters pulled the feeder range to the top of its grid,
   halved β_gc and cut cross-validated fit by a quarter.
+
+- **Technology** (`design`). New lines are heavy rail unless `design.mode` says
+  otherwise. To compare two technologies, list the second under `design.alternatives`
+  and give it budgets under `scenarios.expansion.alternatives`. If the region has no line
+  of that kind, borrow its run-time fit and alignment rule from one that does
+  (`runtime_from`, `alignment_from`). For light rail, set `alignment.street_running: true`.
+  `configs/sandiego.yaml` is the example. Read TRANSFERABILITY §5 first: the model
+  represents light rail poorly.
 
 ## 2. Data, network, candidates
 
@@ -119,6 +128,23 @@ remetro evaluate --region <id>; remetro sensitivity --region <id>; remetro expor
 `export` writes `web/public/data/<region>/` and adds the region to the web app's
 selector.
 
+## Live vehicles on the web map
+
+The web map simulates trains on every line and replaces them with real ones where an
+operator publishes positions. This is for display only: no result uses it. List the feeds
+under `live.feeds`:
+
+| Key | Meaning |
+|---|---|
+| `kind` | `gtfs_rt` (a GTFS-realtime vehicle-positions protobuf) or `bart_etd` (BART's departure countdowns, from which positions are inferred) |
+| `url` | The feed address |
+| `id_prefix` | The system's `id_prefix` in the network definition |
+| `key_param`, `key_url` | The query parameter that carries the visitor's key, and where to get one. Keys are typed into the app and kept in that browser |
+| `public_key` | Only for a key the operator publishes for everyone (BART). **Never put a private key here**: the bundle is public |
+| `cors` | `false` if the server does not let web pages read it. Such feeds work only through the development server (`npm run dev`), whose proxy covers 511.org |
+
+A region with no `live` block still gets simulated trains.
+
 ## Parameters to review for a new context
 
 | Parameter | Why it matters |
@@ -134,7 +160,10 @@ selector.
 
 - The existing network reproduces the ridership target exactly
   (`pytest -k calibration_target` for Washington; `choice_model.json` → `scale_source`).
-- Leave-one-county-out R² is reported and not far below the in-sample R².
+- Leave-one-county-out (or held-out-block) R² is reported and not far below the
+  in-sample R².
+- `fit.sign_constrained` in `choice_model.json` is empty. If it is not, the data cannot
+  identify that effect; say so wherever results are shown.
 - The feeder-range profile has an interior minimum. A rule result at the top of the
   grid signals rail riders the network cannot serve (step 1).
 - Modeled station counts correlate with observed counts per operator.

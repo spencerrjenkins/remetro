@@ -11,6 +11,7 @@ which takes tens of milliseconds (v1: minutes per evaluation).
 
 from __future__ import annotations
 
+import copy
 import json
 import logging
 from dataclasses import dataclass
@@ -21,7 +22,7 @@ import pandas as pd
 from scipy.spatial import cKDTree
 
 from . import paths
-from .config import Cfg
+from .config import Cfg, with_mode
 from .network.runtime import params_from_cfg, run_time_s
 from .network.skim import (
     INF,
@@ -94,6 +95,22 @@ class Universe:
         self.flow_low = od["jobs_lowwage"].to_numpy(np.float64)
         self.rt = params_from_cfg(cfg)
         self.links = self._transfer_links()
+
+    def for_mode(self, mode: str) -> Universe:
+        """This universe with new segments built as ``mode`` (run times, alignment, design
+        rules; see ``config.with_mode``).  Demand and access arrays are shared, not copied."""
+        if mode == self.cfg.design.get("mode", "heavy_rail"):
+            return self
+        out = copy.copy(self)
+        out.cfg = with_mode(self.cfg, mode)
+        e = self.edges.copy()
+        new = ~e["existing"].to_numpy(bool)
+        e.loc[new, "mode"] = mode
+        for c in ("align", "time_s"):
+            e[c] = e[f"{c}__{mode}"]
+        out.edges = e
+        out.rt = params_from_cfg(out.cfg)
+        return out
 
     # ------------------------------------------------------------------ covariates
     @cached_property

@@ -54,6 +54,30 @@ Every figure with its quote and URL: `data/reference/bayarea/operations_referenc
 `README_station_and_od_data.md`, `planning_context.md` and
 `committed_projects_research.yaml`.
 
+## Primary sources: San Diego
+
+National sources as above (LODES8 2024 and ACS 2020–24 for California, TIGER 2024).
+Region-specific:
+
+| Source | Vintage | Used for | License |
+|---|---|---|---|
+| GTFS: MTS (Mobility Database mirror mdb-13), NCTD (from gonctd.com; the mirror is out of date) | current feeds | Existing network: Trolley, SPRINTER, COASTER | MTS developer terms; NCTD open GTFS |
+| MTS Trolley station boardings (three service periods) | FY2025 | Station validation | Public agency data |
+| NCTD SPRINTER and COASTER station boardings. COASTER values are estimates scaled from an FY2023 sample | 2025 | Station validation | Public agency data |
+| Agency ridership reports and NTD profiles (MTS, NCTD) | FY2025 | Ridership target, O&M per vehicle revenue hour | Public |
+| SANDAG 2025 Regional Plan and corridor studies | 2024–2026 | Context and comparison only; no model input | Public |
+| OpenStreetMap via Overpass, including primary and secondary roads | 2026-12 | Alignment rule, corridors, place names | ODbL 1.0 |
+
+Every figure with its source: `data/reference/sandiego/operations_reference.yaml`,
+`README_station_data.md`, `planning_context.md` and `committed_projects_research.yaml`.
+
+## Real-time feeds (web map only)
+
+The web map can show live vehicle positions from WMATA, BART, MTS and, through the
+development server, Caltrain, Muni, VTA and SMART (511.org). The visitor's browser fetches
+them directly from the operator. They are never stored, never committed and play no part in
+any result.
+
 ## Legacy inputs carried forward from v1 (`data/reference/dc/legacy/`)
 
 These v1 inputs came from open-data portals whose endpoints have since changed, so
@@ -94,5 +118,9 @@ carried forward.
 5. **Cost reference class.** US heavy-rail projects are few, especially at grade
    (only the two Silver Line phases) and elevated (Honolulu, Miami). The intervals
    are wide by design; AACE Class 5 accuracy is −50%/+100%.
-6. **Purple Line run times** are modeled, not scheduled; the line is not yet in
+6. **San Diego.** Two large groups are missing from LODES there: about 109,000 uniformed
+   personnel at Navy and Marine Corps bases, and workers who live in Mexico. San Ysidro
+   station (13,500 boardings a weekday, mostly people crossing the border) is therefore
+   excluded from validation.
+7. **Purple Line run times** are modeled, not scheduled; the line is not yet in
    revenue service.

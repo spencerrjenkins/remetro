@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-12T04:39:32+00:00",
+ "generated_utc": "2026-12-12T17:52:51+00:00",
  "region": {
   "id": "bayarea",
   "name": "San Francisco Bay Area (nine counties)",
@@ -18,6 +18,58 @@
     38.549136
    ]
   ],
+  "timezone": "America/Los_Angeles",
+  "live": [
+   {
+    "id": "bart",
+    "name": "BART",
+    "kind": "bart_etd",
+    "url": "https://api.bart.gov/api/etd.aspx?cmd=etd&orig=ALL&json=y",
+    "key_param": "key",
+    "public_key": "MW9S-E7SL-26DU-VV8V",
+    "id_prefix": "BART_"
+   },
+   {
+    "id": "caltrain",
+    "name": "Caltrain",
+    "kind": "gtfs_rt",
+    "url": "https://api.511.org/transit/vehiclepositions?agency=CT",
+    "key_param": "api_key",
+    "key_url": "https://511.org/open-data/token",
+    "cors": false,
+    "id_prefix": "CT_"
+   },
+   {
+    "id": "muni",
+    "name": "Muni Metro",
+    "kind": "gtfs_rt",
+    "url": "https://api.511.org/transit/vehiclepositions?agency=SF",
+    "key_param": "api_key",
+    "key_url": "https://511.org/open-data/token",
+    "cors": false,
+    "id_prefix": "MUNI_"
+   },
+   {
+    "id": "vta",
+    "name": "VTA light rail",
+    "kind": "gtfs_rt",
+    "url": "https://api.511.org/transit/vehiclepositions?agency=SC",
+    "key_param": "api_key",
+    "key_url": "https://511.org/open-data/token",
+    "cors": false,
+    "id_prefix": "VTA_"
+   },
+   {
+    "id": "smart",
+    "name": "SMART",
+    "kind": "gtfs_rt",
+    "url": "https://api.511.org/transit/vehiclepositions?agency=SA",
+    "key_param": "api_key",
+    "key_url": "https://511.org/open-data/token",
+    "cors": false,
+    "id_prefix": "SMART_"
+   }
+  ],
   "validation_labels": {
    "od": "BART average weekday station-to-station trips, 2025 (fare gates; afcweb.bart.gov)",
    "station_counts": [
@@ -35,6 +87,9 @@
   {
    "id": "bayrail",
    "title": "Bay Area rail (BART, Caltrain, Muni Metro, VTA light rail, SMART)",
+   "mode": "heavy_rail",
+   "budget_musd": null,
+   "new_route_km": 0.0,
    "kind": "baseline",
    "weekday_trips": 318949.9999999998,
    "capex_p50_musd": 171037.28330240818,
@@ -48,6 +103,9 @@
   {
    "id": "bayrail_committed",
    "title": "Bay Area rail + committed projects (BART Silicon Valley II, VTA Eastridge, SMART Healdsburg)",
+   "mode": "heavy_rail",
+   "budget_musd": null,
+   "new_route_km": 0.0,
    "kind": "baseline",
    "weekday_trips": 322412.47273497627,
    "capex_p50_musd": 0.0,
@@ -74,6 +132,9 @@
   {
    "id": "expansion_10B",
    "title": "remetro expansion_10B (greedy, seed 51)",
+   "mode": "heavy_rail",
+   "budget_musd": 10000.0,
+   "new_route_km": 24.745911146391677,
    "kind": "expansion",
    "weekday_trips": 348330.6454719667,
    "capex_p50_musd": 9867.6624007221,
@@ -106,6 +167,9 @@
   {
    "id": "expansion_10B_tripsobj",
    "title": "remetro expansion_10B_tripsobj (greedy, seed 51)",
+   "mode": "heavy_rail",
+   "budget_musd": 10000.0,
+   "new_route_km": 24.745911146391677,
    "kind": "expansion",
    "weekday_trips": 348330.6454719667,
    "capex_p50_musd": 9867.6624007221,
@@ -138,6 +202,9 @@
   {
    "id": "expansion_25B",
    "title": "remetro expansion_25B (greedy, seed 37)",
+   "mode": "heavy_rail",
+   "budget_musd": 25000.0,
+   "new_route_km": 36.569755332683876,
    "kind": "expansion",
    "weekday_trips": 352304.61132289836,
    "capex_p50_musd": 24919.268692006448,
@@ -170,6 +237,9 @@
   {
    "id": "expansion_25B_tripsobj",
    "title": "remetro expansion_25B_tripsobj (sa, seed 73)",
+   "mode": "heavy_rail",
+   "budget_musd": 25000.0,
+   "new_route_km": 47.43169889380816,
    "kind": "expansion",
    "weekday_trips": 353530.4476433511,
    "capex_p50_musd": 24045.909251884128,
@@ -202,6 +272,9 @@
   {
    "id": "expansion_50B",
    "title": "remetro expansion_50B (greedy, seed 101)",
+   "mode": "heavy_rail",
+   "budget_musd": 50000.0,
+   "new_route_km": 99.31507016133828,
    "kind": "expansion",
    "weekday_trips": 366311.1028700401,
    "capex_p50_musd": 49999.02995908646,
@@ -234,6 +307,9 @@
   {
    "id": "expansion_50B_tripsobj",
    "title": "remetro expansion_50B_tripsobj (alns, seed 73)",
+   "mode": "heavy_rail",
+   "budget_musd": 50000.0,
+   "new_route_km": 101.72265405369549,
    "kind": "expansion",
    "weekday_trips": 361436.620315615,
    "capex_p50_musd": 49866.31684852449,
@@ -266,6 +342,9 @@
   {
    "id": "greenfield",
    "title": "remetro greenfield (alns, seed 23)",
+   "mode": "heavy_rail",
+   "budget_musd": 171037.28330240818,
+   "new_route_km": 206.69532102655882,
    "kind": "greenfield",
    "weekday_trips": 430454.01359758317,
    "capex_p50_musd": 169889.9449414955,
@@ -298,6 +377,9 @@
   {
    "id": "greenfield_tripsobj",
    "title": "remetro greenfield_tripsobj (sa, seed 37)",
+   "mode": "heavy_rail",
+   "budget_musd": 171037.28330240818,
+   "new_route_km": 168.5464136075204,
    "kind": "greenfield",
    "weekday_trips": 427047.1965773151,
    "capex_p50_musd": 169318.4920584342,
@@ -449,8 +531,11 @@
   "walk_speed_kmh": 4.8,
   "transfer_penalty_min": 10,
   "train_capacity_pax": 805,
+  "design_mode": "heavy_rail",
+  "share_track": "same_mode",
   "peak_hour_share": 0.12,
-  "discount_rate": 0.07
+  "discount_rate": 0.07,
+  "annualization_days": 300
  },
  "sources": [
   {
@@ -537,21 +622,6 @@
    "description": "LEHD LODES8 2024 CA: OD, workplace in state, residence out of state",
    "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
    "url": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_aux_JT01_2024.csv.gz"
-  },
-  {
-   "description": "LEHD LODES8 2024 DC: OD, workplace in state, residence out of state",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/dc/od/dc_od_aux_JT01_2024.csv.gz"
-  },
-  {
-   "description": "LEHD LODES8 2024 MD: OD, workplace in state, residence out of state",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/md/od/md_od_aux_JT01_2024.csv.gz"
-  },
-  {
-   "description": "LEHD LODES8 2024 VA: OD, workplace in state, residence out of state",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/va/od/va_od_aux_JT01_2024.csv.gz"
   },
   {
    "description": "TIGER area hydrography county 06001",
@@ -669,96 +739,6 @@
    "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06113_areawater.zip"
   },
   {
-   "description": "TIGER area hydrography county 11001",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_11001_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 24003",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_24003_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 24009",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_24009_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 24017",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_24017_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 24021",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_24021_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 24027",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_24027_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 24031",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_24031_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 24033",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_24033_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 51013",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51013_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 51059",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51059_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 51107",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51107_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 51153",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51153_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 51179",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51179_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 51510",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51510_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 51600",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51600_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 51610",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51610_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 51683",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51683_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 51685",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51685_areawater.zip"
-  },
-  {
    "description": "Cartographic boundary bg (CA) 2024",
    "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
    "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_06_bg_500k.zip"
@@ -774,51 +754,6 @@
    "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_06_tract_500k.zip"
   },
   {
-   "description": "Cartographic boundary bg (DC) 2024",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_11_bg_500k.zip"
-  },
-  {
-   "description": "Cartographic boundary place (DC) 2024",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_11_place_500k.zip"
-  },
-  {
-   "description": "Cartographic boundary tract (DC) 2024",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_11_tract_500k.zip"
-  },
-  {
-   "description": "Cartographic boundary bg (MD) 2024",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_24_bg_500k.zip"
-  },
-  {
-   "description": "Cartographic boundary place (MD) 2024",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_24_place_500k.zip"
-  },
-  {
-   "description": "Cartographic boundary tract (MD) 2024",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_24_tract_500k.zip"
-  },
-  {
-   "description": "Cartographic boundary bg (VA) 2024",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_51_bg_500k.zip"
-  },
-  {
-   "description": "Cartographic boundary place (VA) 2024",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_51_place_500k.zip"
-  },
-  {
-   "description": "Cartographic boundary tract (VA) 2024",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_51_tract_500k.zip"
-  },
-  {
    "description": "Cartographic boundary counties 2024",
    "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
    "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_500k.zip"
@@ -827,81 +762,6 @@
    "description": "2020 Census blocks with POP20 (CA)",
    "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
    "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_06_tabblock20.zip"
-  },
-  {
-   "description": "2020 Census blocks with POP20 (DC), cpg component (from v1 project)",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_11_tabblock20.zip"
-  },
-  {
-   "description": "2020 Census blocks with POP20 (DC), dbf component (from v1 project)",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_11_tabblock20.zip"
-  },
-  {
-   "description": "2020 Census blocks with POP20 (DC), prj component (from v1 project)",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_11_tabblock20.zip"
-  },
-  {
-   "description": "2020 Census blocks with POP20 (DC), shp component (from v1 project)",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_11_tabblock20.zip"
-  },
-  {
-   "description": "2020 Census blocks with POP20 (DC), shx component (from v1 project)",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_11_tabblock20.zip"
-  },
-  {
-   "description": "2020 Census blocks with POP20 (MD), cpg component (from v1 project)",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_24_tabblock20.zip"
-  },
-  {
-   "description": "2020 Census blocks with POP20 (MD), dbf component (from v1 project)",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_24_tabblock20.zip"
-  },
-  {
-   "description": "2020 Census blocks with POP20 (MD), prj component (from v1 project)",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_24_tabblock20.zip"
-  },
-  {
-   "description": "2020 Census blocks with POP20 (MD), shp component (from v1 project)",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_24_tabblock20.zip"
-  },
-  {
-   "description": "2020 Census blocks with POP20 (MD), shx component (from v1 project)",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_24_tabblock20.zip"
-  },
-  {
-   "description": "2020 Census blocks with POP20 (VA), cpg component (from v1 project)",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_51_tabblock20.zip"
-  },
-  {
-   "description": "2020 Census blocks with POP20 (VA), dbf component (from v1 project)",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_51_tabblock20.zip"
-  },
-  {
-   "description": "2020 Census blocks with POP20 (VA), prj component (from v1 project)",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_51_tabblock20.zip"
-  },
-  {
-   "description": "2020 Census blocks with POP20 (VA), shp component (from v1 project)",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_51_tabblock20.zip"
-  },
-  {
-   "description": "2020 Census blocks with POP20 (VA), shx component (from v1 project)",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_51_tabblock20.zip"
   }
  ]
 }

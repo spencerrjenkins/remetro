@@ -1,0 +1,196 @@
+# San Diego County rail: sourced operating parameters for the sketch-planning model.
+# Network: MTS San Diego Trolley (light rail: Blue, Orange, Green, Copper), NCTD SPRINTER
+# (hybrid rail, NTD mode YR), NCTD COASTER (commuter rail, NTD mode CR).
+# Excluded: heritage Silver line, Amtrak Pacific Surfliner.
+# All sources fetched 2026-12-12.  DERIVED = computed here from sourced values;
+# ASSUMPTION = not directly sourced.  pdf_page = page index of the PDF file as fetched.
+# MTS and NCTD both use a July 1 - June 30 fiscal year; NTD report_year N = agency FY N
+# (confirmed: NTD 2025 LR UPT 42,654,274 vs MTS FY2025 42,594,791; NTD YR/CR = NCTD FY2025 ACFR).
+
+meta:
+  access_date: 2026-12-12
+  ntd_ids: {MTS: "90026", NCTD: "90030"}
+  currency: nominal USD unless stated
+  cpi:
+    series: CPI-U US city average, all items, NSA, annual averages (CUUR0000SA0)
+    values: {2018: 251.107, 2019: 255.657, 2020: 258.811, 2022: 292.655, 2024: 313.689, 2025: 321.943}
+    source_url: https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=2018&endyear=2026&annualaverage=true
+
+# ---------------------------------------------------------------------------
+# 1. Average weekday ridership (all are unlinked boardings)
+# ---------------------------------------------------------------------------
+weekday_ridership:
+  MTS_Trolley:
+    definition: >-
+      Unlinked boardings (APC); a change between Trolley lines counts again.  The MTS Policy 42
+      figure for FY2025 equals the NTD "Average Typical Weekday" UPT exactly.
+    fy2026: {avg_weekday: 123201, annual: 41993507, change: "-3.8% weekday, -1.4% annual"}
+    fy2025: {avg_weekday: 128083, annual: 42593571}
+    fy2024: {avg_weekday: 121002, annual: 39648454}
+    fy2023: {avg_weekday: 109568, annual: 36046304}
+    fy2019: {avg_weekday: 114624, annual: 37274030}     # Blue, Orange, Green only; pre Mid-Coast extension
+    fy2018: {avg_weekday: 113370, annual: 36979119}
+    source_urls:
+      fy2026: https://www.sdmts.com/sites/default/files/attachments/fy2026-annual-performance-monitoring-report.pdf     # pdf_page 1; shows FY2025 and FY2026
+      fy2023_2025: https://www.sdmts.com/sites/default/files/attachments/fy2025-annual-performance-monitoring-report.pdf   # pdf_page 1 (5-column table FY18, FY19, FY23, FY24, FY25)
+      fy2019: https://www.sdmts.com/sites/default/files/attachments/fy19_annual_service_performance_monitoring_report_route_statistics.pdf
+    confidence: high
+    by_line_sandag_2025:     # SANDAG State of the Commute, year label 2025 as published
+      Blue: 77947
+      Green: 25305
+      Orange: 20222          # 19,972 in the companion by-route table mn5c-i2gt
+      Copper: 1997
+      source_url: https://opendata.sandag.org/resource/6wwi-ndg8.csv
+      note: "Lines sum to 125,471; the SANDAG and MTS averaging periods differ."
+  NCTD_SPRINTER:
+    definition: Unlinked boardings (single line, so about equal to linked SPRINTER trips)
+    fy2025: {avg_weekday: 5892, annual: 1876403}        # NTD average typical weekday
+    fy2024: {avg_weekday: 5761, annual: 1822849}
+    fy2019: {avg_weekday: 7728, annual: 2408962, note: "weekday = FY2019 year to date through Q2 (Jul-Dec 2018); no full-year weekday figure found"}
+    recent_months: {aug_2025: 5127, feb_2026: 5082}     # -11% and -10% on the prior year: FY2026 is falling
+    confidence: {fy2025: high, fy2019: medium}
+  NCTD_COASTER:
+    definition: Unlinked boardings (single line)
+    fy2025: {avg_weekday: 2758, annual: 927557}
+    fy2024: {avg_weekday: 2521, annual: 852993}
+    fy2019: {avg_weekday: 5026, annual: 1408677, note: "weekday = FY2019 year to date through Q2 (Jul-Dec 2018)"}
+    recent_months: {aug_2025: 3312, feb_2026: 2693}     # +10% and +12% on the prior year
+    confidence: {fy2025: high, fy2019: medium}
+  nctd_source_urls:
+    fy2024_fy2025: "https://data.transportation.gov/resource/wwdp-t4re.csv (NTD Service by Mode and Time Period; time_period 'Average Typical Weekday')"
+    fy2025_annual_cross_check: https://d4lp5oxce4dvw.cloudfront.net/wp-content/uploads/FY2025-NCTD-Annual-Comprehensive-Financial-Report.pdf
+    fy2019_weekday: https://lfportal.nctd.org/WebLink/0/edoc/124485/Transit%20Operations%20Quarterly%20Report%20Q2-FY19.pdf   # pdf_page 9
+    aug_2025: https://lfportal.nctd.org/WebLink/0/edoc/245220/Board%20Agenda%20Packet%20-%20October%2023,%202025.pdf
+    feb_2026: https://d4lp5oxce4dvw.cloudfront.net/wp-content/uploads/Board-Agenda-Packet-April-16-2026-REVISED.pdf
+
+# ---------------------------------------------------------------------------
+# 2. NTD operating expense and service
+# ---------------------------------------------------------------------------
+ntd:
+  datasets:
+    ts21: "https://data.transportation.gov/resource/npsm-38gk.csv?$where=ntd_id in('90026','90030') AND mode in('LR','YR','CR') AND report_year in('2019','2024','2025')"
+    service: "https://data.transportation.gov/resource/wwdp-t4re.csv?$where=_5_digit_ntd_id in('90026','90030') AND mode in('LR','YR','CR') AND report_year in('2024','2025')"
+  note: "VRH = vehicle (passenger-car) revenue hours.  opex_per_vrh and vrh_per_train_hour are DERIVED."
+  MTS_LR:
+    fy2025: {opex: 150259507, vrh: 685415, vrm: 12265920, upt: 42654274, pmt: 273848800, voms: 114, train_revenue_hours: 250263, trains_in_peak: 38, opex_per_vrh: 219.2, vrh_per_train_hour: 2.74}
+    fy2024: {opex: 141969351, vrh: 668761, upt: 39649485, voms: 114, train_revenue_hours: 232211, opex_per_vrh: 212.3}
+    fy2019: {opex: 86423252, vrh: 487132, upt: 37293757, voms: 103, opex_per_vrh: 177.4}
+  NCTD_YR_SPRINTER:
+    fy2025: {opex: 34770750, vrh: 22864, vrm: 502875, upt: 1876403, pmt: 12659004, voms: 4, train_revenue_hours: 22808, trains_in_peak: 4, opex_per_vrh: 1520.8, vrh_per_train_hour: 1.00}
+    fy2024: {opex: 33300302, vrh: 23961, upt: 1822849, voms: 8, train_revenue_hours: 23296, opex_per_vrh: 1389.8}
+    fy2019: {opex: 21525239, vrh: 31689, upt: 2408962, voms: 8, opex_per_vrh: 679.3}
+    note: "One NTD 'vehicle' is one whole DMU set; FY2025 trains were single DMUs, hence the high cost per VRH."
+  NCTD_CR_COASTER:
+    fy2025: {opex: 39715756, vrh: 43112, vrm: 1403024, upt: 927557, pmt: 25716924, voms: 26, train_revenue_hours: 12199, trains_in_peak: 5, opex_per_vrh: 921.2, vrh_per_train_hour: 3.53}
+    fy2024: {opex: 37880552, vrh: 49292, upt: 852993, voms: 30, train_revenue_hours: 12274, opex_per_vrh: 768.5}
+    fy2019: {opex: 19643067, vrh: 40454, upt: 1408677, voms: 24, opex_per_vrh: 485.6}
+
+# ---------------------------------------------------------------------------
+# 3. Capacity and service levels
+# ---------------------------------------------------------------------------
+capacity:
+  trolley:
+    planning_load_per_lrv: 120
+    planning_load_definition: "MTS 'Commute' capacity of the S70 and S70US car (seated 64 / 60)"
+    planning_load_source_url: https://www.sdmts.com/sites/default/files/attachments/LRVFactSheetFebruary2015.pdf
+    planning_load_confidence: "high for S70/S70US; the S700 (58 seats) is the same 80-ft class but has no MTS commute figure"
+    manufacturer_s700: {seats: 58, total: 184, source_url: "https://assets.new.siemens.com/siemens/assets/api/uuid:7cffff9c-d96d-4493-8528-4b1f0594a6d5/San-Diego-S700-Data-Sheet_original.pdf"}
+    policy_maximum_load_factor: 3.0      # MTS Policy 42 (2016), light rail: no more than 20% of trips exceed it; 3.0 x 58-60 seats = about 175-180 per car (DERIVED)
+    policy_source_url: https://www.sdmts.com/sites/default/files/policy.42.transit_service_eval_and_adjustment.pdf
+    max_cars_per_train: 3                # 240-ft downtown blocks hold three 80-ft cars
+    max_cars_source_url: https://en.wikipedia.org/wiki/San_Diego_Trolley
+  headways_min:                          # current service, SANDAG 2025 Regional Plan Appendix A service table (peak / off-peak)
+    Blue: {peak: "7.5 (San Ysidro-downtown core) / 15", offpeak: "7.5 / 15"}
+    Orange: {peak: 15, offpeak: 15}
+    Green: {peak: 15, offpeak: 15}
+    Copper: {peak: 15, offpeak: 15}
+    SPRINTER: {peak: 30, offpeak: 30}
+    COASTER: {peak: "30-45", offpeak: "120-180"}
+    planned_2035: {Blue: 7.5, Orange: 7.5, Green: 7.5, Copper: 15, SPRINTER: "10/20"}
+    source_url: https://www.sandag.org/-/media/SANDAG/Documents/PDF/planning/2025-regional-plan/chapters-and-appendices/2025-regional-plan-appendix-a.pdf   # pdf_page 153
+  downtown_trunk:
+    scheduled_c_street_tph_per_direction: 12   # DERIVED: Blue 8 + Orange 4
+    scheduled_shared_blue_green_tph: "8-12 (Blue 4-8 + Green 4), north of Santa Fe Depot; DERIVED"
+    simulated_feasible_tph: 24           # on shared track with Airport Line: 2.5-min average headway, 100% on-time in simulation
+    simulated_scenarios_tph: [20, 24, 24]
+    simulation_source_url: https://www.sandag.org/-/media/SANDAG/Documents/PDF/projects-and-programs/transit/airport-transit-connection/atc-concept-study-addendum-2026-09-11.pdf   # pdf_page 134
+    caveat: >-
+      The simulation did not include a traffic analysis of at-grade crossings, which SANDAG says is still
+      needed.  No published C Street maximum was found; treat 24 tph as an optimistic upper bound.
+      "Shared territory" is the study's term; the source does not say the figure is per direction.
+
+# ---------------------------------------------------------------------------
+# 4. Rolling stock prices
+# ---------------------------------------------------------------------------
+rolling_stock_costs:
+  trolley_s700:
+    contract: MTS Doc. L1449.0-18, Siemens, 25 base + up to 22 option low-floor LRVs, not to exceed $219,098,482.30 (board award 2019-06-13)
+    per_car_musd_2019: 4.66              # DERIVED 219.098 / 47
+    per_car_musd_2025: 5.87              # DERIVED x CPI 321.943/255.657 = 1.259
+    source_url: https://www.sdmts.com/sites/default/files/2019-07-25_board_agenda_and_materials.pdf   # pdf_page 15 (June 13, 2019 minutes, item 34)
+    caveat: "Contract ceiling; whether it holds escalation, tax or spares is not stated, so CPI uplift may overstate. Muni S200 was $4.5M in 2025$ (bayarea file)."
+  coaster:
+    coaches: {cab_car: 3924590, coach: 3503828, year: 2020, note: "base order of 11 Bombardier bi-levels, total $42,542,065; option prices $3,501,033 / $3,028,965", source_url: "https://lfportal.nctd.org/weblink/0/edoc/183946/15%20Bi-level%20Cars.pdf"}
+    locomotives: {total: 37138897, count: 5, each: 7427779, year: 2018, source_url: "https://lfportal.nctd.org/weblink/0/edoc/103553/010%20Agreement%20for%20Purchase%20of%20Locomotives.pdf"}
+    per_car_incl_locomotive_musd_2025: 6.9   # DERIVED: (1 cab + 3 coaches = $14.44M x 1.244 + 1 locomotive $7.43M x 1.282) / 4 cars = 6.87
+    fleet: "9 Siemens locomotives, 34 bi-level coaches (NCTD FY2027 budget)"
+  sprinter:
+    fleet_dmu_sets: 12
+    fleet_replacement_musd: {low: 120, high: 229, note: "depends on technology (hydrogen or electric); fleet reaches end of life in 2033; unfunded"}
+    cip_line_item_musd: 157.5            # FY2027-FY2031 unconstrained capital need, 'SPRINTER fleet replacements'
+    per_dmu_set_musd: {low: 10.0, cip: 13.1, high: 19.1}    # DERIVED: totals / 12 sets (assumes one-for-one replacement)
+    source_url: https://d4lp5oxce4dvw.cloudfront.net/wp-content/uploads/FY27-Budget-Document.pdf   # pdf_page 103 (range), pdf_page 101 (line item)
+    fleet_source_url: https://d4lp5oxce4dvw.cloudfront.net/wp-content/uploads/FY2025-NCTD-Annual-Comprehensive-Financial-Report.pdf
+  heavy_rail_borrowed: "BART car price; see data/reference/bayarea/operations_reference.yaml (rolling_stock_costs.bart)"
+
+not_found:
+  - "COASTER/SPRINTER full-FY2019 and full-FY2026 average weekday boardings"
+  - "A published linked-trip or boardings-per-linked-trip ratio for San Diego rail (so no boardings_per_entry)"
+  - "An official maximum throughput for the C Street trunk"
+  - "An itemised per-car S700 price (only the contract ceiling)"
+
+# ---------------------------------------------------------------------------
+# model_targets — the values remetro uses (same schema as every region; read by
+# remetro.reference).  Each value restates or combines sourced figures above.
+# ---------------------------------------------------------------------------
+model_targets:
+  ridership:
+    # FY2025: Trolley 128,083 + SPRINTER 5,892 + COASTER 2,758
+    weekday_entries: 136733
+    period: FY2025 (Jul 2024 - Jun 2025), all three systems
+    source_url: see weekday_ridership (this file)
+    definition: >-
+      Sum of average-weekday UNLINKED BOARDINGS.  A change between Trolley lines, or between
+      systems, counts again, so this OVERSTATES linked rail trips (upper bound).  It also
+      includes residents of Mexico and visitors, whom LODES-based demand does not contain
+      (San Ysidro alone: about 13,400 boardings; planning_context.md).
+    sensitivity:
+      fy2019_sum: 127378      # Trolley 114,624 + SPRINTER 7,728 + COASTER 5,026 (NCTD: Jul-Dec 2018)
+      fy2026_trolley_fy2025_nctd: 131851   # 123,201 + 5,892 + 2,758 (no FY2026 NCTD weekday average found)
+  # No boardings_per_entry: no linked-trip statistic found.
+  operations:
+    default:                  # design mode = light rail (San Diego Trolley), NTD 2025
+      om_usd_per_vehicle_revenue_hour: 219.0     # $150,259,507 / 685,415
+      vrh_target_existing_network: 685415
+      cars_per_train: 3       # NTD 2025: 685,415 car hours / 250,263 train hours = 2.74; platform and block limit = 3
+      car_musd: {p50: 5.9, p80: 7.1}             # S700: $219.1M / 47 = $4.66M (2019) x1.26 CPI; p80 = x1.2 (ASSUMPTION, as in bayarea)
+      spare_ratio: 0.20
+    modes:
+      commuter_rail:          # COASTER, NTD 2025
+        om_usd_per_vehicle_revenue_hour: 921.0   # $39,715,756 / 43,112
+        vrh_target_existing_network: 43112
+        cars_per_train: 4     # 43,112 / 12,199 = 3.5 passenger cars per train; rounded up
+        car_musd: {p50: 6.9, p80: 8.3}           # cab + 3 coaches + locomotive, per passenger car, 2025 $
+        spare_ratio: 0.20
+      hybrid_rail:            # SPRINTER, NTD 2025; one "car" = one whole DMU set
+        om_usd_per_vehicle_revenue_hour: 1521.0  # $34,770,750 / 22,864
+        vrh_target_existing_network: 22864
+        cars_per_train: 1     # 22,864 / 22,808 = 1.0 (NTD counts one DMU set as one vehicle)
+        car_musd: {p50: 13.1, p80: 19.1}         # per DMU set: NCTD replacement $157.5M / 12; high estimate $229M / 12
+        spare_ratio: 0.20
+      heavy_rail:             # ASSUMPTION: hypothetical metro, none exists here; all values borrowed from BART
+        om_usd_per_vehicle_revenue_hour: 412.0   # BORROWED: BART + eBART NTD 2025 (bayarea/operations_reference.yaml)
+        cars_per_train: 4     # ASSUMPTION: short train for San Diego-scale demand (BART runs 6.8)
+        car_musd: {p50: 4.4, p80: 5.3}           # BORROWED: BART 2020 order in 2025 $
+        spare_ratio: 0.20
+        # no vrh_target_existing_network: there is no existing heavy rail to calibrate to

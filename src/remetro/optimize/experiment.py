@@ -27,7 +27,7 @@ import pandas as pd
 from scipy import stats
 
 from .. import paths
-from ..config import Cfg, resolve_network
+from ..config import Cfg, design_mode, resolve_network
 from ..cost import CostModel
 from ..model import ChoiceParams, Universe
 from .algorithms import run_algorithm
@@ -51,6 +51,18 @@ def scenario_specs(cfg: Cfg, U: Universe | None = None) -> list[dict]:
                 "budget_musd": float(b) * 1000,
             }
         )
+    # Expansions with another technology (design.alternatives), e.g. a metro in a light-rail region
+    for alt in sc["expansion"].get("alternatives") or []:
+        for b in alt["budgets_busd"]:
+            specs.append(
+                {
+                    "name": f"expansion_{alt['id']}_{int(b)}B",
+                    "kind": "expansion",
+                    "mode": alt["mode"],
+                    "base": resolve_network(cfg, alt.get("base_network", sc["expansion"]["base_network"])),
+                    "budget_musd": float(b) * 1000,
+                }
+            )
     g = sc["greenfield"]
     baseline = resolve_network(cfg, g["baseline_network"])
     specs.append(
@@ -79,6 +91,9 @@ def greenfield_max_line_km(cfg: Cfg, baseline: str) -> float:
 
 def build_problem(cfg: Cfg, U: Universe, params: ChoiceParams, spec: dict) -> Problem:
     nets = paths.PROCESSED / "networks"
+    if spec.get("mode", design_mode(cfg)) != design_mode(cfg):
+        U = U.for_mode(spec["mode"])
+        cfg = U.cfg.override("optimize.objective", cfg.optimize.get("objective", "user_benefit"))
     if spec["kind"] == "expansion":
         base = json.loads((nets / f"{spec['base']}.json").read_text())
         P = Problem(U, params, CostModel(U, sunk_existing=True), base["lines"], spec["budget_musd"], cfg)
@@ -332,6 +347,7 @@ def _export_best(cfg: Cfg, runs: pd.DataFrame, specs: list[dict], primary: str, 
             net = name_network(cfg, net)
             net["design"] = {
                 "scenario": spec["name"],
+                "mode": P.cfg.design.get("mode", "heavy_rail"),
                 "objective": objective,
                 "algorithm": row["algorithm"],
                 "seed": int(row["seed"]),

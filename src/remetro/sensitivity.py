@@ -26,7 +26,7 @@ import pandas as pd
 from scipy import stats
 
 from . import paths
-from .config import Cfg
+from .config import Cfg, network_mode
 from .model import ChoiceParams, Universe
 from .network.skim import Weights
 
@@ -200,10 +200,11 @@ def run_sensitivity(cfg: Cfg, force: bool = False) -> pd.DataFrame:
                 if grp in cp:
                     _p80(cp[grp])
         for name, nj in nets.items():
-            net = U.compile_json(nj)
-            ob = U.objective_fast(net, params)
+            Um = U.for_mode(network_mode(cfg, nj))
+            net = Um.compile_json(nj)
+            ob = Um.objective_fast(net, params)
             trips, low = ob.trips, ob.low_wage
-            capex = CostModel(U, cp, sunk_existing=not is_replacement(cfg, name)).capex(net)
+            capex = CostModel(Um, cp, sunk_existing=not is_replacement(cfg, name)).capex(net)
             rows.append(
                 {
                     "case": case["case"],

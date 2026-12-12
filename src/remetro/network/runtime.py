@@ -20,7 +20,7 @@ import numpy as np
 from scipy.optimize import least_squares
 
 from .. import paths
-from ..config import Cfg
+from ..config import Cfg, design_alternatives
 
 log = logging.getLogger(__name__)
 
@@ -41,7 +41,11 @@ def run_time_s(
 def params_from_cfg(cfg: Cfg) -> dict:
     fitted = paths.PROCESSED / "runtime_params.json"
     if fitted.exists():
-        return json.loads(fitted.read_text())["params"]
+        f = json.loads(fitted.read_text())
+        mode = cfg.design.get("mode", "heavy_rail")
+        if f.get("design_mode", mode) != mode:  # another technology (config.with_mode)
+            return f["by_mode"][mode]["params"]
+        return f["params"]
     r = cfg.runtime
     return {
         "vmax_kmh": r["vmax_kmh"],
@@ -89,6 +93,16 @@ def fit(d_m: np.ndarray, t_s: np.ndarray) -> dict:
     }
 
 
+def borrowed_fit(mode: str, region: str) -> dict:
+    """The run-time fit of ``mode`` in another region, for a technology this region does not
+    have yet (``design.alternatives.<mode>.runtime_from``)."""
+    f = json.loads((paths.DATA / "processed" / region / "runtime_params.json").read_text())
+    r = dict(f.get("by_mode", {}).get(mode) or f)
+    r.pop("by_mode", None)
+    r["borrowed_from"] = region
+    return r
+
+
 def calibrate_runtime(cfg: Cfg, force: bool = False) -> None:
     out = paths.PROCESSED / "runtime_params.json"
     if out.exists() and not force:
@@ -109,6 +123,9 @@ def calibrate_runtime(cfg: Cfg, force: bool = False) -> None:
         seg = seg[seg["mode"] == mode]
     res = fit(seg["track_m"].to_numpy(), seg["sched_s"].to_numpy())
     res["circuity_track_over_crowfly"] = float(np.median(seg["track_m"] / seg["crow_m"]))
+    for m, alt in design_alternatives(cfg).items():
+        if m not in by_mode:
+            by_mode[m] = borrowed_fit(m, alt["runtime_from"])
     if by_mode:
         res["design_mode"] = mode
         res["by_mode"] = by_mode

@@ -1,5 +1,42 @@
 # Changelog
 
+## 2.2.0 — baseline and proposal; live map; San Diego case study
+
+### Web app
+- **"Network" is now the baseline and "Compare with" the proposal.** Every figure, table and
+  color follows *proposal − baseline*. Before, the roles were reversed: the comparison
+  network was treated as the baseline, so gains could show as losses. Old links still open
+  the same pair, in the new roles.
+- The panel has six tabs instead of eight, each written in plain language with a definition
+  for every measure: Overview, Lines, Trip, All plans, Sketch, Method.
+- Map: real track geometry for existing lines, lines that share track drawn side by side,
+  names and frequencies at line ends, whole-route view with stop times, cards for lines and
+  stations, new track highlighted, coloring by change, frequency or ridership.
+- Trains on the map: real positions where published (BART; WMATA and MTS with your own key;
+  511.org operators through the development server) and simulated trains elsewhere.
+- Fixed: the Bay Area's validation file contained `NaN`, which browsers reject, so its
+  validation charts never loaded.
+
+### San Diego
+- Third region, and the first smaller one: MTS Trolley, SPRINTER and COASTER. Light-rail
+  plans of $2B, $5B and $10B, heavy-rail metro plans of $10B and $20B, and a greenfield
+  network. See `docs/regions/sandiego.md`.
+- The model fits this region weakly (station r = 0.29), and the web app says so above the
+  figures. Use its results to compare plans, not as ridership forecasts.
+
+### Exports
+- GTFS feeds now give each line its own route type (light and commuter rail were labeled
+  as subway) and the region's time zone.
+
+### Method (Washington and Bay Area results are unchanged)
+- New lines can use the region's own technology or an alternative (`design.mode`,
+  `design.alternatives`).
+- Choice model: sign rule, applied only where the free estimate violates it.
+- Cross-validation on spatial blocks where a region has too few counties.
+- At-grade light rail may run in arterial medians (`alignment.street_running`).
+- `track_geometry.json` and the bundle's `geometry.json`; line and edge alignment in the
+  exported networks.
+
 ## 2.1.0 — multi-region method; San Francisco Bay Area case study
 
 The pipeline no longer assumes Washington. A region is one config file that inherits

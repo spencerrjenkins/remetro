@@ -10,6 +10,11 @@
    "id": "dc",
    "name": "Washington, DC metropolitan core",
    "metro_name": "Metrorail"
+  },
+  {
+   "id": "sandiego",
+   "name": "San Diego County",
+   "metro_name": "San Diego rail"
   }
  ]
 }

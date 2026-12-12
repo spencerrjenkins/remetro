@@ -1,0 +1,11 @@
+rail_weekday:
+  weekday_entries: 136733
+  period: FY2025 (Jul 2024 - Jun 2025), all three systems
+  source_url: see weekday_ridership (this file)
+  definition: 'Sum of average-weekday UNLINKED BOARDINGS.  A change between Trolley
+    lines, or between systems, counts again, so this OVERSTATES linked rail trips
+    (upper bound).  It also includes residents of Mexico and visitors, whom LODES-based
+    demand does not contain (San Ysidro alone: about 13,400 boardings; planning_context.md).'
+  sensitivity:
+    fy2019_sum: 127378
+    fy2026_trolley_fy2025_nctd: 131851

@@ -119,6 +119,30 @@ def out_of_network_tracts(cfg: Cfg) -> pd.Index:
 
 log = logging.getLogger(__name__)
 EPS = 1e-12
+# COVARIATES order: a longer rail trip cannot attract riders, and denser (paid, scarce
+# parking) workplaces cannot repel them.
+SIGNS = [(None, None), (None, 0.0), (None, None), (None, None), (0.0, None)]
+
+
+def cv_folds(
+    U: Universe, tracts: np.ndarray, tract_of_zone: np.ndarray, valid: np.ndarray, k: int = 10
+) -> tuple[np.ndarray, str]:
+    """Spatial cross-validation folds: one per county, or, where fewer than
+    ``choice.min_cv_counties`` counties hold tracts (a one-county metro would hold out
+    everything at once), ``k`` compact spatial blocks: k-means clusters of tract centroids."""
+    county = pd.Series(tracts).str.slice(0, 5).to_numpy()
+    n_min = int((U.cfg.get("choice") or {}).get("min_cv_counties", 5))
+    if len(np.unique(county[valid])) >= n_min:
+        return county, "leave-one-county-out"
+    from scipy.cluster.vq import kmeans2
+
+    n = np.maximum(np.bincount(tract_of_zone, minlength=len(tracts)), 1)
+    xy = np.column_stack(
+        [np.bincount(tract_of_zone, U.zones[c].to_numpy(float), len(tracts)) / n for c in ("x_res", "y_res")]
+    )
+    centres, _ = kmeans2(xy[valid] / 1000, k, minit="++", seed=0, iter=50)
+    d = np.linalg.norm(xy[:, None, :] / 1000 - centres[None], axis=2)
+    return np.char.add("block", d.argmin(1).astype(str)), f"leave-one-of-{k}-spatial-blocks-out"
 
 
 class Estimator:
@@ -142,7 +166,7 @@ class Estimator:
         self.n = obs["commuters"].fillna(0).to_numpy()
         self.y = obs["rail_obs" if "rail_obs" in obs else "rail_metro"].fillna(0).to_numpy()
         self.valid = (self.n > 0) & (self.F > 0)
-        self.county = pd.Series(tr_codes).str.slice(0, 5).to_numpy()
+        self.fold, self.cv_scheme = cv_folds(U, tr_codes, tr_idx, self.valid)
 
     def probs(self, beta: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         v = self.X @ beta
@@ -208,8 +232,14 @@ class Estimator:
 
     def fit(self, w: np.ndarray | None = None, x0: np.ndarray | None = None) -> np.ndarray:
         x0 = np.array([0.0, -0.05, 0.3, 2.0, 0.3]) if x0 is None else x0
-        res = minimize(lambda b: self.nll(b, w), x0, jac=True, method="L-BFGS-B", options={"maxiter": 500})
-        return res.x
+        opt = {"jac": True, "method": "L-BFGS-B", "options": {"maxiter": 500}}
+        x = minimize(lambda b: self.nll(b, w), x0, **opt).x
+        # Sign constraints are applied only where the free estimate violates them (rail used
+        # by well under 1% of commuters may not identify every coefficient), so they change
+        # nothing in a region whose data give the expected signs.
+        if any((lo is not None and v < lo) or (hi is not None and v > hi) for v, (lo, hi) in zip(x, SIGNS)):
+            x = minimize(lambda b: self.nll(b, w), x0, bounds=SIGNS, **opt).x
+        return x
 
     def predict_shares(self, beta: np.ndarray) -> np.ndarray:
         return self.probs(beta)[1]
@@ -291,10 +321,10 @@ def calibrate(cfg: Cfg, force: bool = False, n_boot: int | None = None) -> None:
 
     # Leave-one-county-out spatial CV
     cv_pred = np.full(est.nT, np.nan)
-    for c in np.unique(est.county[v]):
-        w = (est.county != c).astype(float)
+    for c in np.unique(est.fold[v]):
+        w = (est.fold != c).astype(float)
         b = est.fit(w, beta)
-        sel = est.county == c
+        sel = est.fold == c
         cv_pred[sel] = est.predict_shares(b)[sel]
     cvp = cv_pred[v]
     r2_cv = 1 - np.sum(wts * (obs - cvp) ** 2) / np.sum(wts * (obs - np.average(obs, weights=wts)) ** 2)
@@ -317,6 +347,8 @@ def calibrate(cfg: Cfg, force: bool = False, n_boot: int | None = None) -> None:
         "modeled_rail_commuters_baseline": model_commuters,
         "fit": {
             "n_tracts": int(v.sum()),
+            "cv_scheme": est.cv_scheme,
+            "sign_constrained": [c for c, b, s in zip(COVARIATES, beta, SIGNS) if b == 0.0 and s != (None, None)],
             "mean_nll": float(nll),
             "weighted_r2_in_sample": float(r2_w),
             "weighted_r2_leave_one_county_out": float(r2_cv),
@@ -387,8 +419,8 @@ def feeder_profile(cfg: Cfg, kms: tuple[float, ...] = (15.0, 25.0, 40.0, 60.0)) 
         # out of sample: leave-one-county-out likelihood and share R² (the selection criterion)
         v = est.valid
         cv = np.full(est.nT, np.nan)
-        for cty in np.unique(est.county[v]):
-            sel = est.county == cty
+        for cty in np.unique(est.fold[v]):
+            sel = est.fold == cty
             cv[sel] = est.predict_shares(est.fit((~sel).astype(float), beta))[sel]
         pc = np.clip(cv[v], EPS, 1 - EPS)
         y, n = est.y[v], est.n[v]

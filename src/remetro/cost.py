@@ -199,6 +199,9 @@ class CostModel:
                         target,
                         factor[g],
                     )
+        for g, mp in self.mode_params.items():  # a technology without an NTD total here
+            if g not in factor and mp.get("vrh_factor"):
+                factor[g] = float(mp["vrh_factor"])
         self.U._vrh_factor = factor
         return factor
 

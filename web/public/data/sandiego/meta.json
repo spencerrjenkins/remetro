@@ -1,0 +1,688 @@
+{
+ "generated_utc": "2026-12-12T17:52:41+00:00",
+ "region": {
+  "id": "sandiego",
+  "name": "San Diego County",
+  "metro_name": "San Diego rail",
+  "center": [
+   -117.15830309,
+   32.77109601
+  ],
+  "bounds": [
+   [
+    -117.37835,
+    32.54445997
+   ],
+   [
+    -116.97572699,
+    33.219553
+   ]
+  ],
+  "timezone": "America/Los_Angeles",
+  "live": [
+   {
+    "id": "mts",
+    "name": "San Diego Trolley",
+    "kind": "gtfs_rt",
+    "url": "https://realtime.sdmts.com/api/api/gtfs_realtime/vehicle-positions-for-agency/MTS.pb",
+    "key_param": "key",
+    "key_url": "https://www.sdmts.com/business-center/app-developers",
+    "id_prefix": "MTS_"
+   }
+  ],
+  "validation_labels": {
+   "od": null,
+   "station_counts": [
+    "San Diego Trolley average weekday boardings, FY2025 (mean of three service periods)",
+    "SPRINTER average weekday boardings, 2025",
+    "COASTER average weekday boardings, 2025 (estimates scaled from an FY2023 sample)"
+   ]
+  }
+ },
+ "roles": {
+  "existing": "sdrail",
+  "committed": "sdrail"
+ },
+ "networks": [
+  {
+   "id": "sdrail",
+   "title": "San Diego rail (MTS Trolley, SPRINTER, COASTER)",
+   "mode": "light_rail",
+   "budget_musd": null,
+   "new_route_km": 0.0,
+   "kind": "baseline",
+   "weekday_trips": 136732.9999999999,
+   "capex_p50_musd": 44642.5769697403,
+   "route_km": 203.47097609203203,
+   "user_benefit_musd_yr": 180.79422999355046,
+   "capex_full_replacement_musd": 44642.5769697403,
+   "om_musd_yr": 224.588181,
+   "jobs_45_all": 104855.41466316057,
+   "incremental": null
+  },
+  {
+   "id": "expansion_10B",
+   "title": "remetro expansion_10B (sa, seed 23)",
+   "mode": "light_rail",
+   "budget_musd": 10000.0,
+   "new_route_km": 32.440337021005156,
+   "kind": "expansion",
+   "weekday_trips": 249407.82664900034,
+   "capex_p50_musd": 9999.115317494641,
+   "route_km": 235.91131311303718,
+   "user_benefit_musd_yr": 335.1541099219594,
+   "capex_full_replacement_musd": 55095.1368944477,
+   "om_musd_yr": 331.46077442140677,
+   "jobs_45_all": 146485.47420902108,
+   "incremental": {
+    "comparator": "sdrail",
+    "weekday_trips": 112674.82664900043,
+    "om_musd_per_year": 106.87259342140678,
+    "user_benefit_musd_per_year": 154.35987992840893,
+    "transit_dependent_trips": 7939.970052209625,
+    "capex_musd": 9999.115317494641,
+    "annualized_cost_musd": 831.4069848562548,
+    "capital_sunk": false,
+    "usd_per_new_trip": 24.59605839750455,
+    "bcr": 0.18566103333266656,
+    "net_benefit_musd_per_year": -677.0471049278458,
+    "dominates_comparator": false,
+    "cig": {
+     "project_boardings_per_weekday": 143538.633732661,
+     "weighted_project_boardings": 154598.5472533784,
+     "transit_dependent_weight": 2.0,
+     "annualized_cost_per_project_boarding_usd": 19.30739163470885
+    }
+   }
+  },
+  {
+   "id": "expansion_10B_tripsobj",
+   "title": "remetro expansion_10B_tripsobj (sa, seed 23)",
+   "mode": "light_rail",
+   "budget_musd": 10000.0,
+   "new_route_km": 32.440337021005156,
+   "kind": "expansion",
+   "weekday_trips": 249407.82664900034,
+   "capex_p50_musd": 9999.115317494641,
+   "route_km": 235.91131311303718,
+   "user_benefit_musd_yr": 335.1541099219594,
+   "capex_full_replacement_musd": 55095.1368944477,
+   "om_musd_yr": 331.46077442140677,
+   "jobs_45_all": 146485.47420902108,
+   "incremental": {
+    "comparator": "sdrail",
+    "weekday_trips": 112674.82664900043,
+    "om_musd_per_year": 106.87259342140678,
+    "user_benefit_musd_per_year": 154.35987992840893,
+    "transit_dependent_trips": 7939.970052209625,
+    "capex_musd": 9999.115317494641,
+    "annualized_cost_musd": 831.4069848562548,
+    "capital_sunk": false,
+    "usd_per_new_trip": 24.59605839750455,
+    "bcr": 0.18566103333266656,
+    "net_benefit_musd_per_year": -677.0471049278458,
+    "dominates_comparator": false,
+    "cig": {
+     "project_boardings_per_weekday": 143538.633732661,
+     "weighted_project_boardings": 154598.5472533784,
+     "transit_dependent_weight": 2.0,
+     "annualized_cost_per_project_boarding_usd": 19.30739163470885
+    }
+   }
+  },
+  {
+   "id": "expansion_2B",
+   "title": "remetro expansion_2B (sa, seed 229)",
+   "mode": "light_rail",
+   "budget_musd": 2000.0,
+   "new_route_km": 6.780648972350679,
+   "kind": "expansion",
+   "weekday_trips": 185126.44847830728,
+   "capex_p50_musd": 1975.383985026434,
+   "route_km": 210.2516250643827,
+   "user_benefit_musd_yr": 244.9957307155077,
+   "capex_full_replacement_musd": 47031.848819052204,
+   "om_musd_yr": 318.7522782662977,
+   "jobs_45_all": 131898.92556797754,
+   "incremental": {
+    "comparator": "sdrail",
+    "weekday_trips": 48393.44847830737,
+    "om_musd_per_year": 94.16409726629772,
+    "user_benefit_musd_per_year": 64.20150072195725,
+    "transit_dependent_trips": 3415.1759002266663,
+    "capex_musd": 1975.383985026434,
+    "annualized_cost_musd": 237.30012360426372,
+    "capital_sunk": false,
+    "usd_per_new_trip": 16.345196238056534,
+    "bcr": 0.27054979890791636,
+    "net_benefit_musd_per_year": -173.09862288230647,
+    "dominates_comparator": false,
+    "cig": {
+     "project_boardings_per_weekday": 87258.97737063457,
+     "weighted_project_boardings": 94184.27347187794,
+     "transit_dependent_weight": 2.0,
+     "annualized_cost_per_project_boarding_usd": 9.064974583124203
+    }
+   }
+  },
+  {
+   "id": "expansion_2B_tripsobj",
+   "title": "remetro expansion_2B_tripsobj (alns, seed 11)",
+   "mode": "light_rail",
+   "budget_musd": 2000.0,
+   "new_route_km": 6.8096597428702275,
+   "kind": "expansion",
+   "weekday_trips": 173023.34241563227,
+   "capex_p50_musd": 1938.0261951603522,
+   "route_km": 210.28063583490223,
+   "user_benefit_musd_yr": 229.8810010499276,
+   "capex_full_replacement_musd": 46972.29186462175,
+   "om_musd_yr": 312.71725791410194,
+   "jobs_45_all": 124673.4704441293,
+   "incremental": {
+    "comparator": "sdrail",
+    "weekday_trips": 36290.34241563236,
+    "om_musd_per_year": 88.12907691410194,
+    "user_benefit_musd_per_year": 49.08677105637713,
+    "transit_dependent_trips": 2639.8809590195524,
+    "capex_musd": 1938.0261951603522,
+    "annualized_cost_musd": 228.5581634192394,
+    "capital_sunk": false,
+    "usd_per_new_trip": 20.993479091633493,
+    "bcr": 0.21476708738833494,
+    "net_benefit_musd_per_year": -179.47139236286228,
+    "dominates_comparator": false,
+    "cig": {
+     "project_boardings_per_weekday": 86783.5749684773,
+     "weighted_project_boardings": 93764.0651296306,
+     "transit_dependent_weight": 2.0,
+     "annualized_cost_per_project_boarding_usd": 8.778856425395373
+    }
+   }
+  },
+  {
+   "id": "expansion_5B",
+   "title": "remetro expansion_5B (alns, seed 51)",
+   "mode": "light_rail",
+   "budget_musd": 5000.0,
+   "new_route_km": 20.819570860336494,
+   "kind": "expansion",
+   "weekday_trips": 194284.36124697013,
+   "capex_p50_musd": 4916.1831719888505,
+   "route_km": 224.29054695236852,
+   "user_benefit_musd_yr": 257.0138292601008,
+   "capex_full_replacement_musd": 49885.34815517335,
+   "om_musd_yr": 292.9413023709847,
+   "jobs_45_all": 130510.19174300635,
+   "incremental": {
+    "comparator": "sdrail",
+    "weekday_trips": 57551.36124697022,
+    "om_musd_per_year": 68.35312137098472,
+    "user_benefit_musd_per_year": 76.21959926655035,
+    "transit_dependent_trips": 4252.519626853391,
+    "capex_musd": 4916.1831719888505,
+    "annualized_cost_musd": 424.579014322448,
+    "capital_sunk": false,
+    "usd_per_new_trip": 24.59131027329667,
+    "bcr": 0.17951805599290668,
+    "net_benefit_musd_per_year": -348.35941505589767,
+    "dominates_comparator": false,
+    "cig": {
+     "project_boardings_per_weekday": 84556.38981253856,
+     "weighted_project_boardings": 91315.29910942528,
+     "transit_dependent_weight": 2.0,
+     "annualized_cost_per_project_boarding_usd": 16.737509539048016
+    }
+   }
+  },
+  {
+   "id": "expansion_5B_tripsobj",
+   "title": "remetro expansion_5B_tripsobj (alns, seed 97)",
+   "mode": "light_rail",
+   "budget_musd": 5000.0,
+   "new_route_km": 20.18623963637292,
+   "kind": "expansion",
+   "weekday_trips": 174608.94901101277,
+   "capex_p50_musd": 4994.435602751784,
+   "route_km": 223.6572157284049,
+   "user_benefit_musd_yr": 230.87082415348897,
+   "capex_full_replacement_musd": 49889.65160185486,
+   "om_musd_yr": 273.147162970094,
+   "jobs_45_all": 125910.42160421556,
+   "incremental": {
+    "comparator": "sdrail",
+    "weekday_trips": 37875.94901101285,
+    "om_musd_per_year": 48.55898197009398,
+    "user_benefit_musd_per_year": 50.07659415993851,
+    "transit_dependent_trips": 2864.242369110867,
+    "capex_musd": 4994.435602751784,
+    "annualized_cost_musd": 410.455034280748,
+    "capital_sunk": false,
+    "usd_per_new_trip": 36.12275027629482,
+    "bcr": 0.12200263117174125,
+    "net_benefit_musd_per_year": -360.3784401208095,
+    "dominates_comparator": false,
+    "cig": {
+     "project_boardings_per_weekday": 48760.90199248987,
+     "weighted_project_boardings": 52710.053437725546,
+     "transit_dependent_weight": 2.0,
+     "annualized_cost_per_project_boarding_usd": 28.059026631894962
+    }
+   }
+  },
+  {
+   "id": "expansion_metro_10B",
+   "title": "remetro expansion_metro_10B (sa, seed 11)",
+   "mode": "heavy_rail",
+   "budget_musd": 10000.0,
+   "new_route_km": 26.693633474955202,
+   "kind": "expansion",
+   "weekday_trips": 213810.77779629463,
+   "capex_p50_musd": 9605.184036106135,
+   "route_km": 230.1646095669872,
+   "user_benefit_musd_yr": 286.5815657447108,
+   "capex_full_replacement_musd": 54247.76100584644,
+   "om_musd_yr": 344.907922696,
+   "jobs_45_all": 132392.41218516513,
+   "incremental": {
+    "comparator": "sdrail",
+    "weekday_trips": 77077.77779629471,
+    "om_musd_per_year": 120.31974169600002,
+    "user_benefit_musd_per_year": 105.78733575116036,
+    "transit_dependent_trips": 4865.179351976694,
+    "capex_musd": 9605.184036106135,
+    "annualized_cost_musd": 816.309931752492,
+    "capital_sunk": false,
+    "usd_per_new_trip": 35.3024332516816,
+    "bcr": 0.12959212136994486,
+    "net_benefit_musd_per_year": -710.5225960013317,
+    "dominates_comparator": false,
+    "cig": {
+     "project_boardings_per_weekday": 83305.8362861954,
+     "weighted_project_boardings": 89595.35815699825,
+     "transit_dependent_weight": 2.0,
+     "annualized_cost_per_project_boarding_usd": 32.663174960438425
+    }
+   }
+  },
+  {
+   "id": "expansion_metro_10B_tripsobj",
+   "title": "remetro expansion_metro_10B_tripsobj (alns, seed 23)",
+   "mode": "heavy_rail",
+   "budget_musd": 10000.0,
+   "new_route_km": 26.693633474955202,
+   "kind": "expansion",
+   "weekday_trips": 213810.77779629463,
+   "capex_p50_musd": 9605.184036106135,
+   "route_km": 230.1646095669872,
+   "user_benefit_musd_yr": 286.5815657447108,
+   "capex_full_replacement_musd": 54247.76100584644,
+   "om_musd_yr": 344.907922696,
+   "jobs_45_all": 132392.41218516513,
+   "incremental": {
+    "comparator": "sdrail",
+    "weekday_trips": 77077.77779629471,
+    "om_musd_per_year": 120.31974169600002,
+    "user_benefit_musd_per_year": 105.78733575116036,
+    "transit_dependent_trips": 4865.179351976694,
+    "capex_musd": 9605.184036106135,
+    "annualized_cost_musd": 816.309931752492,
+    "capital_sunk": false,
+    "usd_per_new_trip": 35.3024332516816,
+    "bcr": 0.12959212136994486,
+    "net_benefit_musd_per_year": -710.5225960013317,
+    "dominates_comparator": false,
+    "cig": {
+     "project_boardings_per_weekday": 83305.8362861954,
+     "weighted_project_boardings": 89595.35815699825,
+     "transit_dependent_weight": 2.0,
+     "annualized_cost_per_project_boarding_usd": 32.663174960438425
+    }
+   }
+  },
+  {
+   "id": "expansion_metro_20B",
+   "title": "remetro expansion_metro_20B (alns, seed 101)",
+   "mode": "heavy_rail",
+   "budget_musd": 20000.0,
+   "new_route_km": 53.0936076859782,
+   "kind": "expansion",
+   "weekday_trips": 273839.32055078325,
+   "capex_p50_musd": 19745.682814941825,
+   "route_km": 256.5645837780102,
+   "user_benefit_musd_yr": 366.592946640476,
+   "capex_full_replacement_musd": 64388.25978468214,
+   "om_musd_yr": 547.9011289800001,
+   "jobs_45_all": 150786.5299796825,
+   "incremental": {
+    "comparator": "sdrail",
+    "weekday_trips": 137106.32055078333,
+    "om_musd_per_year": 323.3129479800001,
+    "user_benefit_musd_per_year": 185.79871664692553,
+    "transit_dependent_trips": 8228.053291177555,
+    "capex_musd": 19745.682814941825,
+    "annualized_cost_musd": 1754.0821538075015,
+    "capital_sunk": false,
+    "usd_per_new_trip": 42.645302486445196,
+    "bcr": 0.10592361152732854,
+    "net_benefit_musd_per_year": -1568.2834371605759,
+    "dominates_comparator": false,
+    "cig": {
+     "project_boardings_per_weekday": 148160.3774407597,
+     "weighted_project_boardings": 158713.75258846325,
+     "transit_dependent_weight": 2.0,
+     "annualized_cost_per_project_boarding_usd": 39.4635908310203
+    }
+   }
+  },
+  {
+   "id": "expansion_metro_20B_tripsobj",
+   "title": "remetro expansion_metro_20B_tripsobj (sa, seed 51)",
+   "mode": "heavy_rail",
+   "budget_musd": 20000.0,
+   "new_route_km": 55.907317517746904,
+   "kind": "expansion",
+   "weekday_trips": 267624.36126658553,
+   "capex_p50_musd": 19929.032207573615,
+   "route_km": 259.37829360977895,
+   "user_benefit_musd_yr": 357.83478198256495,
+   "capex_full_replacement_musd": 64571.60917731393,
+   "om_musd_yr": 554.847252868,
+   "jobs_45_all": 150251.89018575568,
+   "incremental": {
+    "comparator": "sdrail",
+    "weekday_trips": 130891.36126658562,
+    "om_musd_per_year": 330.2590718680001,
+    "user_benefit_musd_per_year": 177.0405519890145,
+    "transit_dependent_trips": 7593.726858075843,
+    "capex_musd": 19929.032207573615,
+    "annualized_cost_musd": 1774.3137470987795,
+    "capital_sunk": false,
+    "usd_per_new_trip": 45.18540490193354,
+    "bcr": 0.09977973302551338,
+    "net_benefit_musd_per_year": -1597.2731951097649,
+    "dominates_comparator": false,
+    "cig": {
+     "project_boardings_per_weekday": 140455.693723512,
+     "weighted_project_boardings": 150359.69231478538,
+     "transit_dependent_weight": 2.0,
+     "annualized_cost_per_project_boarding_usd": 42.10850411403348
+    }
+   }
+  },
+  {
+   "id": "greenfield",
+   "title": "remetro greenfield (sa, seed 97)",
+   "mode": "light_rail",
+   "budget_musd": 44642.5769697403,
+   "new_route_km": 129.9889534504288,
+   "kind": "greenfield",
+   "weekday_trips": 321393.3620410173,
+   "capex_p50_musd": 44402.35998996099,
+   "route_km": 163.95255244511677,
+   "user_benefit_musd_yr": 433.99451380546515,
+   "capex_full_replacement_musd": 44402.35998996099,
+   "om_musd_yr": 310.2842929925981,
+   "jobs_45_all": 172592.96855001192,
+   "incremental": {
+    "comparator": "sdrail",
+    "weekday_trips": 184660.36204101736,
+    "om_musd_per_year": 85.69611199259813,
+    "user_benefit_musd_per_year": 253.2002838119147,
+    "transit_dependent_trips": 13089.262942428955,
+    "capex_musd": -240.21697977931035,
+    "annualized_cost_musd": 68.29002578093032,
+    "capital_sunk": false,
+    "usd_per_new_trip": 1.2327140310664237,
+    "bcr": 3.707719845122971,
+    "net_benefit_musd_per_year": 184.91025803098438,
+    "dominates_comparator": false,
+    "cig": {
+     "project_boardings_per_weekday": 336272.5916123527,
+     "weighted_project_boardings": 361767.2896914329,
+     "transit_dependent_weight": 2.0,
+     "annualized_cost_per_project_boarding_usd": 0.6769312306373704
+    }
+   }
+  },
+  {
+   "id": "greenfield_tripsobj",
+   "title": "remetro greenfield_tripsobj (nsga2, seed 23)",
+   "mode": "light_rail",
+   "budget_musd": 44642.5769697403,
+   "new_route_km": 104.05525564608973,
+   "kind": "greenfield",
+   "weekday_trips": 296845.90683920536,
+   "capex_p50_musd": 40033.374138870786,
+   "route_km": 148.72904217946572,
+   "user_benefit_musd_yr": 398.0251878250465,
+   "capex_full_replacement_musd": 40033.374138870786,
+   "om_musd_yr": 293.0716599192697,
+   "jobs_45_all": 166304.08247262353,
+   "incremental": {
+    "comparator": "sdrail",
+    "weekday_trips": 160112.90683920545,
+    "om_musd_per_year": 68.48347891926969,
+    "user_benefit_musd_per_year": 217.23095783149603,
+    "transit_dependent_trips": 11093.85704749771,
+    "capex_musd": -4609.202830869515,
+    "annualized_cost_musd": -265.49866470306915,
+    "capital_sunk": false,
+    "usd_per_new_trip": null,
+    "bcr": null,
+    "net_benefit_musd_per_year": 482.7296225345652,
+    "dominates_comparator": true,
+    "cig": {
+     "project_boardings_per_weekday": 310109.5490367147,
+     "weighted_project_boardings": 333480.3525749247,
+     "transit_dependent_weight": 2.0,
+     "annualized_cost_per_project_boarding_usd": null
+    }
+   }
+  }
+ ],
+ "model": {
+  "beta": {
+   "asc": -5.35963821065513,
+   "gc": -0.07800208078493118,
+   "ln_dist": 2.8949618508420416,
+   "zero_veh": 1.7162759117221689,
+   "ln_jobdens_d": 0.0
+  },
+  "beta_sd": {
+   "asc": 0.8840894511210811,
+   "gc": 0.01062077516589665,
+   "ln_dist": 0.3608450079937571,
+   "zero_veh": 0.7462152633222695,
+   "ln_jobdens_d": 0.015651278989502304
+  },
+  "scale_trips": 19.36729610215064,
+  "fit": {
+   "n_tracts": 774,
+   "cv_scheme": "leave-one-of-10-spatial-blocks-out",
+   "sign_constrained": [
+    "ln_jobdens_d"
+   ],
+   "mean_nll": 64.59722422289398,
+   "weighted_r2_in_sample": 0.27038801171557114,
+   "weighted_r2_leave_one_county_out": 0.1992584865289062,
+   "dispersion": 36.495072793829074,
+   "share_obs_in_unserved_tracts": 0.020511638626411616,
+   "observed_metro_share_total": 0.006259747042164929,
+   "predicted_metro_share_total": 0.0061945457889149005,
+   "station_validation": {
+    "source": "San Diego Trolley average weekday boardings, FY2025 (mean of three service periods); SPRINTER average weekday boardings, 2025; COASTER average weekday boardings, 2025 (estimates scaled from an FY2023 sample)",
+    "all": {
+     "n_stations": 87,
+     "observed_total": 125134.90000000001,
+     "modeled_total": 138209.9501750586,
+     "pearson_r": 0.19318212301078946,
+     "spearman_rho": 0.32277465918203685,
+     "r2_log": -1.0556658355778752,
+     "median_abs_pct_error": 0.7263278818180077,
+     "share_within_50pct": 0.2988505747126437
+    },
+    "excluding_pattern": {
+     "n_stations": 86,
+     "observed_total": 111651.6,
+     "modeled_total": 137430.1865304879,
+     "pearson_r": 0.2949328516444216,
+     "spearman_rho": 0.33487428652294915,
+     "r2_log": -1.1595931662600014,
+     "median_abs_pct_error": 0.7246927321823078,
+     "share_within_50pct": 0.3023255813953488
+    },
+    "excluding_airports": {
+     "n_stations": 86,
+     "observed_total": 111651.6,
+     "modeled_total": 137430.1865304879,
+     "pearson_r": 0.2949328516444216,
+     "spearman_rho": 0.33487428652294915,
+     "r2_log": -1.1595931662600014,
+     "median_abs_pct_error": 0.7246927321823078,
+     "share_within_50pct": 0.3023255813953488
+    },
+    "by_source": {
+     "COASTER average weekday boardings, 2025 (estimates scaled from an FY2023 sample)": {
+      "n_stations": 8,
+      "observed_total": 2759.0,
+      "modeled_total": 13647.492287933706,
+      "pearson_r": -0.07522621199215156,
+      "spearman_rho": 0.09523809523809526,
+      "r2_log": -10.603626464010915,
+      "median_abs_pct_error": 5.760800459094611,
+      "share_within_50pct": 0.125
+     },
+     "SPRINTER average weekday boardings, 2025": {
+      "n_stations": 15,
+      "observed_total": 5940.0,
+      "modeled_total": 7627.364194295416,
+      "pearson_r": 0.5228322651681349,
+      "spearman_rho": 0.24642857142857136,
+      "r2_log": -1.1178948667196806,
+      "median_abs_pct_error": 0.5387927577460172,
+      "share_within_50pct": 0.4666666666666667
+     },
+     "San Diego Trolley average weekday boardings, FY2025 (mean of three service periods)": {
+      "n_stations": 64,
+      "observed_total": 116435.90000000001,
+      "modeled_total": 116935.09369282945,
+      "pearson_r": 0.13644121763291298,
+      "spearman_rho": 0.2973901098901099,
+      "r2_log": -1.9325561307325927,
+      "median_abs_pct_error": 0.7246927321823078,
+      "share_within_50pct": 0.28125
+     }
+    }
+   },
+   "transfers": {
+    "modeled_transfers_per_trip": 0.01080170971937045,
+    "observed_transfers_per_trip": null,
+    "source": null
+   },
+   "od_observed": {}
+  }
+ },
+ "assumptions": {
+  "walk_speed_kmh": 4.8,
+  "transfer_penalty_min": 10,
+  "train_capacity_pax": 360,
+  "design_mode": "light_rail",
+  "share_track": "same_mode",
+  "peak_hour_share": 0.12,
+  "discount_rate": 0.07,
+  "annualization_days": 300
+ },
+ "sources": [
+  {
+   "description": "ACS table shells (line definitions)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/documentation/ACS20245YR_Table_Shells.txt"
+  },
+  {
+   "description": "ACS 2020-2024 5-year B01003: Total population (all U.S. geographies)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat"
+  },
+  {
+   "description": "ACS 2020-2024 5-year B03002: Hispanic or Latino origin by race (all U.S. geographies)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b03002.dat"
+  },
+  {
+   "description": "ACS 2020-2024 5-year B08301: Means of transportation to work (workers 16+) (all U.S. geographies)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08301.dat"
+  },
+  {
+   "description": "ACS 2020-2024 5-year B19013: Median household income (all U.S. geographies)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat"
+  },
+  {
+   "description": "ACS 2020-2024 5-year B25044: Tenure by vehicles available (households) (all U.S. geographies)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25044.dat"
+  },
+  {
+   "description": "ACS 2020-2024 5-year C17002: Ratio of income to poverty level (all U.S. geographies)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-c17002.dat"
+  },
+  {
+   "description": "LEHD LODES8 2024 CA: OD, workplace in state, residence out of state",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_aux_JT01_2024.csv.gz"
+  },
+  {
+   "description": "GTFS static feed: mts",
+   "license": "MTS developer terms (mirrored by MobilityData Mobility Database)",
+   "url": "https://files.mobilitydatabase.org/mdb-13/latest.zip"
+  },
+  {
+   "description": "GTFS static feed: nctd",
+   "license": "NCTD open GTFS (gonctd.com; the Mobility Database mirror is out of date)",
+   "url": "https://lfportal.nctd.org/staticGTFS/google_transit.zip"
+  },
+  {
+   "description": "OpenStreetMap extract: arterials",
+   "license": "ODbL 1.0 (\u00a9 OpenStreetMap contributors)",
+   "url": "https://overpass-api.de/api/interpreter (query: [out:json][timeout:900];(way[\"highway\"~\"^(primary|secondary)$\"](32.484,-117.646,33.555,-116.031););out geom tags;)"
+  },
+  {
+   "description": "TIGER area hydrography county 06025",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06025_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06073",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06073_areawater.zip"
+  },
+  {
+   "description": "Cartographic boundary bg (CA) 2024",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_06_bg_500k.zip"
+  },
+  {
+   "description": "Cartographic boundary place (CA) 2024",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_06_place_500k.zip"
+  },
+  {
+   "description": "Cartographic boundary tract (CA) 2024",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_06_tract_500k.zip"
+  },
+  {
+   "description": "Cartographic boundary counties 2024",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_500k.zip"
+  },
+  {
+   "description": "2020 Census blocks with POP20 (CA)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_06_tabblock20.zip"
+  }
+ ]
+}

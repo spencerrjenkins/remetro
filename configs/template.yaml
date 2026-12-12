@@ -8,6 +8,7 @@ inherit: defaults.yaml
 region:
   id: myregion                    # folder name under data/processed, data/reference, outputs
   name: My Region
+  timezone: America/New_York      # local clock of the web map's trains
   metro_name: My Metro            # how the existing rail network is called in reports and the app
   crs_metric: "EPSG:269xx"        # a metric CRS (UTM zone) covering the region; never Web Mercator
   design_counties:                # 5-digit county FIPS where new lines may be built
@@ -39,6 +40,11 @@ networks:
     name: My Metro + committed projects
     projects: []                  # kind new_line (stations + alignment) or extension (see bayarea.yaml)
 
+# design:                         # new lines are heavy rail unless stated (see configs/sandiego.yaml)
+#   mode: light_rail              # and set alignment.street_running: true
+#   alternatives:                 # a second technology to compare, with budgets under
+#     heavy_rail: {runtime_from: dc, alignment_from: dc}   # scenarios.expansion.alternatives
+
 calibration:
   acs_rail_lines: [12]            # B08301 lines that match the network: 12 subway, 13 commuter rail, 14 light rail
   # out_of_network_rail:          # rail inside the ACS categories but outside the network
@@ -48,6 +54,11 @@ calibration:
 validation:                       # out-of-sample data (optional, strongly recommended)
   station_counts: []              # list of {file, name_col | id_col, value_col, system, measure, label}
   od: null                        # {file, origin_col, destination_col, value_col, aliases_file | id_prefix, label}
+
+# live:                           # real-time vehicles on the web map (display only; docs/ADAPTING.md)
+#   feeds:
+#     - {id: metro, name: My Metro, kind: gtfs_rt, url: "https://…/vehiclepositions.pb",
+#        key_param: api_key, key_url: "https://…", id_prefix: M_}
 
 sensitivity:
   scale_target_alt: null          # {label, value}: an alternative ridership target (e.g. pre-pandemic)

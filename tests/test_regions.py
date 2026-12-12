@@ -5,20 +5,32 @@ Washington-specific constants.  Synthetic inputs only; configs are loaded with
 
 from __future__ import annotations
 
+import json
+from types import SimpleNamespace
+
 import numpy as np
 import pandas as pd
 import pytest
 
-from remetro import paths
+from remetro import export, paths
+from remetro.choice import Estimator, cv_folds
 from remetro.config import (
     baseline_keys,
     committed_key,
     comparator,
+    design_alternatives,
+    design_mode,
     existing_key,
     is_replacement,
     load_config,
+    network_mode,
     resolve_network,
+    train_capacity,
+    with_mode,
 )
+from remetro.network import geometry
+from remetro.optimize import experiment
+from remetro.report import _macro
 
 
 @pytest.fixture(scope="module")
@@ -238,3 +250,105 @@ def test_station_names_match_across_sources():
     assert (
         _norm_station("Gallery Pl-Chinatown") == "gallery pl chinatown"
     )  # no system: only 'station' dropped
+
+
+# ------------------------------------------------------------- technologies (San Diego)
+@pytest.fixture(scope="module")
+def sd():
+    return load_config(paths.CONFIGS / "sandiego.yaml", activate=False)
+
+
+def test_alternative_technology_replaces_design_rules(sd, dc):
+    assert design_mode(sd) == "light_rail" and set(design_alternatives(sd)) == {"heavy_rail"}
+    metro = with_mode(sd, "heavy_rail")
+    assert design_mode(metro) == "heavy_rail" and design_mode(sd) == "light_rail"  # a copy
+    assert with_mode(sd, "light_rail") is sd
+    with pytest.raises(ValueError):
+        with_mode(dc, "light_rail")  # not listed there
+    assert train_capacity(sd, "heavy_rail") > train_capacity(sd, "light_rail") > 0
+    assert train_capacity(sd, "commuter_rail") is None  # no sourced planning load
+    assert train_capacity(dc, "anything") == float(dc["service"]["train_capacity_pax"])
+
+
+def test_network_mode_is_that_of_its_new_lines(sd):
+    old = {"mode": "commuter_rail", "existing": True}
+    assert network_mode(sd, {"lines": [old]}) == "light_rail"
+    assert network_mode(sd, {"lines": [old, {"mode": "heavy_rail"}]}) == "heavy_rail"
+
+
+def test_region_without_committed_projects(sd):
+    assert existing_key(sd) == committed_key(sd) == "sdrail"
+    assert baseline_keys(sd) == ["sdrail"]
+    assert comparator(sd, "expansion_5B") == "sdrail"
+
+
+def test_scenarios_include_the_alternative_technology(sd, monkeypatch):
+    monkeypatch.setattr(experiment, "greenfield_max_line_km", lambda *a: 40.0)
+    monkeypatch.setattr(paths, "PROCESSED", paths.DATA / "processed" / "sandiego")
+    specs = {s["name"]: s for s in experiment.scenario_specs(sd)}
+    assert specs["expansion_metro_10B"]["mode"] == "heavy_rail"
+    assert specs["expansion_metro_10B"]["budget_musd"] == specs["expansion_10B"]["budget_musd"]
+    assert "mode" not in specs["expansion_10B"]
+
+
+# ------------------------------------------------------------------ choice-model rules
+class _Fit(Estimator):
+    """Quadratic likelihood with a known free optimum."""
+
+    def __init__(self, best):
+        self.best = np.asarray(best, float)
+
+    def nll(self, beta, w=None):
+        d = beta - self.best
+        return float(d @ d), 2 * d
+
+
+def test_sign_constraints_bind_only_when_violated():
+    ok = [-5.0, -0.05, 0.4, 2.0, 0.9]
+    np.testing.assert_allclose(_Fit(ok).fit(), ok, atol=1e-4)
+    b = _Fit([-5.0, -0.05, 0.4, 2.0, -1.1]).fit()  # dense workplaces "repel" riders
+    np.testing.assert_allclose(b, [-5.0, -0.05, 0.4, 2.0, 0.0], atol=1e-4)
+    b = _Fit([-5.0, 0.02, 0.4, 2.0, 0.9]).fit()  # longer trips "attract" riders
+    assert b[1] == 0.0 and b[4] == pytest.approx(0.9, abs=1e-4)
+
+
+def test_cv_uses_counties_or_compact_blocks():
+    rng = np.random.default_rng(0)
+    n = 200
+    zones = pd.DataFrame({"x_res": rng.uniform(0, 5e4, n), "y_res": rng.uniform(0, 5e4, n)})
+    U = SimpleNamespace(zones=zones, cfg={"choice": {"min_cv_counties": 5}})
+    own = np.arange(n)
+    many = np.array([f"06{c:03d}{i:06d}" for i, c in enumerate(np.arange(n) % 6)])
+    fold, scheme = cv_folds(U, many, own, np.ones(n, bool))
+    assert scheme == "leave-one-county-out" and len(set(fold)) == 6
+    one = np.array([f"06073{i:06d}" for i in range(n)])
+    fold, scheme = cv_folds(U, one, own, np.ones(n, bool))
+    assert "spatial-blocks" in scheme and 5 <= len(set(fold)) <= 10
+    # blocks are compact: a tract is much closer to its own block than to the region's centre
+    xy = zones.to_numpy()
+    spread = np.mean([np.linalg.norm(xy[fold == f] - xy[fold == f].mean(0), axis=1).mean() for f in set(fold)])
+    assert spread < 0.5 * np.linalg.norm(xy - xy.mean(0), axis=1).mean()
+
+
+# ------------------------------------------------------------------ exports
+def test_bundle_never_contains_nan():
+    s = export._dump({"a": float("nan"), "b": [1.0, np.float64("inf")], "c": np.array([2.0, np.nan]), "d": np.int64(3)})
+    assert json.loads(s) == {"a": None, "b": [1.0, None], "c": [2.0, None], "d": 3}
+
+
+def test_latex_macro_names_have_no_digits():
+    names = [f"expansion_{b}B" for b in (2, 5, 10, 20, 25, 35, 50)] + ["expansion_metro_10B"]
+    macros = [_macro(n) for n in names]
+    assert len(set(macros)) == len(names) and all(m.isalpha() for m in macros)
+    assert macros[2] == "ExpansionTenB"  # used by the paper
+
+
+def test_stations_are_placed_in_order_along_a_track():
+    from shapely.geometry import LineString
+
+    # out and back: the second visit must not snap to the first pass
+    line = LineString([(0, 0), (1000, 0), (1000, 50), (0, 50)])
+    pos = geometry._project(line, [(0, 0), (900, 0), (500, 50)])
+    assert pos == sorted(pos) and pos[2] == pytest.approx(1550)
+    assert geometry._project(line, [(0, 0), (500, 5000)]) is None  # not this track
+    assert geometry.seg_key("b", "a") == geometry.seg_key("a", "b") == "a|b"

@@ -250,8 +250,8 @@ export function scatterLog(
 // ------------------------------------------------------------- load profile
 export function loadProfile(title: string, names: string[], load: number[][], capacity: number, color: string): SVGSVGElement {
   const n = load[0]?.length ?? 0;
-  const mx = Math.max(capacity, ...load[0], ...load[1]) * 1.05 || 1;
-  const f = frame({ title, xr: [-0.5, n - 0.5], yr: [-mx, mx], H: 220, yfmt: (v) => fmt.k(Math.abs(v)), ylab: "peak-hour riders" });
+  const mx = Math.max(capacity, ...load[0], ...load[1]) * 1.3 || 1;
+  const f = frame({ title, xr: [-0.5, n - 0.5], yr: [-mx, mx], H: 230, xfmt: () => "", yfmt: (v) => fmt.k(Math.abs(v)), ylab: "peak-hour riders" });
   const bw = Math.max(2, ((f.W - f.m.l - f.m.r) / Math.max(n, 1)) * 0.8);
   for (let i = 0; i < n; i++) {
     for (const [dir, sign] of [[0, 1], [1, -1]] as const) {
@@ -259,13 +259,16 @@ export function loadProfile(title: string, names: string[], load: number[][], ca
       const y0 = f.y(0);
       const y1 = f.y(sign * v);
       const r = el("rect", { x: f.x(i) - bw / 2, y: Math.min(y0, y1), width: bw, height: Math.max(1, Math.abs(y1 - y0)), rx: 2, fill: color, "fill-opacity": dir ? 0.55 : 1, tabindex: 0 }, f.svg);
-      hover(r, () => `<b>${esc(names[i])} → ${esc(names[i + 1])}</b><br>${dir ? "inbound ← " : "outbound → "}${fmt.int(v)} riders in the peak hour<br><span class="muted">capacity ${fmt.int(capacity)} (${fmt.pct(v / capacity, 0)})</span>`);
+      hover(r, () => `<b>${esc(names[dir ? i + 1 : i])} → ${esc(names[dir ? i : i + 1])}</b><br>${fmt.int(v)} riders in the peak hour<br><span class="muted">capacity ${fmt.int(capacity)} (${fmt.pct(v / capacity, 0)})</span>`);
     }
   }
   for (const s of [1, -1]) el("line", { x1: f.m.l, x2: f.W - f.m.r, y1: f.y(s * capacity), y2: f.y(s * capacity), stroke: "var(--s8)", "stroke-dasharray": "5 3", "stroke-width": 1.2 }, f.svg);
-  el("text", { x: f.W - f.m.r, y: f.y(capacity) - 4, "text-anchor": "end", fill: "var(--ink)" }, f.svg).textContent = "capacity";
+  el("text", { x: f.W - f.m.r, y: f.y(capacity) + 12, "text-anchor": "end" }, f.svg).textContent = "what trains can carry";
   el("text", { x: f.m.l + 4, y: f.m.t + 10 }, f.svg).textContent = `↑ toward ${names[names.length - 1]}`;
   el("text", { x: f.m.l + 4, y: f.H - f.m.b - 4 }, f.svg).textContent = `↓ toward ${names[0]}`;
+  const cut = (s: string) => (s.length > 26 ? `${s.slice(0, 25)}…` : s);
+  el("text", { x: f.m.l, y: f.H - f.m.b + 14 }, f.svg).textContent = cut(names[0]);
+  el("text", { x: f.W - f.m.r, y: f.H - f.m.b + 14, "text-anchor": "end" }, f.svg).textContent = cut(names[names.length - 1]);
   return f.svg;
 }
 
@@ -284,7 +287,7 @@ export function barChart(
   const hi = Math.max(0, ...vals, opts.refLine?.v ?? 0) || 1;
   const nS = series.length;
   const band = nS > 1 ? 30 : 22;
-  const labW = Math.min(150, 12 + Math.max(...rows.map((r) => r.label.length)) * 6.2);
+  const labW = Math.min(170, 12 + Math.max(...rows.map((r) => r.label.length)) * 6.2);
   const W = 400;
   // legend items flow left to right from the chart's left edge and wrap, so long
   // network names never run off the right side
@@ -329,6 +332,11 @@ export function barChart(
     const t = el("text", { x: m.l - 8, y: y0 + (nS * (bh + 2)) / 2 + 3, "text-anchor": "end" }, svg);
     t.textContent = r.label;
     if (opts.highlight && r.label === opts.highlight) t.setAttribute("style", "fill:var(--ink);font-weight:600");
+    const maxChars = Math.floor((labW - 12) / 5.8);
+    if (r.label.length > maxChars) {
+      t.textContent = `${r.label.slice(0, maxChars - 1)}…`;
+      el("title", {}, t).textContent = r.label;
+    }
     r.values.forEach((v, j) => {
       if (v == null || !Number.isFinite(v)) return;
       const xa = x(Math.min(0, v));
@@ -336,7 +344,7 @@ export function barChart(
       const y = y0 + j * (bh + 2);
       const rect = el("rect", { x: xa, y, width: Math.max(1, xb - xa), height: bh, rx: 3, fill: series[j].color, stroke: "var(--surface)", "stroke-width": 1, tabindex: 0 }, svg);
       hover(rect, () => `<b>${esc(r.label)}</b>${nS > 1 ? ` · ${esc(series[j].name)}` : ""}<br>${vfmt(v)}${r.note ? `<br><span class="muted">${esc(r.note)}</span>` : ""}`);
-      if (nS === 1) el("text", { x: v >= 0 ? xb + 4 : xa - 4, y: y + bh - 2, "text-anchor": v >= 0 ? "start" : "end", fill: "var(--ink)" }, svg).textContent = vfmt(v);
+      if (nS === 1) el("text", { x: xb + 4, y: y + bh - 2, fill: "var(--ink)" }, svg).textContent = vfmt(v);
     });
   });
   el("line", { x1: x(0), x2: x(0), y1: m.t - 4, y2: H - m.b, class: "axis" }, svg);
@@ -348,45 +356,73 @@ export function barChart(
   return svg;
 }
 
-// ------------------------------------------------------------- linear scatter
-/** Labeled scatter on linear axes (e.g. cost vs benefit for every network). */
-export function scatter(
+// ---------------------------------------------------------------- dumbbell
+/** Baseline → proposal, one row per item: hollow dot = baseline, filled dot = proposal.
+ *  The change is written at the end of the row; its colour says better or worse. */
+export function dumbbell(
   title: string,
-  pts: { x: number; y: number; label: string; color?: string; shape?: "circle" | "square"; tip?: string }[],
-  xlab: string,
-  ylab: string,
-  opts: { xfmt?: (v: number) => string; yfmt?: (v: number) => string; labels?: boolean; diagonal?: boolean } = {},
+  rows: { label: string; from: number | null; to: number | null }[],
+  opts: { vfmt?: (v: number) => string; dfmt?: (d: number) => string; goodUp?: boolean; names?: [string, string] } = {},
 ): SVGSVGElement {
-  const xs = pts.map((p) => p.x);
-  const ys = pts.map((p) => p.y);
-  const px = (Math.max(...xs) - Math.min(...xs)) * 0.08 || 1;
-  const py = (Math.max(...ys) - Math.min(...ys)) * 0.1 || 1;
-  const xr: [number, number] = [Math.min(0, Math.min(...xs) - px), Math.max(...xs) + px];
-  const yr: [number, number] = [Math.min(0, Math.min(...ys) - py), Math.max(...ys) + py];
-  const f = frame({ title, xr, yr, xlab, ylab, xfmt: opts.xfmt, yfmt: opts.yfmt, H: 260 });
-  if (opts.diagonal) {
-    const a = Math.max(xr[0], yr[0]);
-    const b = Math.min(xr[1], yr[1]);
-    el("line", { x1: f.x(a), y1: f.y(a), x2: f.x(b), y2: f.y(b), stroke: "var(--axis)", "stroke-dasharray": "4 3" }, f.svg);
+  const vfmt = opts.vfmt ?? fmt.k;
+  const dfmt = opts.dfmt ?? vfmt;
+  const goodUp = opts.goodUp ?? true;
+  const names = opts.names ?? ["Baseline", "Proposal"];
+  const ok = rows.filter((r): r is { label: string; from: number; to: number } => Number.isFinite(r.from) && Number.isFinite(r.to));
+  const W = 420;
+  const band = 34;
+  const m = { l: 8, r: 78, t: 44, b: 22 };
+  const H = m.t + ok.length * band + m.b;
+  const hi = Math.max(1e-9, ...ok.flatMap((r) => [r.from, r.to])) * 1.04;
+  const x = (v: number) => m.l + (v / hi) * (W - m.l - m.r);
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart", role: "img", "aria-label": title });
+  el("title", {}, svg).textContent = title;
+  el("text", { x: 0, y: 13, class: "title" }, svg).textContent = title;
+  el("circle", { cx: 6, cy: 28, r: 4.5, fill: "var(--surface)", stroke: "var(--ink-2)", "stroke-width": 2 }, svg);
+  el("text", { x: 15, y: 32 }, svg).textContent = names[0];
+  const x2 = 24 + names[0].length * 6.4;
+  el("circle", { cx: x2 + 6, cy: 28, r: 5.5, fill: "var(--accent)" }, svg);
+  el("text", { x: x2 + 16, y: 32 }, svg).textContent = names[1];
+  for (const v of niceTicks(0, hi, 4)) {
+    el("line", { x1: x(v), x2: x(v), y1: m.t, y2: H - m.b, class: "gridline" }, svg);
+    el("text", { x: x(v), y: H - m.b + 14, "text-anchor": v === 0 ? "start" : "middle" }, svg).textContent = vfmt(v);
   }
-  for (const p of pts) {
-    const color = p.color ?? "var(--s1)";
-    const mk =
-      p.shape === "square"
-        ? el("rect", { x: f.x(p.x) - 5, y: f.y(p.y) - 5, width: 10, height: 10, rx: 2, fill: color, stroke: "var(--surface)", "stroke-width": 2, tabindex: 0 }, f.svg)
-        : el("circle", { cx: f.x(p.x), cy: f.y(p.y), r: 5, fill: color, stroke: "var(--surface)", "stroke-width": 2, tabindex: 0 }, f.svg);
-    hover(mk, () => p.tip ?? `<b>${esc(p.label)}</b><br>${esc(xlab)}: ${(opts.xfmt ?? fmt.k)(p.x)}<br>${esc(ylab)}: ${(opts.yfmt ?? fmt.k)(p.y)}`);
-    if (opts.labels !== false) {
-      const right = f.x(p.x) < f.W * 0.7;
-      el("text", { x: f.x(p.x) + (right ? 8 : -8), y: f.y(p.y) + 4, "text-anchor": right ? "start" : "end", fill: "var(--ink)" }, f.svg).textContent = p.label;
-    }
-  }
-  return f.svg;
+  ok.forEach((r, i) => {
+    const y = m.t + i * band + 22;
+    el("text", { x: m.l, y: y - 10, style: "fill:var(--ink)" }, svg).textContent = r.label;
+    el("line", { x1: m.l, x2: W - m.r, y1: y, y2: y, stroke: "var(--grid)" }, svg);
+    el("line", { x1: x(r.from), x2: x(r.to), y1: y, y2: y, stroke: "var(--axis)", "stroke-width": 3, "stroke-linecap": "round" }, svg);
+    el("circle", { cx: x(r.from), cy: y, r: 4.5, fill: "var(--surface)", stroke: "var(--ink-2)", "stroke-width": 2 }, svg);
+    el("circle", { cx: x(r.to), cy: y, r: 5.5, fill: "var(--accent)", stroke: "var(--surface)", "stroke-width": 1.5 }, svg);
+    const d = r.to - r.from;
+    const flat = Math.abs(d) < hi * 1e-3;
+    const good = d > 0 === goodUp;
+    const t = el("text", { x: W - m.r + 8, y: y + 4, class: flat ? "" : good ? "chg-good" : "chg-bad" }, svg);
+    t.textContent = flat ? "no change" : `${d > 0 ? "▲ +" : "▼ −"}${dfmt(Math.abs(d))}`;
+    const hit = el("rect", { x: 0, y: y - 18, width: W, height: band - 2, fill: "transparent", tabindex: 0 }, svg);
+    hover(hit, () => `<b>${esc(r.label)}</b><br>${esc(names[0])}: ${vfmt(r.from)}<br>${esc(names[1])}: ${vfmt(r.to)}`);
+  });
+  return svg;
+}
+
+// ------------------------------------------------------------ one whole in parts
+/** A whole split into named parts, with the legend and figures underneath. */
+export function shareBar(title: string, parts: { name: string; share: number; color: string; tip?: string }[]): HTMLElement {
+  const d = document.createElement("div");
+  d.className = "sharebar";
+  const shown = parts.filter((p) => p.share > 0);
+  d.innerHTML = `<div class="sb-title">${esc(title)}</div><div class="sb" role="img" aria-label="${esc(parts.map((p) => `${p.name} ${fmt.pct(p.share, 0)}`).join(", "))}">${shown.map((p, i) => `<i data-i="${i}" style="flex:${p.share};background:${p.color}"></i>`).join("")}</div><ul>${parts.map((p) => `<li><i style="background:${p.color}"></i>${esc(p.name)} <b>${p.share > 0 && p.share < 0.01 ? "under 1%" : fmt.pct(p.share, 0)}</b></li>`).join("")}</ul>`;
+  d.querySelectorAll<HTMLElement>(".sb i").forEach((x) => {
+    const p = shown[Number(x.dataset.i)];
+    x.addEventListener("pointermove", (e) => showTip(`<b>${esc(p.name)}</b><br>${fmt.pct(p.share, 1)}${p.tip ? `<br><span class="muted">${esc(p.tip)}</span>` : ""}`, e.clientX, e.clientY));
+    x.addEventListener("pointerleave", hideTip);
+  });
+  return d;
 }
 
 // -------------------------------------------------------------------- tornado
 /** Percent change of one measure across sensitivity cases, sorted by magnitude.
- *  Diverging encoding: increases blue, decreases red, around a gray zero line. */
+ *  One hue: direction is shown by the side of the zero line, and neither side is good or bad. */
 export function tornado(title: string, rows: { label: string; pct: number; tip?: string }[]): SVGSVGElement {
   const sorted = [...rows].filter((r) => Number.isFinite(r.pct)).sort((a, b) => Math.abs(b.pct) - Math.abs(a.pct));
   const mx = Math.max(0.05, ...sorted.map((r) => Math.abs(r.pct)));
@@ -413,9 +449,9 @@ export function tornado(title: string, rows: { label: string; pct: number; tip?:
     if (r.label.length > maxChars) el("title", {}, lt).textContent = r.label;
     const xa = x(Math.min(0, r.pct));
     const xb = x(Math.max(0, r.pct));
-    const rect = el("rect", { x: xa, y, width: Math.max(1, xb - xa), height: 14, rx: 3, fill: r.pct >= 0 ? "var(--s1)" : "var(--s8)", tabindex: 0 }, svg);
+    const rect = el("rect", { x: xa, y, width: Math.max(1, xb - xa), height: 14, rx: 3, fill: "var(--s1)", tabindex: 0 }, svg);
     hover(rect, () => `<b>${esc(r.label)}</b><br>${r.pct >= 0 ? "+" : ""}${(r.pct * 100).toFixed(1)}% vs. base case${r.tip ? `<br><span class="muted">${esc(r.tip)}</span>` : ""}`);
-    el("text", { x: r.pct >= 0 ? xb + 4 : xa - 4, y: y + 11, "text-anchor": r.pct >= 0 ? "start" : "end", fill: "var(--ink)" }, svg).textContent = `${r.pct >= 0 ? "+" : ""}${(r.pct * 100).toFixed(0)}%`;
+    el("text", { x: r.pct >= 0 ? xb + 4 : xa - 4, y: y + 11, "text-anchor": r.pct >= 0 ? "start" : "end", fill: "var(--ink)" }, svg).textContent = `${r.pct >= 0 ? "+" : "−"}${Math.abs(r.pct * 100).toFixed(0)}%`;
   });
   el("line", { x1: x(0), x2: x(0), y1: m.t - 6, y2: H - m.b, stroke: "var(--ink-2)", "stroke-width": 1.2 }, svg);
   return svg;

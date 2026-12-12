@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
-import { barChart, scatter, scatterLog, tableView, tornado } from "../src/charts";
+import { barChart, dumbbell, scatterLog, shareBar, tableView, tornado } from "../src/charts";
 
 describe("charts", () => {
   it("bar chart has a title, one bar per value and a legend for two series", () => {
@@ -16,9 +16,19 @@ describe("charts", () => {
     expect(labels.indexOf("big")).toBeLessThan(labels.indexOf("small"));
     expect(labels).not.toContain("nan");
   });
-  it("scatter escapes labels in tooltips and renders every point", () => {
-    const svg = scatter("S", [{ x: 1, y: 2, label: "<b>" }, { x: 3, y: 4, label: "ok" }], "x", "y");
-    expect(svg.querySelectorAll("circle")).toHaveLength(2);
+  it("dumbbell writes the change from baseline to proposal and colours it by what is better", () => {
+    const up = dumbbell("D", [{ label: "Jobs", from: 100, to: 150 }, { label: "gone", from: null, to: 1 }]);
+    expect(up.querySelector(".chg-good")!.textContent).toBe("▲ +50");
+    expect(up.textContent).not.toContain("gone");
+    const down = dumbbell("D", [{ label: "Below standard", from: 100, to: 150 }], { goodUp: false });
+    expect(down.querySelector(".chg-bad")!.textContent).toBe("▲ +50");
+    expect(dumbbell("D", [{ label: "x", from: 5, to: 5 }]).textContent).toContain("no change");
+  });
+  it("share bar lists every part, including empty ones", () => {
+    const d = shareBar("S", [{ name: "gain", share: 1, color: "red" }, { name: "<b>", share: 0, color: "blue" }]);
+    expect(d.querySelectorAll(".sb i")).toHaveLength(1);
+    expect(d.querySelectorAll("li")).toHaveLength(2);
+    expect(d.querySelector("li b")!.textContent).toBe("100%");
   });
   it("log scatter colours points by source and lists every source in a legend", () => {
     const pts = [

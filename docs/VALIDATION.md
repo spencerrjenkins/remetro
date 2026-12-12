@@ -5,6 +5,8 @@ such data exist. The numbers below are for the **Washington** case study; they a
 reproduced by `make model evaluate REGION=dc` and stored in `outputs/dc/validation/`.
 The same checks for the Bay Area, and a side-by-side comparison, are in
 [TRANSFERABILITY.md](TRANSFERABILITY.md) §5 and [regions/bayarea.md](regions/bayarea.md).
+San Diego's checks, several of which are weak, are in
+[regions/sandiego.md](regions/sandiego.md) §3.
 
 ## 1. Run-time model (`runtime_fit.json`)
 
@@ -345,5 +347,10 @@ which metaheuristic is best in general.
 - The trip-length moment's analytic gradient matches finite differences.
 - Hypervolume matches a hand computation; benefit–cost and CIG accounting match
   worked examples.
+- The choice model's sign rule binds only when violated; cross-validation uses counties
+  or compact blocks; alternative technologies replace the design rules without touching
+  the region's own; exported bundles never contain NaN.
+- In the web app, the change between two networks computed in the browser equals the
+  pipeline's `incremental` figures for every exported design.
 - The UTRP evaluator reproduces a published Mandl solution exactly (C_p 10.27, 95.4%
   of demand direct).

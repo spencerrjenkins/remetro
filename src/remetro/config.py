@@ -104,6 +104,51 @@ def load_config(path: str | Path, activate: bool = True) -> Cfg:
     return cfg
 
 
+# ------------------------------------------------------------- technologies
+def design_mode(cfg: Cfg) -> str:
+    return str(cfg["design"].get("mode", "heavy_rail"))
+
+
+def design_alternatives(cfg: Cfg) -> dict[str, dict]:
+    """Technologies other than the design mode that new lines may use in some scenarios
+    (``design.alternatives``), e.g. a heavy-rail metro in a light-rail region."""
+    return dict(cfg["design"].get("alternatives") or {})
+
+
+def with_mode(cfg: Cfg, mode: str) -> Cfg:
+    """The config under which new lines use ``mode``: its design rules and service limits
+    (``design.alternatives.<mode>.{design,service}``) replace the design mode's."""
+    if mode == design_mode(cfg):
+        return cfg
+    alt = design_alternatives(cfg).get(mode)
+    if alt is None:
+        raise ValueError(f"mode {mode!r} is not the design mode nor listed in design.alternatives")
+    out = cfg.override("design.mode", mode)
+    for section in ("design", "service"):
+        for k, v in (alt.get(section) or {}).items():
+            out = out.override(f"{section}.{k}", v)
+    return out
+
+
+def network_mode(cfg: Cfg, net: dict) -> str:
+    """Technology of a network's new lines (the design mode when it has none)."""
+    for ln in net.get("lines", []):
+        if not ln.get("existing") and ln.get("mode"):
+            return str(ln["mode"])
+    return design_mode(cfg)
+
+
+def train_capacity(cfg: Cfg, mode: str) -> float | None:
+    """Passengers per train at the planning load.  ``service.train_capacity_by_mode`` where a
+    region states it; otherwise the design-mode value (None for a mode without its own,
+    in regions that state some)."""
+    by = cfg["service"].get("train_capacity_by_mode")
+    if by:
+        v = by.get(mode)
+        return float(v) if v else None
+    return float(cfg["service"]["train_capacity_pax"])
+
+
 # ---------------------------------------------------------------- network roles
 def existing_key(cfg: Cfg) -> str:
     """Key of the existing-system network (built by ``remetro baseline``)."""

@@ -1,0 +1,65 @@
+station,avg_weekday_boardings,period,system,summer_2023,fall_2023,spring_2024,summer_2024,fall_2024,spring_2025,source_url
+San Ysidro,13483.3,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,12912.6,13341.8,12739.0,13395.0,13683.0,13372.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+12th/Imperial,10753.3,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,12935.6,13184.4,12532.5,11731.0,10199.0,10330.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Old Town,7215.3,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,7054.4,7293.6,6873.9,7255.0,7323.0,7068.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+City College,4031.0,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,4567.8,5397.2,5271.7,3638.0,4294.0,4161.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Palomar St,3909.0,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,5025.7,5519.4,5253.5,3942.0,3963.0,3822.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Iris Ave,3620.7,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,3453.0,4129.8,4380.6,3510.0,3766.0,3586.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+El Cajon,3311.7,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,1999.9,2313.8,2553.4,2319.0,3882.0,3734.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+12th/Imperial (Bayside),3277.7,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,2763.3,3002.3,2703.0,3544.0,3074.0,3215.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+UCSD Central Campus,3177.3,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,1259.9,3257.7,3069.0,1453.0,4510.0,3569.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Park/Market,2976.7,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,3269.2,3511.5,3453.1,3034.0,2983.0,2913.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Fifth Ave,2679.0,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,3427.0,3682.7,3475.3,2729.0,2762.0,2546.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Santa Fe Depot,2355.0,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,2364.4,2213.9,2167.4,2762.0,2117.0,2186.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+H St,2240.3,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,2608.8,2844.2,2821.4,2140.0,2369.0,2212.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+SDSU,2234.0,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,1672.2,2691.9,2101.8,1739.0,2656.0,2307.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Euclid Ave,2115.7,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,1883.6,2239.6,2092.6,1946.0,2230.0,2171.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Palm Ave,2039.3,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,2261.3,2433.3,2415.9,2008.0,2096.0,2014.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Fashion Valley,1990.7,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,1844.9,1843.8,1706.0,2114.0,1979.0,1879.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+UTC Station,1970.0,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,1094.5,1755.0,1562.8,1619.0,2287.0,2004.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Nobel Drive,1952.7,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,1669.6,2046.9,1817.7,1641.0,2249.0,1968.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+E St,1891.0,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,2148.4,2258.6,2274.8,1931.0,1878.0,1864.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+24th St,1872.0,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,2360.3,2439.5,2466.7,1866.0,1874.0,1876.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Grossmont,1862.3,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,1788.0,2059.2,1899.7,1890.0,1896.0,1801.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+County Center/Little Italy,1732.3,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,1747.6,1644.0,1577.3,2046.0,1612.0,1539.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Beyer Blvd,1627.3,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,2303.5,2240.3,2250.7,1555.0,1717.0,1610.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+8th St,1624.7,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,1823.5,2002.4,2031.9,1638.0,1678.0,1558.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Civic Center,1616.3,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,2222.5,2377.2,2289.3,1659.0,1626.0,1564.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+America Plaza,1582.0,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,2224.4,2392.4,2245.6,1608.0,1607.0,1531.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Gaslamp Quarter,1373.0,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,3182.8,1927.2,1410.3,2295.0,800.0,1024.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Balboa Avenue,1308.3,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,1155.1,1247.0,1255.1,1273.0,1367.0,1285.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Lemon Grove Depot,1276.3,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,1221.5,1427.5,1268.0,1237.0,1290.0,1302.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Barrio Logan,1233.7,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,1633.6,1452.3,1574.1,1277.0,1241.0,1183.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Grantville,1084.0,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,837.6,1129.3,1018.4,1231.0,1040.0,981.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+25th & Commercial,1062.0,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,1064.8,1181.1,1080.0,1095.0,1099.0,992.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Washington St,1034.7,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,980.6,1014.3,1012.0,1020.0,1013.0,1071.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Encanto/62nd St,992.0,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,927.8,1068.6,907.9,900.0,1083.0,993.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Convention Center,939.3,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,944.4,685.0,649.0,1597.0,616.0,605.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Harborside,913.0,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,1358.5,1343.8,1341.1,907.0,940.0,892.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Hazard Center,843.0,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,839.1,847.3,821.2,972.0,741.0,816.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Alvarado,825.0,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,391.2,569.9,509.5,1254.0,642.0,579.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Mission Valley Center,818.7,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,921.0,921.5,824.0,879.0,859.0,718.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+VA Medical Center,815.3,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,920.2,1018.1,891.3,809.0,800.0,837.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Spring St,796.7,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,687.4,795.1,787.2,750.0,829.0,811.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+UCSD Health La Jolla,773.3,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,561.8,838.1,856.6,565.0,896.0,859.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Courthouse Station,763.7,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,757.7,833.6,707.9,766.0,756.0,769.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Executive Drive,759.0,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,840.4,1063.3,1024.2,504.0,962.0,811.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+La Mesa Blvd,756.0,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,700.4,804.1,751.6,718.0,774.0,776.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Morena/Linda Vista,719.0,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,745.1,728.1,719.2,800.0,666.0,691.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+32nd & Commercial,718.3,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,701.6,796.7,738.5,726.0,674.0,755.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Santee,689.3,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,936.0,1034.1,740.6,711.0,725.0,632.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Seaport Village,651.0,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,716.6,617.0,602.1,852.0,504.0,597.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Pacific Fleet,622.0,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,945.4,753.7,763.1,686.0,637.0,543.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Fenton Parkway,585.7,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,509.7,561.7,570.4,578.0,611.0,568.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Rio Vista,531.3,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,524.4,537.0,524.6,592.0,504.0,498.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Arnele Ave,529.7,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,1069.3,1225.7,808.2,800.0,439.0,350.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+47th St,505.3,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,503.9,545.5,510.4,510.0,504.0,502.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Tecolote Road,502.0,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,440.2,542.2,526.2,470.0,513.0,523.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Amaya Drive,481.7,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,455.1,538.1,519.9,442.0,538.0,465.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Massachusetts Ave,475.7,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,452.0,492.6,466.1,483.0,446.0,498.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Middletown,408.3,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,410.3,418.3,400.7,440.0,398.0,387.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Mission San Diego,372.7,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,378.6,401.9,368.9,374.0,378.0,366.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+70th St,345.0,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,318.5,382.1,365.7,354.0,331.0,350.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Clairemont Drive,314.3,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,297.1,297.9,308.9,332.0,309.0,302.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Stadium Station,258.7,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,211.3,282.0,197.1,426.0,140.0,210.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t
+Gillespie Field,218.3,"FY2025 (mean of Summer 2024, Fall 2024, Spring 2025)",MTS Trolley,201.8,210.3,413.4,389.0,149.0,117.0,https://docs.google.com/spreadsheets/d/1cPsb79L0UxOO0RKK9ocRqt0266YbLu3t

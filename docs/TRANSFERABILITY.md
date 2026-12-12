@@ -20,7 +20,8 @@ of them affect scientific validity in both regions and are now explicit rules:
   constant.
 
 The Bay Area also shows where the method itself stops working: commute-only demand
-cannot explain short-trip light rail (VTA).
+cannot explain short-trip light rail (VTA). A third region, San Diego, runs into that limit
+across its whole network (§8).
 
 ## 1. Why the Bay Area is a hard test
 
@@ -172,8 +173,10 @@ How to read this:
   core with many short trips competing with bus), not the method.
 - **The method does not represent light rail.** VTA light rail carries short,
   non-commute, bus-like trips. A model of commuting by rail versus everything else
-  places almost none of them correctly. Light-rail designs should not be optimized
-  with this model, which is why the design mode stays heavy rail.
+  places almost none of them correctly. Ridership of light-rail designs from this model
+  should not be used as a forecast, which is why the design mode here stays heavy rail.
+  San Diego does optimize light rail, because that is the question there; §8 says what its
+  results can and cannot support.
 - **Commuter-rail levels are not identified separately.** Caltrain's ranking is right
   but its level is not. One scale factor κ for the whole network cannot give BART,
   Caltrain and Muni their own levels. A per-mode constant would, but it would need
@@ -210,9 +213,46 @@ is the least transferable result.
 | Validation | Yes; better agreement in the Bay Area |
 | Capital and O&M costs | Yes; the reference class is thin for at-grade heavy rail and for light rail |
 | Optimizers, objective, evaluation | Yes, unchanged |
-| Light-rail or short-trip systems as design objects | **No**: outside what a commute-only binary logit can represent |
+| Light-rail or short-trip systems as design objects | **Not for ridership levels**: outside what a commute-only binary logit can represent. San Diego (§8) uses it to rank plans only |
 
 **The method is general. The Washington implementation was not, but has been
 generalized without changing the model.** A new US region now needs a config, its
 region reference data (ridership, operations, validation counts, committed projects)
 and the checks in [ADAPTING.md](ADAPTING.md). No code changes are needed.
+
+## 8. A third region: San Diego
+
+San Diego was added after the test above, to see what the method gives in a smaller region
+that mostly has light rail. Details are in [regions/sandiego.md](regions/sandiego.md).
+
+**The pipeline transferred, with four additions.** None changes the Washington or Bay Area
+results.
+
+| San Diego needed | Now |
+|---|---|
+| Two technologies compared, one of which the region does not have | `design.mode` and `design.alternatives`; run times and the alignment rule can be borrowed from another region |
+| Cross-validation with one county and a small ring | Spatial blocks of tracts where there are too few counties |
+| A job-density coefficient with the wrong sign, which would steer lines away from jobs | Sign rule: the coefficient is held at zero only if the free estimate violates its expected sign |
+| Light rail in the street | `alignment.street_running`: arterial medians count as at-grade corridors |
+
+**The behavioral model did not.**
+
+| | Washington | Bay Area | San Diego |
+|---|---|---|---|
+| Workers commuting by rail | 4.8% | 3.9% | 0.6% |
+| Held-out R² of the choice model | 0.46 | 0.34 | 0.20 |
+| Station counts, Pearson r | 0.78 | 0.85 | 0.29 |
+| Weekday trips per modeled commuter (κ) | 3.0 | 2.7 | 19.4 |
+
+κ is a useful warning sign. At 3, commuting is a fair stand-in for all rail travel. At 19,
+most riders are people the demand data never saw, and the model puts them where commuters
+would be.
+
+**What survives.** The plans agree with SANDAG's on *where* to build, and light rail beats a
+metro for the same $10B in every sensitivity case. **What does not** is the size of the
+gains: on a corridor like SANDAG's Purple Line the model predicts about three times SANDAG's
+ridership, at little more than half its cost per km.
+
+**Rule of thumb for a new region.** Check κ and the station correlation before optimizing.
+If κ is far above 3, or the correlation is below about 0.5, the results can rank plans but
+not appraise them.

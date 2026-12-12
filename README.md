@@ -13,12 +13,13 @@ public data.** Given a region's commuting data and its rail GTFS, `remetro`:
 It is valued in rider benefits as U.S. federal appraisal does, and its algorithm
 comparison is statistically controlled. Results can be explored in an interactive web app.
 
-A region is one config file. Two case studies are included:
+A region is one config file. Three case studies are included:
 
 | Region | Existing network | Questions | Write-up |
 |---|---|---|---|
 | **Washington, DC** | WMATA Metrorail (+ the committed Purple Line) | Which lines add the most value per dollar? Would a network designed from scratch beat Metrorail? | [docs/regions/dc.md](docs/regions/dc.md), `paper/` |
 | **San Francisco Bay Area** (9 counties) | BART, Caltrain, Muni Metro, VTA light rail, SMART (+ 3 committed extensions) | The same, and: does the method transfer? | [docs/regions/bayarea.md](docs/regions/bayarea.md), [docs/TRANSFERABILITY.md](docs/TRANSFERABILITY.md) |
+| **San Diego County** | MTS Trolley, SPRINTER, COASTER | A smaller region: expand light rail, or build a heavy-rail metro? | [docs/regions/sandiego.md](docs/regions/sandiego.md) |
 
 **Does it transfer?** The method ran on the Bay Area without changes to the model, and
 validates there at least as well as in Washington. Examples:
@@ -34,7 +35,9 @@ matter for validity in any region and are now explicit rules:
 - the maximum candidate edge is derived from the existing network.
 
 The Bay Area also marks a limit of the method: a commute-only model cannot represent
-short-trip light rail. See [docs/TRANSFERABILITY.md](docs/TRANSFERABILITY.md).
+short-trip light rail. San Diego, where only 0.6% of workers commute by rail, shows that
+limit plainly: the same pipeline runs, but station ridership is predicted poorly (r = 0.29).
+See [docs/TRANSFERABILITY.md](docs/TRANSFERABILITY.md).
 
 ## Results: Washington, DC
 
@@ -67,6 +70,24 @@ Details, equity results and caveats: [docs/regions/dc.md](docs/regions/dc.md).
 From $25B up, every design builds a second bay crossing toward Richmond. A heavy-rail
 redesign would carry far more benefit but cost $1.5B/yr more to run. Details:
 [docs/regions/bayarea.md](docs/regions/bayarea.md).
+
+## Results: San Diego County
+
+| Network | Capital cost (P50) | Added benefit | Weekday trips | User-benefit BCR |
+|---|---|---|---|---|
+| San Diego rail today | $45B (replacement) | — | 137k | — |
+| Light rail, $2B / $5B / $10B budget | +$2.0B / +$4.9B / +$10.0B | +$64M / +$76M / +$154M per yr | 185k / 194k / 249k | 0.27 / 0.18 / 0.19 |
+| Metro, $10B / $20B budget | +$9.6B / +$19.7B | +$106M / +$186M per yr | 214k / 274k | 0.13 / 0.11 |
+
+**Read these as a ranking, not a forecast.** The model fits San Diego weakly. On a corridor
+like SANDAG's Purple Line it predicts about three times SANDAG's own ridership.
+
+- For the same $10B, light rail beats a metro in every sensitivity case.
+- The designs of $5B and more pick the inland north–south corridor that SANDAG's Purple
+  Line concept serves.
+- $2B, spent mostly on frequent trains over existing Trolley track, returns the most per dollar.
+
+Details: [docs/regions/sandiego.md](docs/regions/sandiego.md).
 
 ## What it does
 
@@ -110,7 +131,7 @@ make all REGION=bayarea   # data → model → optimize → evaluate → export 
 ### Command line
 
 ```bash
-remetro <stage> [--region dc|bayarea | --config configs/<region>.yaml] [--force] [--workers N] [--quick] [--draws N]
+remetro <stage> [--region dc|bayarea|sandiego | --config configs/<region>.yaml] [--force] [--workers N] [--quick] [--draws N]
 ```
 
 Stages, in pipeline order: `fetch`, `zones`, `demand`, `baseline`, `runtime`,
@@ -131,14 +152,24 @@ A new region: [docs/ADAPTING.md](docs/ADAPTING.md).
 `remetro export` writes to `web/public/data/<region>/`, and offers a region selector
 when more than one region is exported.
 
-- Compare any two networks (A/B) on ridership, cost, accessibility and equity.
-- Zone maps: jobs reachable in 45 min, change against the comparison network,
-  density, and equity layers (poverty, people of color, zero-vehicle households).
-- Trip planner with itineraries, and isochrones from any station.
-- Sketch your own lines on the candidate graph with live rule checks; export them
-  as JSON for `evaluate-network`.
-- Algorithm comparison, convergence and validation dashboards, all with table
-  views.
+- **Baseline and proposal.** "Network" is the baseline and "Compare with" is the plan
+  being judged. Every figure is *proposal − baseline*; green is better for riders, orange
+  is worse, and money and size have no color.
+- **Overview:** one paragraph, one table, what gets built, who gains, and which line to
+  build first. Every measure is defined in plain words.
+- **Map:** whole routes with stop-by-stop times, line names and frequencies, new track
+  highlighted, and track that a plan gives up. Lines can be colored by change, frequency or
+  ridership, and neighborhoods shaded by job access or population.
+- **Trains:** real positions where an operator publishes them and simulated trains
+  everywhere else, including on lines that do not exist. When live data are available, the
+  simulated trains follow today's real service level and speed. BART works without a key;
+  WMATA and San Diego MTS need a free key of your own.
+- **Trip:** the same journey on both networks, side by side.
+- **All plans:** every design against the baseline you chose.
+- **Sketch:** draw a line on the candidate graph, price it, and save it for
+  `evaluate-network`.
+- **Method:** how far to trust the model in this region (good, fair or weak for each
+  check), how the search algorithms compare, assumptions and data sources.
 - Light and dark themes, a mobile bottom-sheet layout, keyboard navigation,
   reduced-motion and forced-colors support.
 
@@ -148,7 +179,7 @@ GitHub Pages.
 ## Repository layout
 
 ```text
-configs/          defaults.yaml (method parameters); dc.yaml, bayarea.yaml (regions); template.yaml
+configs/          defaults.yaml (method parameters); dc, bayarea, sandiego (regions); template.yaml
 data/
   manifest.lock.json   provenance (URL, SHA-256, license) of every download
   reference/      method-wide reference tables (capital-cost reference class, NTD)
@@ -174,8 +205,8 @@ docs/             methods, validation, transferability, data, literature, adapti
   work sits in it.
 - [docs/PERFORMANCE.md](docs/PERFORMANCE.md): benchmarks and how the speed is
   achieved.
-- [docs/TRANSFERABILITY.md](docs/TRANSFERABILITY.md): Washington → Bay Area; what
-  transfers, what had to change, and where the method stops.
+- [docs/TRANSFERABILITY.md](docs/TRANSFERABILITY.md): Washington → Bay Area → San Diego;
+  what transfers, what had to change, and where the method stops.
 - [docs/ADAPTING.md](docs/ADAPTING.md): applying it to another region.
 - [docs/regions/](docs/regions/): the case studies.
 
@@ -187,7 +218,9 @@ land use fixed, and represents bus and commuter rail only as access modes. Capit
 costs are AACE Class 5 concept estimates. In Washington, modeled rail trips are too
 short and transfers are under-predicted against observed station-to-station trips
 (VALIDATION.md §4–5); in the Bay Area trip lengths match, but short-trip light rail
-(VTA) is not represented at all ([docs/TRANSFERABILITY.md](docs/TRANSFERABILITY.md) §5). Benefit–cost ratios count user benefits only. Treat the results as a comparison of designs under stated
+(VTA) is not represented at all ([docs/TRANSFERABILITY.md](docs/TRANSFERABILITY.md) §5); in San
+Diego the model fits weakly and its ridership is for ranking plans only
+([docs/regions/sandiego.md](docs/regions/sandiego.md) §3). Benefit–cost ratios count user benefits only. Treat the results as a comparison of designs under stated
 assumptions; the sensitivity analysis shows which conclusions survive changes to
 those assumptions. `docs/SCIENTIFIC_ASSESSMENT.md` places the approach against the
 current state of the art.

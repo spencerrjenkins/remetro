@@ -1,0 +1,930 @@
+{
+ "name": "remetro greenfield_tripsobj (nsga2, seed 23)",
+ "stations": [
+  {
+   "id": "MTS_imtS",
+   "name": "12th & Imperial Station Bayside",
+   "lon": -117.15431792,
+   "lat": 32.70522905,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_24tS",
+   "name": "24th Street Station",
+   "lon": -117.10801701,
+   "lat": 32.66185407,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_5thS",
+   "name": "5th Avenue Station",
+   "lon": -117.15970298,
+   "lat": 32.71676205,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_70tS",
+   "name": "70th Street Station",
+   "lon": -117.04247006,
+   "lat": 32.77224895,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_8thS",
+   "name": "8th Street Station",
+   "lon": -117.11308814,
+   "lat": 32.67487514,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_amaS",
+   "name": "Amaya Drive Station",
+   "lon": -117.0017229,
+   "lat": 32.78542394,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_arnS",
+   "name": "Arnele Avenue Station",
+   "lon": -116.97572699,
+   "lat": 32.80461604,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_balS",
+   "name": "Balboa Avenue Station",
+   "lon": -117.21405352,
+   "lat": 32.80578303,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_barS",
+   "name": "Barrio Logan Station",
+   "lon": -117.14658793,
+   "lat": 32.69802393,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_ccoS",
+   "name": "City College Station",
+   "lon": -117.15423488,
+   "lat": 32.71630698,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_civS",
+   "name": "Civic Center Station",
+   "lon": -117.16246797,
+   "lat": 32.71674108,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_claS",
+   "name": "Clairemont Drive Station",
+   "lon": -117.20614883,
+   "lat": 32.7900193,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_conS",
+   "name": "Convention Center Station",
+   "lon": -117.16345215,
+   "lat": 32.70893214,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_corsta",
+   "name": "Courthouse Station",
+   "lon": -117.16605994,
+   "lat": 32.71664409,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_estS",
+   "name": "E Street Station",
+   "lon": -117.09908001,
+   "lat": 32.63900589,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_elcS",
+   "name": "El Cajon Station",
+   "lon": -116.97617996,
+   "lat": 32.79198192,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_62nS",
+   "name": "Encanto/62nd St Station",
+   "lon": -117.06321004,
+   "lat": 32.71011487,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_exeS",
+   "name": "Executive Drive Station",
+   "lon": -117.21404501,
+   "lat": 32.87414782,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_gasS",
+   "name": "Gaslamp Quarter Station",
+   "lon": -117.15968093,
+   "lat": 32.70684448,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_groS",
+   "name": "Grossmont Station",
+   "lon": -117.01106192,
+   "lat": 32.78181594,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_hstS",
+   "name": "H Street Station",
+   "lon": -117.09558911,
+   "lat": 32.63007394,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_harS",
+   "name": "Harborside Station",
+   "lon": -117.13280415,
+   "lat": 32.69126696,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_iriS",
+   "name": "Iris Avenue Station",
+   "lon": -117.06710507,
+   "lat": 32.56965611,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_midS",
+   "name": "Middletown Station",
+   "lon": -117.17483104,
+   "lat": 32.733609,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_nobS",
+   "name": "Nobel Drive Station",
+   "lon": -117.23042992,
+   "lat": 32.86690404,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_oldS",
+   "name": "Old Town Station",
+   "lon": -117.19958906,
+   "lat": 32.75473489,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_pacS",
+   "name": "Pacific Fleet Station",
+   "lon": -117.12472886,
+   "lat": 32.68600505,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_plmS",
+   "name": "Palm Avenue Station",
+   "lon": -117.08379909,
+   "lat": 32.5846141,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_palS",
+   "name": "Palomar Street Station",
+   "lon": -117.08508894,
+   "lat": 32.60315102,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_sdsS",
+   "name": "SDSU Station",
+   "lon": -117.07059614,
+   "lat": 32.77327008,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_tecS",
+   "name": "Tecolote Road Station",
+   "lon": -117.20508997,
+   "lat": 32.76985468,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_pepS",
+   "name": "UCSD Central Campus Station",
+   "lon": -117.2318425,
+   "lat": 32.8783531,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_voiS",
+   "name": "UCSD Health La Jolla Station",
+   "lon": -117.22352634,
+   "lat": 32.88185154,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_utcS",
+   "name": "UTC Station",
+   "lon": -117.21404561,
+   "lat": 32.86920843,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_vahS",
+   "name": "VA Medical Center Station",
+   "lon": -117.22989037,
+   "lat": 32.87419577,
+   "kind": "trolley"
+  },
+  {
+   "id": "MTS_wasS",
+   "name": "Washington Street Station",
+   "lon": -117.18438892,
+   "lat": 32.74163494,
+   "kind": "trolley"
+  },
+  {
+   "id": "CST_28005",
+   "name": "Sorrento Valley Station",
+   "lon": -117.225677,
+   "lat": 32.903369,
+   "kind": "coaster"
+  },
+  {
+   "id": "C0001",
+   "name": "Villa Monterey",
+   "lon": -117.1247976,
+   "lat": 32.8322298,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0003",
+   "name": "Spectrum Center North",
+   "lon": -117.12993509999998,
+   "lat": 32.83994810000001,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0005",
+   "name": "La Jolla Farms",
+   "lon": -117.24154630000001,
+   "lat": 32.882391199999994,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0006",
+   "name": "Little Saigon",
+   "lon": -117.0933162,
+   "lat": 32.7522414,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0008",
+   "name": "Teralta",
+   "lon": -117.1029322,
+   "lat": 32.7486954,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0010",
+   "name": "Cortez Hill",
+   "lon": -117.16070140000001,
+   "lat": 32.72563819999999,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0013",
+   "name": "Linda Vista Hills",
+   "lon": -117.1529109,
+   "lat": 32.80485089999999,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0020",
+   "name": "Colina Park",
+   "lon": -117.0815386,
+   "lat": 32.7540155,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0028",
+   "name": "El Cajon North",
+   "lon": -116.95229420000001,
+   "lat": 32.81109560000001,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0029",
+   "name": "Cajon Heights",
+   "lon": -116.9641845,
+   "lat": 32.78851550000001,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0030",
+   "name": "Loma Verde",
+   "lon": -117.0591891,
+   "lat": 32.601245,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0051",
+   "name": "East Clairemont",
+   "lon": -117.17373809999998,
+   "lat": 32.82059400000001,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0056",
+   "name": "La Mesa Colony",
+   "lon": -117.02966749999999,
+   "lat": 32.780067900000006,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0058",
+   "name": "Mira Mesa Gateway",
+   "lon": -117.1216686,
+   "lat": 32.9198656,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0059",
+   "name": "Grant Hill",
+   "lon": -117.1349186,
+   "lat": 32.7163546,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0063",
+   "name": "Little India",
+   "lon": -117.1275521,
+   "lat": 32.89206379999999,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0073",
+   "name": "Nestor",
+   "lon": -117.0901312,
+   "lat": 32.5731818,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0074",
+   "name": "Rolando",
+   "lon": -117.0624306,
+   "lat": 32.76114689999999,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0075",
+   "name": "Otay Mesa West",
+   "lon": -117.0555763,
+   "lat": 32.5801332,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0078",
+   "name": "StoneCrest",
+   "lon": -117.12484960000002,
+   "lat": 32.80006180000001,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0079",
+   "name": "Bosque Del Mar",
+   "lon": -117.23738190000002,
+   "lat": 32.9186481,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0080",
+   "name": "Rolando Park",
+   "lon": -117.06181780000001,
+   "lat": 32.744793900000005,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0084",
+   "name": "Carroll Canyon Gateway",
+   "lon": -117.11990289999999,
+   "lat": 32.9076231,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0107",
+   "name": "Orleck Heights",
+   "lon": -117.11307369999999,
+   "lat": 32.8200718,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0109",
+   "name": "Allied Gardens",
+   "lon": -117.0906326,
+   "lat": 32.797095899999995,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0121",
+   "name": "Ira Harbison",
+   "lon": -117.06680779999999,
+   "lat": 32.680225799999995,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0122",
+   "name": "Hilltop Vista",
+   "lon": -117.0526506,
+   "lat": 32.624339500000005,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0124",
+   "name": "Lake Murray",
+   "lon": -117.0166161,
+   "lat": 32.79794059999998,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0134",
+   "name": "Woodlawn Park",
+   "lon": -117.04041260000001,
+   "lat": 32.59786489999999,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0138",
+   "name": "Altadena",
+   "lon": -117.1260964,
+   "lat": 32.73698819999999,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0152",
+   "name": "University Square",
+   "lon": -117.2088081,
+   "lat": 32.856020599999994,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0156",
+   "name": "Westridge",
+   "lon": -117.2030718,
+   "lat": 32.835735699999994,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0161",
+   "name": "Sweetwater Heights",
+   "lon": -117.06391490000001,
+   "lat": 32.6611051,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0165",
+   "name": "Scripps Gateway",
+   "lon": -117.1034641,
+   "lat": 32.931689,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0178",
+   "name": "Sunbow",
+   "lon": -117.0417368,
+   "lat": 32.612734700000004,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0182",
+   "name": "Sunny Vista",
+   "lon": -117.0694504,
+   "lat": 32.643490500000006,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0190",
+   "name": "O'Farrell",
+   "lon": -117.06174279999999,
+   "lat": 32.69507049999999,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0214",
+   "name": "Fletcher Hills",
+   "lon": -116.99690299999999,
+   "lat": 32.804296,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0217",
+   "name": "South Creek",
+   "lon": -117.0815736,
+   "lat": 32.9410066,
+   "kind": "candidate"
+  }
+ ],
+ "lines": [
+  {
+   "id": "N1",
+   "name": "Teal Line",
+   "color": "#00897B",
+   "stations": [
+    "MTS_iriS",
+    "C0075",
+    "C0030",
+    "C0122",
+    "C0182",
+    "C0161",
+    "C0121",
+    "C0190",
+    "MTS_62nS",
+    "C0080",
+    "C0074",
+    "MTS_sdsS",
+    "C0109",
+    "C0078",
+    "C0013",
+    "C0051",
+    "C0156",
+    "C0152",
+    "MTS_utcS",
+    "MTS_exeS",
+    "MTS_voiS",
+    "CST_28005",
+    "C0079"
+   ],
+   "seg_time_s": [
+    157.4,
+    192.3,
+    204.4,
+    204.9,
+    176.9,
+    182.1,
+    163.0,
+    161.3,
+    258.9,
+    167.6,
+    155.5,
+    231.7,
+    230.8,
+    206.5,
+    203.6,
+    230.7,
+    189.9,
+    155.3,
+    120.0,
+    120.0,
+    193.6,
+    176.7
+   ],
+   "track_m": [
+    1631.1,
+    2429.9,
+    2705.1,
+    2716.7,
+    2076.1,
+    2195.8,
+    1759.9,
+    1719.5,
+    3952.6,
+    1863.7,
+    1588.9,
+    3329.1,
+    3309.2,
+    2754.2,
+    2688.8,
+    3306.7,
+    2375.6,
+    1584.4,
+    550.4,
+    1467.7,
+    2459.8,
+    2072.3
+   ],
+   "headway_peak_min": 8.0,
+   "headway_offpeak_min": 10.0,
+   "existing": false,
+   "mode": "light_rail",
+   "description": "Iris Avenue Station \u2013 Bosque Del Mar"
+  },
+  {
+   "id": "N2",
+   "name": "Gold Line",
+   "color": "#C99A06",
+   "stations": [
+    "C0028",
+    "MTS_arnS",
+    "C0214",
+    "C0124",
+    "C0056",
+    "MTS_70tS",
+    "C0074",
+    "C0020",
+    "C0006",
+    "C0008",
+    "C0138",
+    "C0059",
+    "MTS_ccoS",
+    "MTS_5thS",
+    "MTS_civS",
+    "MTS_corsta"
+   ],
+   "seg_time_s": [
+    189.8,
+    175.2,
+    174.8,
+    190.7,
+    152.5,
+    186.6,
+    174.0,
+    136.4,
+    130.2,
+    199.7,
+    195.4,
+    167.4,
+    120.0,
+    120.0,
+    120.0
+   ],
+   "track_m": [
+    2371.9,
+    2037.5,
+    2030.0,
+    2392.0,
+    1520.2,
+    2299.9,
+    2010.6,
+    1151.5,
+    1009.9,
+    2598.3,
+    2499.2,
+    1860.1,
+    508.6,
+    254.3,
+    323.5
+   ],
+   "headway_peak_min": 6.0,
+   "headway_offpeak_min": 10.0,
+   "existing": false,
+   "mode": "light_rail",
+   "description": "El Cajon North \u2013 Courthouse Station"
+  },
+  {
+   "id": "N3",
+   "name": "Rose Line",
+   "color": "#D81B60",
+   "stations": [
+    "C0073",
+    "MTS_plmS",
+    "MTS_palS",
+    "MTS_hstS",
+    "MTS_estS",
+    "MTS_24tS",
+    "MTS_8thS",
+    "MTS_pacS",
+    "MTS_harS",
+    "MTS_barS",
+    "MTS_imtS",
+    "MTS_gasS",
+    "MTS_conS",
+    "MTS_civS"
+   ],
+   "seg_time_s": [
+    149.0,
+    120.0,
+    240.0,
+    120.0,
+    180.0,
+    180.0,
+    120.0,
+    120.0,
+    120.0,
+    134.5,
+    120.0,
+    120.0,
+    125.2
+   ],
+   "track_m": [
+    1438.3,
+    1937.7,
+    3209.0,
+    1049.3,
+    2723.0,
+    1477.4,
+    1746.1,
+    957.6,
+    1493.5,
+    1108.1,
+    595.5,
+    366.9,
+    894.5
+   ],
+   "headway_peak_min": 4.0,
+   "headway_offpeak_min": 10.0,
+   "existing": false,
+   "mode": "light_rail",
+   "description": "Nestor \u2013 Civic Center Station"
+  },
+  {
+   "id": "N4",
+   "name": "Sky Line",
+   "color": "#039BE5",
+   "stations": [
+    "MTS_5thS",
+    "C0010",
+    "MTS_midS",
+    "MTS_wasS",
+    "MTS_oldS",
+    "MTS_tecS",
+    "MTS_claS",
+    "MTS_balS",
+    "MTS_nobS",
+    "MTS_vahS",
+    "MTS_pepS",
+    "C0005"
+   ],
+   "seg_time_s": [
+    130.5,
+    157.6,
+    120.0,
+    180.0,
+    240.0,
+    180.0,
+    120.0,
+    420.0,
+    120.0,
+    60.0,
+    131.5
+   ],
+   "track_m": [
+    1015.6,
+    1635.6,
+    1287.5,
+    2068.0,
+    1792.8,
+    2288.5,
+    1910.3,
+    7520.5,
+    825.6,
+    571.3,
+    1040.0
+   ],
+   "headway_peak_min": 4.0,
+   "headway_offpeak_min": 10.0,
+   "existing": false,
+   "mode": "light_rail",
+   "description": "5th Avenue Station \u2013 La Jolla Farms"
+  },
+  {
+   "id": "N5",
+   "name": "Lime Line",
+   "color": "#7CB342",
+   "stations": [
+    "C0217",
+    "C0165",
+    "C0058",
+    "C0084",
+    "C0063",
+    "C0003",
+    "C0001",
+    "C0107",
+    "C0109",
+    "MTS_sdsS",
+    "C0074",
+    "C0080",
+    "MTS_62nS",
+    "C0190",
+    "C0121",
+    "C0161",
+    "C0182",
+    "C0122",
+    "C0178",
+    "C0134"
+   ],
+   "seg_time_s": [
+    189.1,
+    182.6,
+    147.5,
+    170.0,
+    345.9,
+    130.2,
+    164.2,
+    234.4,
+    231.7,
+    155.5,
+    167.6,
+    258.9,
+    161.3,
+    163.0,
+    182.1,
+    176.9,
+    204.9,
+    159.9,
+    160.3
+   ],
+   "track_m": [
+    2355.5,
+    2207.4,
+    1404.9,
+    1918.8,
+    5941.0,
+    1008.5,
+    1785.9,
+    3392.6,
+    3329.1,
+    1588.9,
+    1863.7,
+    3952.6,
+    1719.5,
+    1759.9,
+    2195.8,
+    2076.1,
+    2716.7,
+    1689.5,
+    1698.6
+   ],
+   "headway_peak_min": 4.0,
+   "headway_offpeak_min": 10.0,
+   "existing": false,
+   "mode": "light_rail",
+   "description": "South Creek \u2013 Woodlawn Park"
+  },
+  {
+   "id": "N6",
+   "name": "Copper Line",
+   "color": "#B5651D",
+   "stations": [
+    "MTS_civS",
+    "MTS_5thS",
+    "MTS_ccoS",
+    "C0059",
+    "C0138",
+    "C0008",
+    "C0006",
+    "C0020",
+    "C0074",
+    "MTS_70tS",
+    "MTS_groS",
+    "MTS_amaS",
+    "MTS_elcS",
+    "C0029"
+   ],
+   "seg_time_s": [
+    120.0,
+    120.0,
+    167.4,
+    195.4,
+    199.7,
+    130.2,
+    136.4,
+    174.0,
+    186.6,
+    270.0,
+    120.0,
+    240.0,
+    139.4
+   ],
+   "track_m": [
+    254.3,
+    508.6,
+    1860.1,
+    2499.2,
+    2598.3,
+    1009.9,
+    1151.5,
+    2010.6,
+    2299.9,
+    3252.5,
+    978.5,
+    3518.0,
+    1219.8
+   ],
+   "headway_peak_min": 6.0,
+   "headway_offpeak_min": 10.0,
+   "existing": false,
+   "mode": "light_rail",
+   "description": "Civic Center Station \u2013 Cajon Heights"
+  }
+ ],
+ "design": {
+  "scenario": "greenfield",
+  "mode": "light_rail",
+  "objective": "trips",
+  "algorithm": "nsga2",
+  "seed": 23,
+  "budget_musd": 44642.5769697403,
+  "objective_value": 296857.2971365803,
+  "trips_model": 296857.2971365803
+ }
+}

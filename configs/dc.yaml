@@ -9,6 +9,7 @@ inherit: defaults.yaml
 region:
   id: dc
   name: Washington, DC metropolitan core
+  timezone: America/New_York
   metro_name: Metrorail             # short label of the existing system (figures, reports, web app)
   # Metric CRS for all distance/area computations: NAD83 / UTM zone 18N.
   # (v1 used Web Mercator, which inflates distances by 1/cos(38.9°) ≈ 1.29 here.)
@@ -153,3 +154,14 @@ cost:
   # Published results: the water premium is added to the edge's own class.  Washington's
   # crossings are short river crossings (Potomac, Anacostia); see docs/regions/dc.md.
   water_alignment: as_classified
+
+# Real-time vehicle feeds shown on the web map (display only; docs/ADAPTING.md "Live vehicles").
+live:
+  feeds:
+    - id: wmata
+      name: Metrorail
+      kind: gtfs_rt
+      url: https://api.wmata.com/gtfs/rail-gtfsrt-vehiclepositions.pb
+      key_param: api_key
+      key_url: https://developer.wmata.com/
+      id_prefix: ""                 # line id = prefix + GTFS route_id

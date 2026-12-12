@@ -352,6 +352,54 @@
    "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
    "description": "LEHD LODES8 2024 VA: Geography crosswalk (2020 blocks; internal points)"
   },
+  "data/raw/sandiego/gtfs/mts.zip": {
+   "url": "https://files.mobilitydatabase.org/mdb-13/latest.zip",
+   "sha256": "dec11d09769f01c3c51a713db8944ff7ebcee106fc1f1a80b10469161bf1deb5",
+   "bytes": 5033488,
+   "retrieved_utc": "2026-12-12T15:36:13Z",
+   "license": "MTS developer terms (mirrored by MobilityData Mobility Database)",
+   "description": "GTFS static feed: mts"
+  },
+  "data/raw/sandiego/gtfs/nctd.zip": {
+   "url": "https://lfportal.nctd.org/staticGTFS/google_transit.zip",
+   "sha256": "c17a0dfa9ed36195b62193b70e71541872270aaa9ea3cd12d42e64392f8d34af",
+   "bytes": 1735136,
+   "retrieved_utc": "2026-12-12T15:41:13Z",
+   "license": "NCTD open GTFS (gonctd.com; the Mobility Database mirror is out of date)",
+   "description": "GTFS static feed: nctd"
+  },
+  "data/raw/sandiego/osm/arterials.json": {
+   "url": "https://overpass-api.de/api/interpreter (query: [out:json][timeout:900];(way[\"highway\"~\"^(primary|secondary)$\"](32.484,-117.646,33.555,-116.031););out geom tags;)",
+   "sha256": "6a0a234cabd95397eddcc35ec46963350f63fd17b5a1fb1db5a5db51209a9a23",
+   "bytes": 30406128,
+   "retrieved_utc": "2026-12-12T15:49:42Z",
+   "license": "ODbL 1.0 (\u00a9 OpenStreetMap contributors)",
+   "description": "OpenStreetMap extract: arterials"
+  },
+  "data/raw/sandiego/osm/corridors.json": {
+   "url": "https://overpass-api.de/api/interpreter (query: [out:json][timeout:900];(way[\"railway\"~\"^(rail|subway|light_rail)$\"](32.484,-117.646,33.555,-114.413);way[\"highway\"~\"^(motorway|trunk)$\"](32.484,-117.646,33.555,-114.413););out geom tags;)",
+   "sha256": "500010880051138fa7f9407add98ffc12d7f75633ce4e3e99ae519b4f83c7766",
+   "bytes": 8754503,
+   "retrieved_utc": "2026-12-12T15:46:32Z",
+   "license": "ODbL 1.0 (\u00a9 OpenStreetMap contributors)",
+   "description": "OpenStreetMap extract: corridors"
+  },
+  "data/raw/sandiego/osm/places.json": {
+   "url": "https://overpass-api.de/api/interpreter (query: [out:json][timeout:300];(node[\"place\"~\"^(city|town|village|suburb|neighbourhood|quarter|hamlet)$\"][\"name\"](32.484,-117.646,33.555,-116.031););out body;)",
+   "sha256": "1a7f8e1280b8a9512ecb958e33ee9fd6051f7bc631b61871e618b6e547f7bdfa",
+   "bytes": 268413,
+   "retrieved_utc": "2026-12-12T15:45:47Z",
+   "license": "ODbL 1.0 (\u00a9 OpenStreetMap contributors)",
+   "description": "OpenStreetMap extract: places"
+  },
+  "data/raw/sandiego/osm/pois.json": {
+   "url": "https://overpass-api.de/api/interpreter (query: [out:json][timeout:600];(nwr[\"amenity\"~\"^(school|college|university|hospital|clinic|library|community_centre|townhall|courthouse|social_facility|place_of_worship|marketplace|theatre|arts_centre)$\"](32.484,-117.646,33.555,-116.031);nwr[\"shop\"~\"^(supermarket|mall|department_store)$\"](32.484,-117.646,33.555,-116.031);nwr[\"tourism\"~\"^(museum|attraction|zoo|aquarium)$\"](32.484,-117.646,33.555,-116.031);nwr[\"leisure\"~\"^(stadium|sports_centre)$\"](32.484,-117.646,33.555,-116.031);nwr[\"aeroway\"=\"aerodrome\"][\"iata\"](32.484,-117.646,33.555,-116.031););out center tags;)",
+   "sha256": "20a6490f0c04cf36bbee877c870003fe15f77affb96df3ee3a39a58ba55b726e",
+   "bytes": 2333124,
+   "retrieved_utc": "2026-12-12T15:43:36Z",
+   "license": "ODbL 1.0 (\u00a9 OpenStreetMap contributors)",
+   "description": "OpenStreetMap extract: pois"
+  },
   "data/raw/tiger/areawater/tl_2024_06001_areawater.zip": {
    "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06001_areawater.zip",
    "sha256": "a16ca66f80e7c24c818218faa068de01fee9da6bd5628f51a529058d3da8d310",
@@ -383,6 +431,14 @@
    "retrieved_utc": "2026-12-11T18:52:41Z",
    "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
    "description": "TIGER area hydrography county 06017"
+  },
+  "data/raw/tiger/areawater/tl_2024_06025_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06025_areawater.zip",
+   "sha256": "795b3ca170ae326d43237b55fda449839b52672eda974ac8346a1e1455437151",
+   "bytes": 326192,
+   "retrieved_utc": "2026-12-12T15:41:14Z",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 06025"
   },
   "data/raw/tiger/areawater/tl_2024_06033_areawater.zip": {
    "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06033_areawater.zip",
@@ -455,6 +511,14 @@
    "retrieved_utc": "2026-12-11T18:46:56Z",
    "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
    "description": "TIGER area hydrography county 06069"
+  },
+  "data/raw/tiger/areawater/tl_2024_06073_areawater.zip": {
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06073_areawater.zip",
+   "sha256": "6df3e1a0a9ae9ad9539cf412c68699b151da233f1bfccac8a9221b7ae182b879",
+   "bytes": 367660,
+   "retrieved_utc": "2026-12-12T15:36:16Z",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "description": "TIGER area hydrography county 06073"
   },
   "data/raw/tiger/areawater/tl_2024_06075_areawater.zip": {
    "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06075_areawater.zip",

@@ -1,0 +1,170 @@
+# remetro region: San Diego County, CA.  Case study: docs/regions/sandiego.md
+inherit: defaults.yaml
+
+region:
+  id: sandiego
+  name: San Diego County
+  metro_name: San Diego rail
+  timezone: America/Los_Angeles
+  crs_metric: "EPSG:26911"          # NAD83 / UTM zone 11N
+  design_counties:
+    "06073": San Diego County
+  ring_counties:
+    "06025": Imperial County
+  states: {"06": ca}
+  restricted_zones: []
+
+data:
+  gtfs:
+    mts: https://files.mobilitydatabase.org/mdb-13/latest.zip
+    nctd: https://lfportal.nctd.org/staticGTFS/google_transit.zip
+  gtfs_licenses:
+    mts: MTS developer terms (mirrored by MobilityData Mobility Database)
+    nctd: NCTD open GTFS (gonctd.com; the Mobility Database mirror is out of date)
+  # Navy and Marine Corps bases employ ~100,000 people whom LODES omits (uniformed military).
+  # No source gives how many of them commute from off base, so nothing is added and the gap is
+  # stated as a limitation (docs/regions/sandiego.md §3).
+  worksite_supplement: null
+
+networks:
+  existing:
+    key: sdrail
+    name: San Diego rail (MTS Trolley, SPRINTER, COASTER)
+    systems:
+      - id: trolley
+        name: San Diego Trolley
+        feed: mts
+        route_types: [0]
+        routes_exclude: "Silver"
+        mode: light_rail
+        id_prefix: MTS_
+        line_name: "{route_short_name} Line"
+      - id: sprinter
+        name: SPRINTER
+        feed: nctd
+        route_types: [0]
+        mode: hybrid_rail
+        id_prefix: SPR_
+        line_name: "SPRINTER"
+      - id: coaster
+        name: COASTER
+        feed: nctd
+        route_types: [2]
+        mode: commuter_rail
+        id_prefix: CST_
+        line_name: "COASTER"
+
+# No committed project (docs/regions/sandiego.md §4; evidence in
+# data/reference/sandiego/committed_projects_research.yaml): no new line or station is both
+# funded and under construction.  The committed role falls back to the existing network.
+
+calibration:
+  # Trolley and SPRINTER riders answer "light rail" (14), COASTER riders "commuter rail" (13).
+  # "Subway or elevated rail" (12) is counted too: the county has no subway, so the people who
+  # give that answer (1,395 workers) ride the Trolley, much of which is elevated.
+  acs_rail_lines: [12, 13, 14]
+  # No out_of_network_rail: Amtrak's stations in the county are COASTER stations.
+
+# Two technologies are compared.  The design mode is the one San Diego has (light rail); the
+# alternative is a heavy-rail metro, which it does not have, so everything that the method
+# normally fits to the region's own system is borrowed from BART, the nearest one.
+design:
+  mode: light_rail
+  alternatives:
+    heavy_rail:
+      runtime_from: bayarea
+      alignment_from: bayarea
+      service: {track_capacity_tph: 24}
+
+alignment:
+  street_running: true               # arterial medians count as at-grade corridors for light rail
+  truth_railway: [light_rail]
+  osm_railway_by_mode:
+    hybrid_rail: [light_rail, rail]
+    commuter_rail: [rail]
+  default_by_mode: {commuter_rail: at_grade, hybrid_rail: at_grade}
+
+scenarios:
+  expansion:
+    base_network: committed
+    budgets_busd: [2, 5, 10]         # light rail
+    alternatives:                    # the same question for a metro; $10B is the common budget
+      - {id: metro, mode: heavy_rail, budgets_busd: [10, 20]}
+  greenfield:
+    baseline_network: existing
+    max_line_km: auto
+
+service:
+  # San Diego has no published limit.  Downtown carries ~12 trains/h per direction on C Street
+  # today; SANDAG simulated 24 on the shared track.
+  track_capacity_tph: 24
+  train_capacity_pax: 360           # 3 cars × 120 per car (MTS "commute" capacity of an S70)
+  train_capacity_by_mode:           # modes without a sourced planning load are left out
+    light_rail: 360
+    heavy_rail: 460                 # 4 cars × 115 per car (BART planning load, as bayarea.yaml)
+
+validation:
+  station_counts:
+    - label: San Diego Trolley average weekday boardings, FY2025 (mean of three service periods)
+      file: data/reference/sandiego/trolley_station_boardings_fy2025.csv
+      name_col: station
+      value_col: avg_weekday_boardings
+      system: trolley
+      measure: boardings
+      exclude_pattern: "^San Ysidro$"          # border crossing: riders live outside the U.S. data
+      aliases:
+        12th & Imperial Station: 12th/Imperial
+        12th & Imperial Station Bayside: 12th/Imperial (Bayside)
+        5th Avenue Station: Fifth Ave
+        Park & Market Station: Park/Market
+        UCSD Health East Station: Alvarado      # renamed 2025
+        Union Grantville Station: Grantville
+        Santee Town Center Station: Santee
+        70th Street Station: 70th St
+        Stadium: Stadium Station
+        Lemon Grove Depot: Lemon Grove
+        San Ysidro Station: San Ysidro
+        Iris Avenue Station: Iris Ave
+        Palm Avenue Station: Palm Ave
+        Palomar Street Station: Palomar St
+        E Street Station: E St
+        H Street Station: H St
+        8th Street Station: 8th St
+        24th Street Station: 24th St
+        47th Street Station: 47th St
+        Spring Street Station: Spring St
+        Washington Street Station: Washington St
+        25th & Commercial St Station: 25th & Commercial
+        32nd & Commercial St Station: 32nd & Commercial
+    - label: SPRINTER average weekday boardings, 2025
+      file: data/reference/sandiego/sprinter_station_boardings_2025.csv
+      name_col: station
+      value_col: avg_weekday_boardings
+      system: sprinter
+      measure: boardings
+    - label: COASTER average weekday boardings, 2025 (estimates scaled from an FY2023 sample)
+      file: data/reference/sandiego/coaster_station_boardings_2025.csv
+      name_col: station
+      value_col: avg_weekday_boardings
+      system: coaster
+      measure: boardings
+      aliases:
+        Oceanside Transit Center Platform 3: Oceanside
+        Carlsbad Poinsettia Station: Poinsettia
+        San Diego - Old Town: Old Town
+        San Diego - Santa Fe Depot: San Diego
+
+sensitivity:
+  scale_target_alt: {label: FY2019 sum (127k), value: 127378}
+
+# Real-time vehicle feeds shown on the web map (display only; docs/ADAPTING.md "Live vehicles").
+# SPRINTER and COASTER positions are published only to key holders through a server-side API.
+live:
+  feeds:
+    - id: mts
+      name: San Diego Trolley
+      kind: gtfs_rt
+      url: https://realtime.sdmts.com/api/api/gtfs_realtime/vehicle-positions-for-agency/MTS.pb
+      key_param: key
+      key_url: https://www.sdmts.com/business-center/app-developers
+      id_prefix: MTS_

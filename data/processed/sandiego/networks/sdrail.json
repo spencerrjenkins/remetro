@@ -1,0 +1,1065 @@
+{
+ "name": "San Diego rail (MTS Trolley, SPRINTER, COASTER)",
+ "stations": [
+  {
+   "id": "MTS_12tS",
+   "name": "12th & Imperial Station",
+   "lon": -117.1533779,
+   "lat": 32.70600195,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_imtS",
+   "name": "12th & Imperial Station Bayside",
+   "lon": -117.15431792,
+   "lat": 32.70522905,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_24tS",
+   "name": "24th Street Station",
+   "lon": -117.10801701,
+   "lat": 32.66185407,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_25tS",
+   "name": "25th & Commercial St Station",
+   "lon": -117.14019998,
+   "lat": 32.70530703,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_32nS",
+   "name": "32nd & Commercial St Station",
+   "lon": -117.1245601,
+   "lat": 32.70591999,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_47tS",
+   "name": "47th Street Station",
+   "lon": -117.09491415,
+   "lat": 32.7084541,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_5thS",
+   "name": "5th Avenue Station",
+   "lon": -117.15970298,
+   "lat": 32.71676205,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_70tS",
+   "name": "70th Street Station",
+   "lon": -117.04247006,
+   "lat": 32.77224895,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_8thS",
+   "name": "8th Street Station",
+   "lon": -117.11308814,
+   "lat": 32.67487514,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_amaS",
+   "name": "Amaya Drive Station",
+   "lon": -117.0017229,
+   "lat": 32.78542394,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_apzS",
+   "name": "America Plaza Station",
+   "lon": -117.16898015,
+   "lat": 32.71616941,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_arnS",
+   "name": "Arnele Avenue Station",
+   "lon": -116.97572699,
+   "lat": 32.80461604,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_balS",
+   "name": "Balboa Avenue Station",
+   "lon": -117.21405352,
+   "lat": 32.80578303,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_barS",
+   "name": "Barrio Logan Station",
+   "lon": -117.14658793,
+   "lat": 32.69802393,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_beyS",
+   "name": "Beyer Blvd Station",
+   "lon": -117.0469741,
+   "lat": 32.55757111,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_ccoS",
+   "name": "City College Station",
+   "lon": -117.15423488,
+   "lat": 32.71630698,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_civS",
+   "name": "Civic Center Station",
+   "lon": -117.16246797,
+   "lat": 32.71674108,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_claS",
+   "name": "Clairemont Drive Station",
+   "lon": -117.20614883,
+   "lat": 32.7900193,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_conS",
+   "name": "Convention Center Station",
+   "lon": -117.16345215,
+   "lat": 32.70893214,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_cocS",
+   "name": "County Center/Little Italy Station",
+   "lon": -117.16995087,
+   "lat": 32.72142393,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_corsta",
+   "name": "Courthouse Station",
+   "lon": -117.16605994,
+   "lat": 32.71664409,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_estS",
+   "name": "E Street Station",
+   "lon": -117.09908001,
+   "lat": 32.63900589,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_elcS",
+   "name": "El Cajon Station",
+   "lon": -116.97617996,
+   "lat": 32.79198192,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_62nS",
+   "name": "Encanto/62nd St Station",
+   "lon": -117.06321004,
+   "lat": 32.71011487,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_eucS",
+   "name": "Euclid Ave Station",
+   "lon": -117.08594801,
+   "lat": 32.70954699,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_exeS",
+   "name": "Executive Drive Station",
+   "lon": -117.21404501,
+   "lat": 32.87414782,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_favS",
+   "name": "Fashion Valley Station",
+   "lon": -117.1690629,
+   "lat": 32.76548187,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_fenS",
+   "name": "Fenton Parkway Station",
+   "lon": -117.12716187,
+   "lat": 32.77829392,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_gasS",
+   "name": "Gaslamp Quarter Station",
+   "lon": -117.15968093,
+   "lat": 32.70684448,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_welS",
+   "name": "Gillespie Field Station",
+   "lon": -116.98209886,
+   "lat": 32.82692192,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_groS",
+   "name": "Grossmont Station",
+   "lon": -117.01106192,
+   "lat": 32.78181594,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_hstS",
+   "name": "H Street Station",
+   "lon": -117.09558911,
+   "lat": 32.63007394,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_harS",
+   "name": "Harborside Station",
+   "lon": -117.13280415,
+   "lat": 32.69126696,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_hazS",
+   "name": "Hazard Center Station",
+   "lon": -117.15830309,
+   "lat": 32.77024996,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_iriS",
+   "name": "Iris Avenue Station",
+   "lon": -117.06710507,
+   "lat": 32.56965611,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_lamS",
+   "name": "La Mesa Blvd Station",
+   "lon": -117.0205519,
+   "lat": 32.76501905,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_broS",
+   "name": "Lemon Grove Depot",
+   "lon": -117.03073112,
+   "lat": 32.74338603,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_masS",
+   "name": "Massachusetts Ave Station",
+   "lon": -117.03958489,
+   "lat": 32.72352489,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_midS",
+   "name": "Middletown Station",
+   "lon": -117.17483104,
+   "lat": 32.733609,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_msdS",
+   "name": "Mission San Diego Station",
+   "lon": -117.11107808,
+   "lat": 32.78092701,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_mivS",
+   "name": "Mission Valley Center Station",
+   "lon": -117.15000394,
+   "lat": 32.77109601,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_morS",
+   "name": "Morena/Linda Vista Station",
+   "lon": -117.19670997,
+   "lat": 32.76356109,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_nobS",
+   "name": "Nobel Drive Station",
+   "lon": -117.23042992,
+   "lat": 32.86690404,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_oldS",
+   "name": "Old Town Station",
+   "lon": -117.19958906,
+   "lat": 32.75473489,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_pacS",
+   "name": "Pacific Fleet Station",
+   "lon": -117.12472886,
+   "lat": 32.68600505,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_plmS",
+   "name": "Palm Avenue Station",
+   "lon": -117.08379909,
+   "lat": 32.5846141,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_palS",
+   "name": "Palomar Street Station",
+   "lon": -117.08508894,
+   "lat": 32.60315102,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_marS",
+   "name": "Park & Market Station",
+   "lon": -117.153768,
+   "lat": 32.71097994,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_rioS",
+   "name": "Rio Vista Station",
+   "lon": -117.1418101,
+   "lat": 32.77365197,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_sayS",
+   "name": "San Ysidro Station",
+   "lon": -117.02948196,
+   "lat": 32.54445997,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_sfdS",
+   "name": "Santa Fe Depot",
+   "lon": -117.16982811,
+   "lat": 32.71763712,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_sanS",
+   "name": "Santee Town Center Station",
+   "lon": -116.98098299,
+   "lat": 32.8417071,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_sdsS",
+   "name": "SDSU Station",
+   "lon": -117.07059614,
+   "lat": 32.77327008,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_seaS",
+   "name": "Seaport Village Station",
+   "lon": -117.16859712,
+   "lat": 32.71192306,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_sprS",
+   "name": "Spring Street Station",
+   "lon": -117.01745805,
+   "lat": 32.75685196,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_quaS",
+   "name": "Stadium",
+   "lon": -117.11909764,
+   "lat": 32.78096232,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_tecS",
+   "name": "Tecolote Road Station",
+   "lon": -117.20508997,
+   "lat": 32.76985468,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_pepS",
+   "name": "UCSD Central Campus Station",
+   "lon": -117.2318425,
+   "lat": 32.8783531,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_avlS",
+   "name": "UCSD Health East Station",
+   "lon": -117.05683205,
+   "lat": 32.77736594,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_voiS",
+   "name": "UCSD Health La Jolla Station",
+   "lon": -117.22352634,
+   "lat": 32.88185154,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_frmS",
+   "name": "Union Grantville Station",
+   "lon": -117.09749294,
+   "lat": 32.78049112,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_utcS",
+   "name": "UTC Station",
+   "lon": -117.21404561,
+   "lat": 32.86920843,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_vahS",
+   "name": "VA Medical Center Station",
+   "lon": -117.22989037,
+   "lat": 32.87419577,
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_wasS",
+   "name": "Washington Street Station",
+   "lon": -117.18438892,
+   "lat": 32.74163494,
+   "system": "trolley"
+  },
+  {
+   "id": "SPR_27000",
+   "name": "Oceanside Transit Center",
+   "lon": -117.37835,
+   "lat": 33.190875,
+   "system": "sprinter"
+  },
+  {
+   "id": "SPR_27001",
+   "name": "Coast Hwy Station",
+   "lon": -117.368851,
+   "lat": 33.181788,
+   "system": "sprinter"
+  },
+  {
+   "id": "SPR_27002",
+   "name": "Crouch St Station",
+   "lon": -117.353514,
+   "lat": 33.194612,
+   "system": "sprinter"
+  },
+  {
+   "id": "SPR_27003",
+   "name": "El Camino Real Station",
+   "lon": -117.332478,
+   "lat": 33.199656,
+   "system": "sprinter"
+  },
+  {
+   "id": "SPR_27004",
+   "name": "Rancho Del Oro Station",
+   "lon": -117.31147,
+   "lat": 33.20146,
+   "system": "sprinter"
+  },
+  {
+   "id": "SPR_27005",
+   "name": "College Blvd Station",
+   "lon": -117.288143,
+   "lat": 33.204546,
+   "system": "sprinter"
+  },
+  {
+   "id": "SPR_27006",
+   "name": "Melrose Dr Station",
+   "lon": -117.259087,
+   "lat": 33.219553,
+   "system": "sprinter"
+  },
+  {
+   "id": "SPR_27007",
+   "name": "Vista Transit Center",
+   "lon": -117.24495,
+   "lat": 33.20295,
+   "system": "sprinter"
+  },
+  {
+   "id": "SPR_27008",
+   "name": "Civic Center - Vista Station",
+   "lon": -117.237476,
+   "lat": 33.190535,
+   "system": "sprinter"
+  },
+  {
+   "id": "SPR_27009",
+   "name": "Buena Creek Station",
+   "lon": -117.207393,
+   "lat": 33.1735,
+   "system": "sprinter"
+  },
+  {
+   "id": "SPR_27010",
+   "name": "Palomar College Station",
+   "lon": -117.185314,
+   "lat": 33.146953,
+   "system": "sprinter"
+  },
+  {
+   "id": "SPR_27011",
+   "name": "San Marcos Civic Center Station",
+   "lon": -117.161995,
+   "lat": 33.142267,
+   "system": "sprinter"
+  },
+  {
+   "id": "SPR_27012",
+   "name": "Cal State San Marcos Station",
+   "lon": -117.153585,
+   "lat": 33.134771,
+   "system": "sprinter"
+  },
+  {
+   "id": "SPR_27013",
+   "name": "Nordahl Rd Station",
+   "lon": -117.124154,
+   "lat": 33.131112,
+   "system": "sprinter"
+  },
+  {
+   "id": "SPR_27014",
+   "name": "Escondido Transit Center",
+   "lon": -117.09216,
+   "lat": 33.118419,
+   "system": "sprinter"
+  },
+  {
+   "id": "CST_28000",
+   "name": "Oceanside Transit Center Platform 3",
+   "lon": -117.378206,
+   "lat": 33.190552,
+   "system": "coaster"
+  },
+  {
+   "id": "CST_28001",
+   "name": "Carlsbad Village Station",
+   "lon": -117.351867,
+   "lat": 33.161787,
+   "system": "coaster"
+  },
+  {
+   "id": "CST_28002",
+   "name": "Carlsbad Poinsettia Station",
+   "lon": -117.319613,
+   "lat": 33.109794,
+   "system": "coaster"
+  },
+  {
+   "id": "CST_28003",
+   "name": "Encinitas Station",
+   "lon": -117.293357,
+   "lat": 33.047927,
+   "system": "coaster"
+  },
+  {
+   "id": "CST_28004",
+   "name": "Solana Beach Station",
+   "lon": -117.272046,
+   "lat": 32.994933,
+   "system": "coaster"
+  },
+  {
+   "id": "CST_28005",
+   "name": "Sorrento Valley Station",
+   "lon": -117.225677,
+   "lat": 32.903369,
+   "system": "coaster"
+  },
+  {
+   "id": "CST_28006",
+   "name": "San Diego - Old Town",
+   "lon": -117.199754,
+   "lat": 32.755277,
+   "system": "coaster"
+  },
+  {
+   "id": "CST_28007",
+   "name": "San Diego - Santa Fe Depot",
+   "lon": -117.17007,
+   "lat": 32.71887,
+   "system": "coaster"
+  }
+ ],
+ "lines": [
+  {
+   "id": "MTS_510",
+   "name": "Blue Line",
+   "color": "#0000FF",
+   "stations": [
+    "MTS_sayS",
+    "MTS_beyS",
+    "MTS_iriS",
+    "MTS_plmS",
+    "MTS_palS",
+    "MTS_hstS",
+    "MTS_estS",
+    "MTS_24tS",
+    "MTS_8thS",
+    "MTS_pacS",
+    "MTS_harS",
+    "MTS_barS",
+    "MTS_12tS",
+    "MTS_marS",
+    "MTS_ccoS",
+    "MTS_5thS",
+    "MTS_civS",
+    "MTS_apzS",
+    "MTS_sfdS",
+    "MTS_cocS",
+    "MTS_midS",
+    "MTS_wasS",
+    "MTS_oldS",
+    "MTS_tecS",
+    "MTS_claS",
+    "MTS_balS",
+    "MTS_nobS",
+    "MTS_vahS",
+    "MTS_pepS",
+    "MTS_voiS",
+    "MTS_exeS",
+    "MTS_utcS"
+   ],
+   "seg_time_s": [
+    240.0,
+    180.0,
+    180.0,
+    120.0,
+    240.0,
+    120.0,
+    180.0,
+    180.0,
+    120.0,
+    120.0,
+    120.0,
+    240.0,
+    120.0,
+    180.0,
+    120.0,
+    120.0,
+    120.0,
+    180.0,
+    120.0,
+    120.0,
+    120.0,
+    180.0,
+    240.0,
+    180.0,
+    120.0,
+    420.0,
+    120.0,
+    60.0,
+    120.0,
+    120.0,
+    120.0
+   ],
+   "track_m": [
+    2257.9096320000003,
+    2312.627328,
+    2459.0776320000004,
+    1937.650176,
+    3209.0319359999994,
+    1049.2922880000006,
+    2723.010048,
+    1477.3777919999993,
+    1746.1382400000002,
+    957.5596799999985,
+    1493.4712319999999,
+    1132.9781760000042,
+    616.3787519999969,
+    617.988096000001,
+    508.55270400000154,
+    254.27796134399978,
+    595.4572800000024,
+    284.8538879999978,
+    439.3509119999999,
+    1427.4865186560019,
+    1287.4784186879988,
+    2068.0070400000004,
+    1792.8092160000006,
+    2288.487167999998,
+    1910.2913280000012,
+    7520.4645120000005,
+    825.5934719999998,
+    571.3171199999999,
+    1017.1054079999999,
+    1467.721728,
+    550.395648
+   ],
+   "headway_peak_min": 7.5,
+   "headway_offpeak_min": 7.5,
+   "existing": true,
+   "mode": "light_rail",
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_520",
+   "name": "Orange Line",
+   "color": "#FF6600",
+   "stations": [
+    "MTS_corsta",
+    "MTS_civS",
+    "MTS_5thS",
+    "MTS_ccoS",
+    "MTS_marS",
+    "MTS_12tS",
+    "MTS_25tS",
+    "MTS_32nS",
+    "MTS_47tS",
+    "MTS_eucS",
+    "MTS_62nS",
+    "MTS_masS",
+    "MTS_broS",
+    "MTS_sprS",
+    "MTS_lamS",
+    "MTS_groS",
+    "MTS_amaS",
+    "MTS_elcS"
+   ],
+   "seg_time_s": [
+    120.0,
+    120.0,
+    120.0,
+    180.0,
+    120.0,
+    240.0,
+    240.0,
+    240.0,
+    120.0,
+    180.0,
+    180.0,
+    180.0,
+    240.0,
+    180.0,
+    180.0,
+    120.0,
+    240.0
+   ],
+   "track_m": [
+    323.4781440000006,
+    254.27796134399978,
+    508.55270400000154,
+    617.988096000001,
+    616.3787519999969,
+    1136.1968640000014,
+    1543.360896000002,
+    3353.872895999997,
+    864.2177280000033,
+    2124.334079999997,
+    2922.568704000001,
+    2397.922560000001,
+    2253.0815999999995,
+    1004.2306560000006,
+    2542.7635199999995,
+    978.4811520000007,
+    3518.025984
+   ],
+   "headway_peak_min": 15.0,
+   "headway_offpeak_min": 15.0,
+   "existing": true,
+   "mode": "light_rail",
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_530",
+   "name": "Green Line",
+   "color": "#009900",
+   "stations": [
+    "MTS_imtS",
+    "MTS_gasS",
+    "MTS_conS",
+    "MTS_seaS",
+    "MTS_sfdS",
+    "MTS_cocS",
+    "MTS_midS",
+    "MTS_wasS",
+    "MTS_oldS",
+    "MTS_morS",
+    "MTS_favS",
+    "MTS_hazS",
+    "MTS_mivS",
+    "MTS_rioS",
+    "MTS_fenS",
+    "MTS_quaS",
+    "MTS_msdS",
+    "MTS_frmS",
+    "MTS_sdsS",
+    "MTS_avlS",
+    "MTS_70tS",
+    "MTS_groS",
+    "MTS_amaS",
+    "MTS_elcS"
+   ],
+   "seg_time_s": [
+    120.0,
+    120.0,
+    60.0,
+    120.0,
+    120.0,
+    120.0,
+    120.0,
+    180.0,
+    180.0,
+    180.0,
+    120.0,
+    120.0,
+    120.0,
+    120.0,
+    60.0,
+    120.0,
+    120.0,
+    240.0,
+    150.0,
+    120.0,
+    270.0,
+    120.0,
+    240.0
+   ],
+   "track_m": [
+    595.4572800000024,
+    366.9320413439964,
+    679.144777344005,
+    601.8930466560014,
+    439.3509119999999,
+    1427.4865186560019,
+    1287.4784186879988,
+    2068.0070400000004,
+    1310.0060160000012,
+    2719.7913599999993,
+    1161.9463679999972,
+    825.5934720000005,
+    833.6401920000003,
+    1501.517952000002,
+    788.5785599999999,
+    807.8906880000022,
+    1367.942399999998,
+    2930.6154240000005,
+    1722.8027519999996,
+    1516.806720000001,
+    3252.484224,
+    978.4811520000007,
+    3518.025984
+   ],
+   "headway_peak_min": 15.0,
+   "headway_offpeak_min": 15.0,
+   "existing": true,
+   "mode": "light_rail",
+   "system": "trolley"
+  },
+  {
+   "id": "MTS_535",
+   "name": "Copper Line",
+   "color": "#B87333",
+   "stations": [
+    "MTS_elcS",
+    "MTS_arnS",
+    "MTS_welS",
+    "MTS_sanS"
+   ],
+   "seg_time_s": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "track_m": [
+    1392.08256,
+    2846.9295360000006,
+    1741.310208
+   ],
+   "headway_peak_min": 15.0,
+   "headway_offpeak_min": 15.0,
+   "existing": true,
+   "mode": "light_rail",
+   "system": "trolley"
+  },
+  {
+   "id": "SPR_399",
+   "name": "SPRINTER",
+   "color": "#00AB9B",
+   "stations": [
+    "SPR_27000",
+    "SPR_27001",
+    "SPR_27002",
+    "SPR_27003",
+    "SPR_27004",
+    "SPR_27005",
+    "SPR_27006",
+    "SPR_27007",
+    "SPR_27008",
+    "SPR_27009",
+    "SPR_27010",
+    "SPR_27011",
+    "SPR_27012",
+    "SPR_27013",
+    "SPR_27014"
+   ],
+   "seg_time_s": [
+    120.0,
+    120.0,
+    240.0,
+    180.0,
+    180.0,
+    300.0,
+    240.0,
+    180.0,
+    360.0,
+    300.0,
+    180.0,
+    180.0,
+    300.0,
+    300.0
+   ],
+   "track_m": [
+    1450.0189440000001,
+    2074.4444160000003,
+    2074.444416,
+    2005.2426239999995,
+    2219.2853760000007,
+    3295.9365119999984,
+    2597.481216000002,
+    1593.2505599999986,
+    3685.39776,
+    4192.341120000001,
+    2368.9543680000024,
+    1219.8827519999977,
+    3221.906687999999,
+    3308.811264
+   ],
+   "headway_peak_min": 30.0,
+   "headway_offpeak_min": 30.0,
+   "existing": true,
+   "mode": "hybrid_rail",
+   "system": "sprinter"
+  },
+  {
+   "id": "CST_398",
+   "name": "COASTER",
+   "color": "#00459D",
+   "stations": [
+    "CST_28007",
+    "CST_28006",
+    "CST_28005",
+    "CST_28004",
+    "CST_28003",
+    "CST_28002",
+    "CST_28001",
+    "CST_28000"
+   ],
+   "seg_time_s": [
+    420.0,
+    1320.0,
+    600.0,
+    360.0,
+    360.0,
+    360.0,
+    300.0
+   ],
+   "track_m": [
+    5154.728832,
+    24568.245504000002,
+    11574.402048,
+    6258.738815999997,
+    7312.859136000006,
+    6537.1553279999935,
+    4031.4067200000063
+   ],
+   "headway_peak_min": 60.0,
+   "headway_offpeak_min": 60.0,
+   "existing": true,
+   "mode": "commuter_rail",
+   "system": "coaster"
+  }
+ ],
+ "transfer_links": [
+  {
+   "a": "MTS_12tS",
+   "b": "MTS_imtS",
+   "walk_m": 122.97166143809908
+  },
+  {
+   "a": "MTS_5thS",
+   "b": "MTS_civS",
+   "walk_m": 258.68719011359036
+  },
+  {
+   "a": "MTS_apzS",
+   "b": "MTS_corsta",
+   "walk_m": 278.2512706393656
+  },
+  {
+   "a": "MTS_apzS",
+   "b": "MTS_sfdS",
+   "walk_m": 181.46131893004608
+  },
+  {
+   "a": "MTS_apzS",
+   "b": "CST_28007",
+   "walk_m": 317.1295800375581
+  },
+  {
+   "a": "MTS_civS",
+   "b": "MTS_corsta",
+   "walk_m": 336.2174473030847
+  },
+  {
+   "a": "MTS_cocS",
+   "b": "CST_28007",
+   "walk_m": 284.2030486488761
+  },
+  {
+   "a": "MTS_corsta",
+   "b": "MTS_sfdS",
+   "walk_m": 369.4155237225426
+  },
+  {
+   "a": "MTS_oldS",
+   "b": "CST_28006",
+   "walk_m": 62.22202848636572
+  },
+  {
+   "a": "MTS_sfdS",
+   "b": "CST_28007",
+   "walk_m": 138.94536009025074
+  },
+  {
+   "a": "SPR_27000",
+   "b": "CST_28000",
+   "walk_m": 38.33423553227909
+  }
+ ],
+ "gtfs_service_dates": {
+  "trolley": "20260908",
+  "sprinter": "20261111",
+  "coaster": "20261111"
+ }
+}

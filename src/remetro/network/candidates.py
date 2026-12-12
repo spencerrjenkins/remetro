@@ -35,7 +35,7 @@ from shapely import STRtree, linestrings, points
 from shapely.ops import unary_union
 
 from .. import paths
-from ..config import Cfg, committed_key
+from ..config import Cfg, committed_key, design_alternatives, with_mode
 from ..geo import haversine_m, transformer
 from .runtime import params_from_cfg, run_time_s
 
@@ -66,9 +66,9 @@ def _water(cfg: Cfg):
     return w
 
 
-def _osm_lines(cfg: Cfg) -> pd.DataFrame:
-    """OSM rail/motorway ways as densified vertex arrays with tags (metric CRS)."""
-    src = paths.RAW_REGION / "osm" / "corridors.json"
+def _osm_lines(cfg: Cfg, kind: str = "corridors") -> pd.DataFrame:
+    """OSM rail/motorway (or arterial) ways as vertex arrays with tags (metric CRS)."""
+    src = paths.RAW_REGION / "osm" / f"{kind}.json"
     data = json.loads(src.read_text())
     t = transformer("EPSG:4326", cfg.region["crs_metric"])
     rows = []
@@ -229,6 +229,17 @@ def build_candidates(cfg: Cfg, force: bool = False) -> None:
 
     # ---- alignment classification
     edges = classify_alignment(cfg, st, edges, blocks, water, base)
+    # The same candidate segments under other technologies (design.alternatives): run time from
+    # that mode's kinematics, alignment from the rule calibrated where the mode exists.
+    for m, alt in design_alternatives(cfg).items():
+        new = ~edges["existing"].to_numpy()
+        f = paths.OUTPUTS_ROOT / alt["alignment_from"] / "validation" / "alignment_classifier.json"
+        p_ = json.loads(f.read_text())["params"]
+        sep = edges.get("corridor_frac_separated", edges["corridor_frac"])
+        al = rule(edges.assign(corridor_frac=sep), p_["density_hi_per_km2"], p_["density_lo_per_km2"], p_["corridor_phi"])
+        edges[f"align__{m}"] = np.where(new, al, edges["align"])
+        t_m = run_time_s(edges["track_m"].to_numpy(), **params_from_cfg(with_mode(cfg, m)))
+        edges[f"time_s__{m}"] = np.where(new, t_m, edges["time_s"])
     st.to_parquet(out / "stations.parquet", index=False)
     edges.to_parquet(out / "edges.parquet", index=False)
     build_access(cfg, st, K=int(cfg.access.get("k_universe", 32)))
@@ -314,6 +325,13 @@ def classify_alignment(
     cp, _ = _densify(corr)
     dist_corr, _ = cKDTree(cp).query(p, k=1, workers=-1)
     edges["corridor_frac"] = pd.Series(dist_corr < 150).groupby(eid).mean().to_numpy()
+    if (cfg.get("alignment") or {}).get("street_running"):
+        # light rail can also run at grade in an arterial's median; a grade-separated
+        # alternative technology keeps ``corridor_frac_separated`` (railways and freeways)
+        ap, _ = _densify(_osm_lines(cfg, "arterials"))
+        near = (dist_corr < 150) | (cKDTree(ap).query(p, k=1, workers=-1)[0] < 150)
+        edges["corridor_frac_separated"] = edges["corridor_frac"]
+        edges["corridor_frac"] = pd.Series(near).groupby(eid).mean().to_numpy()
 
     # Water crossing length (m) per edge
     segs = linestrings(np.stack([xy[e[:, 0]], xy[e[:, 1]]], axis=1))

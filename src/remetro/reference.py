@@ -35,6 +35,7 @@ import pandas as pd
 import yaml
 
 from . import paths
+from .config import design_mode
 
 log = logging.getLogger(__name__)
 Z80 = 0.8416
@@ -136,8 +137,16 @@ def build_reference_params(cfg=None, force: bool = False) -> None:
     ops = yaml.safe_load((paths.REFERENCE / "operations_reference.yaml").read_text())
     mt = ops["model_targets"]
     op = mt["operations"]["default"]
-    uc = unit_costs()
-    pk = uc["per_km_musd"]
+    # unit costs of the design mode; alignment cells with <2 projects take heavy rail's
+    dm = design_mode(cfg) if cfg is not None else "heavy_rail"
+    uc = unit_costs(dm)
+    if dm != "heavy_rail":
+        hr = unit_costs("heavy_rail")
+        for c in ("tunnel", "elevated", "at_grade"):
+            if c not in uc["per_km_musd"]:
+                uc["per_km_musd"][c] = {**hr["per_km_musd"][c], "borrowed_from": "heavy_rail"}
+                uc["reference_projects"][c] = hr["reference_projects"][c]
+    pk = {c: uc["per_km_musd"][c] for c in ("tunnel", "elevated", "at_grade")}
     params = {
         "currency_year": 2025,
         "source": "derived by remetro.reference from data/reference/capital_costs_reference.csv (TCP CC BY-NC 4.0 + agency docs) and operations_reference.yaml",

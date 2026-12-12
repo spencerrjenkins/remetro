@@ -117,6 +117,22 @@ The fit gives hi ≈ 10,700 per km², lo ≈ 4,000 per km², φ = 0.4. Training 
 is 0.80; 5-fold CV accuracy is 0.77. Water crossings (TIGER AREAWATER polygons
 > 20,000 m²) are measured per segment.
 
+With `alignment.street_running: true` (regions designing light rail), major arterials
+also count as at-grade corridors, because light rail can run in a street's median. San
+Diego is the only region that sets it.
+
+**Other technologies.** New lines use the region's *design mode* (`design.mode`). A region
+can also ask the same question for another technology (`design.alternatives`), for example
+a heavy-rail metro in a light-rail region. Every candidate segment then gets a second run
+time and alignment for that technology. If the region has no line of that kind, the run-time
+parameters and alignment rule are borrowed from a region that does (`runtime_from`,
+`alignment_from`). Costs, train capacity and O&M follow the line's mode. An alternative
+technology never shares existing track of the design mode.
+
+**Track geometry** (`network/geometry.py`). The model needs only stations, times and track
+lengths. For maps, the built alignment between consecutive stations is cut out of each
+operator's GTFS shapes. New track has no surveyed route and is drawn straight.
+
 ### 3.4 Access (`network/candidates.build_access`)
 
 For each zone end, the 32 cheapest universe stations within 40 km are stored, sorted
@@ -179,11 +195,18 @@ V = β₀ + β_gc·GC(o,d) + β_dist·ln dist(o,d) + β_zv·ZeroVehShare(o) + β
   LODES-flow-weighted mean of its OD probabilities, and y_t ~ Bin(n_t, p_t).
   - The likelihood is minimized with an analytic gradient (L-BFGS-B); the gradient
     is checked by finite differences in the tests.
+  - **Sign rule.** If the free estimate says that longer rail trips attract riders
+    (β_gc > 0) or that dense workplaces repel them (β_jd < 0), the model is refitted
+    with that coefficient bounded at zero, and `fit.sign_constrained` records it. In
+    Washington and the Bay Area the free estimates and every bootstrap draw have the
+    expected signs, so the rule changes nothing. In San Diego it sets β_jd to zero.
   - Overdispersion is reported as a Pearson dispersion. Parameter uncertainty comes
     from a 200-draw tract-cluster bootstrap, and these draws are propagated into the
     90% ridership intervals.
 - **Validation:**
-  - leave-one-county-out cross-validation (18 folds);
+  - leave-one-county-out cross-validation (18 folds). Where fewer than
+    `choice.min_cv_counties` (5) counties hold tracts, the folds are ten compact
+    spatial blocks of tracts instead (San Diego, which is one county and its ring);
   - station entries from WMATA's ridership portal, which play no role in estimation.
 - **Feeder range:** the maximum park-and-ride / feeder access distance is chosen by a
   rule (`access.feeder_max_km: auto`): the shortest range in the profile

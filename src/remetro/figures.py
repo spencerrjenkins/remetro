@@ -133,6 +133,12 @@ def fig_convergence(runs: pd.DataFrame, budget: int) -> None:
     _save(fig, "convergence")
 
 
+def _expansion_order(name: str) -> tuple[int, float]:
+    """Design mode first, then alternatives; each by budget ('expansion_metro_10B')."""
+    parts = name.removesuffix("_tripsobj").split("_")
+    return len(parts), float(parts[-1][:-1])
+
+
 def fig_pareto(cfg: Cfg) -> None:
     import matplotlib.pyplot as plt
 
@@ -143,7 +149,7 @@ def fig_pareto(cfg: Cfg) -> None:
         return
     fronts = {k: v for k, v in json.loads(f.read_text()).items() if not k.startswith("_")}
     fig, axes = plt.subplots(1, 2, figsize=(7, 2.8))
-    exp = sorted((k for k in fronts if k.startswith("expansion")), key=lambda s: float(s.split("_")[1][:-1]))
+    exp = sorted((k for k in fronts if k.startswith("expansion")), key=_expansion_order)
     for i, k in enumerate(exp):
         d = pd.DataFrame(fronts[k]["points"])
         if len(d):
@@ -152,7 +158,7 @@ def fig_pareto(cfg: Cfg) -> None:
                 d["value"] - fronts[k]["do_minimum_value"],
                 where="post",
                 color=CAT[i],
-                label="$" + k.split("_")[1] + " budget",
+                label=" ".join(["$" + k.split("_")[-1], *k.split("_")[1:-1]]) + " budget",
             )
     axes[0].set_title("Expansions: added benefit by new capital cost")
     axes[0].set_xlabel("New capital cost P50 ($B, 2025)")
@@ -280,7 +286,12 @@ def fig_maps(cfg: Cfg) -> None:
     from .config import existing_key
 
     nets = {}
-    for n in (existing_key(cfg), "greenfield", "expansion_25B"):
+    # the middle budget of the design mode, and of each alternative technology
+    budgets = cfg["scenarios"]["expansion"]["budgets_busd"]
+    show = [existing_key(cfg), "greenfield", f"expansion_{int(budgets[len(budgets) // 2])}B"]
+    for alt in cfg["scenarios"]["expansion"].get("alternatives") or []:
+        show.append(f"expansion_{alt['id']}_{int(alt['budgets_busd'][0])}B")
+    for n in show:
         for d in (paths.PROCESSED / "networks", paths.OUTPUTS / "networks"):
             if (d / f"{n}.json").exists():
                 nets[n] = json.loads((d / f"{n}.json").read_text())

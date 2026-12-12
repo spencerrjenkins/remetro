@@ -1,0 +1,119 @@
+# San Diego County rail: committed vs. not committed, as of 2026-12-12.
+# "Committed" = new passenger service or stations that are under construction or fully funded.
+# Double-tracking, bridge replacement and grade separation are ignored (no topology change).
+# [S] = read only in a search-result summary, not on the fetched page.  Coordinates are WGS84.
+
+as_of: "2026-12-12"
+scope_counties: [San Diego]
+
+summary: >-
+  One committed item: the COASTER platform at the San Diego Convention Center (one station, about
+  1 mile beyond Santa Fe Depot).  It is fully funded, but no source confirms that construction has
+  started.  No Trolley or SPRINTER extension is under construction or funded.
+
+committed:
+  - id: coaster_convention_center
+    name: "Downtown COASTER Platform (San Diego Convention Center / Gaslamp)"
+    operator: NCTD
+    mode: commuter_rail
+    verdict_committed: yes
+    confidence: "medium: funding and contract are documented; construction start is not"
+    status: "design complete; construction start not confirmed"
+    funding_status: "'The Project, which costs $33 million for design and construction, is fully funded' (NCTD): part of a $106M California Transportation Commission TCEP grant of December 2020"
+    construction: >-
+      NCTD has a design-build project management contract with BNSF.  The start slipped from fall 2025 to
+      spring 2026 (FY2025 ACFR), and NCTD's chief executive called spring 2026 unlikely because of utility
+      reviews [S].  About 18 months of work.
+    cost_usd: 33000000
+    cost_basis: "NCTD project page; no update found since the schedule slipped"
+    length_mi: 1.0                 # "roughly one mile from the Santa Fe Depot" (San Diego Sun)
+    alignment: at_grade            # existing BNSF freight track along Harbor Drive
+    expected_opening: "FY2029 (Jul 2028 - Jun 2029) per the adopted NCTD FY2027 budget; older sources say 2027 or early 2028"
+    service_frequency: "existing COASTER trips extended; NCTD states no increase in total daily COASTER trips"
+    stations:
+      - {name: "Santa Fe Depot", existing: true, lat: null, lon: null, coord_source: "existing station; take from the base network", alignment: at_grade}
+      - {name: "Convention Center (COASTER)", existing: false, lat: 32.7080, lon: -117.1622, coord_source: "wikipedia 'Downtown San Diego station'; NCTD text: 850-ft platform parallel to Harbor Drive between 1st and 5th Avenues", alignment: at_grade}
+    evidence_urls:
+      - https://gonctd.com/downtownplatform/
+      - https://d4lp5oxce4dvw.cloudfront.net/wp-content/uploads/FY27-Budget-Document.pdf          # pdf_pages 41 and 109 (FY2029)
+      - https://d4lp5oxce4dvw.cloudfront.net/wp-content/uploads/FY2025-NCTD-Annual-Comprehensive-Financial-Report.pdf
+      - https://thesandiegosun.com/why-build-a-new-coaster-station-in-front-of-the-san-diego-convention-center/
+      - https://en.wikipedia.org/wiki/Downtown_San_Diego_station
+    model_recommendation: committed
+
+funded_but_not_regular_service:
+  - id: del_mar_fairgrounds_platform
+    name: "San Dieguito Double Track and Special Events Platform (Del Mar Fairgrounds)"
+    mode: commuter_rail
+    verdict_committed: no
+    reason: "The platform serves events only (COASTER and Pacific Surfliner), so it adds no regular weekday station.  The rest is double track and a bridge."
+    status: "All construction funding secured January 2024; final design complete; bids expected in 2026; construction planned early 2027 to mid-2031"
+    cost: "about $350M for the whole package [S]"
+    evidence_urls:
+      - https://www.sandag.org/projects-and-programs/featured-projects/lossan-corridor-improvements/double-tracking-projects/san-dieguito-double-track
+      - https://govmarketnews.com/del-mar-rail-trestle-replacement-sandag-double-track-project/   # [S]
+    model_recommendation: exclude
+
+not_committed:
+  - id: purple_line
+    name: "Purple Line (SANDAG light rail route 582)"
+    mode: light_rail
+    verdict_committed: no
+    status: "Early planning; no funding identified.  In the 2025 Regional Plan as a 2050-phase light rail line, Mission Valley to the border via City Heights, National City and Chula Vista.  The Mission Valley-Kearny Mesa-UTC-Sorrento Mesa part is in the UNCONSTRAINED (unfunded) list."
+    cost: "$11,314M (2024$) in the 2025 Regional Plan; $20,700M-$27,170M (2024$) for the National City-Sorrento Mesa heavy-rail-type concept in the December 2024 study"
+    evidence_urls:
+      - https://www.sandag.org/projects-and-programs/transit/transit-projects/purple-line
+      - https://www.sandag.org/-/media/SANDAG/Documents/PDF/planning/2025-regional-plan/chapters-and-appendices/2025-regional-plan-appendix-a.pdf
+      - https://www.sandag.org/-/media/SANDAG/Documents/PDF/projects-and-programs/transit/transit-projects/purple-line/purple-line-conceptual-planning-study-executive-summary-2024-12-05.pdf
+  - id: airport_transit_connection
+    name: "Airport Transit Connection (San Diego International Airport)"
+    mode: "undecided: light_rail (concepts 6A, 6B) or people_mover (8A, 8B, 9A)"
+    verdict_committed: no
+    status: "Five concepts left after the September 2026 study addendum; environmental review not started.  'Funding sources for future project phases are to be determined.'  About $350M of airport money is construction-only and at risk if work does not start by 2029."
+    cost: "2025$ midpoints: 6A ~$1.5B, 6B ~$3.1B, 8A ~$2.2B, 8B ~$3.3B, 9A ~$2.6B (excluding right-of-way and escalation)"
+    evidence_urls:
+      - https://www.sandag.org/projects-and-programs/transit/transit-projects/airport-transit-connection
+      - https://www.sandag.org/-/media/SANDAG/Documents/PDF/projects-and-programs/transit/airport-transit-connection/atc-concept-study-addendum-executive-summary-2026-09-11.pdf
+      - https://www.kpbs.org/news/economy/2026/09/22/as-sandag-moves-forward-with-airport-transit-connection-board-members-push-to-speed-up-the-process
+  - id: lossan_realignment
+    name: "LOSSAN Rail Realignment (Del Mar tunnel)"
+    mode: commuter_rail
+    verdict_committed: no
+    status: "Environmental review; no alignment chosen.  $300M of state money (2022) covers study, environmental clearance and design only.  Relocates existing track; no new station identified."
+    cost: "no official figure found"
+    evidence_urls: [https://www.sandag.org/projects-and-programs/featured-projects/lossan-corridor-improvements/lossan-rail-realignment]
+  - id: regional_rail_398
+    name: "COASTER to Camp Pendleton, Miramar Tunnel, UTC station"
+    mode: commuter_rail
+    verdict_committed: no
+    status: "2050 phase of the 2025 Regional Plan"
+    cost: "$9,144M (2024$), whole corridor package"
+    evidence_urls: [https://www.sandag.org/-/media/SANDAG/Documents/PDF/planning/2025-regional-plan/chapters-and-appendices/2025-regional-plan-appendix-a.pdf]
+  - id: sprinter_north_county_mall
+    name: "SPRINTER extension to North County Mall (Escondido)"
+    mode: hybrid_rail
+    verdict_committed: no
+    status: "2050 phase of the 2025 Regional Plan.  NCTD's FY2027 budget plans no rail service expansion and has no funding for SPRINTER fleet replacement."
+    cost: "$1,950M (2024$), including double track and grade separations"
+    evidence_urls:
+      - https://www.sandag.org/-/media/SANDAG/Documents/PDF/planning/2025-regional-plan/chapters-and-appendices/2025-regional-plan-appendix-a.pdf
+      - https://d4lp5oxce4dvw.cloudfront.net/wp-content/uploads/FY27-Budget-Document.pdf
+  - id: blue_line_express
+    name: "Blue Line Express"
+    mode: light_rail
+    verdict_committed: no
+    status: "Feasibility study only [S]; no capital cost found.  The 2025 Regional Plan lists grade separations on the Blue Line ($239M by 2035, $957M by 2050), not an express service."
+    evidence_urls:
+      - https://www.sandag.org/about/milestones    # [S]
+      - https://www.sandag.org/-/media/SANDAG/Documents/PDF/planning/2025-regional-plan/chapters-and-appendices/2025-regional-plan-appendix-a.pdf
+  - id: downtown_hillcrest_streetcar
+    name: "Streetcar, Downtown-Golden Hill-South Park-North Park-Hillcrest"
+    mode: light_rail
+    verdict_committed: no
+    status: "2050 phase of the 2025 Regional Plan"
+    cost: "$1,060M (2024$)"
+    evidence_urls: [https://www.sandag.org/-/media/SANDAG/Documents/PDF/planning/2025-regional-plan/chapters-and-appendices/2025-regional-plan-appendix-a.pdf]
+
+already_open_do_not_double_count:
+  - "Mid-Coast extension of the Blue Line to UTC (opened 2021-11-21)"
+  - "Copper Line, El Cajon-Santee (began 2024-09-29; a service split of the former Orange/Green operation on existing track)"

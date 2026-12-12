@@ -26,7 +26,7 @@ from scipy.sparse.csgraph import dijkstra
 from scipy.spatial import cKDTree
 
 from . import paths
-from .config import Cfg
+from .config import Cfg, design_mode, network_mode, train_capacity
 from .cost import CostModel
 from .model import ChoiceParams, Universe
 from .network.skim import (
@@ -274,7 +274,8 @@ def evaluate_network(
     svc = cfg.service
     lines = []
     for i, (ln, seg, hw) in enumerate(zip(net_json["lines"], asg.seg_load, net.headway_min)):
-        cap_ph = 60 / hw * svc["train_capacity_pax"]
+        cap = train_capacity(cfg, str(ln.get("mode") or design_mode(cfg)))
+        cap_ph = 60 / hw * cap if cap else 0.0
         peak = seg.max() * svc["peak_hour_share"] if seg.size else 0.0
         lines.append(
             {
@@ -496,11 +497,12 @@ def evaluate_all(cfg: Cfg, force: bool = False, draws: int = 200) -> None:
         if f.exists() and not force:
             reps[name] = json.loads(f.read_text())
             continue
-        cm = CostModel(U, sunk_existing=not is_replacement(cfg, name))
-        rep = evaluate_network(U, nets[name], params, cost=cm, draws=boot)
+        Um = U.for_mode(network_mode(cfg, nets[name]))
+        cm = CostModel(Um, sunk_existing=not is_replacement(cfg, name))
+        rep = evaluate_network(Um, nets[name], params, cost=cm, draws=boot)
         rep["key"] = name
         if name.startswith("expansion"):
-            rep["phasing"] = phasing(U, nets[name], params, cm)
+            rep["phasing"] = phasing(Um, nets[name], params, cm)
         access_rows[name] = rep.pop("_access_per_zone")
         zones = rep.pop("_access_zones")
         reps[name] = rep

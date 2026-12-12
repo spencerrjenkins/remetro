@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-11T19:21:05+00:00",
+ "generated_utc": "2026-12-12T17:52:46+00:00",
  "region": {
   "id": "dc",
   "name": "Washington, DC metropolitan core",
@@ -18,6 +18,18 @@
     39.11992667
    ]
   ],
+  "timezone": "America/New_York",
+  "live": [
+   {
+    "id": "wmata",
+    "name": "Metrorail",
+    "kind": "gtfs_rt",
+    "url": "https://api.wmata.com/gtfs/rail-gtfsrt-vehiclepositions.pb",
+    "key_param": "api_key",
+    "key_url": "https://developer.wmata.com/",
+    "id_prefix": ""
+   }
+  ],
   "validation_labels": {
    "od": "WMATA PlanItMetro OD, October 2015 average weekday (Internet Archive)",
    "station_counts": [
@@ -33,6 +45,9 @@
   {
    "id": "wmata",
    "title": "WMATA Metrorail (GTFS 20261209)",
+   "mode": "heavy_rail",
+   "budget_musd": null,
+   "new_route_km": 0.0,
    "kind": "baseline",
    "weekday_trips": 438000.0,
    "capex_p50_musd": 100952.41246762405,
@@ -46,6 +61,9 @@
   {
    "id": "wmata_purple",
    "title": "WMATA + Purple Line (2027 committed)",
+   "mode": "heavy_rail",
+   "budget_musd": null,
+   "new_route_km": 0.0,
    "kind": "baseline",
    "weekday_trips": 439530.8492924371,
    "capex_p50_musd": 0.0,
@@ -78,6 +96,9 @@
   {
    "id": "expansion_10B",
    "title": "remetro expansion_10B (greedy, seed 11)",
+   "mode": "heavy_rail",
+   "budget_musd": 10000.0,
+   "new_route_km": 23.829688403581095,
    "kind": "expansion",
    "weekday_trips": 458119.5682807204,
    "capex_p50_musd": 9986.364549274609,
@@ -110,6 +131,9 @@
   {
    "id": "expansion_10B_tripsobj",
    "title": "remetro expansion_10B_tripsobj (nsga2, seed 37)",
+   "mode": "heavy_rail",
+   "budget_musd": 10000.0,
+   "new_route_km": 22.65302047837019,
    "kind": "expansion",
    "weekday_trips": 457900.2146773221,
    "capex_p50_musd": 9725.110634981766,
@@ -142,6 +166,9 @@
   {
    "id": "expansion_25B",
    "title": "remetro expansion_25B (sa, seed 131)",
+   "mode": "heavy_rail",
+   "budget_musd": 25000.0,
+   "new_route_km": 51.914009992206715,
    "kind": "expansion",
    "weekday_trips": 469419.77515777,
    "capex_p50_musd": 24959.484210104834,
@@ -174,6 +201,9 @@
   {
    "id": "expansion_25B_tripsobj",
    "title": "remetro expansion_25B_tripsobj (sa, seed 97)",
+   "mode": "heavy_rail",
+   "budget_musd": 25000.0,
+   "new_route_km": 48.632312653852175,
    "kind": "expansion",
    "weekday_trips": 467006.8859474886,
    "capex_p50_musd": 24789.854602717303,
@@ -206,6 +236,9 @@
   {
    "id": "expansion_50B",
    "title": "remetro expansion_50B (alns, seed 97)",
+   "mode": "heavy_rail",
+   "budget_musd": 50000.0,
+   "new_route_km": 98.40297007018681,
    "kind": "expansion",
    "weekday_trips": 481610.093809355,
    "capex_p50_musd": 48657.20163620921,
@@ -238,6 +271,9 @@
   {
    "id": "expansion_50B_tripsobj",
    "title": "remetro expansion_50B_tripsobj (nsga2, seed 11)",
+   "mode": "heavy_rail",
+   "budget_musd": 50000.0,
+   "new_route_km": 92.357875871559,
    "kind": "expansion",
    "weekday_trips": 477200.007791138,
    "capex_p50_musd": 45767.53171401904,
@@ -270,6 +306,9 @@
   {
    "id": "greenfield",
    "title": "remetro greenfield (sa, seed 97)",
+   "mode": "heavy_rail",
+   "budget_musd": 100952.41246762405,
+   "new_route_km": 68.36490339139517,
    "kind": "greenfield",
    "weekday_trips": 464437.2000663715,
    "capex_p50_musd": 100931.03166401794,
@@ -302,6 +341,9 @@
   {
    "id": "greenfield_tripsobj",
    "title": "remetro greenfield_tripsobj (sa, seed 37)",
+   "mode": "heavy_rail",
+   "budget_musd": 100952.41246762405,
+   "new_route_km": 107.1583940125564,
    "kind": "greenfield",
    "weekday_trips": 448781.60218400316,
    "capex_p50_musd": 100428.49316235144,
@@ -409,8 +451,11 @@
   "walk_speed_kmh": 4.8,
   "transfer_penalty_min": 10,
   "train_capacity_pax": 800,
+  "design_mode": "heavy_rail",
+  "share_track": "any",
   "peak_hour_share": 0.12,
-  "discount_rate": 0.07
+  "discount_rate": 0.07,
+  "annualization_days": 300
  },
  "sources": [
   {
@@ -469,11 +514,6 @@
    "url": "https://overpass-api.de/api/interpreter (query: [out:json][timeout:900];(way[\"railway\"~\"^(rail|subway|light_rail)$\"](38.3,-78.05,39.75,-76.35);way[\"highway\"~\"^(motorway|trunk)$\"](38.3,-78.05,39.75,-76.35););out geom tags;)"
   },
   {
-   "description": "LEHD LODES8 2024 CA: OD, workplace in state, residence out of state",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_aux_JT01_2024.csv.gz"
-  },
-  {
    "description": "LEHD LODES8 2024 DC: OD, workplace in state, residence out of state",
    "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
    "url": "https://lehd.ces.census.gov/data/lodes/LODES8/dc/od/dc_od_aux_JT01_2024.csv.gz"
@@ -487,121 +527,6 @@
    "description": "LEHD LODES8 2024 VA: OD, workplace in state, residence out of state",
    "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
    "url": "https://lehd.ces.census.gov/data/lodes/LODES8/va/od/va_od_aux_JT01_2024.csv.gz"
-  },
-  {
-   "description": "TIGER area hydrography county 06001",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06001_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 06009",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06009_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 06013",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06013_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 06017",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06017_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 06033",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06033_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 06041",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06041_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 06045",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06045_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 06047",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06047_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 06053",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06053_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 06055",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06055_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 06061",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06061_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 06067",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06067_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 06069",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06069_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 06075",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06075_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 06077",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06077_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 06081",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06081_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 06085",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06085_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 06087",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06087_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 06095",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06095_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 06097",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06097_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 06099",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06099_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 06109",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06109_areawater.zip"
-  },
-  {
-   "description": "TIGER area hydrography county 06113",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06113_areawater.zip"
   },
   {
    "description": "TIGER area hydrography county 11001",
@@ -694,21 +619,6 @@
    "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51685_areawater.zip"
   },
   {
-   "description": "Cartographic boundary bg (CA) 2024",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_06_bg_500k.zip"
-  },
-  {
-   "description": "Cartographic boundary place (CA) 2024",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_06_place_500k.zip"
-  },
-  {
-   "description": "Cartographic boundary tract (CA) 2024",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_06_tract_500k.zip"
-  },
-  {
    "description": "Cartographic boundary bg (DC) 2024",
    "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
    "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_11_bg_500k.zip"
@@ -757,11 +667,6 @@
    "description": "Cartographic boundary counties 2024",
    "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
    "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_500k.zip"
-  },
-  {
-   "description": "2020 Census blocks with POP20 (CA)",
-   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
-   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_06_tabblock20.zip"
   },
   {
    "description": "2020 Census blocks with POP20 (DC), cpg component (from v1 project)",

@@ -26,12 +26,20 @@ ALGO = {
     "ga": "the genetic algorithm",
     "nsga2": "NSGA-II",
 }
-_WORDS = {"10": "Ten", "25": "TwentyFive", "50": "Fifty", "0": "Zero", "1": "One", "2": "Two", "3": "Three"}
+_WORDS = {
+    **dict(enumerate("Zero One Two Three Four Five Six Seven Eight Nine Ten".split())),
+    **{20: "Twenty", 25: "TwentyFive", 50: "Fifty", 100: "Hundred"},
+}
+
+
+def _words(n: str) -> str:
+    """Digits have no place in a LaTeX macro name; an unlisted number is spelled digit by digit."""
+    return _WORDS.get(int(n)) or "".join(_WORDS[int(d)] for d in n)
 
 
 def _macro(name: str) -> str:
     """Scenario/network name → letters-only macro suffix (expansion_25B → ExpansionTwentyFiveB)."""
-    name = re.sub(r"\d+", lambda m: _WORDS.get(m.group(), m.group()), name)
+    name = re.sub(r"\d+", lambda m: _words(m.group()), name)
     return "".join(p[:1].upper() + p[1:] for p in re.split(r"[^A-Za-z]+", name) if p)
 
 

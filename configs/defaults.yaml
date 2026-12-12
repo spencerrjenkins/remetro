@@ -98,6 +98,7 @@ alignment:
   # OpenStreetMap `railway=` values used as ground truth for the alignment of existing
   # design-mode segments (the classifier is calibrated on them; candidates.py).
   truth_railway: [subway]
+  street_running: false             # true where the design mode may run in arterial medians (light rail)
 
 optimize:
   # Design objective (docs/METHODS.md §7), maximized subject to the capital budget: annual user
@@ -148,6 +149,7 @@ choice:
   # only (primary model); the sensitivity case "trip_length_calibrated" uses 200,000.
   tld_n_eff: 0
   bootstrap_draws: 200
+  min_cv_counties: 5          # fewer counties with tracts → held-out spatial blocks instead of counties (choice.cv_folds)
 
 economics:
   discount_rate: 0.07               # USDOT BCA guidance (OMB A-94 1992, reinstated by M-25-23); 3.1% is a sensitivity

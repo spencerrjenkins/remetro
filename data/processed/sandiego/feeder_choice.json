@@ -1,0 +1,38 @@
+{
+ "feeder_max_km": 25.0,
+ "rule": "smallest LOCO NLL within 1% of best",
+ "profile": [
+  {
+   "feeder_max_km": 15.0,
+   "mean_nll_per_tract": 65.99351391172806,
+   "loco_mean_nll_per_tract": 66.57545698473575,
+   "loco_weighted_r2": 0.21159952095250212,
+   "beta_gc": -0.08254414915173659,
+   "share_commuters_with_rail_access": 0.7665316201586869
+  },
+  {
+   "feeder_max_km": 25.0,
+   "mean_nll_per_tract": 64.59722422289398,
+   "loco_mean_nll_per_tract": 65.21917043679363,
+   "loco_weighted_r2": 0.1992584865289062,
+   "beta_gc": -0.07800208078493118,
+   "share_commuters_with_rail_access": 0.7980423755450629
+  },
+  {
+   "feeder_max_km": 40.0,
+   "mean_nll_per_tract": 64.59723633414478,
+   "loco_mean_nll_per_tract": 65.2191063810115,
+   "loco_weighted_r2": 0.19927442996162337,
+   "beta_gc": -0.078003542274119,
+   "share_commuters_with_rail_access": 0.803399664149233
+  },
+  {
+   "feeder_max_km": 60.0,
+   "mean_nll_per_tract": 64.59723670148263,
+   "loco_mean_nll_per_tract": 65.21930006637935,
+   "loco_weighted_r2": 0.1992648849008164,
+   "beta_gc": -0.07800367098764377,
+   "share_commuters_with_rail_access": 0.806235467160776
+  }
+ ]
+}

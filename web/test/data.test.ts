@@ -126,7 +126,7 @@ describe("formatting", () => {
     expect(fmt.int(1234567)).toBe("1,234,567");
     expect(fmt.k(438000)).toBe("438k");
     expect(fmt.busd(25000)).toBe("$25B");
-    expect(fmt.busd(-1500)).toBe("$-1.5B");
+    expect(fmt.busd(-1500)).toBe("−$1.5B");
     expect(fmt.pct(0.256, 0)).toBe("26%");
   });
   it("escapes HTML", () => {

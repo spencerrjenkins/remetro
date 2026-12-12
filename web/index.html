@@ -18,9 +18,9 @@
       </div>
       <div class="pickers">
         <label class="picker" id="regionPicker" hidden><span>Region</span><select id="region"></select></label>
-        <label class="picker"><span>Network</span><select id="netA" aria-describedby="netA-hint"></select></label>
-        <label class="picker"><span>Compare with</span><select id="netB"><option value="">— none —</option></select></label>
-        <span id="netA-hint" class="visually-hidden">Choose the network shown on the map and summarized in the panel.</span>
+        <label class="picker"><span>Network <em>baseline</em></span><select id="netBase"></select></label>
+        <button id="swap" class="icon-btn" type="button" aria-label="Swap baseline and proposal" title="Swap baseline and proposal">⇄</button>
+        <label class="picker prop"><span>Compare with <em>proposal</em></span><select id="netProp"></select></label>
       </div>
       <button id="theme" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
         <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor" /></svg>
@@ -31,44 +31,54 @@
       <section class="map-wrap" aria-label="Map">
         <div id="map" role="application" aria-label="Interactive map of the selected rail network"></div>
         <div id="mapNotice" class="map-notice" role="status" hidden></div>
-        <div class="map-controls" role="group" aria-label="Map layers">
-          <label class="picker compact"><span>Background layer</span>
-            <select id="zoneLayer">
-              <option value="none">None</option>
-              <option value="density">Residents + jobs per km²</option>
-              <option value="acc45">Jobs reachable in 45 min</option>
-              <option value="accdelta">Change in jobs reachable vs. comparison</option>
-              <option value="low_inc">Share below 200% of poverty line</option>
-              <option value="minority">Share people of color</option>
-              <option value="zero_veh">Share zero-vehicle households</option>
-            </select>
-          </label>
-          <label class="check"><input type="checkbox" id="showCandidates" /> Candidate stations</label>
-          <div id="legend" class="legend" aria-live="polite"></div>
+        <div class="map-left">
+          <details id="mapCtl" class="map-box" open>
+            <summary>Map key and layers</summary>
+            <label class="picker compact"><span>Color lines by</span>
+              <select id="colorBy">
+                <option value="line">Line</option>
+                <option value="change">What the proposal changes</option>
+                <option value="headway">How often trains come (peak)</option>
+                <option value="riders">How many people ride</option>
+              </select>
+            </label>
+            <div id="lineKey" class="line-key" aria-live="polite"></div>
+            <label class="picker compact"><span>Shade neighborhoods by</span>
+              <select id="zoneLayer">
+                <option value="none">Nothing</option>
+                <option value="accdelta">Change in jobs within 45 min</option>
+                <option value="acc45">Jobs within 45 min</option>
+                <option value="density">Residents and jobs per km²</option>
+                <option value="low_inc">Low-income residents</option>
+                <option value="minority">People of color</option>
+                <option value="zero_veh">Households without a car</option>
+              </select>
+            </label>
+            <div id="legend" class="legend" aria-live="polite"></div>
+            <label class="check"><input type="checkbox" id="showCandidates" /> Places the model considers for stations</label>
+          </details>
+          <div id="trains" class="map-box trains" role="group" aria-label="Trains on the map"></div>
         </div>
+        <section id="mapCard" class="map-box map-card" aria-label="Selected line or station" hidden></section>
       </section>
 
       <aside id="panel" class="panel" tabindex="-1" aria-label="Results">
         <button class="sheet-handle" id="sheetHandle" type="button" aria-label="Expand or collapse the results panel" aria-expanded="false"><span></span></button>
         <nav class="tabs" role="tablist" aria-label="Panel sections">
           <button role="tab" id="tab-overview" aria-controls="pane-overview" aria-selected="true">Overview</button>
-          <button role="tab" id="tab-compare" aria-controls="pane-compare" aria-selected="false" tabindex="-1">Compare</button>
           <button role="tab" id="tab-lines" aria-controls="pane-lines" aria-selected="false" tabindex="-1">Lines</button>
           <button role="tab" id="tab-trip" aria-controls="pane-trip" aria-selected="false" tabindex="-1">Trip</button>
+          <button role="tab" id="tab-designs" aria-controls="pane-designs" aria-selected="false" tabindex="-1">All plans</button>
           <button role="tab" id="tab-sketch" aria-controls="pane-sketch" aria-selected="false" tabindex="-1">Sketch</button>
-          <button role="tab" id="tab-opt" aria-controls="pane-opt" aria-selected="false" tabindex="-1">Algorithms</button>
-          <button role="tab" id="tab-valid" aria-controls="pane-valid" aria-selected="false" tabindex="-1">Validation</button>
-          <button role="tab" id="tab-about" aria-controls="pane-about" aria-selected="false" tabindex="-1">About</button>
+          <button role="tab" id="tab-method" aria-controls="pane-method" aria-selected="false" tabindex="-1">Method</button>
         </nav>
         <div class="panes">
           <section role="tabpanel" id="pane-overview" aria-labelledby="tab-overview"></section>
-          <section role="tabpanel" id="pane-compare" aria-labelledby="tab-compare" hidden></section>
           <section role="tabpanel" id="pane-lines" aria-labelledby="tab-lines" hidden></section>
           <section role="tabpanel" id="pane-trip" aria-labelledby="tab-trip" hidden></section>
+          <section role="tabpanel" id="pane-designs" aria-labelledby="tab-designs" hidden></section>
           <section role="tabpanel" id="pane-sketch" aria-labelledby="tab-sketch" hidden></section>
-          <section role="tabpanel" id="pane-opt" aria-labelledby="tab-opt" hidden></section>
-          <section role="tabpanel" id="pane-valid" aria-labelledby="tab-valid" hidden></section>
-          <section role="tabpanel" id="pane-about" aria-labelledby="tab-about" hidden></section>
+          <section role="tabpanel" id="pane-method" aria-labelledby="tab-method" hidden></section>
         </div>
       </aside>
     </main>

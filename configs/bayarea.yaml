@@ -9,6 +9,7 @@ region:
   id: bayarea
   name: San Francisco Bay Area (nine counties)
   metro_name: Bay Area rail
+  timezone: America/Los_Angeles
   crs_metric: "EPSG:26910"          # NAD83 / UTM zone 10N
   # The nine counties of the Association of Bay Area Governments / MTC.  New rail may be
   # built anywhere in them.
@@ -231,3 +232,48 @@ validation:
 
 sensitivity:
   scale_target_alt: {label: FY2019 sum (666k), value: 665935}
+
+# Real-time vehicle feeds shown on the web map (display only; docs/ADAPTING.md "Live vehicles").
+# BART needs no personal key.  The operators on 511.org do, and 511.org sends no CORS header,
+# so a browser can read it only through a proxy (the Vite dev server has one).
+live:
+  feeds:
+    - id: bart
+      name: BART
+      kind: bart_etd                # train positions inferred from station countdowns
+      url: https://api.bart.gov/api/etd.aspx?cmd=etd&orig=ALL&json=y
+      key_param: key
+      public_key: MW9S-E7SL-26DU-VV8V   # BART's published key for public use
+      id_prefix: BART_
+    - id: caltrain
+      name: Caltrain
+      kind: gtfs_rt
+      url: https://api.511.org/transit/vehiclepositions?agency=CT
+      key_param: api_key
+      key_url: https://511.org/open-data/token
+      cors: false
+      id_prefix: CT_
+    - id: muni
+      name: Muni Metro
+      kind: gtfs_rt
+      url: https://api.511.org/transit/vehiclepositions?agency=SF
+      key_param: api_key
+      key_url: https://511.org/open-data/token
+      cors: false
+      id_prefix: MUNI_
+    - id: vta
+      name: VTA light rail
+      kind: gtfs_rt
+      url: https://api.511.org/transit/vehiclepositions?agency=SC
+      key_param: api_key
+      key_url: https://511.org/open-data/token
+      cors: false
+      id_prefix: VTA_
+    - id: smart
+      name: SMART
+      kind: gtfs_rt
+      url: https://api.511.org/transit/vehiclepositions?agency=SA
+      key_param: api_key
+      key_url: https://511.org/open-data/token
+      cors: false
+      id_prefix: SMART_

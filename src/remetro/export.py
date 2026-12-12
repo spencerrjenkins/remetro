@@ -4,6 +4,7 @@ paper tables/figures.
 Web bundle (web/public/data/<region>/), all plain JSON so the app is a static site:
   meta.json                 region, scenarios, model summary, provenance
   networks/<name>.json      stations, lines (with geometry), evaluation results
+  geometry.json             real track of existing segments, one polyline per station pair
   zones.geojson             block groups: demographics + jobs-within-45-min per network
   universe.json             candidate stations & segments (for the line sketcher)
   optimization.json         algorithm comparison, convergence, Pareto fronts
@@ -27,6 +28,22 @@ from .config import Cfg
 log = logging.getLogger(__name__)
 
 
+def _clean(x):
+    """NaN and infinity are not JSON: Python writes them, browsers reject the whole file."""
+    if isinstance(x, dict):
+        return {k: _clean(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple, np.ndarray)):
+        return [_clean(v) for v in x]
+    if isinstance(x, (float, np.floating)):
+        return float(x) if np.isfinite(x) else None
+    return x
+
+
+def _dump(x, **kw) -> str:
+    kw = kw or {"separators": (",", ":")}
+    return json.dumps(_clean(x), default=float, allow_nan=False, **kw)
+
+
 def _r(x, n=5):
     return round(float(x), n)
 
@@ -38,7 +55,24 @@ def _is_candidate(sid: str) -> bool:
     return re.fullmatch(r"C\d+", sid) is not None
 
 
-def _network_bundle(cfg: Cfg, name: str, net: dict, ev: dict | None, names: dict) -> dict:
+def _edge_alignment() -> dict[tuple[str, str], dict]:
+    """Alignment class of every universe edge, per technology: {(a, b): {"": align, mode: align}}."""
+    u = paths.PROCESSED / "universe"
+    ids = pd.read_parquet(u / "stations.parquet", columns=["id"])["id"].to_numpy()
+    e = pd.read_parquet(u / "edges.parquet")
+    alts = [c for c in e.columns if c.startswith("align__")]
+    out = {}
+    for r in e.to_dict("records"):
+        k = tuple(sorted((ids[r["u"]], ids[r["v"]])))
+        out[k] = {"": r["align"], **{c.removeprefix("align__"): r[c] for c in alts}}
+    return out
+
+
+def _network_bundle(
+    cfg: Cfg, name: str, net: dict, ev: dict | None, names: dict, aligns: dict | None = None
+) -> dict:
+    from .config import design_mode, network_mode
+
     st = {s["id"]: s for s in net["stations"]}
     entries = (ev or {}).get("station_entries", {})
     stations = [
@@ -56,6 +90,9 @@ def _network_bundle(cfg: Cfg, name: str, net: dict, ev: dict | None, names: dict
     lines = []
     for ln in net["lines"]:
         e = ev_lines.get(ln["id"], {})
+        mode = ln.get("mode", "heavy_rail")
+        segs = [tuple(sorted(p)) for p in zip(ln["stations"], ln["stations"][1:])]
+        al = [(aligns or {}).get(k) for k in segs]
         lines.append(
             {
                 "id": ln["id"],
@@ -63,16 +100,21 @@ def _network_bundle(cfg: Cfg, name: str, net: dict, ev: dict | None, names: dict
                 "description": ln.get("description", ""),
                 "color": ln.get("color", "#666666"),
                 "existing": bool(ln.get("existing", False)),
-                "mode": ln.get("mode", "heavy_rail"),
+                "mode": mode,
+                "system": ln.get("system"),
+                "routes": ln.get("merged_routes") or [ln["id"]],
                 "stations": ln["stations"],
                 "coords": [[_r(st[s]["lon"]), _r(st[s]["lat"])] for s in ln["stations"]],
                 "seg_time_s": [round(x, 1) for x in ln.get("seg_time_s", [])],
+                "seg_km": [round(x / 1000, 3) for x in ln.get("track_m", [])],
+                "seg_align": [a and a.get(mode, a[""]) for a in al],
                 "km": round(sum(ln.get("track_m", [])) / 1000, 2),
                 "headway_peak_min": ln.get("headway_peak_min"),
                 "headway_offpeak_min": ln.get("headway_offpeak_min"),
                 "boardings": round(e.get("boardings", 0.0)),
                 "peak_hour_max_load": round(e.get("peak_hour_max_load", 0.0)),
-                "peak_hour_capacity": round(e.get("peak_hour_capacity", 0.0)),
+                # 0: no sourced train capacity for this line's technology
+                "peak_hour_capacity": round(e.get("peak_hour_capacity") or 0.0),
                 "max_vc": e.get("max_vc"),
                 "seg_load": e.get("seg_load"),
             }
@@ -81,6 +123,7 @@ def _network_bundle(cfg: Cfg, name: str, net: dict, ev: dict | None, names: dict
     return {
         "name": name,
         "title": net.get("name", name),
+        "mode": network_mode(cfg, net) if net.get("design") else design_mode(cfg),
         "design": net.get("design"),
         "stations": stations,
         "lines": lines,
@@ -142,12 +185,15 @@ def _round_geom(g: dict, n: int = 5) -> dict:
     return {"type": g["type"], "coordinates": rnd(g["coordinates"])}
 
 
-def _universe(names: dict) -> dict:
+def _universe(cfg: Cfg, names: dict) -> dict:
+    from .config import design_alternatives, design_mode
+
     u = paths.PROCESSED / "universe"
     st = pd.read_parquet(u / "stations.parquet")
     e = pd.read_parquet(u / "edges.parquet")
     p = _cost_params()
     rate = {a: p["per_km_musd"][a]["p50"] for a in ("tunnel", "elevated", "at_grade")}
+    alts = [m for m in design_alternatives(cfg) if f"align__{m}" in e]
     return {
         "stations": [
             {"id": r.id, "name": names.get(r.id, r.name), "lon": _r(r.lon), "lat": _r(r.lat), "kind": r.kind}
@@ -162,10 +208,24 @@ def _universe(names: dict) -> dict:
                 "align": r.align,
                 "existing": bool(r.existing),
                 "water_km": round(r.water_m / 1000, 3),
+                # the same segment built as another technology
+                **{
+                    f"alt_{m}": [getattr(r, f"align__{m}"), round(getattr(r, f"time_s__{m}"), 1)]
+                    for m in alts
+                    if not r.existing
+                },
             }
             for r in e.itertuples()
         ],
+        "mode": design_mode(cfg),
         "unit_cost_musd_per_km": rate,
+        "alternatives": {
+            m: {
+                a: (p.get("per_km_musd_by_mode") or {}).get(m, p["per_km_musd"])[a]["p50"]
+                for a in ("tunnel", "elevated", "at_grade")
+            }
+            for m in alts
+        },
         "water_premium_musd_per_km": p["water_premium_musd_per_km"]["p50"],
     }
 
@@ -177,7 +237,12 @@ def _cost_params() -> dict:
 
 
 # ------------------------------------------------------------------------- GTFS
-def network_to_gtfs(net: dict, out: zipfile.ZipFile, service_date: str = "20270105") -> None:
+ROUTE_TYPE = {"light_rail": 0, "heavy_rail": 1, "commuter_rail": 2, "hybrid_rail": 2, "people_mover": 1}
+
+
+def network_to_gtfs(
+    net: dict, out: zipfile.ZipFile, service_date: str = "20270105", timezone: str = "America/New_York"
+) -> None:
     """Frequency-based GTFS (stop_times + frequencies.txt) for a designed network.
 
     Lets designs be loaded into OpenTripPlanner / r5 / r5py for independent checks.
@@ -191,7 +256,7 @@ def network_to_gtfs(net: dict, out: zipfile.ZipFile, service_date: str = "202701
                     "agency_id": "REMETRO",
                     "agency_name": "remetro design (hypothetical)",
                     "agency_url": "https://github.com/",
-                    "agency_timezone": "America/New_York",
+                    "agency_timezone": timezone,
                 }
             ]
         ),
@@ -232,7 +297,7 @@ def network_to_gtfs(net: dict, out: zipfile.ZipFile, service_date: str = "202701
                 "agency_id": "REMETRO",
                 "route_short_name": ln["id"],
                 "route_long_name": ln.get("name", ln["id"]),
-                "route_type": 1,
+                "route_type": ROUTE_TYPE.get(ln.get("mode", "heavy_rail"), 1),
                 "route_color": ln.get("color", "#666666").lstrip("#"),
             }
         )
@@ -282,10 +347,12 @@ def network_to_gtfs(net: dict, out: zipfile.ZipFile, service_date: str = "202701
 
 # --------------------------------------------------------------------------- main
 def export_all(cfg: Cfg, force: bool = False) -> None:
-    from .config import baseline_keys, committed_key, existing_key
+    from .config import baseline_keys, committed_key, design_mode, existing_key
     from .naming import station_names
+    from .network.geometry import build_geometry
 
     names = station_names(cfg)
+    aligns = _edge_alignment()
     web = paths.WEB_DATA
     (web / "networks").mkdir(parents=True, exist_ok=True)
     nets: dict[str, dict] = {}
@@ -297,13 +364,16 @@ def export_all(cfg: Cfg, force: bool = False) -> None:
     for name, net in nets.items():
         evf = paths.OUTPUTS / "evaluation" / f"{name}.json"
         ev = json.loads(evf.read_text()) if evf.exists() else None
-        b = _network_bundle(cfg, name, net, ev, names)
-        (web / "networks" / f"{name}.json").write_text(json.dumps(b, separators=(",", ":")))
+        b = _network_bundle(cfg, name, net, ev, names, aligns)
+        (web / "networks" / f"{name}.json").write_text(_dump(b))
         s = b["summary"]
         index.append(
             {
                 "id": name,
                 "title": b["title"],
+                "mode": b["mode"],
+                "budget_musd": (b["design"] or {}).get("budget_musd"),
+                "new_route_km": s.get("cost", {}).get("new_route_km"),
                 "kind": "baseline"
                 if name in baseline_keys(cfg)
                 else ("greenfield" if name.startswith("greenfield") else "expansion"),
@@ -323,9 +393,11 @@ def export_all(cfg: Cfg, force: bool = False) -> None:
             network_to_gtfs(
                 {**net, "stations": [{**s, "name": names.get(s["id"], s["name"])} for s in net["stations"]]},
                 z,
+                timezone=cfg.region.get("timezone", "America/New_York"),
             )
-    (web / "zones.geojson").write_text(json.dumps(_zones_geojson(cfg, list(nets)), separators=(",", ":")))
-    (web / "universe.json").write_text(json.dumps(_universe(names), separators=(",", ":")))
+    (web / "zones.geojson").write_text(_dump(_zones_geojson(cfg, list(nets))))
+    (web / "universe.json").write_text(_dump(_universe(cfg, names)))
+    (web / "geometry.json").write_text(_dump(build_geometry(cfg, force)))
     opt = {}
     for f in ("comparison.json", "pareto.json"):
         p = paths.OUTPUTS / "optimization" / f
@@ -339,7 +411,7 @@ def export_all(cfg: Cfg, force: bool = False) -> None:
             .assign(curve=lambda d: d["curve"].map(lambda c: json.loads(c) if isinstance(c, str) else c))
             .to_dict("records")
         )
-    (web / "optimization.json").write_text(json.dumps(opt, separators=(",", ":"), default=float))
+    (web / "optimization.json").write_text(_dump(opt))
     val = {}
     for f in ("choice_model.json", "runtime_fit.json", "alignment_classifier.json"):
         p = paths.OUTPUTS / "validation" / f
@@ -371,7 +443,7 @@ def export_all(cfg: Cfg, force: bool = False) -> None:
     bdir = paths.BENCHMARKS
     if (bdir / "utrp_summary.csv").exists():
         val["benchmarks"] = pd.read_csv(bdir / "utrp_summary.csv").to_dict("records")
-    (web / "validation.json").write_text(json.dumps(val, separators=(",", ":"), default=float))
+    (web / "validation.json").write_text(_dump(val))
     choice = json.loads((paths.PROCESSED / "choice_params.json").read_text())
     meta = {
         "generated_utc": datetime.now(UTC).isoformat(timespec="seconds"),
@@ -388,12 +460,15 @@ def export_all(cfg: Cfg, force: bool = False) -> None:
             "walk_speed_kmh": cfg.access["walk_speed_kmh"],
             "transfer_penalty_min": 10,
             "train_capacity_pax": cfg.service["train_capacity_pax"],
+            "design_mode": design_mode(cfg),
+            "share_track": cfg.design.get("share_track", "any"),
             "peak_hour_share": cfg.service["peak_hour_share"],
             "discount_rate": cfg.economics["discount_rate"],
+            "annualization_days": cfg.economics.get("annualization_factor", 300),
         },
-        "sources": _sources(),
+        "sources": _sources(cfg),
     }
-    (web / "meta.json").write_text(json.dumps(meta, indent=1, default=float))
+    (web / "meta.json").write_text(_dump(meta, indent=1))
     _write_region_index()
     from .figures import make_figures
 
@@ -417,6 +492,8 @@ def _region_meta(cfg: Cfg, nets: dict[str, dict]) -> dict:
         "metro_name": cfg.region.get("metro_name", "Metro"),
         "center": [float(np.median(lon)), float(np.median(lat))],
         "bounds": [[min(lon), min(lat)], [max(lon), max(lat)]],
+        "timezone": cfg.region.get("timezone", "America/New_York"),
+        "live": list((cfg.get("live") or {}).get("feeds") or []),
         "validation_labels": {
             "od": ((cfg.get("validation") or {}).get("od") or {}).get("label"),
             "station_counts": [
@@ -442,8 +519,11 @@ def _write_region_index() -> None:
     )
 
 
-def _sources() -> list[dict]:
-    """Data sources of this region (manifest entries outside other regions' folders)."""
+def _sources(cfg: Cfg) -> list[dict]:
+    """Data sources of this region: manifest entries outside other regions' folders, and of
+    the shared county and state files only those of this region's counties and states."""
+    counties = {*cfg.region["design_counties"], *(cfg.region.get("ring_counties") or {})}
+    states = set(cfg.region["states"].values())
     m = paths.MANIFEST
     if not m.exists():
         return []
@@ -456,9 +536,15 @@ def _sources() -> list[dict]:
     for _k, v in items.items() if isinstance(items, dict) else enumerate(items):
         if isinstance(_k, str) and any(f"/{o}/" in f"/{_k}" for o in others):
             continue
-        lic = v.get("license") or v.get("license")
+        county = re.search(r"_(\d{5})_", str(v.get("url", "")))
+        state = re.search(r"\(([A-Z]{2})\)|LODES8 \d{4} ([A-Z]{2})", str(v.get("description", "")))
+        st_code = (state.group(1) or state.group(2)).lower() if state else None
+        if (county and county.group(1) not in counties) or (st_code and st_code not in states):
+            continue
+        lic = v.get("license")
         desc = v.get("description", "")
-        key = (desc.split(":")[0], lic)
+        # one entry per kind of file, but every transit feed by name
+        key = (desc if desc.startswith("GTFS") else desc.split(":")[0], lic)
         if key in seen:
             continue
         seen.add(key)

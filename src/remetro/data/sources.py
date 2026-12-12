@@ -192,6 +192,8 @@ def overpass_query(cfg: Cfg, kind: str) -> str:
         return f"[out:json][timeout:600];({body});out center tags;"
     if kind == "places":
         return f'[out:json][timeout:300];(node["place"~"^(city|town|village|suburb|neighbourhood|quarter|hamlet)$"]["name"]{bb};);out body;'
+    if kind == "arterials":  # streets whose median a street-running mode may use
+        return f'[out:json][timeout:900];(way["highway"~"^(primary|secondary)$"]{bb};);out geom tags;'
     if kind == "corridors":
         s, w, n, e = _bbox(cfg, ring=True)
         bb = f"({s},{w},{n},{e})"
@@ -209,7 +211,10 @@ def fetch_osm(cfg: Cfg, force: bool = False) -> None:
 
     from ..provenance import USER_AGENT, record
 
-    for kind in ("pois", "places", "corridors"):
+    kinds = ["pois", "places", "corridors"]
+    if (cfg.get("alignment") or {}).get("street_running"):
+        kinds.append("arterials")
+    for kind in kinds:
         dest = paths.RAW_REGION / "osm" / f"{kind}.json"
         if dest.exists() and not force:
             continue
@@ -224,8 +229,12 @@ def fetch_osm(cfg: Cfg, force: bool = False) -> None:
             try:
                 r = requests.post(url, data={"data": q}, timeout=1200, headers={"User-Agent": USER_AGENT})
                 r.raise_for_status()
+                # a broken mirror answers 200 with an HTML error page; a timed-out query
+                # answers JSON with a remark and no elements
+                if not r.json().get("elements"):
+                    raise requests.RequestException("response has no elements")
                 break
-            except requests.RequestException as exc:
+            except requests.RequestException as exc:  # includes JSON decode errors
                 last = exc
                 log.warning("Overpass %s failed (%s); retrying", url, exc)
                 time.sleep(15 * (attempt + 1))

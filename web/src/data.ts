@@ -12,6 +12,8 @@ export interface Station {
   entries: number;
 }
 
+export type Align = "tunnel" | "elevated" | "at_grade";
+
 export interface Line {
   id: string;
   name: string;
@@ -19,9 +21,16 @@ export interface Line {
   color: string;
   existing: boolean;
   mode: string;
+  /** operator / system id, where the region has several */
+  system: string | null;
+  /** GTFS route ids (prefixed) merged into this line */
+  routes: string[];
   stations: string[];
   coords: [number, number][];
   seg_time_s: number[];
+  /** km and alignment type per segment; empty in older bundles */
+  seg_km: number[];
+  seg_align: (Align | null)[];
   km: number;
   headway_peak_min: number | null;
   headway_offpeak_min: number | null;
@@ -88,6 +97,8 @@ export interface Summary {
     om_musd_per_year: number;
     capex_mc?: { raw: Record<string, number>; with_optimism_bias_p50: number; with_optimism_bias_p80: number };
     capex_full_replacement_musd?: number;
+    /** capital recovery factor: share of capital charged per year */
+    crf?: number;
     usd_per_trip_full_cost?: number;
   };
   accessibility?: Record<string, any>;
@@ -96,6 +107,8 @@ export interface Summary {
 export interface Network {
   name: string;
   title: string;
+  /** technology of the new lines (of the region's designs, for baselines) */
+  mode: string;
   design: { scenario: string; objective?: string; algorithm: string; seed: number; budget_musd: number; objective_value?: number } | null;
   stations: Station[];
   lines: Line[];
@@ -107,6 +120,9 @@ export interface NetIndex {
   id: string;
   title: string;
   kind: "baseline" | "expansion" | "greenfield";
+  mode?: string;
+  budget_musd?: number | null;
+  new_route_km?: number | null;
   weekday_trips: number | null;
   capex_p50_musd: number | null;
   route_km: number | null;
@@ -117,6 +133,21 @@ export interface NetIndex {
   incremental?: Incremental | null;
 }
 
+/** Real-time vehicle feed (configs/<region>.yaml `live.feeds`). */
+export interface LiveFeed {
+  id: string;
+  name: string;
+  kind: "gtfs_rt" | "bart_etd";
+  url: string;
+  key_param: string | null;
+  /** key the agency publishes for everyone; other keys are the visitor's own */
+  public_key: string | null;
+  key_url: string | null;
+  id_prefix: string;
+  /** false when the server sends no CORS header, so a browser cannot read it directly */
+  cors: boolean;
+}
+
 export interface RegionInfo {
   id: string;
   name: string;
@@ -125,6 +156,8 @@ export interface RegionInfo {
   center: [number, number] | null;
   bounds: [[number, number], [number, number]] | null;
   validation_labels: { od: string | null; station_counts: string[] };
+  timezone: string;
+  live: LiveFeed[];
 }
 
 export interface Roles {
@@ -140,14 +173,31 @@ export interface Meta {
   roles: Roles;
   networks: NetIndex[];
   model: { beta: Record<string, number>; beta_sd: Record<string, number>; scale_trips: number; fit: Record<string, any> };
-  assumptions: Record<string, number>;
+  assumptions: Record<string, any>;
   sources: { description: string; license: string; url: string }[];
 }
 
+export interface UniverseEdge {
+  u: number;
+  v: number;
+  km: number;
+  time_s: number;
+  align: Align;
+  existing: boolean;
+  water_km: number;
+  [alt: `alt_${string}`]: [Align, number] | undefined;
+}
+
+/** Built track by station pair ("A|B", A < B), running A → B. */
+export type TrackGeometry = Record<string, [number, number][]>;
+
 export interface Universe {
   stations: { id: string; name: string; lon: number; lat: number; kind: string }[];
-  edges: { u: number; v: number; km: number; time_s: number; align: "tunnel" | "elevated" | "at_grade"; existing: boolean; water_km: number }[];
+  edges: UniverseEdge[];
+  mode?: string;
   unit_cost_musd_per_km: Record<string, number>;
+  /** other technologies: unit costs by alignment; their alignment and time are `alt_<mode>` on the edge */
+  alternatives?: Record<string, Record<string, number>>;
   water_premium_musd_per_km: number;
 }
 
@@ -169,6 +219,41 @@ const str = (x: unknown, d = ""): string => (typeof x === "string" ? x : x == nu
 const lonLat = (x: unknown): [number, number] | null =>
   Array.isArray(x) && x.length === 2 && num(x[0]) != null && num(x[1]) != null && Math.abs(x[0]) <= 180 && Math.abs(x[1]) <= 90 ? [x[0], x[1]] : null;
 
+const isTimeZone = (tz: string): boolean => {
+  try {
+    new Intl.DateTimeFormat("en-US", { timeZone: tz });
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+/** Keep only well-formed https feeds: the URL is fetched with the visitor's key. */
+export function validateFeeds(x: unknown): LiveFeed[] {
+  if (!Array.isArray(x)) return [];
+  return x
+    .filter((f: any) => isObj(f) && typeof f.id === "string" && ["gtfs_rt", "bart_etd"].includes(f.kind) && /^https:\/\//.test(str(f.url)))
+    .map((f: any) => ({
+      id: f.id,
+      name: str(f.name, f.id),
+      kind: f.kind,
+      url: f.url,
+      key_param: typeof f.key_param === "string" ? f.key_param : null,
+      public_key: typeof f.public_key === "string" ? f.public_key : null,
+      key_url: /^https:\/\//.test(str(f.key_url)) ? f.key_url : null,
+      id_prefix: str(f.id_prefix),
+      cors: f.cors !== false,
+    }));
+}
+
+/** Check geometry.json: every entry a polyline of at least two lon/lat pairs. */
+export function validateGeometry(x: unknown): TrackGeometry {
+  const out: TrackGeometry = {};
+  if (!isObj(x)) return out;
+  for (const [k, v] of Object.entries(x)) if (k.includes("|") && Array.isArray(v) && v.length > 1 && v.every((p) => lonLat(p))) out[k] = v as [number, number][];
+  return out;
+}
+
 /** Lenient region block: older bundles carry only {id, name}. */
 export function validateRegion(x: unknown): RegionInfo {
   const r = isObj(x) ? x : {};
@@ -187,6 +272,8 @@ export function validateRegion(x: unknown): RegionInfo {
       od: typeof vl.od === "string" && vl.od ? vl.od : null,
       station_counts: Array.isArray(vl.station_counts) ? vl.station_counts.filter((s: unknown): s is string => typeof s === "string" && s !== "") : [],
     },
+    timezone: isTimeZone(str(r.timezone)) && r.timezone ? r.timezone : "America/New_York",
+    live: validateFeeds(r.live),
   };
 }
 
@@ -241,8 +328,13 @@ export function validateNetwork(x: unknown, file: string): Network {
       description: str(l.description),
       color: /^#[0-9a-f]{3,8}$/i.test(l.color ?? "") ? l.color : "#666666",
       existing: Boolean(l.existing),
+      mode: str(l.mode, "heavy_rail"),
+      system: typeof l.system === "string" ? l.system : null,
+      routes: Array.isArray(l.routes) ? l.routes.map((r: any) => str(r)) : [str(l.id)],
       coords: Array.isArray(l.coords) ? l.coords.filter((c: any) => Array.isArray(c) && num(c[0]) != null && num(c[1]) != null) : [],
       seg_time_s: Array.isArray(l.seg_time_s) ? l.seg_time_s.map((t: any) => num(t) ?? 120) : [],
+      seg_km: Array.isArray(l.seg_km) ? l.seg_km.map((t: any) => num(t) ?? 0) : [],
+      seg_align: Array.isArray(l.seg_align) ? l.seg_align.map((t: any) => (["tunnel", "elevated", "at_grade"].includes(t) ? t : null)) : [],
       km: num(l.km) ?? 0,
       headway_peak_min: num(l.headway_peak_min),
       headway_offpeak_min: num(l.headway_offpeak_min),
@@ -256,6 +348,7 @@ export function validateNetwork(x: unknown, file: string): Network {
   return {
     name: str(x.name),
     title: str(x.title, str(x.name)),
+    mode: str(x.mode, "heavy_rail"),
     design: isObj(x.design) ? (x.design as Network["design"]) : null,
     stations,
     lines,
@@ -369,6 +462,7 @@ export function load<T>(path: string, validate?: (x: unknown, file: string) => T
 }
 
 export const loadMeta = () => load<Meta>("meta.json", validateMeta);
+export const loadGeometry = () => load<TrackGeometry>("geometry.json", validateGeometry);
 export const loadNetwork = (id: string) => {
   if (!/^[\w-]+$/.test(id)) return Promise.reject(new DataError("invalid network id", id));
   return load<Network>(`networks/${id}.json`, validateNetwork);
@@ -393,9 +487,11 @@ export const fmt = {
             ? String(Number(x.toPrecision(2)))
             : nf0.format(x),
   pct: (x?: number | null, d = 1) => (!ok(x) ? "—" : `${(x * 100).toFixed(d)}%`),
-  busd: (musd?: number | null) => (!ok(musd) ? "—" : Math.abs(musd) >= 1000 ? `$${nf1.format(musd / 1000)}B` : `$${nf0.format(musd)}M`),
+  busd: (musd?: number | null) => (!ok(musd) ? "—" : Math.abs(musd) >= 1000 ? `${musd < 0 ? "−" : ""}$${nf1.format(Math.abs(musd) / 1000)}B` : `${musd < 0 ? "−" : ""}$${nf0.format(Math.abs(musd))}M`),
   musdYr: (musd?: number | null) => (!ok(musd) ? "—" : `${fmt.busd(musd)}/yr`),
   usd: (x?: number | null) => (!ok(x) ? "—" : `$${(Math.abs(x) >= 100 ? nf0 : nf1).format(x)}`),
+  /** "every 7.5 min"; services less frequent than hourly read as hours */
+  headway: (m?: number | null) => (!ok(m) ? "no data" : m >= 90 ? `every ${nf1.format(m / 60)} h` : `every ${nf1.format(m)} min`),
   min: (s: number) => `${Math.round(s / 60)} min`,
 };
 
