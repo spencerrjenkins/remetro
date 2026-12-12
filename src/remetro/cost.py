@@ -140,13 +140,17 @@ class CostModel:
         # tunnel rate plus the premium, the stated assumption (immersed tube / bored tunnel);
         # 'as_classified' adds the premium to the edge's own class (Washington's published
         # results, where crossings are short river crossings).
-        self.water_as_tunnel = str((universe.cfg.get("cost") or {}).get("water_alignment", "tunnel")) == "tunnel"
+        self.water_as_tunnel = (
+            str((universe.cfg.get("cost") or {}).get("water_alignment", "tunnel")) == "tunnel"
+        )
         tunnel = np.full(len(e), self.unit_km[RANK["tunnel"]], dtype=float)
         for m, tab in self.by_mode.items():
             tunnel[self.edge_mode == m] = tab["tunnel"]["p50"]
         wkm = np.minimum(self.water_km, self.km)
         self.water_tunnel_km = wkm if self.water_as_tunnel else np.zeros(len(e))
-        self.edge_cost = (self.km - self.water_tunnel_km) * unit + self.water_tunnel_km * tunnel + self.water_km * wp
+        self.edge_cost = (
+            (self.km - self.water_tunnel_km) * unit + self.water_tunnel_km * tunnel + self.water_km * wp
+        )
         self.edge_cost[self.overlay] = 0.0  # track already costed on the parallel all-stops edges
         if self.sunk:
             self.edge_cost[self.existing_edge] = 0.0

@@ -179,7 +179,25 @@ How to read this:
   Caltrain and Muni their own levels. A per-mode constant would, but it would need
   per-mode ridership targets.
 
-RESULTS_SECTION
+## 6. Results in both regions
+
+| | Washington | Bay Area |
+|---|---|---|
+| Existing network: user benefit, trips | $1,658M/yr, 438k | $826M/yr, 319k |
+| $10B expansion: added benefit, BCR | +$74M/yr, 0.055 | +$79M/yr, 0.056 |
+| $25B expansion | +$118M/yr, 0.050 | +$97M/yr, 0.038 |
+| $50B expansion | +$160M/yr, 0.035 | +$130M/yr, 0.027 |
+| Greenfield vs. existing, user benefit | +6.8%, dominates (cheaper to run) | +42%, does not dominate (O&M +$1.5B/yr) |
+| Sensitivity: minimum rank correlation | 0.96 | 0.80 (two-station choice set; otherwise ≥ 0.98) |
+| Model ridership of the committed new line vs. agency forecast | Purple Line about 7% | BSVII about 26% |
+
+Diminishing returns to expansion show up in both regions with similar first-$10B
+returns. The optimizers find designs a planner would recognize: in the Bay Area, a
+second bay crossing toward Richmond once the budget allows it. The greenfield
+comparison is where the regions differ. Washington's Metrorail is close to what the
+model would build; the Bay Area's patchwork of five systems is not. That conclusion,
+however, rests on a model that cannot value the light rail it would replace (§5), so it
+is the least transferable result.
 
 ## 7. Verdict
 

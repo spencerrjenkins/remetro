@@ -1,5 +1,5 @@
 {
- "name": "remetro expansion_50B_tripsobj (sa, seed 97)",
+ "name": "remetro expansion_50B_tripsobj (alns, seed 73)",
  "stations": [
   {
    "id": "BART_12TH",
@@ -1927,31 +1927,17 @@
    "kind": "candidate"
   },
   {
-   "id": "C0002",
-   "name": "Nob Hill",
-   "lon": -122.41902480000002,
-   "lat": 37.79491,
+   "id": "C0004",
+   "name": "Wilson Park",
+   "lon": -122.0182119,
+   "lat": 37.3281636,
    "kind": "candidate"
   },
   {
-   "id": "C0009",
-   "name": "Japantown",
-   "lon": -122.4298217,
-   "lat": 37.7898921,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0013",
-   "name": "Gourmet Ghetto",
-   "lon": -122.273894,
-   "lat": 37.876916400000006,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0014",
-   "name": "Lower Pacific Heights",
-   "lon": -122.43850720000002,
-   "lat": 37.7830721,
+   "id": "C0005",
+   "name": "Rancho Rinconada",
+   "lon": -122.0084559,
+   "lat": 37.32358999999999,
    "kind": "candidate"
   },
   {
@@ -1962,52 +1948,45 @@
    "kind": "candidate"
   },
   {
-   "id": "C0022",
-   "name": "Laurel Heights",
-   "lon": -122.45185659999999,
-   "lat": 37.783053200000005,
+   "id": "C0042",
+   "name": "Jack London Square",
+   "lon": -122.27597509999998,
+   "lat": 37.7954343,
    "kind": "candidate"
   },
   {
-   "id": "C0027",
-   "name": "Inner Richmond",
-   "lon": -122.46260980000001,
-   "lat": 37.78016229999999,
+   "id": "C0043",
+   "name": "Santa Clara West",
+   "lon": -121.97566700000002,
+   "lat": 37.3742875,
    "kind": "candidate"
   },
   {
-   "id": "C0032",
-   "name": "San Pablo Gateway",
-   "lon": -122.28018550000002,
-   "lat": 37.8083184,
+   "id": "C0057",
+   "name": "Golden Gate",
+   "lon": -122.29419919999998,
+   "lat": 37.83900069999999,
    "kind": "candidate"
   },
   {
-   "id": "C0054",
-   "name": "Koreatown Northgate",
-   "lon": -122.2713663,
-   "lat": 37.8163082,
+   "id": "C0064",
+   "name": "Santa Clara West 2",
+   "lon": -121.96248759999999,
+   "lat": 37.371833899999984,
    "kind": "candidate"
   },
   {
-   "id": "C0075",
-   "name": "Little Portugal",
-   "lon": -121.85227500000002,
-   "lat": 37.3591552,
+   "id": "C0074",
+   "name": "Burbank",
+   "lon": -121.9492716,
+   "lat": 37.3199002,
    "kind": "candidate"
   },
   {
-   "id": "C0078",
-   "name": "Lawrence West",
-   "lon": -122.0137034,
-   "lat": 37.3696513,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0098",
-   "name": "University Village",
-   "lon": -122.2999642,
-   "lat": 37.8888596,
+   "id": "C0087",
+   "name": "Rancho Rinconada East",
+   "lon": -121.97513300000001,
+   "lat": 37.31874679999999,
    "kind": "candidate"
   },
   {
@@ -2018,6 +1997,20 @@
    "kind": "candidate"
   },
   {
+   "id": "C0109",
+   "name": "Hoover-Foster",
+   "lon": -122.28140640000001,
+   "lat": 37.82651370000001,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0117",
+   "name": "Campbell",
+   "lon": -121.9521918,
+   "lat": 37.29829589999999,
+   "kind": "candidate"
+  },
+  {
    "id": "C0118",
    "name": "Canal",
    "lon": -122.50706890000001,
@@ -2025,38 +2018,66 @@
    "kind": "candidate"
   },
   {
-   "id": "C0184",
-   "name": "Ocean View",
-   "lon": -122.297354,
-   "lat": 37.87765339999999,
+   "id": "C0129",
+   "name": "Wayne South",
+   "lon": -121.90084600000002,
+   "lat": 37.381405199999996,
    "kind": "candidate"
   },
   {
-   "id": "C0218",
-   "name": "Easter Hill Village",
-   "lon": -122.33725500000001,
-   "lat": 37.93485299999999,
+   "id": "C0133",
+   "name": "Lawrence",
+   "lon": -122.0068493,
+   "lat": 37.379261,
    "kind": "candidate"
   },
   {
-   "id": "C0225",
-   "name": "Marina Bay",
-   "lon": -122.3508438,
-   "lat": 37.9232542,
+   "id": "C0148",
+   "name": "Cupertino North",
+   "lon": -122.0363553,
+   "lat": 37.3360956,
    "kind": "candidate"
   },
   {
-   "id": "C0268",
-   "name": "Northbrae",
-   "lon": -122.28399400000002,
-   "lat": 37.886874600000006,
+   "id": "C0156",
+   "name": "Seven Trees South",
+   "lon": -121.8414173,
+   "lat": 37.27152399999999,
    "kind": "candidate"
   },
   {
-   "id": "C0332",
-   "name": "Rodeo",
-   "lon": -122.26719350000002,
-   "lat": 38.023174499999996,
+   "id": "C0204",
+   "name": "Rancho Rinconada Northeast 2",
+   "lon": -121.99141900000001,
+   "lat": 37.323046899999994,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0236",
+   "name": "Wayne Northeast",
+   "lon": -121.8862016,
+   "lat": 37.39043319999999,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0269",
+   "name": "Santa Clara South",
+   "lon": -121.96012010000001,
+   "lat": 37.3394296,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0275",
+   "name": "Union City South",
+   "lon": -122.0236774,
+   "lat": 37.56527309999999,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0293",
+   "name": "Loyola Corners Northeast",
+   "lon": -122.07554250000001,
+   "lat": 37.36711609999999,
    "kind": "candidate"
   },
   {
@@ -2074,13 +2095,6 @@
    "kind": "candidate"
   },
   {
-   "id": "C0400",
-   "name": "East Richmond Heights",
-   "lon": -122.31958150000001,
-   "lat": 37.9394924,
-   "kind": "candidate"
-  },
-  {
    "id": "C0406",
    "name": "San Quentin",
    "lon": -122.4896701,
@@ -2088,10 +2102,10 @@
    "kind": "candidate"
   },
   {
-   "id": "C0426",
-   "name": "Thousand Oaks",
-   "lon": -122.2790465,
-   "lat": 37.90206559999999,
+   "id": "C0420",
+   "name": "Gardner",
+   "lon": -121.9115151,
+   "lat": 37.293016,
    "kind": "candidate"
   },
   {
@@ -2102,31 +2116,17 @@
    "kind": "candidate"
   },
   {
-   "id": "C0458",
-   "name": "El Sobrante",
-   "lon": -122.29344840000002,
-   "lat": 37.97481169999999,
+   "id": "C0449",
+   "name": "Dry Creek",
+   "lon": -121.89315139999998,
+   "lat": 37.29088109999999,
    "kind": "candidate"
   },
   {
-   "id": "C0500",
-   "name": "Hercules Southeast",
-   "lon": -122.26346390000002,
-   "lat": 38.0024934,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0551",
-   "name": "Pinole",
-   "lon": -122.2814476,
-   "lat": 37.99148770000001,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0554",
-   "name": "Glen Cove",
-   "lon": -122.2173765,
-   "lat": 38.07338889999999,
+   "id": "C0478",
+   "name": "Creston",
+   "lon": -122.0617478,
+   "lat": 37.3429983,
    "kind": "candidate"
   },
   {
@@ -2134,13 +2134,6 @@
    "name": "Point Richmond",
    "lon": -122.387723,
    "lat": 37.92646059999999,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0582",
-   "name": "Valona",
-   "lon": -122.2183653,
-   "lat": 38.051456800000004,
    "kind": "candidate"
   },
   {
@@ -3736,10 +3729,197 @@
    "name": "Teal Line",
    "color": "#00897B",
    "stations": [
+    "BART_ORIN",
+    "BART_ROCK",
+    "BART_MCAR",
+    "C0109",
+    "C0057"
+   ],
+   "seg_time_s": [
+    360.0,
+    180.0,
+    150.9,
+    168.7
+   ],
+   "track_m": [
+    7069.3,
+    2528.9,
+    1320.2,
+    1835.5
+   ],
+   "headway_peak_min": 10.0,
+   "headway_offpeak_min": 10.0,
+   "existing": false,
+   "mode": "heavy_rail",
+   "description": "Orinda \u2013 Golden Gate"
+  },
+  {
+   "id": "N2",
+   "name": "Gold Line",
+   "color": "#C99A06",
+   "stations": [
+    "BART_24TH",
     "BART_16TH",
     "BART_CIVC",
     "BART_POWL",
     "BART_MONT",
+    "BART_EMBR",
+    "C0001",
+    "C0596",
+    "C0564",
+    "C0406",
+    "C0118",
+    "SMART_7102"
+   ],
+   "seg_time_s": [
+    120.0,
+    120.0,
+    120.0,
+    120.0,
+    120.0,
+    137.3,
+    244.1,
+    500.6,
+    429.9,
+    191.6,
+    166.2
+   ],
+   "track_m": [
+    1432.1,
+    1797.6,
+    822.7,
+    700.8,
+    578.9,
+    977.0,
+    4036.5,
+    11534.0,
+    9468.5,
+    2502.7,
+    1759.9
+   ],
+   "headway_peak_min": 8.0,
+   "headway_offpeak_min": 10.0,
+   "existing": false,
+   "mode": "heavy_rail",
+   "description": "24th Street / Mission \u2013 SMART San Rafael"
+  },
+  {
+   "id": "N3",
+   "name": "Rose Line",
+   "color": "#D81B60",
+   "stations": [
+    "VTA_PS_BLSM",
+    "C0156",
+    "CT_capitol",
+    "VTA_PS_CURT",
+    "C0449",
+    "C0420",
+    "VTA_PS_BASC",
+    "C0074",
+    "C0087",
+    "C0204",
+    "C0005",
+    "C0004",
+    "C0148",
+    "C0478",
+    "C0293"
+   ],
+   "seg_time_s": [
+    179.1,
+    154.7,
+    208.2,
+    171.1,
+    163.8,
+    169.0,
+    204.9,
+    186.7,
+    159.4,
+    159.1,
+    139.6,
+    170.4,
+    189.5,
+    209.4
+   ],
+   "track_m": [
+    2137.1,
+    1425.8,
+    2987.2,
+    1903.9,
+    1691.4,
+    1842.3,
+    2893.0,
+    2359.9,
+    1562.8,
+    1553.4,
+    1030.6,
+    1884.2,
+    2443.2,
+    3024.5
+   ],
+   "headway_peak_min": 4.0,
+   "headway_offpeak_min": 10.0,
+   "existing": false,
+   "mode": "heavy_rail",
+   "description": "Blossom Hill Station \u2013 Loyola Corners Northeast"
+  },
+  {
+   "id": "N4",
+   "name": "Sky Line",
+   "color": "#039BE5",
+   "stations": [
+    "BART_UCTY",
+    "BART_SHAY",
+    "BART_HAYW",
+    "BART_BAYF",
+    "BART_SANL",
+    "BART_COLS",
+    "BART_FTVL",
+    "BART_LAKE",
+    "BART_12TH",
+    "BART_19TH",
+    "BART_MCAR",
+    "BART_ROCK",
+    "C0021"
+   ],
+   "seg_time_s": [
+    300.0,
+    240.0,
+    240.0,
+    240.0,
+    240.0,
+    240.0,
+    240.0,
+    180.0,
+    120.0,
+    240.0,
+    180.0,
+    178.0
+   ],
+   "track_m": [
+    6063.9,
+    4723.2,
+    4601.3,
+    4113.2,
+    4753.6,
+    3412.8,
+    4418.3,
+    1065.1,
+    579.0,
+    2436.4,
+    2528.9,
+    2106.2
+   ],
+   "headway_peak_min": 8.0,
+   "headway_offpeak_min": 10.0,
+   "existing": false,
+   "mode": "heavy_rail",
+   "description": "Union City \u2013 LeConte"
+  },
+  {
+   "id": "N5",
+   "name": "Lime Line",
+   "color": "#7CB342",
+   "stations": [
     "BART_EMBR",
     "C0001",
     "C0596",
@@ -3751,10 +3931,6 @@
     "C0440"
    ],
    "seg_time_s": [
-    120.0,
-    120.0,
-    120.0,
-    120.0,
     137.3,
     244.1,
     500.6,
@@ -3765,10 +3941,6 @@
     228.1
    ],
    "track_m": [
-    1797.6,
-    822.7,
-    700.8,
-    578.9,
     977.0,
     4036.5,
     11534.0,
@@ -3778,223 +3950,165 @@
     1568.8,
     3571.7
    ],
+   "headway_peak_min": 4.0,
+   "headway_offpeak_min": 10.0,
+   "existing": false,
+   "mode": "heavy_rail",
+   "description": "Embarcadero \u2013 Terra Linda Southwest"
+  },
+  {
+   "id": "N6",
+   "name": "Copper Line",
+   "color": "#B5651D",
+   "stations": [
+    "BART_EMBR",
+    "BART_WOAK",
+    "C0042"
+   ],
+   "seg_time_s": [
+    420.0,
+    175.9
+   ],
+   "track_m": [
+    9445.9,
+    2043.6
+   ],
    "headway_peak_min": 8.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
-   "description": "16th Street / Mission \u2013 Terra Linda Southwest"
+   "description": "Embarcadero \u2013 Jack London Square"
   },
   {
-   "id": "N2",
-   "name": "Gold Line",
-   "color": "#C99A06",
+   "id": "N7",
+   "name": "Indigo Line",
+   "color": "#3949AB",
    "stations": [
-    "C0027",
-    "C0022",
-    "C0014",
-    "C0009",
-    "C0002",
-    "MUNI_7876",
-    "C0001",
-    "C0596",
-    "C0225",
-    "C0218",
-    "C0400",
-    "C0458",
-    "C0551",
-    "C0500",
-    "C0332",
-    "C0582",
-    "C0554"
+    "VTA_PS_HOST",
+    "C0236",
+    "C0129",
+    "VTA_PS_METR",
+    "BSVII_03",
+    "C0103",
+    "C0353",
+    "CT_lawrence",
+    "C0133",
+    "CT_sunnyvale"
    ],
    "seg_time_s": [
-    139.4,
-    146.7,
-    142.6,
-    143.7,
-    137.9,
-    135.7,
-    244.1,
-    488.9,
-    167.7,
-    163.5,
-    265.7,
-    180.9,
-    176.2,
-    187.5,
-    292.8,
-    191.6
+    160.7,
+    163.6,
+    170.9,
+    196.6,
+    168.7,
+    186.7,
+    166.2,
+    151.3,
+    182.7
    ],
    "track_m": [
-    1028.0,
-    1208.7,
-    1106.2,
-    1132.7,
-    991.0,
-    941.1,
-    4036.5,
-    11192.7,
-    1805.2,
-    1682.3,
-    4669.9,
-    2189.5,
-    2052.4,
-    2383.3,
-    5461.0,
-    2503.8
+    1600.3,
+    1684.6,
+    1899.5,
+    2650.0,
+    1834.6,
+    2361.7,
+    1760.0,
+    1332.0,
+    2244.4
    ],
    "headway_peak_min": 4.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
-   "description": "Inner Richmond \u2013 Glen Cove"
+   "description": "Hostetter Station \u2013 Sunnyvale Station"
   },
   {
-   "id": "N3",
-   "name": "Rose Line",
-   "color": "#D81B60",
+   "id": "N8",
+   "name": "Coral Line",
+   "color": "#F4511E",
    "stations": [
-    "BART_HAYW",
-    "BART_BAYF",
-    "BART_SANL",
-    "BART_COLS",
-    "BART_FTVL",
-    "BART_LAKE",
-    "BART_12TH",
-    "BART_19TH",
-    "BART_MCAR",
-    "BART_ASHB",
-    "BART_DBRK",
-    "C0013",
-    "C0268",
-    "C0426"
+    "C0043",
+    "C0064",
+    "C0103",
+    "C0269",
+    "C0074",
+    "C0117"
    ],
    "seg_time_s": [
-    240.0,
-    240.0,
-    240.0,
-    240.0,
-    240.0,
-    180.0,
-    120.0,
-    240.0,
-    240.0,
-    120.0,
-    135.5,
-    155.8,
-    167.2
+    147.6,
+    167.3,
+    173.9,
+    189.3,
+    190.8
    ],
    "track_m": [
-    4601.3,
-    4113.2,
-    4753.6,
-    3412.8,
-    4418.3,
-    1065.1,
-    579.0,
-    2436.4,
-    2802.9,
-    1919.7,
-    936.3,
-    1457.6,
-    1789.8
+    1232.1,
+    1793.8,
+    1986.6,
+    2437.3,
+    2478.9
    ],
-   "headway_peak_min": 6.0,
+   "headway_peak_min": 4.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
-   "description": "Hayward \u2013 Thousand Oaks"
+   "description": "Santa Clara West \u2013 Campbell"
   },
   {
-   "id": "N4",
-   "name": "Sky Line",
-   "color": "#039BE5",
+   "id": "N9",
+   "name": "Plum Line",
+   "color": "#8E24AA",
    "stations": [
-    "BART_EMBR",
-    "BART_WOAK",
-    "C0032",
-    "C0054",
-    "BART_MCAR",
-    "BART_ROCK",
-    "C0021",
-    "BART_DBRK",
-    "BART_NBRK",
-    "C0184",
-    "C0098"
-   ],
-   "seg_time_s": [
-    420.0,
-    154.1,
-    146.8,
-    156.5,
-    180.0,
-    178.0,
-    148.6,
-    120.0,
-    150.8,
-    150.1
-   ],
-   "track_m": [
-    9445.9,
-    1410.0,
-    1211.6,
-    1476.7,
-    2528.9,
-    2106.2,
-    1259.0,
-    1674.7,
-    1318.2,
-    1300.0
-   ],
-   "headway_peak_min": 8.0,
-   "headway_offpeak_min": 10.0,
-   "existing": false,
-   "mode": "heavy_rail",
-   "description": "Embarcadero \u2013 University Village"
-  },
-  {
-   "id": "N5",
-   "name": "Lime Line",
-   "color": "#7CB342",
-   "stations": [
-    "C0078",
     "CT_lawrence",
     "C0353",
     "C0103",
     "BSVII_03",
-    "BSVII_02",
-    "BSVII_01",
-    "BSVII_00",
-    "C0075",
-    "VTA_PS_ALUM"
+    "VTA_PS_METR"
    ],
    "seg_time_s": [
-    158.4,
     166.2,
     186.7,
     168.7,
-    246.6,
-    141.2,
-    206.3,
-    156.8,
-    168.2
+    196.6
    ],
    "track_m": [
-    1534.6,
     1760.0,
     2361.7,
     1834.6,
-    4112.2,
-    1069.3,
-    2934.2,
-    1485.6,
-    1818.6
+    2650.0
+   ],
+   "headway_peak_min": 12.0,
+   "headway_offpeak_min": 12.0,
+   "existing": false,
+   "mode": "heavy_rail",
+   "description": "Lawrence Station \u2013 Metro/Airport Station"
+  },
+  {
+   "id": "N10",
+   "name": "Slate Line",
+   "color": "#546E7A",
+   "stations": [
+    "C0275",
+    "BART_UCTY",
+    "BART_SHAY",
+    "BART_HAYW"
+   ],
+   "seg_time_s": [
+    207.3,
+    300.0,
+    240.0
+   ],
+   "track_m": [
+    2962.8,
+    6063.9,
+    4723.2
    ],
    "headway_peak_min": 6.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
-   "description": "Lawrence West \u2013 Alum Rock Station"
+   "description": "Union City South \u2013 Hayward"
   }
  ],
  "transfer_links": [
@@ -4597,10 +4711,10 @@
  "design": {
   "scenario": "expansion_50B",
   "objective": "trips",
-  "algorithm": "sa",
-  "seed": 97,
+  "algorithm": "alns",
+  "seed": 73,
   "budget_musd": 50000.0,
-  "objective_value": 369767.3684331841,
-  "trips_model": 369767.3684331841
+  "objective_value": 361437.58093973674,
+  "trips_model": 361437.58093973674
  }
 }

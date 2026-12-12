@@ -74,4 +74,69 @@ its funding is less certain (a June 2026 Grand Jury report called the federal gr
 | Candidate universe | 882 stations (274 fixed + 608 candidates), 1,763 edges | 508 stations, 1,099 edges |
 | Maximum candidate edge (rule) | 13.0 km (BART West Dublin–Castro Valley hop): admits new bay crossings | 6 km pinned (rule: 8.8 km) |
 
-RESULTS_PLACEHOLDER
+## 4. Results
+
+| Network | Capital cost (P50) | User benefit | Added benefit | Weekday trips (90% CI) | User-benefit BCR |
+|---|---|---|---|---|---|
+| Bay Area rail today | $171B (replacement) | $826M/yr | — | 319k (305–331k) | — |
+| + committed (BSVII, Eastridge, Healdsburg) | sunk | $835M/yr | +$8M/yr | 322k | n/a |
+| Expansion, $10B budget | +$9.9B | $914M/yr | +$79M/yr | 348k | 0.056 |
+| Expansion, $25B budget | +$24.9B | $931M/yr | +$97M/yr | 352k | 0.038 |
+| Expansion, $50B budget | +$50.0B | $965M/yr | +$130M/yr | 366k | 0.027 |
+| Greenfield redesign | $170B (replacement) | $1,177M/yr | +$350M/yr vs. today | 430k | 0.25 (does not dominate) |
+
+- **Expansion returns look like Washington's.** User-benefit BCRs fall from 0.056
+  ($10B) to 0.027 ($50B); in Washington they fall from 0.055 to 0.035. As there, these
+  are lower bounds that count rider time savings only.
+- **The designs:**
+  - The $10B design adds new BART services on existing track and short new links in the
+    East Bay (San Lorenzo–Daly City, Oakland–Livermore, Richmond–Martinez,
+    Berkeley–Jack London Square).
+  - From $25B up, every design builds a **second bay crossing** from San Francisco
+    toward Richmond / West Contra Costa: about 12 km of water, priced as tunnel plus
+    the water premium. Link21 studies the same kind of crossing.
+  - The 6 km edge limit from Washington would have ruled this out.
+- **A from-scratch heavy-rail network would carry far more benefit (+42%), but at
+  much higher operating cost.** It replaces five operators' lines with ten heavy-rail
+  lines at 4–8 minute peak headways. Its O&M is $3.1B/yr against $1.6B/yr, so unlike
+  Washington's redesign it does not dominate the existing network (BCR 0.25).
+  - The benefit gain is surely overstated. The model cannot represent short-trip
+    light rail (§5 of TRANSFERABILITY.md), so the light-rail and commuter-rail lines
+    it replaces are undervalued.
+- **Equity:**
+  - The share of residents reaching fewer than 100,000 jobs within 45 minutes falls
+    from 45.3% today to 39.0% ($10B) and 38.3% ($50B); for low-income residents,
+    from 41.5% to 36.0% and 35.0%.
+  - The Palma ratio of job access falls from 35.4 to 26.5.
+- **Committed projects:**
+  - The three projects add 3,460 weekday trips; BART Silicon Valley Phase II accounts
+    for 3,080 of them (`outputs/bayarea/validation/committed_without_bsvii.json`).
+  - The model gives BSVII's four stations 3,700 weekday entries, about 26% of FTA's
+    current-year forecast of 14,200 daily linked trips (FTA risk assessment, 2024).
+  - Washington's Purple Line received about 7% of its forecast, so the
+    under-prediction of new lines is milder here but in the same direction.
+- **Robustness:** across 14 one-at-a-time sensitivity cases:
+  - every expansion's gain stays positive ($10B: +$61–166M/yr; $50B: +$40–272M/yr);
+  - the greenfield benefit stays 29–45% above today's network;
+  - design rankings hold (Spearman ρ ≥ 0.98), except when the station choice set is
+    cut to two stations (ρ = 0.80).
+- **Search:**
+  - Every scenario's algorithm differences are significant (Friedman p < 10⁻⁶).
+  - The best algorithms are greedy ($10B), simulated annealing ($25B, greenfield)
+    and ALNS ($50B); in Washington they were NSGA-II and SA.
+  - The trips-objective design for $25B scores slightly higher on user benefit than
+    the user-benefit design (+0.6%), so the $25B search is not fully converged.
+
+### Earlier run with understated water-crossing costs
+
+The first full optimization priced open-water km at the edge's own alignment class plus
+the premium. Its $25B and $50B designs had the same crossing and gains of +$122M and
++$156M a year, but they would have cost about 40% more under the stated assumption. The
+results above come from re-optimizing with `cost.water_alignment: tunnel`; the earlier
+summary is kept in `outputs/bayarea/validation/summary_water_as_classified.csv`.
+
+## 5. Reproducing
+
+```bash
+make all REGION=bayarea      # about 5 h, mostly the optimization on 8 cores
+```

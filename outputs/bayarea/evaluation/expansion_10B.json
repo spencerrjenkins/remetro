@@ -1618,9 +1618,9 @@
    "with_optimism_bias_p50": 15584.798750842725,
    "with_optimism_bias_p80": 17510.549971748515
   },
-  "capex_full_replacement_musd": 184130.80209643475,
+  "capex_full_replacement_musd": 187914.0548690394,
   "crf": 0.07245984953960767,
-  "usd_per_trip_full_cost": 149.98525381993795
+  "usd_per_trip_full_cost": 152.60856522665998
  },
  "accessibility": {
   "thresholds_min": [

@@ -1394,22 +1394,22 @@
   "water_km": 6.393520067608083,
   "trains": 171,
   "cars": 913,
-  "capex_p50_musd": 167254.03052980354,
+  "capex_p50_musd": 171037.28330240818,
   "om_musd_per_year": 1574.39379,
   "vehicle_revenue_hours": 3394932.0,
   "capex_mc": {
    "raw": {
-    "p10": 143235.4919244386,
-    "p50": 185648.69109705035,
-    "p80": 224824.41989840774,
-    "p90": 248860.50923250781
+    "p10": 146088.80795927648,
+    "p50": 189992.8759392952,
+    "p80": 230774.70096292035,
+    "p90": 256483.0113914332
    },
-   "with_optimism_bias_p50": 268633.6560174319,
-   "with_optimism_bias_p80": 301827.64198558446
+   "with_optimism_bias_p50": 274919.69148416014,
+   "with_optimism_bias_p80": 308890.4177021061
   },
-  "capex_full_replacement_musd": 167254.03052980354,
+  "capex_full_replacement_musd": 171037.28330240818,
   "crf": 0.07245984953960767,
-  "usd_per_trip_full_cost": 143.11120527859666
+  "usd_per_trip_full_cost": 145.97616767263162
  },
  "accessibility": {
   "thresholds_min": [

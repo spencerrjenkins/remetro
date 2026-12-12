@@ -235,4 +235,6 @@ def test_station_names_match_across_sources():
 
     assert _norm_station("San Bruno Caltrain Station", "caltrain") == _norm_station("San Bruno", "caltrain")
     assert _norm_station("Capitol Caltrain Station", "caltrain") == "capitol"
-    assert _norm_station("Gallery Pl-Chinatown") == "gallery pl chinatown"  # no system: only 'station' dropped
+    assert (
+        _norm_station("Gallery Pl-Chinatown") == "gallery pl chinatown"
+    )  # no system: only 'station' dropped

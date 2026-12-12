@@ -1,5 +1,5 @@
 {
- "name": "remetro expansion_25B_tripsobj (greedy, seed 51)",
+ "name": "remetro expansion_25B_tripsobj (sa, seed 73)",
  "stations": [
   {
    "id": "BART_12TH",
@@ -1927,13 +1927,6 @@
    "kind": "candidate"
   },
   {
-   "id": "C0003",
-   "name": "Rancho Rinconada North",
-   "lon": -122.00438950000002,
-   "lat": 37.333442100000006,
-   "kind": "candidate"
-  },
-  {
    "id": "C0023",
    "name": "Northside",
    "lon": -122.2636648,
@@ -1948,10 +1941,31 @@
    "kind": "candidate"
   },
   {
-   "id": "C0102",
-   "name": "Rancho Rinconada Northeast",
-   "lon": -121.989847,
-   "lat": 37.33658199999999,
+   "id": "C0057",
+   "name": "Golden Gate",
+   "lon": -122.29419919999998,
+   "lat": 37.83900069999999,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0064",
+   "name": "Santa Clara West 2",
+   "lon": -121.96248759999999,
+   "lat": 37.371833899999984,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0074",
+   "name": "Burbank",
+   "lon": -121.9492716,
+   "lat": 37.3199002,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0097",
+   "name": "Harmon Tract",
+   "lon": -122.2883203,
+   "lat": 37.84791739999999,
    "kind": "candidate"
   },
   {
@@ -1962,59 +1976,73 @@
    "kind": "candidate"
   },
   {
-   "id": "C0118",
-   "name": "Canal",
-   "lon": -122.50706890000001,
-   "lat": 37.962747699999994,
+   "id": "C0114",
+   "name": "San Pablo Park",
+   "lon": -122.2839228,
+   "lat": 37.857742300000005,
    "kind": "candidate"
   },
   {
-   "id": "C0207",
-   "name": "Santa Clara Southwest",
-   "lon": -121.97840000000001,
-   "lat": 37.34545709999998,
+   "id": "C0158",
+   "name": "Richmond North",
+   "lon": -122.34879249999999,
+   "lat": 37.9477671,
    "kind": "candidate"
   },
   {
-   "id": "C0292",
-   "name": "San Lorenzo East",
-   "lon": -122.11424120000001,
-   "lat": 37.6826916,
+   "id": "C0218",
+   "name": "Easter Hill Village",
+   "lon": -122.33725500000001,
+   "lat": 37.93485299999999,
    "kind": "candidate"
   },
   {
-   "id": "C0346",
-   "name": "San Rafael",
-   "lon": -122.5399562,
-   "lat": 37.973278099999995,
+   "id": "C0266",
+   "name": "Communications Hill West",
+   "lon": -121.87716900000001,
+   "lat": 37.280990499999994,
    "kind": "candidate"
   },
   {
-   "id": "C0406",
-   "name": "San Quentin",
-   "lon": -122.4896701,
-   "lat": 37.9456754,
+   "id": "C0267",
+   "name": "Fairview West",
+   "lon": -122.06384540000002,
+   "lat": 37.680229,
    "kind": "candidate"
   },
   {
-   "id": "C0440",
-   "name": "Terra Linda Southwest",
-   "lon": -122.5571437,
-   "lat": 38.00147679999999,
+   "id": "C0269",
+   "name": "Santa Clara South",
+   "lon": -121.96012010000001,
+   "lat": 37.3394296,
    "kind": "candidate"
   },
   {
-   "id": "C0564",
-   "name": "Point Richmond",
-   "lon": -122.387723,
-   "lat": 37.92646059999999,
+   "id": "C0338",
+   "name": "Hayward Southeast",
+   "lon": -122.06776490000001,
+   "lat": 37.6604671,
    "kind": "candidate"
   },
   {
-   "id": "C0593",
-   "name": "Lucas Valley",
-   "lon": -122.568031,
-   "lat": 38.0182994,
+   "id": "C0386",
+   "name": "Cragmont",
+   "lon": -122.26416250000001,
+   "lat": 37.8932458,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0420",
+   "name": "Gardner",
+   "lon": -121.9115151,
+   "lat": 37.293016,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0449",
+   "name": "Dry Creek",
+   "lon": -121.89315139999998,
+   "lat": 37.29088109999999,
    "kind": "candidate"
   },
   {
@@ -3610,116 +3638,107 @@
    "name": "Teal Line",
    "color": "#00897B",
    "stations": [
-    "C0292",
-    "BART_BAYF",
-    "BART_SANL",
-    "BART_COLS",
-    "BART_FTVL",
-    "BART_LAKE",
-    "C0042",
-    "BART_WOAK",
-    "BART_EMBR",
-    "BART_MONT",
-    "BART_POWL",
-    "BART_CIVC",
     "BART_16TH",
-    "BART_24TH",
-    "BART_GLEN",
-    "BART_BALB",
-    "BART_DALY"
+    "BART_CIVC",
+    "BART_POWL",
+    "BART_MONT",
+    "BART_EMBR",
+    "BART_WOAK",
+    "C0042",
+    "BART_LAKE",
+    "BART_FTVL",
+    "BART_COLS",
+    "BART_SANL",
+    "BART_BAYF",
+    "BART_CAST",
+    "C0267",
+    "C0338",
+    "BART_SHAY"
    ],
    "seg_time_s": [
-    173.1,
-    240.0,
-    240.0,
-    240.0,
-    240.0,
-    138.0,
-    175.9,
+    120.0,
+    120.0,
+    120.0,
+    120.0,
     420.0,
-    120.0,
-    120.0,
-    120.0,
-    120.0,
-    120.0,
-    180.0,
-    120.0,
-    240.0
+    175.9,
+    138.0,
+    240.0,
+    240.0,
+    240.0,
+    240.0,
+    300.0,
+    160.8,
+    184.0,
+    213.1
    ],
    "track_m": [
-    1963.3,
-    4113.2,
-    4753.6,
-    3412.8,
-    4418.3,
-    994.8,
-    2043.6,
-    9445.9,
-    578.9,
-    700.8,
-    822.7,
     1797.6,
-    1432.1,
-    2650.8,
-    1858.5,
-    2893.9
+    822.7,
+    700.8,
+    578.9,
+    9445.9,
+    2043.6,
+    994.8,
+    4418.3,
+    3412.8,
+    4753.6,
+    4113.2,
+    4814.3,
+    1604.1,
+    2282.4,
+    3131.4
    ],
    "headway_peak_min": 8.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
-   "description": "San Lorenzo East \u2013 Daly City"
+   "description": "16th Street / Mission \u2013 South Hayward"
   },
   {
    "id": "N2",
    "name": "Gold Line",
    "color": "#C99A06",
    "stations": [
-    "BART_EMBR",
-    "C0001",
-    "C0596",
-    "C0564",
-    "C0406",
-    "C0118",
-    "SMART_7102",
-    "C0346",
-    "C0440",
-    "C0593"
+    "C0064",
+    "C0103",
+    "C0269",
+    "C0074",
+    "VTA_PS_BASC",
+    "C0420",
+    "C0449",
+    "C0266"
    ],
    "seg_time_s": [
-    137.3,
-    244.1,
-    500.6,
-    429.9,
-    191.6,
-    166.2,
-    159.6,
-    228.1,
-    179.7
+    167.3,
+    173.9,
+    189.3,
+    204.9,
+    169.0,
+    163.8,
+    169.0
    ],
    "track_m": [
-    977.0,
-    4036.5,
-    11534.0,
-    9468.5,
-    2502.7,
-    1759.9,
-    1568.8,
-    3571.7,
-    2156.1
+    1793.8,
+    1986.6,
+    2437.3,
+    2893.0,
+    1842.3,
+    1691.4,
+    1842.7
    ],
-   "headway_peak_min": 4.0,
+   "headway_peak_min": 6.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
-   "description": "Embarcadero \u2013 Lucas Valley"
+   "description": "Santa Clara West 2 \u2013 Communications Hill West"
   },
   {
    "id": "N3",
    "name": "Rose Line",
    "color": "#D81B60",
    "stations": [
-    "C0292",
+    "BART_HAYW",
     "BART_BAYF",
     "BART_SANL",
     "BART_COLS",
@@ -3730,10 +3749,11 @@
     "BART_MCAR",
     "BART_ASHB",
     "BART_DBRK",
-    "C0023"
+    "C0023",
+    "C0386"
    ],
    "seg_time_s": [
-    173.1,
+    240.0,
     240.0,
     240.0,
     240.0,
@@ -3743,10 +3763,11 @@
     240.0,
     240.0,
     120.0,
-    141.6
+    141.6,
+    162.0
    ],
    "track_m": [
-    1963.3,
+    4601.3,
     4113.2,
     4753.6,
     3412.8,
@@ -3756,51 +3777,61 @@
     2436.4,
     2802.9,
     1919.7,
-    1080.3
+    1080.3,
+    1637.3
    ],
    "headway_peak_min": 8.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
-   "description": "San Lorenzo East \u2013 Northside"
+   "description": "Hayward \u2013 Cragmont"
   },
   {
    "id": "N4",
    "name": "Sky Line",
    "color": "#039BE5",
    "stations": [
-    "C0003",
-    "C0102",
-    "C0207",
-    "C0103",
-    "BSVII_03",
-    "BSVII_02",
-    "BSVII_01",
-    "BSVII_00"
+    "C0158",
+    "C0218",
+    "BART_DELN",
+    "BART_PLZA",
+    "BART_NBRK",
+    "C0114",
+    "C0097",
+    "C0057",
+    "C0596",
+    "C0001",
+    "BART_EMBR"
    ],
    "seg_time_s": [
-    152.8,
-    155.6,
-    185.2,
-    168.7,
-    246.6,
-    141.2,
-    206.3
+    167.7,
+    179.3,
+    240.0,
+    180.0,
+    169.4,
+    145.9,
+    144.3,
+    345.9,
+    244.1,
+    137.3
    ],
    "track_m": [
-    1372.3,
-    1453.3,
-    2317.3,
-    1834.6,
-    4112.2,
-    1069.3,
-    2934.2
+    1804.8,
+    2145.4,
+    2955.7,
+    3564.8,
+    1855.7,
+    1189.3,
+    1147.9,
+    7014.2,
+    4036.5,
+    977.0
    ],
    "headway_peak_min": 4.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
-   "description": "Rancho Rinconada North \u2013 28th Street/Little Portugal"
+   "description": "Richmond North \u2013 Embarcadero"
   }
  ],
  "transfer_links": [
@@ -4403,10 +4434,10 @@
  "design": {
   "scenario": "expansion_25B",
   "objective": "trips",
-  "algorithm": "greedy",
-  "seed": 51,
+  "algorithm": "sa",
+  "seed": 73,
   "budget_musd": 25000.0,
-  "objective_value": 362640.5976607767,
-  "trips_model": 362640.5976607767
+  "objective_value": 353529.5541995177,
+  "trips_model": 353529.5541995177
  }
 }
