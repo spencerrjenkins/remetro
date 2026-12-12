@@ -116,6 +116,10 @@ optimize:
 
 cost:
   base_year: 2025
+  # Water crossings: every water km is priced at the tunnel rate plus the water premium
+  # (immersed tube or bored tunnel; a fixed low bridge cannot be assumed over navigable
+  # water).  'as_classified' adds the premium to the edge's own alignment class instead.
+  water_alignment: tunnel
   ae_contingency_note: "Concept screening (AACE Class 5): expected accuracy -50%/+100%"
 
 # Experimental design (docs/METHODS.md §Optimization).  Every algorithm gets the same

@@ -148,3 +148,8 @@ validation:
 
 sensitivity:
   scale_target_alt: {label: FY2019 (610k), value: 610000}
+
+cost:
+  # Published results: the water premium is added to the edge's own class.  Washington's
+  # crossings are short river crossings (Potomac, Anacostia); see docs/regions/dc.md.
+  water_alignment: as_classified

@@ -38,12 +38,15 @@ Two region-specific inputs exist only here:
   station naming, and other v1 open-data layers whose endpoints no longer exist are kept
   in `data/reference/dc/legacy/` with their original source manifest.
 
-Two method parameters are pinned to the values the published results used, where the
+Three method parameters are pinned to the values the published results used, where the
 generic rule would give something else:
 
 - `candidates.max_edge_km: 6.0`. The rule (the longest existing station-to-station hop)
   would give 8.8 km.
 - `access.feeder_max_km: 40`. The profile rule also selects 40 km here.
+- `cost.water_alignment: as_classified`. The method default (`tunnel`) prices every
+  water km as tunnel plus the premium. Washington's designs cross only 0.6–1.6 km of
+  water, so the default would add $0.35–0.88B (1–4%) to their capital costs.
 
 ## Results
 

@@ -1,0 +1,907 @@
+{
+ "generated_utc": "2026-12-11T23:51:29+00:00",
+ "region": {
+  "id": "bayarea",
+  "name": "San Francisco Bay Area (nine counties)",
+  "metro_name": "Bay Area rail",
+  "center": [
+   -122.391502,
+   37.729291
+  ],
+  "bounds": [
+   [
+    -122.818483,
+    37.004466
+   ],
+   [
+    -121.566727,
+    38.549136
+   ]
+  ],
+  "validation_labels": {
+   "od": "BART average weekday station-to-station trips, 2025 (fare gates; afcweb.bart.gov)",
+   "station_counts": [
+    "BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)",
+    "Caltrain average weekday boardings FY2025 (Annual Ridership Report, Table 3)",
+    "VTA light rail weekday boardings, October 2025 (APC; planning use only)"
+   ]
+  }
+ },
+ "roles": {
+  "existing": "bayrail",
+  "committed": "bayrail_committed"
+ },
+ "networks": [
+  {
+   "id": "bayrail",
+   "title": "Bay Area rail (BART, Caltrain, Muni Metro, VTA light rail, SMART)",
+   "kind": "baseline",
+   "weekday_trips": 318949.9999999998,
+   "capex_p50_musd": 167254.03052980354,
+   "route_km": 593.4955223049739,
+   "user_benefit_musd_yr": 826.4509129528238,
+   "capex_full_replacement_musd": 167254.03052980354,
+   "om_musd_yr": 1574.39379,
+   "jobs_45_all": 224761.9511383479,
+   "incremental": null
+  },
+  {
+   "id": "bayrail_committed",
+   "title": "Bay Area rail + committed projects (BART Silicon Valley II, VTA Eastridge, SMART Healdsburg)",
+   "kind": "baseline",
+   "weekday_trips": 322412.47273497627,
+   "capex_p50_musd": 0.0,
+   "route_km": 615.5840955966231,
+   "user_benefit_musd_yr": 834.6282519393969,
+   "capex_full_replacement_musd": 173111.6095077935,
+   "om_musd_yr": 1630.317727668814,
+   "jobs_45_all": 227134.64633758453,
+   "incremental": {
+    "comparator": "bayrail",
+    "weekday_trips": 3462.4727349764435,
+    "om_musd_per_year": 55.923937668814006,
+    "user_benefit_musd_per_year": 8.17733898657309,
+    "transit_dependent_trips": 316.286502193223,
+    "capex_musd": 0.0,
+    "annualized_cost_musd": 55.923937668814006,
+    "capital_sunk": true,
+    "usd_per_new_trip": null,
+    "bcr": null,
+    "net_benefit_musd_per_year": -47.746598682240915,
+    "dominates_comparator": false
+   }
+  },
+  {
+   "id": "expansion_10B",
+   "title": "remetro expansion_10B (greedy, seed 51)",
+   "kind": "expansion",
+   "weekday_trips": 348330.6454719667,
+   "capex_p50_musd": 9867.6624007221,
+   "route_km": 640.3300067430148,
+   "user_benefit_musd_yr": 914.094623425699,
+   "capex_full_replacement_musd": 184130.80209643475,
+   "om_musd_yr": 2331.2478667977853,
+   "jobs_45_all": 267699.636084212,
+   "incremental": {
+    "comparator": "bayrail_committed",
+    "weekday_trips": 25918.17273699044,
+    "om_musd_per_year": 700.9301391289712,
+    "user_benefit_musd_per_year": 79.46637148630202,
+    "transit_dependent_trips": 2791.1108238002926,
+    "capex_musd": 9867.6624007221,
+    "annualized_cost_musd": 1415.9394719929385,
+    "capital_sunk": false,
+    "usd_per_new_trip": 182.10381911840418,
+    "bcr": 0.05612271785491854,
+    "net_benefit_musd_per_year": -1336.4731005066365,
+    "dominates_comparator": false,
+    "cig": {
+     "project_boardings_per_weekday": 126508.12763142731,
+     "weighted_project_boardings": 145360.0097925273,
+     "transit_dependent_weight": 2.0,
+     "annualized_cost_per_project_boarding_usd": 37.308260965866694
+    }
+   }
+  },
+  {
+   "id": "expansion_10B_tripsobj",
+   "title": "remetro expansion_10B_tripsobj (greedy, seed 51)",
+   "kind": "expansion",
+   "weekday_trips": 348330.6454719667,
+   "capex_p50_musd": 9867.6624007221,
+   "route_km": 640.3300067430148,
+   "user_benefit_musd_yr": 914.094623425699,
+   "capex_full_replacement_musd": 184130.80209643475,
+   "om_musd_yr": 2331.2478667977853,
+   "jobs_45_all": 267699.636084212,
+   "incremental": {
+    "comparator": "bayrail_committed",
+    "weekday_trips": 25918.17273699044,
+    "om_musd_per_year": 700.9301391289712,
+    "user_benefit_musd_per_year": 79.46637148630202,
+    "transit_dependent_trips": 2791.1108238002926,
+    "capex_musd": 9867.6624007221,
+    "annualized_cost_musd": 1415.9394719929385,
+    "capital_sunk": false,
+    "usd_per_new_trip": 182.10381911840418,
+    "bcr": 0.05612271785491854,
+    "net_benefit_musd_per_year": -1336.4731005066365,
+    "dominates_comparator": false,
+    "cig": {
+     "project_boardings_per_weekday": 126508.12763142731,
+     "weighted_project_boardings": 145360.0097925273,
+     "transit_dependent_weight": 2.0,
+     "annualized_cost_per_project_boarding_usd": 37.308260965866694
+    }
+   }
+  },
+  {
+   "id": "expansion_25B",
+   "title": "remetro expansion_25B (greedy, seed 51)",
+   "kind": "expansion",
+   "weekday_trips": 362640.1380507238,
+   "capex_p50_musd": 24795.32958506513,
+   "route_km": 666.218777079893,
+   "user_benefit_musd_yr": 956.5626045475722,
+   "capex_full_replacement_musd": 198916.39201486134,
+   "om_musd_yr": 2219.318149118939,
+   "jobs_45_all": 266297.3238476159,
+   "incremental": {
+    "comparator": "bayrail_committed",
+    "weekday_trips": 40227.66531574755,
+    "om_musd_per_year": 589.0004214501248,
+    "user_benefit_musd_per_year": 121.93435260817523,
+    "transit_dependent_trips": 4040.3305107300694,
+    "capex_musd": 24795.32958506513,
+    "annualized_cost_musd": 2385.6662724689268,
+    "capital_sunk": false,
+    "usd_per_new_trip": 197.6803984475026,
+    "bcr": 0.05111123630967265,
+    "net_benefit_musd_per_year": -2263.7319198607515,
+    "dominates_comparator": false,
+    "cig": {
+     "project_boardings_per_weekday": 142214.78687142595,
+     "weighted_project_boardings": 163060.89406558877,
+     "transit_dependent_weight": 2.0,
+     "annualized_cost_per_project_boarding_usd": 55.91697658991838
+    }
+   }
+  },
+  {
+   "id": "expansion_25B_tripsobj",
+   "title": "remetro expansion_25B_tripsobj (greedy, seed 51)",
+   "kind": "expansion",
+   "weekday_trips": 362640.1380507238,
+   "capex_p50_musd": 24795.32958506513,
+   "route_km": 666.218777079893,
+   "user_benefit_musd_yr": 956.5626045475722,
+   "capex_full_replacement_musd": 198916.39201486134,
+   "om_musd_yr": 2219.318149118939,
+   "jobs_45_all": 266297.3238476159,
+   "incremental": {
+    "comparator": "bayrail_committed",
+    "weekday_trips": 40227.66531574755,
+    "om_musd_per_year": 589.0004214501248,
+    "user_benefit_musd_per_year": 121.93435260817523,
+    "transit_dependent_trips": 4040.3305107300694,
+    "capex_musd": 24795.32958506513,
+    "annualized_cost_musd": 2385.6662724689268,
+    "capital_sunk": false,
+    "usd_per_new_trip": 197.6803984475026,
+    "bcr": 0.05111123630967265,
+    "net_benefit_musd_per_year": -2263.7319198607515,
+    "dominates_comparator": false,
+    "cig": {
+     "project_boardings_per_weekday": 142214.78687142595,
+     "weighted_project_boardings": 163060.89406558877,
+     "transit_dependent_weight": 2.0,
+     "annualized_cost_per_project_boarding_usd": 55.91697658991838
+    }
+   }
+  },
+  {
+   "id": "expansion_50B",
+   "title": "remetro expansion_50B (sa, seed 263)",
+   "kind": "expansion",
+   "weekday_trips": 374296.10445494717,
+   "capex_p50_musd": 49834.99554175052,
+   "route_km": 727.5075550555985,
+   "user_benefit_musd_yr": 990.4207474173414,
+   "capex_full_replacement_musd": 224158.82207535434,
+   "om_musd_yr": 2504.3408259844637,
+   "jobs_45_all": 278543.6683102745,
+   "incremental": {
+    "comparator": "bayrail_committed",
+    "weekday_trips": 51883.6317199709,
+    "om_musd_per_year": 874.0230983156496,
+    "user_benefit_musd_per_year": 155.7924954779445,
+    "transit_dependent_trips": 4865.064548585178,
+    "capex_musd": 49834.99554175052,
+    "annualized_cost_musd": 4485.059377077911,
+    "capital_sunk": false,
+    "usd_per_new_trip": 288.1486401006591,
+    "bcr": 0.03473588248890605,
+    "net_benefit_musd_per_year": -4329.266881599967,
+    "dominates_comparator": false,
+    "cig": {
+     "project_boardings_per_weekday": 144626.63851062252,
+     "weighted_project_boardings": 165484.77492734793,
+     "transit_dependent_weight": 2.0,
+     "annualized_cost_per_project_boarding_usd": 103.37098391797979
+    }
+   }
+  },
+  {
+   "id": "expansion_50B_tripsobj",
+   "title": "remetro expansion_50B_tripsobj (sa, seed 97)",
+   "kind": "expansion",
+   "weekday_trips": 369766.3930056865,
+   "capex_p50_musd": 49156.860896550825,
+   "route_km": 716.4114817995544,
+   "user_benefit_musd_yr": 973.2364664700349,
+   "capex_full_replacement_musd": 223524.54614374702,
+   "om_musd_yr": 2423.014064081687,
+   "jobs_45_all": 267793.8481646072,
+   "incremental": {
+    "comparator": "bayrail_committed",
+    "weekday_trips": 47353.92027071025,
+    "om_musd_per_year": 792.696336412873,
+    "user_benefit_musd_per_year": 138.60821453063795,
+    "transit_dependent_trips": 4778.987769230807,
+    "capex_musd": 49156.860896550825,
+    "annualized_cost_musd": 4354.59508081637,
+    "capital_sunk": false,
+    "usd_per_new_trip": 306.52830543013573,
+    "bcr": 0.03183033369537831,
+    "net_benefit_musd_per_year": -4215.986866285732,
+    "dominates_comparator": false,
+    "cig": {
+     "project_boardings_per_weekday": 116756.29295802423,
+     "weighted_project_boardings": 133774.04978833103,
+     "transit_dependent_weight": 2.0,
+     "annualized_cost_per_project_boarding_usd": 124.32149538417647
+    }
+   }
+  },
+  {
+   "id": "greenfield",
+   "title": "remetro greenfield (alns, seed 23)",
+   "kind": "greenfield",
+   "weekday_trips": 433830.77463726397,
+   "capex_p50_musd": 154175.46818198886,
+   "route_km": 451.0045435557821,
+   "user_benefit_musd_yr": 1187.1418210949944,
+   "capex_full_replacement_musd": 154175.46818198886,
+   "om_musd_yr": 2975.0614077262226,
+   "jobs_45_all": 340023.1126035974,
+   "incremental": {
+    "comparator": "bayrail",
+    "weekday_trips": 114880.77463726414,
+    "om_musd_per_year": 1400.6676177262225,
+    "user_benefit_musd_per_year": 360.69090814217054,
+    "transit_dependent_trips": 13438.107647427103,
+    "capex_musd": -13078.562347814674,
+    "annualized_cost_musd": 452.99695780919313,
+    "capital_sunk": false,
+    "usd_per_new_trip": 13.14397351629781,
+    "bcr": 0.7962325175130583,
+    "net_benefit_musd_per_year": -92.30604966702259,
+    "dominates_comparator": false,
+    "cig": {
+     "project_boardings_per_weekday": 459917.3225030288,
+     "weighted_project_boardings": 525897.6888151983,
+     "transit_dependent_weight": 2.0,
+     "annualized_cost_per_project_boarding_usd": 3.283176748260081
+    }
+   }
+  },
+  {
+   "id": "greenfield_tripsobj",
+   "title": "remetro greenfield_tripsobj (alns, seed 51)",
+   "kind": "greenfield",
+   "weekday_trips": 429178.779328311,
+   "capex_p50_musd": 160532.69583108803,
+   "route_km": 450.1361579652413,
+   "user_benefit_musd_yr": 1169.5764110456817,
+   "capex_full_replacement_musd": 160532.69583108803,
+   "om_musd_yr": 2502.230287217179,
+   "jobs_45_all": 325946.92023748206,
+   "incremental": {
+    "comparator": "bayrail",
+    "weekday_trips": 110228.77932831115,
+    "om_musd_per_year": 927.8364972171789,
+    "user_benefit_musd_per_year": 343.1254980928578,
+    "transit_dependent_trips": 12114.056199455801,
+    "capex_musd": -6721.334698715509,
+    "annualized_cost_musd": 440.80959624290887,
+    "capital_sunk": false,
+    "usd_per_new_trip": 13.330142361762547,
+    "bcr": 0.7783984310173183,
+    "net_benefit_musd_per_year": -97.68409815005106,
+    "dominates_comparator": false,
+    "cig": {
+     "project_boardings_per_weekday": 457357.64808818774,
+     "weighted_project_boardings": 522271.0147637269,
+     "transit_dependent_weight": 2.0,
+     "annualized_cost_per_project_boarding_usd": 3.2127271227491816
+    }
+   }
+  }
+ ],
+ "model": {
+  "beta": {
+   "asc": -6.305101827285395,
+   "gc": -0.0491946062018412,
+   "ln_dist": 1.6749730593382166,
+   "zero_veh": 2.062180993501991,
+   "ln_jobdens_d": 0.9252423688455559
+  },
+  "beta_sd": {
+   "asc": 0.32765155407299995,
+   "gc": 0.004112059545982856,
+   "ln_dist": 0.13860749758721466,
+   "zero_veh": 0.2937320901522256,
+   "ln_jobdens_d": 0.04942936302760279
+  },
+  "scale_trips": 2.6784591506609865,
+  "fit": {
+   "n_tracts": 1656,
+   "mean_nll": 239.15868737875277,
+   "weighted_r2_in_sample": 0.49091540930270583,
+   "weighted_r2_leave_one_county_out": 0.3365770481230762,
+   "dispersion": 56.0868944146857,
+   "share_obs_in_unserved_tracts": 0.004274364356018133,
+   "observed_metro_share_total": 0.03855941097518433,
+   "predicted_metro_share_total": 0.03811842312544061,
+   "station_validation": {
+    "source": "BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files); Caltrain average weekday boardings FY2025 (Annual Ridership Report, Table 3); VTA light rail weekday boardings, October 2025 (APC; planning use only)",
+    "all": {
+     "n_stations": 132,
+     "observed_total": 222352.7,
+     "modeled_total": 260288.21540491612,
+     "pearson_r": 0.8526103019586194,
+     "spearman_rho": 0.8530595739714136,
+     "r2_log": 0.3719139344322361,
+     "median_abs_pct_error": 0.5608067925223823,
+     "share_within_50pct": 0.45454545454545453
+    },
+    "excluding_pattern": {
+     "n_stations": 130,
+     "observed_total": 217098.1,
+     "modeled_total": 258470.0570142963,
+     "pearson_r": 0.857450164139521,
+     "spearman_rho": 0.8590800340881543,
+     "r2_log": 0.40146728876678583,
+     "median_abs_pct_error": 0.5599804019486274,
+     "share_within_50pct": 0.46153846153846156
+    },
+    "excluding_airports": {
+     "n_stations": 130,
+     "observed_total": 217098.1,
+     "modeled_total": 258470.0570142963,
+     "pearson_r": 0.857450164139521,
+     "spearman_rho": 0.8590800340881543,
+     "r2_log": 0.40146728876678583,
+     "median_abs_pct_error": 0.5599804019486274,
+     "share_within_50pct": 0.46153846153846156
+    },
+    "by_source": {
+     "BART average weekday entries, 2025 (fare gates; afcweb.bart.gov OD files)": {
+      "n_stations": 50,
+      "observed_total": 176283.80000000005,
+      "modeled_total": 206674.2267429849,
+      "pearson_r": 0.8412298770580758,
+      "spearman_rho": 0.7452100840336134,
+      "r2_log": -0.4022590460199671,
+      "median_abs_pct_error": 0.3721630176707792,
+      "share_within_50pct": 0.68
+     },
+     "Caltrain average weekday boardings FY2025 (Annual Ridership Report, Table 3)": {
+      "n_stations": 23,
+      "observed_total": 30828.0,
+      "modeled_total": 45664.640150944346,
+      "pearson_r": 0.5238107961255357,
+      "spearman_rho": 0.8616600790513835,
+      "r2_log": 0.5817286080614141,
+      "median_abs_pct_error": 0.6818253907355399,
+      "share_within_50pct": 0.34782608695652173
+     },
+     "VTA light rail weekday boardings, October 2025 (APC; planning use only)": {
+      "n_stations": 59,
+      "observed_total": 15240.899999999998,
+      "modeled_total": 7949.348510986901,
+      "pearson_r": 0.0735424404336485,
+      "spearman_rho": 0.4144481137980601,
+      "r2_log": -2.5835484799964097,
+      "median_abs_pct_error": 0.679333471104026,
+      "share_within_50pct": 0.3050847457627119
+     }
+    }
+   },
+   "transfers": {
+    "modeled_transfers_per_trip": 0.031158631016460856,
+    "observed_transfers_per_trip": null,
+    "source": null
+   },
+   "od_observed": {
+    "source": "BART average weekday station-to-station trips, 2025 (fare gates; afcweb.bart.gov)",
+    "system": "bart",
+    "n_stations": 50,
+    "n_pairs": 1225,
+    "pair_share_pearson_r": 0.7517282971339254,
+    "pair_share_spearman_rho": 0.7904321021664255,
+    "top20_observed_pairs_share_of_trips": 0.15050524819886724,
+    "top20_model_share_of_same_pairs": 0.204176195168225,
+    "station_share_pearson_r": 0.8602673880046636,
+    "trip_time": {
+     "coincidence_ratio": 0.8489739766612968,
+     "mean_min_observed": 35.32207683578044,
+     "mean_min_model": 33.449180216626985
+    },
+    "transfers_per_trip_observed_od_on_model_network": 0.04235800080354191,
+    "transfers_per_trip_model": 0.031158631016460856,
+    "observed_trips_covered": 174517.396,
+    "note": "BART-only pattern on shares. Observed trips are BART fare-gate pairs: a trip that starts on Caltrain or Muni enters at its BART transfer station; modeled trips are compared on station pairs where both modeled ends are BART stations."
+   }
+  }
+ },
+ "assumptions": {
+  "walk_speed_kmh": 4.8,
+  "transfer_penalty_min": 10,
+  "train_capacity_pax": 805,
+  "peak_hour_share": 0.12,
+  "discount_rate": 0.07
+ },
+ "sources": [
+  {
+   "description": "ACS table shells (line definitions)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/documentation/ACS20245YR_Table_Shells.txt"
+  },
+  {
+   "description": "ACS 2020-2024 5-year B01003: Total population (all U.S. geographies)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat"
+  },
+  {
+   "description": "ACS 2020-2024 5-year B03002: Hispanic or Latino origin by race (all U.S. geographies)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b03002.dat"
+  },
+  {
+   "description": "ACS 2020-2024 5-year B08301: Means of transportation to work (workers 16+) (all U.S. geographies)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08301.dat"
+  },
+  {
+   "description": "ACS 2020-2024 5-year B19013: Median household income (all U.S. geographies)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat"
+  },
+  {
+   "description": "ACS 2020-2024 5-year B25044: Tenure by vehicles available (households) (all U.S. geographies)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25044.dat"
+  },
+  {
+   "description": "ACS 2020-2024 5-year C17002: Ratio of income to poverty level (all U.S. geographies)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-c17002.dat"
+  },
+  {
+   "description": "GTFS static feed: ace",
+   "license": "ACE open GTFS (mirrored by MobilityData Mobility Database)",
+   "url": "https://files.mobilitydatabase.org/mdb-2684/latest.zip"
+  },
+  {
+   "description": "GTFS static feed: amtrak",
+   "license": "Amtrak public GTFS (mirrored by MobilityData Mobility Database)",
+   "url": "https://files.mobilitydatabase.org/mdb-11/latest.zip"
+  },
+  {
+   "description": "GTFS static feed: bart",
+   "license": "BART developer license (mirrored by MobilityData Mobility Database)",
+   "url": "https://files.mobilitydatabase.org/mdb-53/latest.zip"
+  },
+  {
+   "description": "GTFS static feed: caltrain",
+   "license": "Caltrain open GTFS (mirrored by MobilityData Mobility Database)",
+   "url": "https://files.mobilitydatabase.org/mdb-54/latest.zip"
+  },
+  {
+   "description": "GTFS static feed: muni",
+   "license": "SFMTA Transit Data License Agreement (mirrored by MobilityData Mobility Database)",
+   "url": "https://files.mobilitydatabase.org/mdb-2886/latest.zip"
+  },
+  {
+   "description": "GTFS static feed: sacrt",
+   "license": "SacRT open GTFS (mirrored by MobilityData Mobility Database)",
+   "url": "https://files.mobilitydatabase.org/mdb-3621/latest.zip"
+  },
+  {
+   "description": "GTFS static feed: smart",
+   "license": "SMART open GTFS via 511 SF Bay (mirrored by MobilityData Mobility Database)",
+   "url": "https://files.mobilitydatabase.org/mdb-3222/latest.zip"
+  },
+  {
+   "description": "GTFS static feed: vta",
+   "license": "VTA open GTFS (mirrored by MobilityData Mobility Database)",
+   "url": "https://files.mobilitydatabase.org/mdb-57/latest.zip"
+  },
+  {
+   "description": "OpenStreetMap extract: corridors",
+   "license": "ODbL 1.0 (\u00a9 OpenStreetMap contributors)",
+   "url": "https://overpass-api.de/api/interpreter (query: [out:json][timeout:900];(way[\"railway\"~\"^(rail|subway|light_rail)$\"](36.147,-123.584,38.914,-120.547);way[\"highway\"~\"^(motorway|trunk)$\"](36.147,-123.584,38.914,-120.547););out geom tags;)"
+  },
+  {
+   "description": "LEHD LODES8 2024 CA: OD, workplace in state, residence out of state",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_aux_JT01_2024.csv.gz"
+  },
+  {
+   "description": "LEHD LODES8 2024 DC: OD, workplace in state, residence out of state",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/dc/od/dc_od_aux_JT01_2024.csv.gz"
+  },
+  {
+   "description": "LEHD LODES8 2024 MD: OD, workplace in state, residence out of state",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/md/od/md_od_aux_JT01_2024.csv.gz"
+  },
+  {
+   "description": "LEHD LODES8 2024 VA: OD, workplace in state, residence out of state",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/va/od/va_od_aux_JT01_2024.csv.gz"
+  },
+  {
+   "description": "TIGER area hydrography county 06001",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06001_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06009",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06009_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06013",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06013_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06017",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06017_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06033",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06033_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06041",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06041_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06045",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06045_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06047",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06047_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06053",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06053_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06055",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06055_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06061",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06061_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06067",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06067_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06069",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06069_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06075",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06075_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06077",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06077_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06081",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06081_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06085",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06085_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06087",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06087_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06095",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06095_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06097",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06097_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06099",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06099_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06109",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06109_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 06113",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06113_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 11001",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_11001_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 24003",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_24003_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 24009",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_24009_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 24017",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_24017_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 24021",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_24021_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 24027",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_24027_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 24031",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_24031_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 24033",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_24033_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 51013",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51013_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 51059",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51059_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 51107",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51107_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 51153",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51153_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 51179",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51179_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 51510",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51510_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 51600",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51600_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 51610",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51610_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 51683",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51683_areawater.zip"
+  },
+  {
+   "description": "TIGER area hydrography county 51685",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_51685_areawater.zip"
+  },
+  {
+   "description": "Cartographic boundary bg (CA) 2024",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_06_bg_500k.zip"
+  },
+  {
+   "description": "Cartographic boundary place (CA) 2024",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_06_place_500k.zip"
+  },
+  {
+   "description": "Cartographic boundary tract (CA) 2024",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_06_tract_500k.zip"
+  },
+  {
+   "description": "Cartographic boundary bg (DC) 2024",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_11_bg_500k.zip"
+  },
+  {
+   "description": "Cartographic boundary place (DC) 2024",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_11_place_500k.zip"
+  },
+  {
+   "description": "Cartographic boundary tract (DC) 2024",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_11_tract_500k.zip"
+  },
+  {
+   "description": "Cartographic boundary bg (MD) 2024",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_24_bg_500k.zip"
+  },
+  {
+   "description": "Cartographic boundary place (MD) 2024",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_24_place_500k.zip"
+  },
+  {
+   "description": "Cartographic boundary tract (MD) 2024",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_24_tract_500k.zip"
+  },
+  {
+   "description": "Cartographic boundary bg (VA) 2024",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_51_bg_500k.zip"
+  },
+  {
+   "description": "Cartographic boundary place (VA) 2024",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_51_place_500k.zip"
+  },
+  {
+   "description": "Cartographic boundary tract (VA) 2024",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_51_tract_500k.zip"
+  },
+  {
+   "description": "Cartographic boundary counties 2024",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_500k.zip"
+  },
+  {
+   "description": "2020 Census blocks with POP20 (CA)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_06_tabblock20.zip"
+  },
+  {
+   "description": "2020 Census blocks with POP20 (DC), cpg component (from v1 project)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_11_tabblock20.zip"
+  },
+  {
+   "description": "2020 Census blocks with POP20 (DC), dbf component (from v1 project)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_11_tabblock20.zip"
+  },
+  {
+   "description": "2020 Census blocks with POP20 (DC), prj component (from v1 project)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_11_tabblock20.zip"
+  },
+  {
+   "description": "2020 Census blocks with POP20 (DC), shp component (from v1 project)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_11_tabblock20.zip"
+  },
+  {
+   "description": "2020 Census blocks with POP20 (DC), shx component (from v1 project)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_11_tabblock20.zip"
+  },
+  {
+   "description": "2020 Census blocks with POP20 (MD), cpg component (from v1 project)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_24_tabblock20.zip"
+  },
+  {
+   "description": "2020 Census blocks with POP20 (MD), dbf component (from v1 project)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_24_tabblock20.zip"
+  },
+  {
+   "description": "2020 Census blocks with POP20 (MD), prj component (from v1 project)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_24_tabblock20.zip"
+  },
+  {
+   "description": "2020 Census blocks with POP20 (MD), shp component (from v1 project)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_24_tabblock20.zip"
+  },
+  {
+   "description": "2020 Census blocks with POP20 (MD), shx component (from v1 project)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_24_tabblock20.zip"
+  },
+  {
+   "description": "2020 Census blocks with POP20 (VA), cpg component (from v1 project)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_51_tabblock20.zip"
+  },
+  {
+   "description": "2020 Census blocks with POP20 (VA), dbf component (from v1 project)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_51_tabblock20.zip"
+  },
+  {
+   "description": "2020 Census blocks with POP20 (VA), prj component (from v1 project)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_51_tabblock20.zip"
+  },
+  {
+   "description": "2020 Census blocks with POP20 (VA), shp component (from v1 project)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_51_tabblock20.zip"
+  },
+  {
+   "description": "2020 Census blocks with POP20 (VA), shx component (from v1 project)",
+   "license": "U.S. Government work (public domain, 17 U.S.C. \u00a7105)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/TABBLOCK20/tl_2023_51_tabblock20.zip"
+  }
+ ]
+}

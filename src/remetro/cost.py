@@ -136,7 +136,17 @@ class CostModel:
         for m, tab in self.by_mode.items():
             sel = self.edge_mode == m
             unit[sel] = np.array([tab[a]["p50"] for a in ALIGN])[self.align_code[sel]]
-        self.edge_cost = self.km * unit + self.water_km * wp
+        # Water crossings (cost.water_alignment): 'tunnel' (default) prices every water km at the
+        # tunnel rate plus the premium, the stated assumption (immersed tube / bored tunnel);
+        # 'as_classified' adds the premium to the edge's own class (Washington's published
+        # results, where crossings are short river crossings).
+        self.water_as_tunnel = str((universe.cfg.get("cost") or {}).get("water_alignment", "tunnel")) == "tunnel"
+        tunnel = np.full(len(e), self.unit_km[RANK["tunnel"]], dtype=float)
+        for m, tab in self.by_mode.items():
+            tunnel[self.edge_mode == m] = tab["tunnel"]["p50"]
+        wkm = np.minimum(self.water_km, self.km)
+        self.water_tunnel_km = wkm if self.water_as_tunnel else np.zeros(len(e))
+        self.edge_cost = (self.km - self.water_tunnel_km) * unit + self.water_tunnel_km * tunnel + self.water_km * wp
         self.edge_cost[self.overlay] = 0.0  # track already costed on the parallel all-stops edges
         if self.sunk:
             self.edge_cost[self.existing_edge] = 0.0
@@ -336,7 +346,10 @@ class CostModel:
             for m, tab in tables.items():
                 sel = self.align_code[eids] == i
                 sel &= ~np.isin(emode, list(self.by_mode)) if m is None else emode == m
-                km = self.km[eids][sel].sum()
+                km = (self.km[eids] - self.water_tunnel_km[eids])[sel].sum()
+                if a == "tunnel":  # water km priced as tunnel (cost.water_alignment)
+                    selw = ~np.isin(emode, list(self.by_mode)) if m is None else emode == m
+                    km += self.water_tunnel_km[eids][selw & (self.align_code[eids] != i)].sum()
                 if km > 0:
                     total += km * _lognormal(tab[a]["p50"], tab[a]["p80"], n, rng)
             total += ns * _lognormal(p["per_station_musd"][a]["p50"], p["per_station_musd"][a]["p80"], n, rng)

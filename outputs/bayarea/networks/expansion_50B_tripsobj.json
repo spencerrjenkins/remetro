@@ -1,0 +1,4606 @@
+{
+ "name": "remetro expansion_50B_tripsobj (sa, seed 97)",
+ "stations": [
+  {
+   "id": "BART_12TH",
+   "name": "12th Street / Oakland City Center",
+   "lon": -122.27163,
+   "lat": 37.803482,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_19TH",
+   "name": "19th Street Oakland",
+   "lon": -122.268758,
+   "lat": 37.808078,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_MCAR",
+   "name": "MacArthur",
+   "lon": -122.267105,
+   "lat": 37.828803,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_WOAK",
+   "name": "West Oakland",
+   "lon": -122.295151,
+   "lat": 37.804888,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_EMBR",
+   "name": "Embarcadero",
+   "lon": -122.397037,
+   "lat": 37.792762,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_MONT",
+   "name": "Montgomery Street",
+   "lon": -122.401587,
+   "lat": 37.789173,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_POWL",
+   "name": "Powell Street",
+   "lon": -122.407331,
+   "lat": 37.784606,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_CIVC",
+   "name": "Civic Center / UN Plaza",
+   "lon": -122.413826,
+   "lat": 37.779408,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_16TH",
+   "name": "16th Street / Mission",
+   "lon": -122.419704,
+   "lat": 37.765173,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_24TH",
+   "name": "24th Street / Mission",
+   "lon": -122.418468,
+   "lat": 37.752419,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_GLEN",
+   "name": "Glen Park",
+   "lon": -122.433515,
+   "lat": 37.733235,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_BALB",
+   "name": "Balboa Park",
+   "lon": -122.447457,
+   "lat": 37.721747,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_DALY",
+   "name": "Daly City",
+   "lon": -122.468908,
+   "lat": 37.706259,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_LAKE",
+   "name": "Lake Merritt",
+   "lon": -122.265247,
+   "lat": 37.797322,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_FTVL",
+   "name": "Fruitvale",
+   "lon": -122.224081,
+   "lat": 37.774841,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_COLS",
+   "name": "Coliseum",
+   "lon": -122.196716,
+   "lat": 37.753576,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_SANL",
+   "name": "San Leandro",
+   "lon": -122.16074,
+   "lat": 37.721784,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_BAYF",
+   "name": "Bay Fair",
+   "lon": -122.126446,
+   "lat": 37.696908,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_HAYW",
+   "name": "Hayward",
+   "lon": -122.086958,
+   "lat": 37.669699,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_SHAY",
+   "name": "South Hayward",
+   "lon": -122.057182,
+   "lat": 37.63434,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_UCTY",
+   "name": "Union City",
+   "lon": -122.017248,
+   "lat": 37.590735,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_FRMT",
+   "name": "Fremont",
+   "lon": -121.976619,
+   "lat": 37.55748,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_ROCK",
+   "name": "Rockridge",
+   "lon": -122.251235,
+   "lat": 37.844755,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_ORIN",
+   "name": "Orinda",
+   "lon": -122.183667,
+   "lat": 37.878481,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_LAFY",
+   "name": "Lafayette",
+   "lon": -122.12462,
+   "lat": 37.893183,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_WCRK",
+   "name": "Walnut Creek",
+   "lon": -122.067327,
+   "lat": 37.905791,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_PHIL",
+   "name": "Pleasant Hill / Contra Costa Centre",
+   "lon": -122.055971,
+   "lat": 37.928434,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_CONC",
+   "name": "Concord",
+   "lon": -122.029072,
+   "lat": 37.973757,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_NCON",
+   "name": "North Concord / Martinez",
+   "lon": -122.024512,
+   "lat": 38.003383,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_PITT",
+   "name": "Pittsburg / Bay Point",
+   "lon": -121.944236,
+   "lat": 38.01891,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_ASHB",
+   "name": "Ashby",
+   "lon": -122.269771,
+   "lat": 37.853072,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_DBRK",
+   "name": "Downtown Berkeley",
+   "lon": -122.268109,
+   "lat": 37.87011,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_NBRK",
+   "name": "North Berkeley",
+   "lon": -122.283523,
+   "lat": 37.874005,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_PLZA",
+   "name": "El Cerrito Plaza",
+   "lon": -122.29892,
+   "lat": 37.90261,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_DELN",
+   "name": "El Cerrito Del Norte",
+   "lon": -122.316892,
+   "lat": 37.925184,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_RICH",
+   "name": "Richmond",
+   "lon": -122.353047,
+   "lat": 37.936758,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_CAST",
+   "name": "Castro Valley",
+   "lon": -122.075601,
+   "lat": 37.690737,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_WDUB",
+   "name": "West Dublin / Pleasanton",
+   "lon": -121.928277,
+   "lat": 37.699721,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_DUBL",
+   "name": "Dublin / Pleasanton",
+   "lon": -121.899229,
+   "lat": 37.701646,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_COLM",
+   "name": "Colma",
+   "lon": -122.466157,
+   "lat": 37.684635,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_SSAN",
+   "name": "South San Francisco",
+   "lon": -122.444211,
+   "lat": 37.664462,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_SBRN",
+   "name": "San Bruno",
+   "lon": -122.416326,
+   "lat": 37.63773,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_MLBR",
+   "name": "Millbrae",
+   "lon": -122.386757,
+   "lat": 37.600237,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_SFIA",
+   "name": "San Francisco International Airport",
+   "lon": -122.391954,
+   "lat": 37.616091,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_OAKL",
+   "name": "Oakland International Airport",
+   "lon": -122.212237,
+   "lat": 37.713256,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_PCTR",
+   "name": "Pittsburg Center",
+   "lon": -121.889062,
+   "lat": 38.016847,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_ANTC",
+   "name": "Antioch",
+   "lon": -121.780346,
+   "lat": 37.995373,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_WARM",
+   "name": "Warm Springs / South Fremont",
+   "lon": -121.939395,
+   "lat": 37.502285,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_MLPT",
+   "name": "Milpitas",
+   "lon": -121.891081,
+   "lat": 37.410277,
+   "kind": "bart"
+  },
+  {
+   "id": "BART_BERY",
+   "name": "Berryessa / North San Jose",
+   "lon": -121.874681,
+   "lat": 37.368473,
+   "kind": "bart"
+  },
+  {
+   "id": "CT_22nd_street",
+   "name": "22nd Street Station",
+   "lon": -122.392492,
+   "lat": 37.756972,
+   "kind": "caltrain"
+  },
+  {
+   "id": "CT_bayshore",
+   "name": "Bayshore Station",
+   "lon": -122.401665,
+   "lat": 37.70766,
+   "kind": "caltrain"
+  },
+  {
+   "id": "CT_belmont",
+   "name": "Belmont Station",
+   "lon": -122.2763,
+   "lat": 37.52133,
+   "kind": "caltrain"
+  },
+  {
+   "id": "CT_blossom_hill",
+   "name": "Blossom Hill Caltrain Station",
+   "lon": -121.797907,
+   "lat": 37.252606,
+   "kind": "caltrain"
+  },
+  {
+   "id": "CT_burlingame",
+   "name": "Burlingame Station",
+   "lon": -122.34418,
+   "lat": 37.57985,
+   "kind": "caltrain"
+  },
+  {
+   "id": "CT_california_ave",
+   "name": "California Avenue Station",
+   "lon": -122.14113,
+   "lat": 37.428834,
+   "kind": "caltrain"
+  },
+  {
+   "id": "CT_capitol",
+   "name": "Capitol Caltrain Station",
+   "lon": -121.841899,
+   "lat": 37.284016,
+   "kind": "caltrain"
+  },
+  {
+   "id": "CT_gilroy",
+   "name": "Gilroy Station",
+   "lon": -121.566727,
+   "lat": 37.004466,
+   "kind": "caltrain"
+  },
+  {
+   "id": "CT_hayward_park",
+   "name": "Hayward Park Station",
+   "lon": -122.309494,
+   "lat": 37.553161,
+   "kind": "caltrain"
+  },
+  {
+   "id": "CT_hillsdale",
+   "name": "Hillsdale Station",
+   "lon": -122.301612061,
+   "lat": 37.542392678,
+   "kind": "caltrain"
+  },
+  {
+   "id": "CT_lawrence",
+   "name": "Lawrence Station",
+   "lon": -121.9969,
+   "lat": 37.3707,
+   "kind": "caltrain"
+  },
+  {
+   "id": "CT_menlo_park",
+   "name": "Menlo Park Station",
+   "lon": -122.18245,
+   "lat": 37.4548,
+   "kind": "caltrain"
+  },
+  {
+   "id": "CT_morgan_hill",
+   "name": "Morgan Hill Station",
+   "lon": -121.650558,
+   "lat": 37.129644,
+   "kind": "caltrain"
+  },
+  {
+   "id": "CT_mountain_view",
+   "name": "Mountain View Station",
+   "lon": -122.07722,
+   "lat": 37.395067,
+   "kind": "caltrain"
+  },
+  {
+   "id": "CT_palo_alto",
+   "name": "Palo Alto Station",
+   "lon": -122.16429,
+   "lat": 37.44322,
+   "kind": "caltrain"
+  },
+  {
+   "id": "CT_place_MLBR",
+   "name": "Millbrae",
+   "lon": -122.38675,
+   "lat": 37.5999,
+   "kind": "caltrain"
+  },
+  {
+   "id": "CT_redwood_city",
+   "name": "Redwood City Station",
+   "lon": -122.2315,
+   "lat": 37.485865,
+   "kind": "caltrain"
+  },
+  {
+   "id": "CT_san_antonio",
+   "name": "San Antonio Station",
+   "lon": -122.107115562,
+   "lat": 37.407239431,
+   "kind": "caltrain"
+  },
+  {
+   "id": "CT_san_bruno",
+   "name": "San Bruno Caltrain Station",
+   "lon": -122.411709042,
+   "lat": 37.630460335,
+   "kind": "caltrain"
+  },
+  {
+   "id": "CT_san_carlos",
+   "name": "San Carlos Station",
+   "lon": -122.2602,
+   "lat": 37.508033,
+   "kind": "caltrain"
+  },
+  {
+   "id": "CT_san_francisco",
+   "name": "San Francisco Caltrain Station",
+   "lon": -122.394911,
+   "lat": 37.776404,
+   "kind": "caltrain"
+  },
+  {
+   "id": "CT_san_martin",
+   "name": "San Martin Station",
+   "lon": -121.61048,
+   "lat": 37.085984,
+   "kind": "caltrain"
+  },
+  {
+   "id": "CT_san_mateo",
+   "name": "San Mateo Station",
+   "lon": -122.3239,
+   "lat": 37.56824,
+   "kind": "caltrain"
+  },
+  {
+   "id": "CT_santa_clara",
+   "name": "Santa Clara Caltrain Station",
+   "lon": -121.936465,
+   "lat": 37.353384,
+   "kind": "caltrain"
+  },
+  {
+   "id": "CT_sj_diridon",
+   "name": "San Jose Diridon Station",
+   "lon": -121.903208,
+   "lat": 37.329694,
+   "kind": "caltrain"
+  },
+  {
+   "id": "CT_south_sf",
+   "name": "South San Francisco Caltrain Station",
+   "lon": -122.404979006,
+   "lat": 37.655941416,
+   "kind": "caltrain"
+  },
+  {
+   "id": "CT_sunnyvale",
+   "name": "Sunnyvale Station",
+   "lon": -122.0315,
+   "lat": 37.378934,
+   "kind": "caltrain"
+  },
+  {
+   "id": "CT_tamien",
+   "name": "Tamien Caltrain Station",
+   "lon": -121.8847,
+   "lat": 37.31269,
+   "kind": "caltrain"
+  },
+  {
+   "id": "MUNI_4788",
+   "name": "San Jose Ave/Glen Park Station",
+   "lon": -122.433855,
+   "lat": 37.732401,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_5118",
+   "name": "Irving St & 2nd Ave",
+   "lon": -122.458643,
+   "lat": 37.764441,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_5193",
+   "name": "Judah St & 9th Ave",
+   "lon": -122.466688,
+   "lat": 37.762227,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_5195",
+   "name": "Judah St & 12th Ave",
+   "lon": -122.469324,
+   "lat": 37.762069,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_5198",
+   "name": "Judah St & 16th Ave",
+   "lon": -122.473632,
+   "lat": 37.76194,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_5199",
+   "name": "Judah St & 19th Ave",
+   "lon": -122.476921,
+   "lat": 37.761743,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_5202",
+   "name": "Judah St & 23rd Ave",
+   "lon": -122.481164,
+   "lat": 37.761547,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_5203",
+   "name": "Judah St & 25th Ave",
+   "lon": -122.4833,
+   "lat": 37.761452,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_5205",
+   "name": "Judah St & 28th Ave",
+   "lon": -122.48651,
+   "lat": 37.76131,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_5207",
+   "name": "Judah St & 31st Ave",
+   "lon": -122.489719,
+   "lat": 37.761172,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_5209",
+   "name": "Judah St & 34th Ave",
+   "lon": -122.49293,
+   "lat": 37.761028,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_5211",
+   "name": "Judah St & 40th Ave",
+   "lon": -122.499359,
+   "lat": 37.760743,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_5213",
+   "name": "Judah St & 43rd Ave",
+   "lon": -122.502574,
+   "lat": 37.760598,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_5215",
+   "name": "Judah St & 46th Ave",
+   "lon": -122.505832,
+   "lat": 37.760493,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_5219",
+   "name": "Judah St & Funston Ave",
+   "lon": -122.470329,
+   "lat": 37.762075,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_5224",
+   "name": "Judah St & Sunset Blvd",
+   "lon": -122.495668,
+   "lat": 37.760917,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_5237",
+   "name": "King St & 2nd St",
+   "lon": -122.389824,
+   "lat": 37.779621,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_5240",
+   "name": "King St & 4th St",
+   "lon": -122.394082,
+   "lat": 37.776269,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_5418",
+   "name": "Balboa Park BART/Mezzanine Level",
+   "lon": -122.447425,
+   "lat": 37.721809,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_6503",
+   "name": "West Portal/Sloat/St Francis Circle",
+   "lon": -122.471618,
+   "lat": 37.734807,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_6616",
+   "name": "Taraval St & 19th Ave",
+   "lon": -122.475444,
+   "lat": 37.74311,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_6620",
+   "name": "Taraval St & 23rd Ave",
+   "lon": -122.48045,
+   "lat": 37.742872,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_6622",
+   "name": "Taraval St & 26th Ave",
+   "lon": -122.483083,
+   "lat": 37.742777,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_6626",
+   "name": "Taraval St & 30th Ave",
+   "lon": -122.487337,
+   "lat": 37.742588,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_6628",
+   "name": "Taraval St & 32nd Ave",
+   "lon": -122.489505,
+   "lat": 37.742491,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_6632",
+   "name": "Taraval St & 40th Ave",
+   "lon": -122.498055,
+   "lat": 37.742124,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_6634",
+   "name": "Taraval St & 42nd Ave",
+   "lon": -122.500202,
+   "lat": 37.742021,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_6636",
+   "name": "Taraval St & 44th Ave",
+   "lon": -122.502346,
+   "lat": 37.741924,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_6638",
+   "name": "Taraval St & 46th Ave",
+   "lon": -122.50449,
+   "lat": 37.741823,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_6640",
+   "name": "Taraval St & Sunset Blvd",
+   "lon": -122.494361,
+   "lat": 37.742287,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_6739",
+   "name": "West Portal Station",
+   "lon": -122.46553,
+   "lat": 37.741391,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_6991",
+   "name": "Metro Castro Station/Outbound",
+   "lon": -122.435289,
+   "lat": 37.762683,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_6993",
+   "name": "Forest Hill Station Outbound",
+   "lon": -122.459192,
+   "lat": 37.74817,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_6994",
+   "name": "Metro Montgomery Station/Outbound",
+   "lon": -122.402127,
+   "lat": 37.788791,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_6995",
+   "name": "Metro Powell Station/Outbound",
+   "lon": -122.407822,
+   "lat": 37.7843,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_6996",
+   "name": "Van Ness Station Outbound",
+   "lon": -122.41934,
+   "lat": 37.775234,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_6997",
+   "name": "Metro Civic Center Station/Outbd",
+   "lon": -122.414223,
+   "lat": 37.77924,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_6998",
+   "name": "Metro Church Station/Outbound",
+   "lon": -122.429321,
+   "lat": 37.767327,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_7114",
+   "name": "Junipero Serra Blvd & Ocean Ave",
+   "lon": -122.471818,
+   "lat": 37.731271,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_7125",
+   "name": "West Portal Ave & 14th Ave",
+   "lon": -122.468984,
+   "lat": 37.738064,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_7145",
+   "name": "The Embarcadero & Brannan St",
+   "lon": -122.387977,
+   "lat": 37.784627,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_7166",
+   "name": "4th St & King St",
+   "lon": -122.393864,
+   "lat": 37.776278,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_3266",
+   "name": "15th Ave & Taraval St",
+   "lon": -122.471297,
+   "lat": 37.743124,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_3358",
+   "name": "19th Ave & Holloway/SF State",
+   "lon": -122.475245,
+   "lat": 37.721342,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_3376",
+   "name": "19th Ave & Randolph St",
+   "lon": -122.47167,
+   "lat": 37.7162,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_3387",
+   "name": "19th Ave & Randolph St",
+   "lon": -122.469998,
+   "lat": 37.714443,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_3403",
+   "name": "19th Ave & Winston/Stonestown",
+   "lon": -122.474937,
+   "lat": 37.727017,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_3538",
+   "name": "30th St & Dolores St",
+   "lon": -122.424457,
+   "lat": 37.74217,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_3600",
+   "name": "46th Ave & Ulloa St",
+   "lon": -122.504579,
+   "lat": 37.739998,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_3602",
+   "name": "46th Ave & Vicente St",
+   "lon": -122.50444,
+   "lat": 37.738142,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_3716",
+   "name": "Broad St & Capitol Ave",
+   "lon": -122.459159,
+   "lat": 37.713152,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_3719",
+   "name": "Broad St & Plymouth Ave",
+   "lon": -122.45618,
+   "lat": 37.713161,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_3909",
+   "name": "Carl St & Cole St",
+   "lon": -122.449804,
+   "lat": 37.765863,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_3912",
+   "name": "Carl St & Hillway Ave",
+   "lon": -122.456561,
+   "lat": 37.765003,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_3914",
+   "name": "Carl St & Stanyan St",
+   "lon": -122.45259,
+   "lat": 37.765495,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_3984",
+   "name": "Church St & 16th St",
+   "lon": -122.428722,
+   "lat": 37.764621,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_3987",
+   "name": "Church St & 18th St",
+   "lon": -122.428416,
+   "lat": 37.761467,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_3995",
+   "name": "Church St & 24th St",
+   "lon": -122.427497,
+   "lat": 37.7518,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_4004",
+   "name": "Church St & Day St",
+   "lon": -122.426654,
+   "lat": 37.742811,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_4447",
+   "name": "Duboce Ave & Church St",
+   "lon": -122.429408,
+   "lat": 37.769472,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_4510",
+   "name": "The Embarcadero & Folsom St",
+   "lon": -122.389841,
+   "lat": 37.790749,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_5780",
+   "name": "Ocean Ave & Aptos Ave",
+   "lon": -122.467871,
+   "lat": 37.728383,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_5785",
+   "name": "Ocean Ave/CCSF Pedestrian Bridge",
+   "lon": -122.450866,
+   "lat": 37.722947,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_5793",
+   "name": "Ocean Ave & Jules Ave",
+   "lon": -122.46139,
+   "lat": 37.724955,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_5795",
+   "name": "Ocean Ave & Lee St",
+   "lon": -122.454423,
+   "lat": 37.723397,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_5798",
+   "name": "Ocean Ave & Miramar Ave",
+   "lon": -122.458306,
+   "lat": 37.724262,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_5807",
+   "name": "Ocean Ave & San Leandro Way",
+   "lon": -122.469475,
+   "lat": 37.729945,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_5808",
+   "name": "Ocean Ave & Victoria St",
+   "lon": -122.464337,
+   "lat": 37.726029,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_5825",
+   "name": "Orizaba Ave & Broad St",
+   "lon": -122.462585,
+   "lat": 37.713328,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_6173",
+   "name": "Randolph St & Arch St",
+   "lon": -122.467218,
+   "lat": 37.714201,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_6175",
+   "name": "Randolph St & Bright St",
+   "lon": -122.463675,
+   "lat": 37.71425,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_6214",
+   "name": "Right Of Way/20th St",
+   "lon": -122.427924,
+   "lat": 37.758264,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_6216",
+   "name": "Right Of Way/21st St",
+   "lon": -122.426922,
+   "lat": 37.756643,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_6218",
+   "name": "Church St & 22nd St",
+   "lon": -122.42775,
+   "lat": 37.754607,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_6219",
+   "name": "Right Of Way/Eucalyptus Dr",
+   "lon": -122.47435,
+   "lat": 37.73119,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_6221",
+   "name": "Right Of Way/Liberty St",
+   "lon": -122.426999,
+   "lat": 37.757451,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_6223",
+   "name": "Right Of Way/Ocean Ave",
+   "lon": -122.473719,
+   "lat": 37.732022,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_6259",
+   "name": "San Jose Ave & Farallones St",
+   "lon": -122.452281,
+   "lat": 37.713957,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_6266",
+   "name": "San Jose Ave & Lakeview Ave",
+   "lon": -122.450435,
+   "lat": 37.716083,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_6269",
+   "name": "San Jose Ave & Niagra Ave",
+   "lon": -122.447654,
+   "lat": 37.719421,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_6274",
+   "name": "San Jose Ave & Ocean Ave",
+   "lon": -122.444699,
+   "lat": 37.723085,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_6280",
+   "name": "San Jose Ave & Randall St",
+   "lon": -122.42432,
+   "lat": 37.739385,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_6285",
+   "name": "San Jose Ave & Santa Rosa Ave",
+   "lon": -122.440016,
+   "lat": 37.728996,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_6287",
+   "name": "San Jose Ave & Santa Ynez Ave",
+   "lon": -122.442359,
+   "lat": 37.725877,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_7217",
+   "name": "Metro Embarcadero Station",
+   "lon": -122.39715,
+   "lat": 37.79271,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_7219",
+   "name": "Judah/La Playa/Ocean Beach",
+   "lon": -122.508685,
+   "lat": 37.760349,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_7252",
+   "name": "Duboce St/Noe St/Duboce Park",
+   "lon": -122.433557,
+   "lat": 37.769357,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_7343",
+   "name": "Third Street & Carroll Ave",
+   "lon": -122.394222,
+   "lat": 37.725491,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_7345",
+   "name": "Third Street & Williams Ave",
+   "lon": -122.392604,
+   "lat": 37.729291,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_7347",
+   "name": "Third Street/Gilman/Paul",
+   "lon": -122.39561,
+   "lat": 37.722449,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_7352",
+   "name": "Third Street & Evans Ave",
+   "lon": -122.38792,
+   "lat": 37.742726,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_7353",
+   "name": "Third Street & Marin St",
+   "lon": -122.387445,
+   "lat": 37.748999,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_7354",
+   "name": "Third Street & 23rd St",
+   "lon": -122.388001,
+   "lat": 37.755414,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_7355",
+   "name": "Third Street & 20th St",
+   "lon": -122.388558,
+   "lat": 37.760518,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_7356",
+   "name": "UCSF Medical Center (Mariposa)",
+   "lon": -122.388853,
+   "lat": 37.764391,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_7357",
+   "name": "UCSF / Chase Center (16th St)",
+   "lon": -122.389182,
+   "lat": 37.768504,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_7358",
+   "name": "Third Street & Mission Rock St",
+   "lon": -122.389683,
+   "lat": 37.772984,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_7398",
+   "name": "Bayshore Blvd & Sunnydale Ave",
+   "lon": -122.405044,
+   "lat": 37.708944,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_7399",
+   "name": "Bayshore Blvd & Areta Ave",
+   "lon": -122.402339,
+   "lat": 37.712226,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_7400",
+   "name": "Third Street & Le Conte Ave",
+   "lon": -122.397468,
+   "lat": 37.718809,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_7401",
+   "name": "Third Street/Revere/Shafter",
+   "lon": -122.391502,
+   "lat": 37.732262,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_7402",
+   "name": "Third Street/Oakdale/Palou",
+   "lon": -122.390836,
+   "lat": 37.734358,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_7403",
+   "name": "Third Street/Kirkwood/La Salle",
+   "lon": -122.389688,
+   "lat": 37.737641,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_7404",
+   "name": "Third Street/Hudson/Innes",
+   "lon": -122.388884,
+   "lat": 37.739916,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_7869",
+   "name": "47th Ave & Cutler Ave",
+   "lon": -122.505413,
+   "lat": 37.736991,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_7876",
+   "name": "Chinatown - Rose Pak Station",
+   "lon": -122.408078,
+   "lat": 37.794807,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_7877",
+   "name": "Union Square/Market St Station Northbound",
+   "lon": -122.406477,
+   "lat": 37.787151,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_7878",
+   "name": "Yerba Buena/Moscone Station Northbound",
+   "lon": -122.401551,
+   "lat": 37.782358,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_7879",
+   "name": "Fourth Street & Brannan Northbound",
+   "lon": -122.39659,
+   "lat": 37.778403,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_7999",
+   "name": "9th Ave & Irving St",
+   "lon": -122.466344,
+   "lat": 37.763307,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_8032",
+   "name": "Irving St & 6th Ave",
+   "lon": -122.462987,
+   "lat": 37.764244,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_8059",
+   "name": "Church St & Market St",
+   "lon": -122.429053,
+   "lat": 37.767286,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_8136",
+   "name": "Ulloa St & 14th Ave",
+   "lon": -122.469969,
+   "lat": 37.7415,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_8156",
+   "name": "Church St & 26th St",
+   "lon": -122.427261,
+   "lat": 37.748603,
+   "kind": "muni"
+  },
+  {
+   "id": "MUNI_8158",
+   "name": "Church St & 28th St",
+   "lon": -122.426955,
+   "lat": 37.745398,
+   "kind": "muni"
+  },
+  {
+   "id": "VTA_PS_ALDR",
+   "name": "Alder Station",
+   "lon": -121.917118,
+   "lat": 37.413572,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_ALUM",
+   "name": "Alum Rock Station",
+   "lon": -121.832325,
+   "lat": 37.358429,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_BASC",
+   "name": "Bascom Station",
+   "lon": -121.92983,
+   "lat": 37.299851,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_BAYP",
+   "name": "Baypointe Station",
+   "lon": -121.942311,
+   "lat": 37.410438,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_BLSM",
+   "name": "Blossom Hill Station",
+   "lon": -121.841085,
+   "lat": 37.252793,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_BONA",
+   "name": "Bonaventura Station",
+   "lon": -121.929303,
+   "lat": 37.388053,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_BORR",
+   "name": "Borregas Station",
+   "lon": -122.018027,
+   "lat": 37.411664,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_BRNM",
+   "name": "Branham Station",
+   "lon": -121.85926,
+   "lat": 37.266765,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_BRRS",
+   "name": "Berryessa Station",
+   "lon": -121.86231,
+   "lat": 37.388238,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_CDMS",
+   "name": "Children's Discovery Museum Station",
+   "lon": -121.893665,
+   "lat": 37.327765,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_CHMP",
+   "name": "Champion Station",
+   "lon": -121.951936,
+   "lat": 37.408898,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_CISC",
+   "name": "Cisco Station",
+   "lon": -121.928312,
+   "lat": 37.412348,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_CIVC",
+   "name": "Civic Center Station",
+   "lon": -121.901957,
+   "lat": 37.35138,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_CMBL",
+   "name": "Campbell Station",
+   "lon": -121.94303,
+   "lat": 37.2859,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_COMP",
+   "name": "Component Station",
+   "lon": -121.925337,
+   "lat": 37.382779,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_CONV",
+   "name": "Convention Center Station",
+   "lon": -121.88975,
+   "lat": 37.330168,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_CPTL",
+   "name": "Capitol Station",
+   "lon": -121.863137,
+   "lat": 37.274581,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_CROP",
+   "name": "Cropley Station",
+   "lon": -121.882075,
+   "lat": 37.403327,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_CRSS",
+   "name": "Crossman Station",
+   "lon": -122.01118,
+   "lat": 37.408841,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_CTTL",
+   "name": "Cottle Station",
+   "lon": -121.802982,
+   "lat": 37.242678,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_CURT",
+   "name": "Curtner Station",
+   "lon": -121.8725,
+   "lat": 37.293389,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_DIRD",
+   "name": "Diridon Station",
+   "lon": -121.903501,
+   "lat": 37.328711,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_FAIR",
+   "name": "Fair Oaks Station",
+   "lon": -122.00864,
+   "lat": 37.402578,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_FRTD",
+   "name": "Fruitdale Station",
+   "lon": -121.91802,
+   "lat": 37.310482,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_GISH",
+   "name": "Gish Station",
+   "lon": -121.909638,
+   "lat": 37.361732,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_GRAM",
+   "name": "Great America Station",
+   "lon": -121.974908,
+   "lat": 37.403468,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_GRML",
+   "name": "Great Mall Station",
+   "lon": -121.902123,
+   "lat": 37.41439,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_HAML",
+   "name": "Hamilton Station",
+   "lon": -121.936576,
+   "lat": 37.293691,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_HOST",
+   "name": "Hostetter Station",
+   "lon": -121.869629,
+   "lat": 37.395116,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_JAPN",
+   "name": "Japantown/Ayer Station",
+   "lon": -121.897116,
+   "lat": 37.344964,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_KRNA",
+   "name": "Karina Station",
+   "lon": -121.919867,
+   "lat": 37.375423,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_LICK",
+   "name": "Lick Mill Station",
+   "lon": -121.962925,
+   "lat": 37.407795,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_LOCK",
+   "name": "Lockheed Martin Station",
+   "lon": -122.027025,
+   "lat": 37.409769,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_METR",
+   "name": "Metro/Airport Station",
+   "lon": -121.915452,
+   "lat": 37.369515,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_MIDD",
+   "name": "Middlefield Station",
+   "lon": -122.05221,
+   "lat": 37.395428,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_MILP",
+   "name": "Milpitas Station",
+   "lon": -121.891008,
+   "lat": 37.40876,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_MKEE",
+   "name": "Mckee Station",
+   "lon": -121.844783,
+   "lat": 37.371854,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_MOFF",
+   "name": "Moffett Park Station",
+   "lon": -122.03346,
+   "lat": 37.402367,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_MVTC",
+   "name": "Mountain View Station",
+   "lon": -122.077192,
+   "lat": 37.395111,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_NASA",
+   "name": "Bayshore Nasa Station",
+   "lon": -122.049167,
+   "lat": 37.404327,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_OHLO",
+   "name": "Ohlone-Chynoweth Station",
+   "lon": -121.860292,
+   "lat": 37.257731,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_OLDI",
+   "name": "Old Ironsides Station",
+   "lon": -121.979862,
+   "lat": 37.403334,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_ORCH",
+   "name": "Orchard Station",
+   "lon": -121.934358,
+   "lat": 37.394908,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_PENC",
+   "name": "Penitencia Creek Station",
+   "lon": -121.855221,
+   "lat": 37.381739,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_RACE",
+   "name": "Race Station",
+   "lon": -121.910753,
+   "lat": 37.317155,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_REAM",
+   "name": "Reamwood Station",
+   "lon": -121.988555,
+   "lat": 37.403549,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_ROAK",
+   "name": "River Oaks Station",
+   "lon": -121.939513,
+   "lat": 37.40201,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_SFND",
+   "name": "San Fernando Station",
+   "lon": -121.898116,
+   "lat": 37.330367,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_SNLL",
+   "name": "Snell Station",
+   "lon": -121.830973,
+   "lat": 37.247852,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_TAMN",
+   "name": "Tamien Station",
+   "lon": -121.884585,
+   "lat": 37.311617,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_TASM",
+   "name": "Tasman Station",
+   "lon": -121.944463,
+   "lat": 37.408669,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_TRSA",
+   "name": "Santa Teresa Station",
+   "lon": -121.789248,
+   "lat": 37.236535,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_VIEN",
+   "name": "Vienna Station",
+   "lon": -121.999589,
+   "lat": 37.403377,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_VIRG",
+   "name": "Virginia Station",
+   "lon": -121.890104,
+   "lat": 37.319828,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_WHIS",
+   "name": "Whisman Station",
+   "lon": -122.05822,
+   "lat": 37.392205,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_PS_WINC",
+   "name": "Winchester Station",
+   "lon": -121.947981,
+   "lat": 37.279614,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_4747",
+   "name": "San Antonio Station",
+   "lon": -121.887979,
+   "lat": 37.332782,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_4748",
+   "name": "Santa Clara Station",
+   "lon": -121.890354,
+   "lat": 37.335924,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_4749",
+   "name": "Saint James Station",
+   "lon": -121.892183,
+   "lat": 37.338402,
+   "kind": "vta"
+  },
+  {
+   "id": "VTA_5866",
+   "name": "Patrick Henry Pocket Track (NOT A PUBLIC STOP)",
+   "lon": -121.984251,
+   "lat": 37.403489,
+   "kind": "vta"
+  },
+  {
+   "id": "SMART_7109",
+   "name": "SMART Cotati",
+   "lon": -122.6910795304,
+   "lat": 38.3309596816,
+   "kind": "smart"
+  },
+  {
+   "id": "SMART_7101",
+   "name": "SMART Larkspur",
+   "lon": -122.512485269,
+   "lat": 37.9478085168,
+   "kind": "smart"
+  },
+  {
+   "id": "SMART_7103",
+   "name": "SMART Marin Civic Center",
+   "lon": -122.5377641742,
+   "lat": 38.0012488197,
+   "kind": "smart"
+  },
+  {
+   "id": "SMART_7105",
+   "name": "SMART Novato Downtown",
+   "lon": -122.5644474755,
+   "lat": 38.1059839049,
+   "kind": "smart"
+  },
+  {
+   "id": "SMART_7104",
+   "name": "SMART Novato Hamilton",
+   "lon": -122.5238667922,
+   "lat": 38.0562881994,
+   "kind": "smart"
+  },
+  {
+   "id": "SMART_7106",
+   "name": "SMART Novato San Marin",
+   "lon": -122.5660712274,
+   "lat": 38.120903693,
+   "kind": "smart"
+  },
+  {
+   "id": "SMART_7107",
+   "name": "SMART Petaluma Downtown",
+   "lon": -122.6348266055,
+   "lat": 38.2372510536,
+   "kind": "smart"
+  },
+  {
+   "id": "SMART_7108",
+   "name": "SMART Petaluma North",
+   "lon": -122.6549548847,
+   "lat": 38.2669309764,
+   "kind": "smart"
+  },
+  {
+   "id": "SMART_7110",
+   "name": "SMART Rohnert Park",
+   "lon": -122.70104161,
+   "lat": 38.3471019856,
+   "kind": "smart"
+  },
+  {
+   "id": "SMART_7102",
+   "name": "SMART San Rafael",
+   "lon": -122.522659185,
+   "lat": 37.972002166,
+   "kind": "smart"
+  },
+  {
+   "id": "SMART_7111",
+   "name": "SMART Santa Rosa Downtown",
+   "lon": -122.72176023,
+   "lat": 38.4375745646,
+   "kind": "smart"
+  },
+  {
+   "id": "SMART_7112",
+   "name": "SMART Santa Rosa North",
+   "lon": -122.7364540329,
+   "lat": 38.4552277799,
+   "kind": "smart"
+  },
+  {
+   "id": "SMART_7113",
+   "name": "SMART Sonoma County Airport",
+   "lon": -122.7840804801,
+   "lat": 38.5098204071,
+   "kind": "smart"
+  },
+  {
+   "id": "SMART_7114",
+   "name": "SMART Windsor",
+   "lon": -122.818483,
+   "lat": 38.549136,
+   "kind": "smart"
+  },
+  {
+   "id": "BSVII_00",
+   "name": "28th Street/Little Portugal",
+   "lon": -121.8649108,
+   "lat": 37.3509187,
+   "kind": "bart"
+  },
+  {
+   "id": "BSVII_01",
+   "name": "Downtown San Jos\u00e9",
+   "lon": -121.89109,
+   "lat": 37.335930000000005,
+   "kind": "bart"
+  },
+  {
+   "id": "BSVII_02",
+   "name": "Diridon",
+   "lon": -121.90173,
+   "lat": 37.33196999999999,
+   "kind": "bart"
+  },
+  {
+   "id": "BSVII_03",
+   "name": "Santa Clara",
+   "lon": -121.93729999999998,
+   "lat": 37.35417000000001,
+   "kind": "bart"
+  },
+  {
+   "id": "EASTRIDGE_00",
+   "name": "Story",
+   "lon": -121.82671510000002,
+   "lat": 37.3504298,
+   "kind": "vta"
+  },
+  {
+   "id": "EASTRIDGE_01",
+   "name": "Eastridge",
+   "lon": -121.81122880000001,
+   "lat": 37.328282900000005,
+   "kind": "vta"
+  },
+  {
+   "id": "HEALDSBURG_00",
+   "name": "Healdsburg",
+   "lon": -122.86550000000001,
+   "lat": 38.607,
+   "kind": "smart"
+  },
+  {
+   "id": "C0001",
+   "name": "Telegraph Hill",
+   "lon": -122.4008853,
+   "lat": 37.8007633,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0002",
+   "name": "Nob Hill",
+   "lon": -122.41902480000002,
+   "lat": 37.79491,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0009",
+   "name": "Japantown",
+   "lon": -122.4298217,
+   "lat": 37.7898921,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0013",
+   "name": "Gourmet Ghetto",
+   "lon": -122.273894,
+   "lat": 37.876916400000006,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0014",
+   "name": "Lower Pacific Heights",
+   "lon": -122.43850720000002,
+   "lat": 37.7830721,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0021",
+   "name": "LeConte",
+   "lon": -122.25817840000002,
+   "lat": 37.862376800000014,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0022",
+   "name": "Laurel Heights",
+   "lon": -122.45185659999999,
+   "lat": 37.783053200000005,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0027",
+   "name": "Inner Richmond",
+   "lon": -122.46260980000001,
+   "lat": 37.78016229999999,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0032",
+   "name": "San Pablo Gateway",
+   "lon": -122.28018550000002,
+   "lat": 37.8083184,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0054",
+   "name": "Koreatown Northgate",
+   "lon": -122.2713663,
+   "lat": 37.8163082,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0075",
+   "name": "Little Portugal",
+   "lon": -121.85227500000002,
+   "lat": 37.3591552,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0078",
+   "name": "Lawrence West",
+   "lon": -122.0137034,
+   "lat": 37.3696513,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0098",
+   "name": "University Village",
+   "lon": -122.2999642,
+   "lat": 37.8888596,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0103",
+   "name": "Santa Clara Northwest 2",
+   "lon": -121.95719690000001,
+   "lat": 37.356687099999995,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0118",
+   "name": "Canal",
+   "lon": -122.50706890000001,
+   "lat": 37.962747699999994,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0184",
+   "name": "Ocean View",
+   "lon": -122.297354,
+   "lat": 37.87765339999999,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0218",
+   "name": "Easter Hill Village",
+   "lon": -122.33725500000001,
+   "lat": 37.93485299999999,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0225",
+   "name": "Marina Bay",
+   "lon": -122.3508438,
+   "lat": 37.9232542,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0268",
+   "name": "Northbrae",
+   "lon": -122.28399400000002,
+   "lat": 37.886874600000006,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0332",
+   "name": "Rodeo",
+   "lon": -122.26719350000002,
+   "lat": 38.023174499999996,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0346",
+   "name": "San Rafael",
+   "lon": -122.5399562,
+   "lat": 37.973278099999995,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0353",
+   "name": "Lawrence Southeast",
+   "lon": -121.98275909999998,
+   "lat": 37.3601825,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0400",
+   "name": "East Richmond Heights",
+   "lon": -122.31958150000001,
+   "lat": 37.9394924,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0406",
+   "name": "San Quentin",
+   "lon": -122.4896701,
+   "lat": 37.9456754,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0426",
+   "name": "Thousand Oaks",
+   "lon": -122.2790465,
+   "lat": 37.90206559999999,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0440",
+   "name": "Terra Linda Southwest",
+   "lon": -122.5571437,
+   "lat": 38.00147679999999,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0458",
+   "name": "El Sobrante",
+   "lon": -122.29344840000002,
+   "lat": 37.97481169999999,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0500",
+   "name": "Hercules Southeast",
+   "lon": -122.26346390000002,
+   "lat": 38.0024934,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0551",
+   "name": "Pinole",
+   "lon": -122.2814476,
+   "lat": 37.99148770000001,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0554",
+   "name": "Glen Cove",
+   "lon": -122.2173765,
+   "lat": 38.07338889999999,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0564",
+   "name": "Point Richmond",
+   "lon": -122.387723,
+   "lat": 37.92646059999999,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0582",
+   "name": "Valona",
+   "lon": -122.2183653,
+   "lat": 38.051456800000004,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0596",
+   "name": "Telegraph Hill Northeast",
+   "lon": -122.37005720000002,
+   "lat": 37.82633259999999,
+   "kind": "candidate"
+  }
+ ],
+ "lines": [
+  {
+   "id": "BART_1",
+   "name": "BART Yellow",
+   "color": "#FFFF33",
+   "stations": [
+    "BART_ANTC",
+    "BART_PCTR",
+    "BART_PITT",
+    "BART_NCON",
+    "BART_CONC",
+    "BART_PHIL",
+    "BART_WCRK",
+    "BART_LAFY",
+    "BART_ORIN",
+    "BART_ROCK",
+    "BART_MCAR",
+    "BART_19TH",
+    "BART_12TH",
+    "BART_WOAK",
+    "BART_EMBR",
+    "BART_MONT",
+    "BART_POWL",
+    "BART_CIVC",
+    "BART_16TH",
+    "BART_24TH",
+    "BART_GLEN",
+    "BART_BALB",
+    "BART_DALY",
+    "BART_COLM",
+    "BART_SSAN",
+    "BART_SBRN",
+    "BART_SFIA"
+   ],
+   "seg_time_s": [
+    420.0,
+    720.0,
+    390.0,
+    240.0,
+    300.0,
+    180.0,
+    300.0,
+    300.0,
+    360.0,
+    180.0,
+    240.0,
+    120.0,
+    300.0,
+    420.0,
+    120.0,
+    120.0,
+    120.0,
+    120.0,
+    120.0,
+    180.0,
+    120.0,
+    240.0,
+    240.0,
+    180.0,
+    180.0,
+    300.0
+   ],
+   "track_m": [
+    9903.846753397962,
+    4906.097318680317,
+    7861.467203899592,
+    3595.1954756118503,
+    6551.056766236943,
+    2742.347042509693,
+    5576.171731928971,
+    6033.093356133526,
+    7069.325606765124,
+    2528.859772901109,
+    2436.429633131389,
+    578.9560322256802,
+    2550.173447324167,
+    9445.863253191175,
+    578.947427124056,
+    700.8342344092762,
+    822.7161160643154,
+    1797.5794003514075,
+    1432.137281452282,
+    2650.7770186207636,
+    1858.528016409644,
+    2893.8939441555412,
+    2558.8187745658724,
+    2985.9271211814776,
+    3900.1113210312033,
+    3564.508796309192
+   ],
+   "headway_peak_min": 10.0,
+   "headway_offpeak_min": 10.0,
+   "existing": true,
+   "mode": "heavy_rail",
+   "system": "bart",
+   "merged_routes": [
+    "BART_1",
+    "BART_2"
+   ]
+  },
+  {
+   "id": "BART_11",
+   "name": "BART Blue",
+   "color": "#0099CC",
+   "stations": [
+    "BART_DUBL",
+    "BART_WDUB",
+    "BART_CAST",
+    "BART_BAYF",
+    "BART_SANL",
+    "BART_COLS",
+    "BART_FTVL",
+    "BART_LAKE",
+    "BART_WOAK",
+    "BART_EMBR",
+    "BART_MONT",
+    "BART_POWL",
+    "BART_CIVC",
+    "BART_16TH",
+    "BART_24TH",
+    "BART_GLEN",
+    "BART_BALB",
+    "BART_DALY"
+   ],
+   "seg_time_s": [
+    210.0,
+    600.0,
+    300.0,
+    240.0,
+    240.0,
+    240.0,
+    240.0,
+    330.0,
+    420.0,
+    120.0,
+    120.0,
+    120.0,
+    120.0,
+    120.0,
+    180.0,
+    120.0,
+    240.0
+   ],
+   "track_m": [
+    2590.2157447996015,
+    13589.987106209657,
+    4814.332116932674,
+    4113.174573629316,
+    4753.601918810185,
+    3412.7754492813765,
+    4418.268224317431,
+    2923.661731811426,
+    9445.863253191175,
+    578.947427124056,
+    700.8342344092762,
+    822.7161160643154,
+    1797.5794003514075,
+    1432.137281452282,
+    2650.7770186207636,
+    1858.528016409644,
+    2893.8939441555412
+   ],
+   "headway_peak_min": 20.0,
+   "headway_offpeak_min": 20.0,
+   "existing": true,
+   "mode": "heavy_rail",
+   "system": "bart",
+   "merged_routes": [
+    "BART_11",
+    "BART_12"
+   ]
+  },
+  {
+   "id": "BART_19",
+   "name": "BART Grey",
+   "color": "#B0BEC7",
+   "stations": [
+    "BART_OAKL",
+    "BART_COLS"
+   ],
+   "seg_time_s": [
+    540.0
+   ],
+   "track_m": [
+    4951.934817712587
+   ],
+   "headway_peak_min": 6.0,
+   "headway_offpeak_min": 6.12,
+   "existing": true,
+   "mode": "people_mover",
+   "system": "bart",
+   "merged_routes": [
+    "BART_19",
+    "BART_20"
+   ]
+  },
+  {
+   "id": "BART_3",
+   "name": "BART Orange",
+   "color": "#FF9933",
+   "stations": [
+    "BSVII_03",
+    "BSVII_02",
+    "BSVII_01",
+    "BSVII_00",
+    "BART_BERY",
+    "BART_MLPT",
+    "BART_WARM",
+    "BART_FRMT",
+    "BART_UCTY",
+    "BART_SHAY",
+    "BART_HAYW",
+    "BART_BAYF",
+    "BART_SANL",
+    "BART_COLS",
+    "BART_FTVL",
+    "BART_LAKE",
+    "BART_12TH",
+    "BART_19TH",
+    "BART_MCAR",
+    "BART_ASHB",
+    "BART_DBRK",
+    "BART_NBRK",
+    "BART_PLZA",
+    "BART_DELN",
+    "BART_RICH"
+   ],
+   "seg_time_s": [
+    246.6430633951006,
+    141.1510138239642,
+    206.33729886465645,
+    181.03152710429327,
+    300.0,
+    480.0,
+    360.0,
+    240.0,
+    300.0,
+    240.0,
+    240.0,
+    240.0,
+    240.0,
+    240.0,
+    240.0,
+    180.0,
+    120.0,
+    240.0,
+    240.0,
+    120.0,
+    120.0,
+    180.0,
+    240.0,
+    270.0
+   ],
+   "track_m": [
+    4112.21001139982,
+    1069.349481123641,
+    2934.2071213881777,
+    2194.603925295314,
+    4814.677420195836,
+    11122.645535218806,
+    7465.465152849125,
+    5149.864354483572,
+    6063.9403969549785,
+    4723.19866425862,
+    4601.261921623518,
+    4113.174573629316,
+    4753.601918810185,
+    3412.7754492813765,
+    4418.268224317431,
+    1065.1000800365364,
+    578.9560322256802,
+    2436.429633131389,
+    2802.945687357005,
+    1919.6557202357471,
+    1674.7142727561622,
+    3564.7995550145724,
+    2955.711104055048,
+    3717.0551429932557
+   ],
+   "headway_peak_min": 20.0,
+   "headway_offpeak_min": 20.0,
+   "existing": true,
+   "mode": "heavy_rail",
+   "system": "bart",
+   "merged_routes": [
+    "BART_3",
+    "BART_4"
+   ],
+   "extended_by": [
+    "BSVII"
+   ]
+  },
+  {
+   "id": "BART_5",
+   "name": "BART Green",
+   "color": "#339933",
+   "stations": [
+    "BSVII_03",
+    "BSVII_02",
+    "BSVII_01",
+    "BSVII_00",
+    "BART_BERY",
+    "BART_MLPT",
+    "BART_WARM",
+    "BART_FRMT",
+    "BART_UCTY",
+    "BART_SHAY",
+    "BART_HAYW",
+    "BART_BAYF",
+    "BART_SANL",
+    "BART_COLS",
+    "BART_FTVL",
+    "BART_LAKE",
+    "BART_WOAK",
+    "BART_EMBR",
+    "BART_MONT",
+    "BART_POWL",
+    "BART_CIVC",
+    "BART_16TH",
+    "BART_24TH",
+    "BART_GLEN",
+    "BART_BALB",
+    "BART_DALY"
+   ],
+   "seg_time_s": [
+    246.6430633951006,
+    141.1510138239642,
+    206.33729886465645,
+    181.03152710429327,
+    300.0,
+    480.0,
+    360.0,
+    240.0,
+    300.0,
+    240.0,
+    240.0,
+    240.0,
+    240.0,
+    240.0,
+    240.0,
+    330.0,
+    420.0,
+    120.0,
+    120.0,
+    120.0,
+    120.0,
+    120.0,
+    180.0,
+    120.0,
+    240.0
+   ],
+   "track_m": [
+    4112.21001139982,
+    1069.349481123641,
+    2934.2071213881777,
+    2194.603925295314,
+    4814.677420195836,
+    11122.645535218806,
+    7465.465152849125,
+    5149.864354483572,
+    6063.9403969549785,
+    4723.19866425862,
+    4601.261921623518,
+    4113.174573629316,
+    4753.601918810185,
+    3412.7754492813765,
+    4418.268224317431,
+    2923.661731811426,
+    9445.863253191175,
+    578.947427124056,
+    700.8342344092762,
+    822.7161160643154,
+    1797.5794003514075,
+    1432.137281452282,
+    2650.7770186207636,
+    1858.528016409644,
+    2893.8939441555412
+   ],
+   "headway_peak_min": 20.0,
+   "headway_offpeak_min": 20.0,
+   "existing": true,
+   "mode": "heavy_rail",
+   "system": "bart",
+   "merged_routes": [
+    "BART_5",
+    "BART_6"
+   ],
+   "extended_by": [
+    "BSVII"
+   ]
+  },
+  {
+   "id": "BART_7",
+   "name": "BART Red",
+   "color": "#FF0000",
+   "stations": [
+    "BART_RICH",
+    "BART_DELN",
+    "BART_PLZA",
+    "BART_NBRK",
+    "BART_DBRK",
+    "BART_ASHB",
+    "BART_MCAR",
+    "BART_19TH",
+    "BART_12TH",
+    "BART_WOAK",
+    "BART_EMBR",
+    "BART_MONT",
+    "BART_POWL",
+    "BART_CIVC",
+    "BART_16TH",
+    "BART_24TH",
+    "BART_GLEN",
+    "BART_BALB",
+    "BART_DALY",
+    "BART_COLM",
+    "BART_SSAN",
+    "BART_SBRN",
+    "BART_SFIA",
+    "BART_MLBR"
+   ],
+   "seg_time_s": [
+    270.0,
+    240.0,
+    180.0,
+    120.0,
+    120.0,
+    240.0,
+    240.0,
+    120.0,
+    300.0,
+    420.0,
+    120.0,
+    120.0,
+    120.0,
+    120.0,
+    120.0,
+    180.0,
+    120.0,
+    240.0,
+    240.0,
+    180.0,
+    180.0,
+    300.0,
+    240.0
+   ],
+   "track_m": [
+    3717.0551429932557,
+    2955.711104055048,
+    3564.7995550145724,
+    1674.7142727561622,
+    1919.6557202357471,
+    2802.945687357005,
+    2436.429633131389,
+    578.9560322256802,
+    2550.173447324167,
+    9445.863253191175,
+    578.947427124056,
+    700.8342344092762,
+    822.7161160643154,
+    1797.5794003514075,
+    1432.137281452282,
+    2650.7770186207636,
+    1858.528016409644,
+    2893.8939441555412,
+    2558.8187745658724,
+    2985.9271211814776,
+    3900.1113210312033,
+    3564.508796309192,
+    2679.6588002823078
+   ],
+   "headway_peak_min": 20.0,
+   "headway_offpeak_min": 20.0,
+   "existing": true,
+   "mode": "heavy_rail",
+   "system": "bart",
+   "merged_routes": [
+    "BART_7",
+    "BART_8"
+   ]
+  },
+  {
+   "id": "CT_77119",
+   "name": "Caltrain Local",
+   "color": "#dcddde",
+   "stations": [
+    "CT_tamien",
+    "CT_sj_diridon",
+    "CT_santa_clara",
+    "CT_lawrence",
+    "CT_sunnyvale",
+    "CT_mountain_view",
+    "CT_san_antonio",
+    "CT_california_ave",
+    "CT_palo_alto",
+    "CT_menlo_park",
+    "CT_redwood_city",
+    "CT_san_carlos",
+    "CT_belmont",
+    "CT_hillsdale",
+    "CT_hayward_park",
+    "CT_san_mateo",
+    "CT_burlingame",
+    "CT_place_MLBR",
+    "CT_san_bruno",
+    "CT_south_sf",
+    "CT_bayshore",
+    "CT_22nd_street",
+    "CT_san_francisco"
+   ],
+   "seg_time_s": [
+    300.0,
+    360.0,
+    300.0,
+    180.0,
+    240.0,
+    180.0,
+    210.0,
+    180.0,
+    180.0,
+    270.0,
+    240.0,
+    120.0,
+    240.0,
+    120.0,
+    120.0,
+    180.0,
+    240.0,
+    180.0,
+    180.0,
+    360.0,
+    240.0,
+    330.0
+   ],
+   "track_m": [
+    2894.4398759213823,
+    4159.0789391834405,
+    5888.693678713483,
+    3188.8919763197564,
+    4312.517420148506,
+    3107.952523125765,
+    3940.120214091632,
+    2548.1081121139177,
+    2015.6877250327689,
+    5599.912084743961,
+    3492.6181216758123,
+    1995.1720700189617,
+    3333.3201660525665,
+    1366.8776413141168,
+    2148.9921250540065,
+    2309.5079136420136,
+    4320.4287051560095,
+    4076.68253368574,
+    3043.7384043262937,
+    6672.343271152404,
+    5418.9809955119945,
+    2521.9493493333744
+   ],
+   "headway_peak_min": 30.0,
+   "headway_offpeak_min": 30.0,
+   "existing": true,
+   "mode": "commuter_rail",
+   "system": "caltrain"
+  },
+  {
+   "id": "CT_77121",
+   "name": "Caltrain Limited",
+   "color": "#99d7dc",
+   "stations": [
+    "CT_sj_diridon",
+    "CT_santa_clara",
+    "CT_lawrence",
+    "CT_sunnyvale",
+    "CT_mountain_view",
+    "CT_san_antonio",
+    "CT_california_ave",
+    "CT_palo_alto",
+    "CT_menlo_park",
+    "CT_redwood_city",
+    "CT_hillsdale",
+    "CT_san_mateo",
+    "CT_place_MLBR",
+    "CT_south_sf",
+    "CT_22nd_street",
+    "CT_san_francisco"
+   ],
+   "seg_time_s": [
+    360.0,
+    300.0,
+    180.0,
+    240.0,
+    180.0,
+    210.0,
+    180.0,
+    180.0,
+    270.0,
+    420.0,
+    180.0,
+    300.0,
+    360.0,
+    480.0,
+    330.0
+   ],
+   "track_m": [
+    4159.0789391834405,
+    5888.693678713483,
+    3188.8919763197564,
+    4312.517420148506,
+    3107.952523125765,
+    3940.120214091632,
+    2548.1081121139177,
+    2015.6877250327689,
+    5599.912084743961,
+    8808.77427982002,
+    3474.480307934602,
+    6641.912046748446,
+    7120.302161918546,
+    12090.376900941978,
+    2521.9493493333744
+   ],
+   "headway_peak_min": 60.0,
+   "headway_offpeak_min": null,
+   "existing": true,
+   "mode": "commuter_rail",
+   "system": "caltrain"
+  },
+  {
+   "id": "CT_77122",
+   "name": "Caltrain Express",
+   "color": "#ce202f",
+   "stations": [
+    "CT_sj_diridon",
+    "CT_sunnyvale",
+    "CT_mountain_view",
+    "CT_palo_alto",
+    "CT_redwood_city",
+    "CT_hillsdale",
+    "CT_san_mateo",
+    "CT_place_MLBR",
+    "CT_south_sf",
+    "CT_22nd_street",
+    "CT_san_francisco"
+   ],
+   "seg_time_s": [
+    630.0,
+    240.0,
+    420.0,
+    360.0,
+    420.0,
+    180.0,
+    300.0,
+    360.0,
+    480.0,
+    330.0
+   ],
+   "track_m": [
+    13191.298945256585,
+    4312.517420148506,
+    9592.535793127585,
+    7610.773036776902,
+    8808.77427982002,
+    3474.480307934602,
+    6641.912046748446,
+    7120.302161918546,
+    12090.376900941978,
+    2521.9493493333744
+   ],
+   "headway_peak_min": 60.0,
+   "headway_offpeak_min": null,
+   "existing": true,
+   "mode": "commuter_rail",
+   "system": "caltrain"
+  },
+  {
+   "id": "CT_77123",
+   "name": "Caltrain South County",
+   "color": "#fae4a7",
+   "stations": [
+    "CT_gilroy",
+    "CT_san_martin",
+    "CT_morgan_hill",
+    "CT_blossom_hill",
+    "CT_capitol",
+    "CT_tamien",
+    "CT_sj_diridon"
+   ],
+   "seg_time_s": [
+    690.0,
+    390.0,
+    780.0,
+    360.0,
+    360.0,
+    300.0
+   ],
+   "track_m": [
+    9971.504438606795,
+    6007.624273642589,
+    19050.09580912251,
+    5303.317224000395,
+    4993.231396870365,
+    2894.4398759213823
+   ],
+   "headway_peak_min": 40.0,
+   "headway_offpeak_min": null,
+   "existing": true,
+   "mode": "commuter_rail",
+   "system": "caltrain"
+  },
+  {
+   "id": "MUNI_J",
+   "name": "Muni J",
+   "color": "#A96614",
+   "stations": [
+    "MUNI_7217",
+    "MUNI_6994",
+    "MUNI_6995",
+    "MUNI_6997",
+    "MUNI_6996",
+    "MUNI_8059",
+    "MUNI_3984",
+    "MUNI_3987",
+    "MUNI_6214",
+    "MUNI_6221",
+    "MUNI_6216",
+    "MUNI_6218",
+    "MUNI_3995",
+    "MUNI_8156",
+    "MUNI_8158",
+    "MUNI_4004",
+    "MUNI_3538",
+    "MUNI_6280",
+    "MUNI_4788",
+    "MUNI_6285",
+    "MUNI_6287",
+    "MUNI_6274",
+    "MUNI_5418"
+   ],
+   "seg_time_s": [
+    67.0,
+    78.0,
+    87.0,
+    68.0,
+    300.0,
+    100.0,
+    119.0,
+    123.0,
+    48.0,
+    30.0,
+    86.0,
+    94.0,
+    88.0,
+    89.0,
+    63.0,
+    55.0,
+    92.0,
+    248.0,
+    145.0,
+    85.0,
+    78.0,
+    77.0
+   ],
+   "track_m": [
+    617.4640935936,
+    707.4449306495999,
+    795.5446055040002,
+    632.2138922880004,
+    1366.0016920703997,
+    297.3039341184003,
+    351.11846626559964,
+    361.9141067520004,
+    141.60585669119973,
+    89.23168742400048,
+    252.1888718975997,
+    312.2338184063992,
+    356.9774440320016,
+    357.1026509951989,
+    288.2840438016001,
+    262.0897171199995,
+    439.86928170240117,
+    1176.8426169983995,
+    686.5765670016008,
+    402.8205734783987,
+    372.1389129216004,
+    333.96205455359996
+   ],
+   "headway_peak_min": 17.14,
+   "headway_offpeak_min": 14.29,
+   "existing": true,
+   "mode": "light_rail",
+   "system": "muni"
+  },
+  {
+   "id": "MUNI_K",
+   "name": "Muni K",
+   "color": "#437C93",
+   "stations": [
+    "MUNI_7217",
+    "MUNI_6994",
+    "MUNI_6995",
+    "MUNI_6997",
+    "MUNI_6996",
+    "MUNI_6998",
+    "MUNI_6991",
+    "MUNI_6993",
+    "MUNI_6739",
+    "MUNI_7125",
+    "MUNI_6503",
+    "MUNI_7114",
+    "MUNI_5807",
+    "MUNI_5780",
+    "MUNI_5808",
+    "MUNI_5793",
+    "MUNI_5798",
+    "MUNI_5795",
+    "MUNI_5785",
+    "MUNI_5418"
+   ],
+   "seg_time_s": [
+    67.0,
+    78.0,
+    87.0,
+    68.0,
+    115.0,
+    65.0,
+    303.0,
+    117.0,
+    143.0,
+    97.0,
+    115.0,
+    79.0,
+    70.0,
+    121.0,
+    84.0,
+    83.0,
+    104.0,
+    94.0,
+    150.0
+   ],
+   "track_m": [
+    617.4640935936,
+    707.4449306495999,
+    795.5446055040002,
+    632.2138922880004,
+    1240.3627809407994,
+    737.1614676096005,
+    2671.712368934399,
+    937.437730099201,
+    480.2356525823998,
+    433.74717619200055,
+    392.170578624,
+    267.3162226944005,
+    237.73937679359915,
+    412.668954086399,
+    285.5616774912014,
+    281.72017336320096,
+    354.31784213759965,
+    316.94114960639854,
+    440.7516850175998
+   ],
+   "headway_peak_min": 10.0,
+   "headway_offpeak_min": 10.0,
+   "existing": true,
+   "mode": "light_rail",
+   "system": "muni"
+  },
+  {
+   "id": "MUNI_L",
+   "name": "Muni L",
+   "color": "#942D83",
+   "stations": [
+    "MUNI_7217",
+    "MUNI_6994",
+    "MUNI_6995",
+    "MUNI_6997",
+    "MUNI_6996",
+    "MUNI_6998",
+    "MUNI_6991",
+    "MUNI_6993",
+    "MUNI_6739",
+    "MUNI_8136",
+    "MUNI_3266",
+    "MUNI_6616",
+    "MUNI_6620",
+    "MUNI_6622",
+    "MUNI_6626",
+    "MUNI_6628",
+    "MUNI_6640",
+    "MUNI_6632",
+    "MUNI_6634",
+    "MUNI_6636",
+    "MUNI_6638",
+    "MUNI_3600",
+    "MUNI_3602",
+    "MUNI_7869"
+   ],
+   "seg_time_s": [
+    67.0,
+    78.0,
+    87.0,
+    68.0,
+    115.0,
+    65.0,
+    303.0,
+    117.0,
+    164.0,
+    114.0,
+    142.0,
+    114.0,
+    61.0,
+    98.0,
+    50.0,
+    97.0,
+    80.0,
+    47.0,
+    47.0,
+    47.0,
+    53.0,
+    51.0,
+    35.0
+   ],
+   "track_m": [
+    617.4640935936,
+    707.4449306495999,
+    795.5446055040002,
+    632.2138922880004,
+    1240.3627809407994,
+    737.1614676096005,
+    2671.712368934399,
+    937.437730099201,
+    439.9116074495996,
+    307.65925808639986,
+    369.56557186559985,
+    440.63549038080055,
+    231.91789674239953,
+    374.05918218240004,
+    191.5751832192018,
+    426.5638692479988,
+    325.71239627519935,
+    188.64070536960025,
+    188.4973128192014,
+    189.63029099519918,
+    210.91354352639974,
+    206.58987993600022,
+    209.03640468479898
+   ],
+   "headway_peak_min": 9.23,
+   "headway_offpeak_min": 10.0,
+   "existing": true,
+   "mode": "light_rail",
+   "system": "muni"
+  },
+  {
+   "id": "MUNI_M",
+   "name": "Muni M",
+   "color": "#008547",
+   "stations": [
+    "MUNI_7217",
+    "MUNI_6994",
+    "MUNI_6995",
+    "MUNI_6997",
+    "MUNI_6996",
+    "MUNI_6998",
+    "MUNI_6991",
+    "MUNI_6993",
+    "MUNI_6739",
+    "MUNI_7125",
+    "MUNI_6503",
+    "MUNI_6223",
+    "MUNI_6219",
+    "MUNI_3403",
+    "MUNI_3358",
+    "MUNI_3376",
+    "MUNI_3387",
+    "MUNI_6173",
+    "MUNI_6175",
+    "MUNI_5825",
+    "MUNI_3716",
+    "MUNI_3719",
+    "MUNI_6259",
+    "MUNI_6266",
+    "MUNI_6269"
+   ],
+   "seg_time_s": [
+    67.0,
+    78.0,
+    87.0,
+    68.0,
+    115.0,
+    65.0,
+    303.0,
+    117.0,
+    143.0,
+    97.0,
+    108.0,
+    32.0,
+    141.0,
+    199.0,
+    196.0,
+    71.0,
+    74.0,
+    92.0,
+    58.0,
+    95.0,
+    74.0,
+    138.0,
+    108.0,
+    174.0
+   ],
+   "track_m": [
+    617.4640935936,
+    707.4449306495999,
+    795.5446055040002,
+    632.2138922880004,
+    1240.3627809407994,
+    737.1614676096005,
+    2671.712368934399,
+    937.437730099201,
+    480.2356525823998,
+    433.74717619200055,
+    363.2678869247993,
+    106.2271647359994,
+    475.33520010240136,
+    631.2413657088,
+    669.8492064000002,
+    243.9079923456011,
+    252.9311013503975,
+    312.08736810240043,
+    200.5583804927992,
+    323.21501625600285,
+    261.72246481920047,
+    372.54511134719905,
+    287.6628370176004,
+    454.9568817023992
+   ],
+   "headway_peak_min": 10.91,
+   "headway_offpeak_min": 10.71,
+   "existing": true,
+   "mode": "light_rail",
+   "system": "muni"
+  },
+  {
+   "id": "MUNI_N",
+   "name": "Muni N",
+   "color": "#005B95",
+   "stations": [
+    "MUNI_5240",
+    "MUNI_5237",
+    "MUNI_7145",
+    "MUNI_4510",
+    "MUNI_7217",
+    "MUNI_6994",
+    "MUNI_6995",
+    "MUNI_6997",
+    "MUNI_6996",
+    "MUNI_4447",
+    "MUNI_7252",
+    "MUNI_3909",
+    "MUNI_3914",
+    "MUNI_3912",
+    "MUNI_5118",
+    "MUNI_8032",
+    "MUNI_7999",
+    "MUNI_5193",
+    "MUNI_5195",
+    "MUNI_5219",
+    "MUNI_5198",
+    "MUNI_5199",
+    "MUNI_5202",
+    "MUNI_5203",
+    "MUNI_5205",
+    "MUNI_5207",
+    "MUNI_5209",
+    "MUNI_5224",
+    "MUNI_5211",
+    "MUNI_5213",
+    "MUNI_5215",
+    "MUNI_7219"
+   ],
+   "seg_time_s": [
+    163.0,
+    188.0,
+    249.0,
+    180.0,
+    67.0,
+    78.0,
+    87.0,
+    68.0,
+    244.0,
+    73.0,
+    296.0,
+    50.0,
+    57.0,
+    70.0,
+    120.0,
+    119.0,
+    53.0,
+    73.0,
+    28.0,
+    92.0,
+    105.0,
+    97.0,
+    49.0,
+    74.0,
+    73.0,
+    74.0,
+    53.0,
+    86.0,
+    75.0,
+    77.0,
+    62.0
+   ],
+   "track_m": [
+    527.7685932288,
+    602.5430606975999,
+    740.0817832320001,
+    912.2284828800002,
+    617.4640935936,
+    707.4449306495999,
+    795.5446055040002,
+    632.2138922880004,
+    1150.0061620608003,
+    367.31828390399914,
+    1488.7743615360014,
+    247.96965473280034,
+    353.7619747200006,
+    222.6334302719988,
+    382.1705978112004,
+    377.4376780415987,
+    166.8379565952,
+    232.9094135808009,
+    87.74417076479949,
+    290.4383116800018,
+    289.3109662079987,
+    374.14946638080073,
+    187.49742739199974,
+    282.40511016960045,
+    282.29470917119943,
+    283.3435186559982,
+    239.9342001408022,
+    325.7468362367981,
+    282.3087104640017,
+    286.42541241599974,
+    240.6226775039995
+   ],
+   "headway_peak_min": 8.57,
+   "headway_offpeak_min": 10.0,
+   "existing": true,
+   "mode": "light_rail",
+   "system": "muni"
+  },
+  {
+   "id": "MUNI_T",
+   "name": "Muni T",
+   "color": "#BF2B45",
+   "stations": [
+    "MUNI_7398",
+    "MUNI_7399",
+    "MUNI_7400",
+    "MUNI_7347",
+    "MUNI_7343",
+    "MUNI_7345",
+    "MUNI_7401",
+    "MUNI_7402",
+    "MUNI_7403",
+    "MUNI_7404",
+    "MUNI_7352",
+    "MUNI_7353",
+    "MUNI_7354",
+    "MUNI_7355",
+    "MUNI_7356",
+    "MUNI_7357",
+    "MUNI_7358",
+    "MUNI_7166",
+    "MUNI_7879",
+    "MUNI_7878",
+    "MUNI_7877",
+    "MUNI_7876"
+   ],
+   "seg_time_s": [
+    93.0,
+    183.0,
+    84.0,
+    104.0,
+    129.0,
+    101.0,
+    86.0,
+    98.0,
+    69.0,
+    84.0,
+    169.0,
+    166.0,
+    134.0,
+    148.0,
+    158.0,
+    171.0,
+    243.0,
+    180.0,
+    180.0,
+    120.0,
+    120.0
+   ],
+   "track_m": [
+    461.56388256,
+    896.5171011455999,
+    436.2349001472003,
+    360.44284446719985,
+    446.1933598848,
+    346.5356982911999,
+    239.5510153344003,
+    378.5413661568,
+    262.5026747903994,
+    324.06635923200065,
+    707.9172731135995,
+    712.5636101760001,
+    573.4876422528005,
+    431.2567163520007,
+    458.4766779647989,
+    496.6010717183999,
+    613.3205155967999,
+    336.3982795008005,
+    618.9442072703987,
+    723.4992635904,
+    878.9889309696009
+   ],
+   "headway_peak_min": 10.0,
+   "headway_offpeak_min": 10.0,
+   "existing": true,
+   "mode": "light_rail",
+   "system": "muni"
+  },
+  {
+   "id": "VTA_Blue",
+   "name": "VTA Blue Line",
+   "color": "#007ACC",
+   "stations": [
+    "VTA_PS_TRSA",
+    "VTA_PS_CTTL",
+    "VTA_PS_SNLL",
+    "VTA_PS_BLSM",
+    "VTA_PS_OHLO",
+    "VTA_PS_BRNM",
+    "VTA_PS_CPTL",
+    "VTA_PS_CURT",
+    "VTA_PS_TAMN",
+    "VTA_PS_VIRG",
+    "VTA_PS_CDMS",
+    "VTA_PS_CONV",
+    "VTA_4747",
+    "VTA_4748",
+    "VTA_4749",
+    "VTA_PS_JAPN",
+    "VTA_PS_CIVC",
+    "VTA_PS_GISH",
+    "VTA_PS_METR",
+    "VTA_PS_KRNA",
+    "VTA_PS_COMP",
+    "VTA_PS_BONA",
+    "VTA_PS_ORCH",
+    "VTA_PS_ROAK",
+    "VTA_PS_TASM",
+    "VTA_PS_BAYP"
+   ],
+   "seg_time_s": [
+    85.0,
+    155.0,
+    95.0,
+    145.0,
+    94.0,
+    86.0,
+    149.0,
+    151.0,
+    151.0,
+    143.0,
+    66.0,
+    107.0,
+    133.0,
+    74.0,
+    213.0,
+    193.0,
+    199.0,
+    154.0,
+    100.0,
+    123.0,
+    88.0,
+    116.0,
+    118.0,
+    110.0,
+    120.0
+   ],
+   "track_m": [
+    1519.2019999999975,
+    2617.2999999999993,
+    1082.7000000000007,
+    1974.6999999999998,
+    1058.5,
+    968.0,
+    2260.6000000000004,
+    2289.2999999999993,
+    1016.3000000000011,
+    979.2999999999993,
+    483.60099999999875,
+    430.599000000002,
+    410.0,
+    321.2009999999973,
+    930.6980000000003,
+    839.0,
+    1361.5,
+    1014.0,
+    767.4010000000017,
+    935.1999999999971,
+    684.8000000000002,
+    902.8000000000029,
+    916.5,
+    759.5010000000002,
+    442.30099999999584
+   ],
+   "headway_peak_min": 15.0,
+   "headway_offpeak_min": 15.0,
+   "existing": true,
+   "mode": "light_rail",
+   "system": "vta"
+  },
+  {
+   "id": "VTA_Green",
+   "name": "VTA Green Line",
+   "color": "#379400",
+   "stations": [
+    "VTA_PS_WINC",
+    "VTA_PS_CMBL",
+    "VTA_PS_HAML",
+    "VTA_PS_BASC",
+    "VTA_PS_FRTD",
+    "VTA_PS_RACE",
+    "VTA_PS_DIRD",
+    "VTA_PS_SFND",
+    "VTA_PS_CONV",
+    "VTA_4747",
+    "VTA_4748",
+    "VTA_4749",
+    "VTA_PS_JAPN",
+    "VTA_PS_CIVC",
+    "VTA_PS_GISH",
+    "VTA_PS_METR",
+    "VTA_PS_KRNA",
+    "VTA_PS_COMP",
+    "VTA_PS_BONA",
+    "VTA_PS_ORCH",
+    "VTA_PS_ROAK",
+    "VTA_PS_TASM",
+    "VTA_PS_CHMP",
+    "VTA_PS_LICK",
+    "VTA_PS_GRAM",
+    "VTA_PS_OLDI",
+    "VTA_5866"
+   ],
+   "seg_time_s": [
+    60.0,
+    135.0,
+    105.0,
+    120.0,
+    128.0,
+    172.0,
+    136.0,
+    214.0,
+    107.0,
+    133.0,
+    74.0,
+    213.0,
+    193.0,
+    199.0,
+    154.0,
+    100.0,
+    123.0,
+    88.0,
+    116.0,
+    118.0,
+    110.0,
+    107.0,
+    166.0,
+    181.0,
+    73.0,
+    420.0
+   ],
+   "track_m": [
+    827.9000000000051,
+    1098.8,
+    853.0494999999996,
+    1581.2999999999997,
+    1040.35,
+    1512.300499999999,
+    671.7000000000003,
+    1017.4000000000001,
+    430.599000000002,
+    410.0,
+    321.2009999999973,
+    930.6980000000003,
+    839.0,
+    1361.5,
+    1014.0,
+    767.4010000000017,
+    935.1999999999971,
+    684.8000000000002,
+    902.8000000000029,
+    916.5,
+    759.5010000000002,
+    826.7999999999995,
+    1213.699999999999,
+    1090.7000000000003,
+    435.79799999999886,
+    387.1000000000022
+   ],
+   "headway_peak_min": 15.0,
+   "headway_offpeak_min": 15.0,
+   "existing": true,
+   "mode": "light_rail",
+   "system": "vta"
+  },
+  {
+   "id": "VTA_Ornge",
+   "name": "VTA Orange Line",
+   "color": "#CC6600",
+   "stations": [
+    "VTA_PS_MVTC",
+    "VTA_PS_WHIS",
+    "VTA_PS_MIDD",
+    "VTA_PS_NASA",
+    "VTA_PS_MOFF",
+    "VTA_PS_LOCK",
+    "VTA_PS_BORR",
+    "VTA_PS_CRSS",
+    "VTA_PS_FAIR",
+    "VTA_PS_VIEN",
+    "VTA_PS_REAM",
+    "VTA_PS_OLDI",
+    "VTA_PS_GRAM",
+    "VTA_PS_LICK",
+    "VTA_PS_CHMP",
+    "VTA_PS_BAYP",
+    "VTA_PS_CISC",
+    "VTA_PS_ALDR",
+    "VTA_PS_GRML",
+    "VTA_PS_MILP",
+    "VTA_PS_CROP",
+    "VTA_PS_HOST",
+    "VTA_PS_BRRS",
+    "VTA_PS_PENC",
+    "VTA_PS_MKEE",
+    "VTA_PS_ALUM",
+    "EASTRIDGE_00",
+    "EASTRIDGE_01"
+   ],
+   "seg_time_s": [
+    214.0,
+    86.0,
+    109.0,
+    149.0,
+    110.0,
+    124.0,
+    107.0,
+    123.0,
+    141.0,
+    158.0,
+    137.0,
+    73.0,
+    181.0,
+    166.0,
+    160.0,
+    152.0,
+    128.0,
+    176.0,
+    144.0,
+    89.0,
+    151.0,
+    111.0,
+    107.0,
+    156.0,
+    203.0,
+    147.70135918639969,
+    216.64050661691408
+   ],
+   "track_m": [
+    1882.9989999999962,
+    745.1999999999998,
+    1227.2000000000003,
+    1434.5,
+    1321.6999999999998,
+    1321.2000000000007,
+    583.1000000000004,
+    841.8999999999978,
+    938.1000000000004,
+    953.7000000000007,
+    749.6000000000004,
+    435.79799999999886,
+    1090.7000000000003,
+    1213.699999999999,
+    1030.800000000001,
+    1246.3999999999996,
+    1110.2000000000007,
+    1497.7000000000007,
+    1124.9000000000005,
+    913.5999999999995,
+    1544.8000000000002,
+    889.6999999999998,
+    1041.9,
+    1363.5,
+    1791.9990000000034,
+    1047.0574444832425,
+    2893.697476466253
+   ],
+   "headway_peak_min": 15.0,
+   "headway_offpeak_min": 15.0,
+   "existing": true,
+   "mode": "light_rail",
+   "system": "vta",
+   "extended_by": [
+    "EASTRIDGE"
+   ]
+  },
+  {
+   "id": "SMART_SMART",
+   "name": "SMART",
+   "color": "#4d6d51",
+   "stations": [
+    "HEALDSBURG_00",
+    "SMART_7114",
+    "SMART_7113",
+    "SMART_7112",
+    "SMART_7111",
+    "SMART_7110",
+    "SMART_7109",
+    "SMART_7108",
+    "SMART_7107",
+    "SMART_7106",
+    "SMART_7105",
+    "SMART_7104",
+    "SMART_7103",
+    "SMART_7102",
+    "SMART_7101"
+   ],
+   "seg_time_s": [
+    392.28275857638124,
+    270.0,
+    390.0,
+    240.0,
+    480.0,
+    210.0,
+    570.0,
+    300.0,
+    780.0,
+    180.0,
+    420.0,
+    360.0,
+    330.0,
+    420.0
+   ],
+   "track_m": [
+    7837.447831492744,
+    5298.194584174995,
+    7362.8178718650015,
+    2348.4902787650026,
+    10431.177215234999,
+    1992.8197900750001,
+    8158.241854084999,
+    3941.890401050001,
+    15613.876913790002,
+    1690.4902364850004,
+    6638.324629569997,
+    6539.582126570003,
+    4201.386656285001,
+    3301.62338299
+   ],
+   "headway_peak_min": 30.0,
+   "headway_offpeak_min": 60.0,
+   "existing": true,
+   "mode": "commuter_rail",
+   "system": "smart",
+   "extended_by": [
+    "HEALDSBURG"
+   ]
+  },
+  {
+   "id": "N1",
+   "name": "Teal Line",
+   "color": "#00897B",
+   "stations": [
+    "BART_16TH",
+    "BART_CIVC",
+    "BART_POWL",
+    "BART_MONT",
+    "BART_EMBR",
+    "C0001",
+    "C0596",
+    "C0564",
+    "C0406",
+    "C0118",
+    "SMART_7102",
+    "C0346",
+    "C0440"
+   ],
+   "seg_time_s": [
+    120.0,
+    120.0,
+    120.0,
+    120.0,
+    137.3,
+    244.1,
+    500.6,
+    429.9,
+    191.6,
+    166.2,
+    159.6,
+    228.1
+   ],
+   "track_m": [
+    1797.6,
+    822.7,
+    700.8,
+    578.9,
+    977.0,
+    4036.5,
+    11534.0,
+    9468.5,
+    2502.7,
+    1759.9,
+    1568.8,
+    3571.7
+   ],
+   "headway_peak_min": 8.0,
+   "headway_offpeak_min": 10.0,
+   "existing": false,
+   "mode": "heavy_rail",
+   "description": "16th Street / Mission \u2013 Terra Linda Southwest"
+  },
+  {
+   "id": "N2",
+   "name": "Gold Line",
+   "color": "#C99A06",
+   "stations": [
+    "C0027",
+    "C0022",
+    "C0014",
+    "C0009",
+    "C0002",
+    "MUNI_7876",
+    "C0001",
+    "C0596",
+    "C0225",
+    "C0218",
+    "C0400",
+    "C0458",
+    "C0551",
+    "C0500",
+    "C0332",
+    "C0582",
+    "C0554"
+   ],
+   "seg_time_s": [
+    139.4,
+    146.7,
+    142.6,
+    143.7,
+    137.9,
+    135.7,
+    244.1,
+    488.9,
+    167.7,
+    163.5,
+    265.7,
+    180.9,
+    176.2,
+    187.5,
+    292.8,
+    191.6
+   ],
+   "track_m": [
+    1028.0,
+    1208.7,
+    1106.2,
+    1132.7,
+    991.0,
+    941.1,
+    4036.5,
+    11192.7,
+    1805.2,
+    1682.3,
+    4669.9,
+    2189.5,
+    2052.4,
+    2383.3,
+    5461.0,
+    2503.8
+   ],
+   "headway_peak_min": 4.0,
+   "headway_offpeak_min": 10.0,
+   "existing": false,
+   "mode": "heavy_rail",
+   "description": "Inner Richmond \u2013 Glen Cove"
+  },
+  {
+   "id": "N3",
+   "name": "Rose Line",
+   "color": "#D81B60",
+   "stations": [
+    "BART_HAYW",
+    "BART_BAYF",
+    "BART_SANL",
+    "BART_COLS",
+    "BART_FTVL",
+    "BART_LAKE",
+    "BART_12TH",
+    "BART_19TH",
+    "BART_MCAR",
+    "BART_ASHB",
+    "BART_DBRK",
+    "C0013",
+    "C0268",
+    "C0426"
+   ],
+   "seg_time_s": [
+    240.0,
+    240.0,
+    240.0,
+    240.0,
+    240.0,
+    180.0,
+    120.0,
+    240.0,
+    240.0,
+    120.0,
+    135.5,
+    155.8,
+    167.2
+   ],
+   "track_m": [
+    4601.3,
+    4113.2,
+    4753.6,
+    3412.8,
+    4418.3,
+    1065.1,
+    579.0,
+    2436.4,
+    2802.9,
+    1919.7,
+    936.3,
+    1457.6,
+    1789.8
+   ],
+   "headway_peak_min": 6.0,
+   "headway_offpeak_min": 10.0,
+   "existing": false,
+   "mode": "heavy_rail",
+   "description": "Hayward \u2013 Thousand Oaks"
+  },
+  {
+   "id": "N4",
+   "name": "Sky Line",
+   "color": "#039BE5",
+   "stations": [
+    "BART_EMBR",
+    "BART_WOAK",
+    "C0032",
+    "C0054",
+    "BART_MCAR",
+    "BART_ROCK",
+    "C0021",
+    "BART_DBRK",
+    "BART_NBRK",
+    "C0184",
+    "C0098"
+   ],
+   "seg_time_s": [
+    420.0,
+    154.1,
+    146.8,
+    156.5,
+    180.0,
+    178.0,
+    148.6,
+    120.0,
+    150.8,
+    150.1
+   ],
+   "track_m": [
+    9445.9,
+    1410.0,
+    1211.6,
+    1476.7,
+    2528.9,
+    2106.2,
+    1259.0,
+    1674.7,
+    1318.2,
+    1300.0
+   ],
+   "headway_peak_min": 8.0,
+   "headway_offpeak_min": 10.0,
+   "existing": false,
+   "mode": "heavy_rail",
+   "description": "Embarcadero \u2013 University Village"
+  },
+  {
+   "id": "N5",
+   "name": "Lime Line",
+   "color": "#7CB342",
+   "stations": [
+    "C0078",
+    "CT_lawrence",
+    "C0353",
+    "C0103",
+    "BSVII_03",
+    "BSVII_02",
+    "BSVII_01",
+    "BSVII_00",
+    "C0075",
+    "VTA_PS_ALUM"
+   ],
+   "seg_time_s": [
+    158.4,
+    166.2,
+    186.7,
+    168.7,
+    246.6,
+    141.2,
+    206.3,
+    156.8,
+    168.2
+   ],
+   "track_m": [
+    1534.6,
+    1760.0,
+    2361.7,
+    1834.6,
+    4112.2,
+    1069.3,
+    2934.2,
+    1485.6,
+    1818.6
+   ],
+   "headway_peak_min": 6.0,
+   "headway_offpeak_min": 10.0,
+   "existing": false,
+   "mode": "heavy_rail",
+   "description": "Lawrence West \u2013 Alum Rock Station"
+  }
+ ],
+ "transfer_links": [
+  {
+   "a": "BART_EMBR",
+   "b": "MUNI_7217",
+   "walk_m": 11.490185600536964
+  },
+  {
+   "a": "BART_MONT",
+   "b": "MUNI_6994",
+   "walk_m": 63.68647097142696
+  },
+  {
+   "a": "BART_POWL",
+   "b": "MUNI_6995",
+   "walk_m": 54.95074339038094
+  },
+  {
+   "a": "BART_POWL",
+   "b": "MUNI_7877",
+   "walk_m": 292.7735813110066
+  },
+  {
+   "a": "BART_CIVC",
+   "b": "MUNI_6997",
+   "walk_m": 39.576930870300906
+  },
+  {
+   "a": "BART_GLEN",
+   "b": "MUNI_4788",
+   "walk_m": 97.43770040083604
+  },
+  {
+   "a": "BART_BALB",
+   "b": "MUNI_5418",
+   "walk_m": 7.446487060404985
+  },
+  {
+   "a": "BART_BALB",
+   "b": "MUNI_5785",
+   "walk_m": 328.18447981533143
+  },
+  {
+   "a": "BART_BALB",
+   "b": "MUNI_6269",
+   "walk_m": 259.2195175775584
+  },
+  {
+   "a": "BART_BALB",
+   "b": "MUNI_6274",
+   "walk_m": 284.5668012216181
+  },
+  {
+   "a": "BART_MLBR",
+   "b": "CT_place_MLBR",
+   "walk_m": 37.477816144018504
+  },
+  {
+   "a": "BART_MLPT",
+   "b": "VTA_PS_MILP",
+   "walk_m": 168.80611702281894
+  },
+  {
+   "a": "CT_bayshore",
+   "b": "MUNI_7398",
+   "walk_m": 329.7622078063786
+  },
+  {
+   "a": "CT_mountain_view",
+   "b": "VTA_PS_MVTC",
+   "walk_m": 5.482315537890911
+  },
+  {
+   "a": "CT_san_francisco",
+   "b": "MUNI_5240",
+   "walk_m": 74.39069970403365
+  },
+  {
+   "a": "CT_san_francisco",
+   "b": "MUNI_7166",
+   "walk_m": 93.08077226286797
+  },
+  {
+   "a": "CT_san_francisco",
+   "b": "MUNI_7879",
+   "walk_m": 266.8017391670985
+  },
+  {
+   "a": "CT_sj_diridon",
+   "b": "VTA_PS_DIRD",
+   "walk_m": 112.33290970992657
+  },
+  {
+   "a": "CT_tamien",
+   "b": "VTA_PS_TAMN",
+   "walk_m": 119.74501001991969
+  },
+  {
+   "a": "MUNI_5118",
+   "b": "MUNI_3912",
+   "walk_m": 193.3896867753828
+  },
+  {
+   "a": "MUNI_5118",
+   "b": "MUNI_8032",
+   "walk_m": 382.4816739534156
+  },
+  {
+   "a": "MUNI_5193",
+   "b": "MUNI_5195",
+   "walk_m": 232.3862211588264
+  },
+  {
+   "a": "MUNI_5193",
+   "b": "MUNI_5219",
+   "walk_m": 320.51297452266243
+  },
+  {
+   "a": "MUNI_5193",
+   "b": "MUNI_7999",
+   "walk_m": 123.83942175479662
+  },
+  {
+   "a": "MUNI_5193",
+   "b": "MUNI_8032",
+   "walk_m": 395.1527038741248
+  },
+  {
+   "a": "MUNI_5195",
+   "b": "MUNI_5198",
+   "walk_m": 378.97287369889966
+  },
+  {
+   "a": "MUNI_5195",
+   "b": "MUNI_5219",
+   "walk_m": 88.34849674228212
+  },
+  {
+   "a": "MUNI_5195",
+   "b": "MUNI_7999",
+   "walk_m": 295.9268010554128
+  },
+  {
+   "a": "MUNI_5198",
+   "b": "MUNI_5199",
+   "walk_m": 289.95383957630384
+  },
+  {
+   "a": "MUNI_5198",
+   "b": "MUNI_5219",
+   "walk_m": 290.7430255830624
+  },
+  {
+   "a": "MUNI_5199",
+   "b": "MUNI_5202",
+   "walk_m": 373.6253909064325
+  },
+  {
+   "a": "MUNI_5202",
+   "b": "MUNI_5203",
+   "walk_m": 188.06652722532453
+  },
+  {
+   "a": "MUNI_5203",
+   "b": "MUNI_5205",
+   "walk_m": 282.62374221380435
+  },
+  {
+   "a": "MUNI_5205",
+   "b": "MUNI_5207",
+   "walk_m": 282.51199762435675
+  },
+  {
+   "a": "MUNI_5207",
+   "b": "MUNI_5209",
+   "walk_m": 282.72509071669197
+  },
+  {
+   "a": "MUNI_5209",
+   "b": "MUNI_5224",
+   "walk_m": 241.007683016753
+  },
+  {
+   "a": "MUNI_5211",
+   "b": "MUNI_5213",
+   "walk_m": 283.0841072884854
+  },
+  {
+   "a": "MUNI_5211",
+   "b": "MUNI_5224",
+   "walk_m": 325.0444823677341
+  },
+  {
+   "a": "MUNI_5213",
+   "b": "MUNI_5215",
+   "walk_m": 286.6429899925521
+  },
+  {
+   "a": "MUNI_5215",
+   "b": "MUNI_7219",
+   "walk_m": 251.31329985390622
+  },
+  {
+   "a": "MUNI_5219",
+   "b": "MUNI_7999",
+   "walk_m": 376.1382335041098
+  },
+  {
+   "a": "MUNI_5240",
+   "b": "MUNI_7166",
+   "walk_m": 19.186042893682853
+  },
+  {
+   "a": "MUNI_5240",
+   "b": "MUNI_7879",
+   "walk_m": 323.8724520371237
+  },
+  {
+   "a": "MUNI_5418",
+   "b": "MUNI_5785",
+   "walk_m": 328.03717257830766
+  },
+  {
+   "a": "MUNI_5418",
+   "b": "MUNI_6269",
+   "walk_m": 266.2966778074912
+  },
+  {
+   "a": "MUNI_5418",
+   "b": "MUNI_6274",
+   "walk_m": 278.5979298310368
+  },
+  {
+   "a": "MUNI_6503",
+   "b": "MUNI_7114",
+   "walk_m": 393.57898900330304
+  },
+  {
+   "a": "MUNI_6503",
+   "b": "MUNI_6223",
+   "walk_m": 360.6078280011735
+  },
+  {
+   "a": "MUNI_6616",
+   "b": "MUNI_3266",
+   "walk_m": 364.644753018057
+  },
+  {
+   "a": "MUNI_6620",
+   "b": "MUNI_6622",
+   "walk_m": 231.7587548483103
+  },
+  {
+   "a": "MUNI_6622",
+   "b": "MUNI_6626",
+   "walk_m": 374.6419416939339
+  },
+  {
+   "a": "MUNI_6626",
+   "b": "MUNI_6628",
+   "walk_m": 190.93637957712843
+  },
+  {
+   "a": "MUNI_6632",
+   "b": "MUNI_6634",
+   "walk_m": 189.13325161449887
+  },
+  {
+   "a": "MUNI_6632",
+   "b": "MUNI_6636",
+   "walk_m": 377.96360138255386
+  },
+  {
+   "a": "MUNI_6632",
+   "b": "MUNI_6640",
+   "walk_m": 325.3189018518559
+  },
+  {
+   "a": "MUNI_6634",
+   "b": "MUNI_6636",
+   "walk_m": 188.8309170388604
+  },
+  {
+   "a": "MUNI_6634",
+   "b": "MUNI_6638",
+   "walk_m": 377.6877575133333
+  },
+  {
+   "a": "MUNI_6636",
+   "b": "MUNI_6638",
+   "walk_m": 188.85709640254672
+  },
+  {
+   "a": "MUNI_6636",
+   "b": "MUNI_3600",
+   "walk_m": 290.5494802749808
+  },
+  {
+   "a": "MUNI_6638",
+   "b": "MUNI_3600",
+   "walk_m": 203.08186611956785
+  },
+  {
+   "a": "MUNI_6739",
+   "b": "MUNI_8136",
+   "walk_m": 390.5136348485618
+  },
+  {
+   "a": "MUNI_6995",
+   "b": "MUNI_7877",
+   "walk_m": 338.33454656358185
+  },
+  {
+   "a": "MUNI_6998",
+   "b": "MUNI_3984",
+   "walk_m": 305.466019330624
+  },
+  {
+   "a": "MUNI_6998",
+   "b": "MUNI_4447",
+   "walk_m": 238.63600779153978
+  },
+  {
+   "a": "MUNI_6998",
+   "b": "MUNI_8059",
+   "walk_m": 23.994352785885184
+  },
+  {
+   "a": "MUNI_7114",
+   "b": "MUNI_5807",
+   "walk_m": 253.37229068303716
+  },
+  {
+   "a": "MUNI_7114",
+   "b": "MUNI_6219",
+   "walk_m": 222.8539780741882
+  },
+  {
+   "a": "MUNI_7114",
+   "b": "MUNI_6223",
+   "walk_m": 186.875031907445
+  },
+  {
+   "a": "MUNI_7125",
+   "b": "MUNI_8136",
+   "walk_m": 391.76093238816935
+  },
+  {
+   "a": "MUNI_7166",
+   "b": "MUNI_7879",
+   "walk_m": 336.5011152164368
+  },
+  {
+   "a": "MUNI_3266",
+   "b": "MUNI_8136",
+   "walk_m": 215.04623068441833
+  },
+  {
+   "a": "MUNI_3376",
+   "b": "MUNI_3387",
+   "walk_m": 244.53964941493172
+  },
+  {
+   "a": "MUNI_3387",
+   "b": "MUNI_6173",
+   "walk_m": 246.0137018319284
+  },
+  {
+   "a": "MUNI_3538",
+   "b": "MUNI_4004",
+   "walk_m": 205.9111379924369
+  },
+  {
+   "a": "MUNI_3538",
+   "b": "MUNI_6280",
+   "walk_m": 309.9125203862798
+  },
+  {
+   "a": "MUNI_3600",
+   "b": "MUNI_3602",
+   "walk_m": 206.73970117083664
+  },
+  {
+   "a": "MUNI_3600",
+   "b": "MUNI_7869",
+   "walk_m": 342.31182633856804
+  },
+  {
+   "a": "MUNI_3602",
+   "b": "MUNI_7869",
+   "walk_m": 153.9514014943051
+  },
+  {
+   "a": "MUNI_3716",
+   "b": "MUNI_3719",
+   "walk_m": 262.0482986405982
+  },
+  {
+   "a": "MUNI_3716",
+   "b": "MUNI_5825",
+   "walk_m": 302.0009686053407
+  },
+  {
+   "a": "MUNI_3719",
+   "b": "MUNI_6259",
+   "walk_m": 354.20894598379493
+  },
+  {
+   "a": "MUNI_3909",
+   "b": "MUNI_3914",
+   "walk_m": 248.29054079089104
+  },
+  {
+   "a": "MUNI_3912",
+   "b": "MUNI_3914",
+   "walk_m": 353.32264882321414
+  },
+  {
+   "a": "MUNI_3984",
+   "b": "MUNI_3987",
+   "walk_m": 351.73933307713384
+  },
+  {
+   "a": "MUNI_3984",
+   "b": "MUNI_8059",
+   "walk_m": 297.75982742443017
+  },
+  {
+   "a": "MUNI_3987",
+   "b": "MUNI_6214",
+   "walk_m": 358.7744138201934
+  },
+  {
+   "a": "MUNI_3995",
+   "b": "MUNI_6218",
+   "walk_m": 312.9161400966567
+  },
+  {
+   "a": "MUNI_3995",
+   "b": "MUNI_8156",
+   "walk_m": 356.0957018932065
+  },
+  {
+   "a": "MUNI_4004",
+   "b": "MUNI_8158",
+   "walk_m": 288.87661918356605
+  },
+  {
+   "a": "MUNI_4447",
+   "b": "MUNI_7252",
+   "walk_m": 364.91175432012676
+  },
+  {
+   "a": "MUNI_4447",
+   "b": "MUNI_8059",
+   "walk_m": 245.06715660766193
+  },
+  {
+   "a": "MUNI_5780",
+   "b": "MUNI_5807",
+   "walk_m": 223.75502203696905
+  },
+  {
+   "a": "MUNI_5785",
+   "b": "MUNI_5795",
+   "walk_m": 316.82392617459175
+  },
+  {
+   "a": "MUNI_5793",
+   "b": "MUNI_5798",
+   "walk_m": 281.9742884834496
+  },
+  {
+   "a": "MUNI_5793",
+   "b": "MUNI_5808",
+   "walk_m": 285.37796356139734
+  },
+  {
+   "a": "MUNI_5795",
+   "b": "MUNI_5798",
+   "walk_m": 354.80313560746595
+  },
+  {
+   "a": "MUNI_5825",
+   "b": "MUNI_6175",
+   "walk_m": 140.3702613430235
+  },
+  {
+   "a": "MUNI_6173",
+   "b": "MUNI_6175",
+   "walk_m": 311.7015204418578
+  },
+  {
+   "a": "MUNI_6214",
+   "b": "MUNI_6216",
+   "walk_m": 200.62032606590466
+  },
+  {
+   "a": "MUNI_6214",
+   "b": "MUNI_6221",
+   "walk_m": 121.59392205306126
+  },
+  {
+   "a": "MUNI_6216",
+   "b": "MUNI_6218",
+   "walk_m": 237.80806739348796
+  },
+  {
+   "a": "MUNI_6216",
+   "b": "MUNI_6221",
+   "walk_m": 90.10027263691636
+  },
+  {
+   "a": "MUNI_6218",
+   "b": "MUNI_6221",
+   "walk_m": 323.057329255352
+  },
+  {
+   "a": "MUNI_6219",
+   "b": "MUNI_6223",
+   "walk_m": 107.88066333817022
+  },
+  {
+   "a": "MUNI_6259",
+   "b": "MUNI_6266",
+   "walk_m": 286.7962308765372
+  },
+  {
+   "a": "MUNI_6274",
+   "b": "MUNI_6287",
+   "walk_m": 372.47721607482856
+  },
+  {
+   "a": "MUNI_7343",
+   "b": "MUNI_7347",
+   "walk_m": 359.610241425893
+  },
+  {
+   "a": "MUNI_7345",
+   "b": "MUNI_7401",
+   "walk_m": 344.2824630335294
+  },
+  {
+   "a": "MUNI_7352",
+   "b": "MUNI_7404",
+   "walk_m": 323.7519347682633
+  },
+  {
+   "a": "MUNI_7401",
+   "b": "MUNI_7402",
+   "walk_m": 240.31126801862325
+  },
+  {
+   "a": "MUNI_7402",
+   "b": "MUNI_7403",
+   "walk_m": 378.7550118683397
+  },
+  {
+   "a": "MUNI_7403",
+   "b": "MUNI_7404",
+   "walk_m": 262.6624658431012
+  },
+  {
+   "a": "MUNI_7999",
+   "b": "MUNI_8032",
+   "walk_m": 312.94832540482753
+  },
+  {
+   "a": "MUNI_8156",
+   "b": "MUNI_8158",
+   "walk_m": 357.39437733310336
+  },
+  {
+   "a": "VTA_PS_BAYP",
+   "b": "VTA_PS_TASM",
+   "walk_m": 273.5326756106368
+  },
+  {
+   "a": "VTA_PS_CONV",
+   "b": "VTA_4747",
+   "walk_m": 330.1577552951233
+  },
+  {
+   "a": "VTA_PS_OLDI",
+   "b": "VTA_5866",
+   "walk_m": 388.06757675922734
+  },
+  {
+   "a": "VTA_PS_REAM",
+   "b": "VTA_5866",
+   "walk_m": 380.234511662493
+  },
+  {
+   "a": "VTA_4748",
+   "b": "VTA_4749",
+   "walk_m": 319.48393623992
+  }
+ ],
+ "design": {
+  "scenario": "expansion_50B",
+  "objective": "trips",
+  "algorithm": "sa",
+  "seed": 97,
+  "budget_musd": 50000.0,
+  "objective_value": 369767.3684331841,
+  "trips_model": 369767.3684331841
+ }
+}

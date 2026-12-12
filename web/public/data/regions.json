@@ -2,6 +2,11 @@
  "default": "dc",
  "regions": [
   {
+   "id": "bayarea",
+   "name": "San Francisco Bay Area (nine counties)",
+   "metro_name": "Bay Area rail"
+  },
+  {
    "id": "dc",
    "name": "Washington, DC metropolitan core",
    "metro_name": "Metrorail"

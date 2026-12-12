@@ -81,7 +81,8 @@ def write_numbers(cfg: Cfg) -> dict[str, str]:
         tr = f.get("transfers", {})
         if tr:
             m["TransfersModel"] = f"{tr['modeled_transfers_per_trip']:.3f}"
-            m["TransfersObs"] = f"{tr['observed_transfers_per_trip']:.2f}"
+            if tr.get("observed_transfers_per_trip") is not None:
+                m["TransfersObs"] = f"{tr['observed_transfers_per_trip']:.2f}"
     cp = paths.REFERENCE / "cost_params.yaml"
     if cp.exists():
         c = yaml.safe_load(cp.read_text())
@@ -198,7 +199,7 @@ def _abstract(d: pd.DataFrame, cfg: Cfg) -> str:
     base_name = (
         f"{metro} with the "
         + ", ".join(projects[:-1])
-        + (" and the " if len(projects) > 1 else "")
+        + (" and " if len(projects) > 1 else "")
         + projects[-1]
         if projects
         else None

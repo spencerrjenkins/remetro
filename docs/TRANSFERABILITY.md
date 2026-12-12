@@ -74,7 +74,8 @@ region (**method**).
 | 13 | Ridership target = one operator's entries | Five operators; transfers counted twice | Sum stated as an upper bound; FY2019 sum in the sensitivity analysis | method (documented) |
 | 14 | Worksite supplement always applied | No Bay Area file | Optional input; sensitivity cases only where configured | plumbing |
 | 15 | Service runs all day at the peak/off-peak headways (Metrorail-like), so modeled vehicle hours are close to NTD (factor 0.86) | Peak-oriented commuter rail: modeled vehicle hours are 2.8× NTD (factor 0.36; people mover 0.42; BART 0.81); SMART runs 2-car trains under the commuter-rail default of 7 | O&M calibrated to NTD per mode group, so existing-network O&M is right; the service-hours template is reported, not fixed (new lines are heavy rail) | method (documented) |
-| 16 | Paths, file names, labels "wmata", "Metrorail" in every stage, the web app and the report | Everything | Region-namespaced paths, network roles, `metro_name` | plumbing |
+| 16 | Water crossings are short river crossings, so a premium added to the edge's own alignment class is adequate | 8–9 km open-bay crossings classed "elevated" or "at grade" (the rule sees a highway-bridge corridor) were priced at $620–720M/km instead of the stated tunnel + 50% (about $1,190M/km). The first Bay Area optimization's $25B design would have cost about $35B | `cost.water_alignment: tunnel` (default): every water km at the tunnel rate + premium; Washington keeps its published `as_classified`. Bay Area re-optimized | **method** |
+| 17 | Paths, file names, labels "wmata", "Metrorail" in every stage, the web app and the report | Everything | Region-namespaced paths, network roles, `metro_name` | plumbing |
 
 Two latent bugs surfaced along the way and are fixed:
 
