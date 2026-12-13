@@ -163,7 +163,7 @@ when more than one region is exported.
 - **Trains:** real positions where an operator publishes them and simulated trains
   everywhere else, including on lines that do not exist. When live data are available, the
   simulated trains follow today's real service level and speed. BART works without a key;
-  WMATA and San Diego MTS need a free key of your own.
+  San Diego MTS needs a free key of your own. Washington's trains are all simulated.
 - **Trip:** the same journey on both networks, side by side.
 - **All plans:** every design against the baseline you chose.
 - **Sketch:** draw a line on the candidate graph, price it, and save it for

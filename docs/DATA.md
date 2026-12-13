@@ -73,10 +73,13 @@ Every figure with its source: `data/reference/sandiego/operations_reference.yaml
 
 ## Real-time feeds (web map only)
 
-The web map can show live vehicle positions from WMATA, BART, MTS and, through the
+The web map can show live vehicle positions from BART, MTS and, through the
 development server, Caltrain, Muni, VTA and SMART (511.org). The visitor's browser fetches
 them directly from the operator. They are never stored, never committed and play no part in
 any result.
+
+WMATA's feed is turned off, so Washington's trains are all simulated. Its developer terms
+say not to have users obtain their own API keys, and the static app has no server to hold one.
 
 ## Legacy inputs carried forward from v1 (`data/reference/dc/legacy/`)
 

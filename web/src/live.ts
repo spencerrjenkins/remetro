@@ -265,6 +265,16 @@ export const storeKey = (f: LiveFeed, v: string): void => {
   }
 };
 
+/** Feeds that no longer take a visitor's key: delete any key an earlier version of the app saved. */
+const RETIRED_HOSTS = ["api.wmata.com"];
+export const forgetRetiredKeys = (): void => {
+  try {
+    for (const h of RETIRED_HOSTS) localStorage.removeItem(`remetro-key-${h}`);
+  } catch {
+    // storage is unavailable, so nothing was saved
+  }
+};
+
 /** Vite's dev server forwards these hosts (vite.config.ts); a static site has no server to do it. */
 const devProxy = (url: string): string | null => (import.meta.env.DEV && url.startsWith("https://api.511.org/") ? url.replace("https://api.511.org/", "/proxy-511/") : null);
 export const canRead = (f: LiveFeed): boolean => f.cors || devProxy(f.url) != null;

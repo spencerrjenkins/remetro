@@ -6,7 +6,7 @@
 // service, running pace), so the imagined lines share the real ones' conditions.
 
 import { announce, esc, fmt, type LiveFeed, type Meta, type Network, type TrackGeometry } from "./data";
-import { canRead, coverage, fetchFeed, keyHost, learn, storedKey, storeKey, type LiveTrain } from "./live";
+import { canRead, coverage, fetchFeed, forgetRetiredKeys, keyHost, learn, storedKey, storeKey, type LiveTrain } from "./live";
 import type { MapApi, TrainProps } from "./map";
 import { clockText, fillUncovered, headwayAt, localClock, ON_PLAN, trainsAt, DAY_END, DAY_START, type Conditions, type Train } from "./sim";
 import { buildPaths, place, project, type Dir, type LinePath } from "./track";
@@ -66,6 +66,7 @@ export class Trains {
     private real: Network,
     private geom: TrackGeometry,
   ) {
+    forgetRetiredKeys();
     this.realPaths = buildPaths(real, geom);
     this.feeds = meta.region.live.map((feed) => ({ feed, status: "idle", text: "", trains: [], next: 0, fails: 0 }));
     for (const f of this.feeds) this.gate(f);
@@ -258,12 +259,12 @@ export class Trains {
     }
     const dot = (k: string) => `<svg class="tdot ${k}" viewBox="0 0 14 20" width="11" height="16" aria-hidden="true"><path d="M7 2l5 6v10H2V8z"/></svg>`;
     const parts = [];
-    if (this.mode === "live") parts.push(`<span>${dot("live")}<b>${nLive}</b> real${nLive ? ` on ${linesLive} line${linesLive === 1 ? "" : "s"}` : ""}</span>`);
+    if (this.mode === "live" && this.feeds.length) parts.push(`<span>${dot("live")}<b>${nLive}</b> real${nLive ? ` on ${linesLive} line${linesLive === 1 ? "" : "s"}` : ""}</span>`);
     parts.push(`<span>${dot("sim")}<b>${nSim}</b> simulated</span>`);
     out.innerHTML = parts.join("");
     const note = this.root.querySelector("#trNote")!;
     note.textContent =
-      this.mode !== "live" ? "Every train here is simulated from the network's running times and headways on a weekday." : this.learned && this.adjust ? `Live lines are running ${Math.round(this.cond.service * 100)}% of the trains in the weekday timetable${Math.abs(this.cond.pace - 1) > 0.03 ? ` at ${Math.round(this.cond.pace * 100)}% of scheduled speed` : ""}. Simulated trains follow suit.` : "Lines without live data run to the weekday timetable.";
+      this.mode !== "live" || !this.feeds.length ? `${this.mode === "live" ? "No live feed is used in this region. " : ""}Every train here is simulated from the network's running times and headways on a weekday.` : this.learned && this.adjust ? `Live lines are running ${Math.round(this.cond.service * 100)}% of the trains in the weekday timetable${Math.abs(this.cond.pace - 1) > 0.03 ? ` at ${Math.round(this.cond.pace * 100)}% of scheduled speed` : ""}. Simulated trains follow suit.` : "Lines without live data run to the weekday timetable.";
   }
 
   private setMode(m: Mode) {
@@ -272,7 +273,7 @@ export class Trains {
     this.lastText = 0;
     if (m === "off") this.M.setTrains([]);
     this.ui();
-    announce(m === "off" ? "Trains hidden" : m === "live" ? "Showing live and simulated trains" : "Showing simulated trains");
+    announce(m === "off" ? "Trains hidden" : m === "live" && this.feeds.length ? "Showing live and simulated trains" : "Showing simulated trains");
   }
 
   private ui() {

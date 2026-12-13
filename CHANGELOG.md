@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Web app: removed the WMATA key field, because WMATA's developer terms say not to have users
+  obtain their own keys. Washington's trains are all simulated for now, and a WMATA key saved
+  by an earlier version is deleted from the browser.
+
 ## 2.2.0 — baseline and proposal; live map; San Diego case study
 
 ### Web app
