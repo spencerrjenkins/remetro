@@ -6,6 +6,30 @@
   obtain their own keys. Washington's trains are all simulated for now, and a WMATA key saved
   by an earlier version is deleted from the browser.
 
+### Expansion results changed in all three regions
+- **New lines now pay for all the trains they need.** Before, a new line that ran partly on
+  existing track was charged for only part of its fleet, so some plans cost more than their
+  budget. The expansion searches were re-run with the same algorithms, seeds and evaluations.
+  Existing networks, greenfield designs and San Diego's heavy-rail metro plans are unchanged.
+
+  | Added benefit per year | Before | Now |
+  |---|---|---|
+  | Washington, $10B / $25B / $50B | $74M / $118M / $160M | $75M / $117M / $152M |
+  | Bay Area, $10B / $25B / $50B | $79M / $97M / $130M | $74M / $96M / $134M |
+  | San Diego light rail, $2B / $5B / $10B | $64M / $76M / $154M | $45M / $66M / $138M |
+
+- Some searches are not fully converged. At $50B in Washington and $25B in the Bay Area, a
+  plan from the earlier search still fits the budget and adds more benefit than the new one
+  ($160M against $152M, and $102M against $96M). San Diego's $5B search is not converged either.
+
+### Fixed
+- An interrupted `optimize` run can be resumed and saved again.
+- Benchmark best-known values for Mumford2 (24.92) and Mumford3 (27.60), and the gaps
+  computed from them.
+- Wording: benefit–cost ratios are no longer called lower bounds, because the model can
+  over-predict ridership as well as under-predict it. Job-access figures now say which trips
+  they count.
+
 ## 2.2.0 — baseline and proposal; live map; San Diego case study
 
 ### Web app

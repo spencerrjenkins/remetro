@@ -315,8 +315,9 @@ What moves:
 
 - **Benefit levels.** The FY2019 (pre-pandemic) ridership scale raises every gain by
   39%, the size of the post-pandemic ridership loss. The trip-length-calibrated model
-  raises the $50B gain by 54%, confirming that the base model undervalues long radial
-  lines (§5). Restricting feeder access to 15 km lowers gains by 17–25%.
+  raises the $50B gain by 54%, because the base model favors short trips (§5). The
+  recent openings in §7 point the other way, so this is not evidence that the gains are
+  too low. Restricting feeder access to 15 km lowers gains by 17–25%.
 - **The federal worksite supplement** matters for every expansion (−10 to
   −17% without it), because their lines serve worksites that LODES under-reports.
 
@@ -353,7 +354,8 @@ three algorithms are within about 1% of each other on *total* benefit, but most 
 is the existing system. On *added* benefit, the third-best algorithm's median is 19%, 16%
 and 13% below the best at $10B, $25B and $50B. The $50B search is also not fully
 converged: the design found with the trips objective adds more benefit (+$156M a year)
-than the one found with the benefit objective (+$152M). The benchmark result is why the paper
+than the one found with the benefit objective (+$152M), and a design from the search before
+the train-cost correction, which still fits the budget, adds +$160M. The benchmark result is why the paper
 draws conclusions about *designs* from the leading algorithms rather than about
 which metaheuristic is best in general.
 

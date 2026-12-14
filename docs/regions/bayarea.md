@@ -80,23 +80,29 @@ its funding is less certain (a June 2026 Grand Jury report called the federal gr
 |---|---|---|---|---|---|
 | Bay Area rail today | $171B (replacement) | $826M/yr | — | 319k (305–331k) | — |
 | + committed (BSVII, Eastridge, Healdsburg) | sunk | $835M/yr | +$8M/yr | 322k | n/a |
-| Expansion, $10B budget | +$9.9B | $914M/yr | +$79M/yr | 348k | 0.056 |
-| Expansion, $25B budget | +$24.9B | $931M/yr | +$97M/yr | 352k | 0.038 |
-| Expansion, $50B budget | +$50.0B | $965M/yr | +$130M/yr | 366k | 0.027 |
+| Expansion, $10B budget | +$9.9B | $909M/yr | +$74M/yr | 346k (330–358k) | 0.061 |
+| Expansion, $25B budget | +$25.0B | $931M/yr | +$96M/yr | 352k (336–364k) | 0.042 |
+| Expansion, $50B budget | +$49.8B | $968M/yr | +$134M/yr | 365k (348–378k) | 0.029 |
 | Greenfield redesign | $170B (replacement) | $1,177M/yr | +$350M/yr vs. today | 430k | 0.25 (does not dominate) |
 
-- **Returns fall as the budget grows.** User-benefit BCRs fall from 0.056 ($10B) to 0.027
+- **Returns fall as the budget grows.** User-benefit BCRs fall from 0.061 ($10B) to 0.029
   ($50B). These ratios count rider time savings only. Ridership error can run in either
   direction. They should not be compared with another region's: BCRs scale directly with
   κ, which is fitted separately in each region.
 - **The designs:**
-  - The $10B design adds new BART services on existing track and short new links in the
-    East Bay (San Lorenzo–Daly City, Oakland–Livermore, Richmond–Martinez,
-    Berkeley–Jack London Square).
-  - From $25B up, every design builds a **second bay crossing** from San Francisco
-    toward Richmond / West Contra Costa: about 12 km of water, priced as tunnel plus
-    the water premium. Link21 studies the same kind of crossing.
-  - The 6 km edge limit from Washington would have ruled this out.
+  - The $10B design adds two BART services that run mostly on existing track (South
+    Hayward–24th Street Mission through Jack London Square, and Union City–North Berkeley
+    through Oakland) and a new line from Los Altos through Cupertino and Santa Clara to
+    downtown San José. The two BART services give $63M of the $74M a year for $3.9B of
+    the $9.9B.
+  - The $25B and $50B designs build a **second bay crossing** from San Francisco toward
+    Richmond, priced as tunnel plus the water premium. Link21 studies a second crossing
+    too. At $25B it adds about 12 km of water and
+    costs $16.9B of the $25.0B, for $28M of the $96M a year. At $50B a second branch
+    lands near Berkeley, for about 17 km of water in all.
+  - The $50B design also adds a western San Francisco subway on the Richmond crossing
+    line, a Richmond–North Concord line through Berkeley and a Peninsula service to Millbrae.
+  - The 6 km edge limit from Washington would have ruled the crossing out.
 - **A from-scratch heavy-rail network would carry far more benefit (+42%), but at
   much higher operating cost.** It replaces five operators' lines with ten heavy-rail
   lines at 4–8 minute peak headways. Its O&M is $3.1B/yr against $1.6B/yr, so unlike
@@ -106,8 +112,9 @@ its funding is less certain (a June 2026 Grand Jury report called the federal gr
     it replaces are undervalued.
 - **Equity:**
   - The share of residents reaching fewer than 100,000 jobs within 45 minutes falls
-    from 45.3% today to 39.0% ($10B) and 38.3% ($50B); for low-income residents,
-    from 41.5% to 36.0% and 35.0%.
+    from 45.3% today to 40.3% ($10B), 39.5% ($25B) and 40.3% ($50B); for low-income
+    residents, from 41.5% to 37.8%, 35.9% and 36.1%. Spending more than $25B does not
+    improve this measure.
   - Access here is by rail, reached on foot or by a bus or car
     feeder at 25 km/h that the model gives everyone, or by walking alone. Bus-only trips are
     not counted. The levels depend on that assumption.
@@ -121,23 +128,29 @@ its funding is less certain (a June 2026 Grand Jury report called the federal gr
     *observed* riders on a recent extension the error reverses: the model over-predicts
     Milpitas and Berryessa by 42% ([VALIDATION.md](../VALIDATION.md) §7).
 - **Robustness:** across 14 one-at-a-time sensitivity cases:
-  - every expansion's gain stays positive ($10B: +$61–166M/yr; $50B: +$40–272M/yr);
+  - every expansion's gain stays positive ($10B: +$57–155M/yr; $50B: +$87–279M/yr);
   - the greenfield benefit stays 29–45% above today's network;
   - design rankings hold (Spearman ρ ≥ 0.98), except when the station choice set is
-    cut to two stations (ρ = 0.80).
+    cut to two stations (ρ = 0.96). In that case the $50B design gains less than the
+    $25B design ($87M against $96M a year).
 - **Search:**
   - Every scenario's algorithm differences are significant (Friedman p < 10⁻⁶).
-  - The best algorithms are greedy ($10B), simulated annealing ($25B, greenfield)
-    and ALNS ($50B); in Washington they were NSGA-II and SA.
-  - The trips-objective design for $25B scores slightly higher on user benefit than
-    the user-benefit design (+0.6%), so the $25B search is not fully converged.
+  - The algorithms with the best median are greedy ($10B), simulated annealing ($25B,
+    greenfield) and NSGA-II ($50B). In Washington they were NSGA-II (every expansion) and
+    simulated annealing (greenfield).
+  - The $25B search is not fully converged. A design from the search before the train-cost
+    correction still fits the budget at corrected costs ($24.9B) and adds $102M a year,
+    against $96M for the design reported here.
+  - At $25B and $50B the search that aims for trips found designs with slightly fewer trips
+    than the search that aims for benefit, so it is not fully converged either.
 
 ### Earlier run with understated water-crossing costs
 
 The first full optimization priced open-water km at the edge's own alignment class plus
 the premium. Its $25B and $50B designs had the same crossing and gains of +$122M and
 +$156M a year, but they would have cost about 40% more under the stated assumption. The
-results above come from re-optimizing with `cost.water_alignment: tunnel`; the earlier
+results above come from re-optimizing with `cost.water_alignment: tunnel`, and again after
+new lines were made to pay for all their own trains; the first run's
 summary is kept in `outputs/bayarea/validation/summary_water_as_classified.csv`.
 
 ## 5. Reproducing

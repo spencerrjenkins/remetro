@@ -73,9 +73,10 @@ generic rule would give something else:
   extensions: 1.6 times the observed riders on the Silver Line's second phase. Do not
   read the BCRs as "expansion does not pay" ([VALIDATION.md](../VALIDATION.md) §7–8).
 - **Search.** The design found at $50B when the search aims for trips adds slightly more
-  benefit (+$156M a year) than the one found when it aims for benefit (+$152M), so the
-  $50B search is not fully converged. Its added benefit is at least that much short of
-  the best possible in the model.
+  benefit (+$156M a year) than the one found when it aims for benefit (+$152M). A design
+  from the search before the train-cost correction still fits the budget at corrected costs
+  ($49.0B) and adds $160M. So the $50B search is not fully converged, and its added benefit
+  is at least $8M a year short of the best possible in the model.
 - **Equity.** The $50B expansion cuts the share of residents who can reach fewer than
   100,000 jobs within 45 minutes from 35.9% to 27.3% (low-income residents: 26.3% to
   19.1%). Access here is by rail, reached on foot or by a bus or car

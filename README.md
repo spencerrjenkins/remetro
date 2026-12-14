@@ -65,10 +65,10 @@ Details, equity results and caveats: [docs/regions/dc.md](docs/regions/dc.md).
 |---|---|---|---|---|---|
 | Bay Area rail today | $171B (replacement) | $826M/yr | — | 319k | — |
 | + committed extensions | sunk | $835M/yr | +$8M/yr | 322k | n/a |
-| Expansion, $10B / $25B / $50B | +$9.9B / +$24.9B / +$50.0B | | +$79M / +$97M / +$130M per yr | 348k / 352k / 366k | 0.056 / 0.038 / 0.027 |
+| Expansion, $10B / $25B / $50B | +$9.9B / +$25.0B / +$49.8B | | +$74M / +$96M / +$134M per yr | 346k / 352k / 365k | 0.061 / 0.042 / 0.029 |
 | Greenfield redesign | $170B (replacement) | $1,177M/yr | +$350M/yr | 430k | 0.25 |
 
-From $25B up, every design builds a second bay crossing toward Richmond. A heavy-rail
+The $25B and $50B designs build a second bay crossing toward Richmond. A heavy-rail
 redesign would carry far more benefit but cost $1.5B/yr more to run. Details:
 [docs/regions/bayarea.md](docs/regions/bayarea.md).
 

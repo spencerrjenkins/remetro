@@ -71,7 +71,8 @@ comes from the existing system. On \emph{added} benefit, the third-best algorith
 throughout, and differences are larger in the greenfield scenario. The \$50\,B search is not
 fully converged: the trips objective found a design that adds
 \$\DeltaBenefitExpansionFiftyBTripsobj\,M a year, more than the benefit objective's
-\$\DeltaBenefitExpansionFiftyB\,M.
+\$\DeltaBenefitExpansionFiftyB\,M, and a design from an earlier search, run before a
+correction to train costs, still fits the budget and adds \$160\,M.
 
 On the standard instances, with 10{,}000 evaluations per run, the best gaps to published
 solutions are \BenchGapMandl\ on Mandl (\BenchAlgoMandl), \BenchGapMumfordZero\ on
@@ -112,5 +113,6 @@ face validity; every other case has $\rho\ge0.96$. The greenfield design beats M
 by 5--11\% in every case. Those cases do not let riders board whichever suitable line comes
 first; with that, the lead falls to 3.6\% (the redesign was not re-optimized for it). Benefit \emph{levels} move more: the pre-pandemic ridership
 scale raises every expansion's gain by 39\%, and a model calibrated to the observed
-trip-length distribution raises the \$50\,B gain by 54\%, confirming that the base model
-undervalues long radial lines. Full results are in \texttt{docs/VALIDATION.md}.
+trip-length distribution raises the \$50\,B gain by 54\%, because the base model
+favors short trips. Tests on recently opened lines point the other way, so this is not
+evidence that the gains are too low. Full results are in \texttt{docs/VALIDATION.md}.

@@ -2183,6 +2183,7 @@
  ],
  "design": {
   "scenario": "greenfield",
+  "mode": "heavy_rail",
   "objective": "user_benefit",
   "algorithm": "alns",
   "seed": 23,
