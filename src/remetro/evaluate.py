@@ -407,7 +407,7 @@ def add_increments(rep: dict, base: dict, cfg: Cfg) -> None:
     * ``user_benefit_musd_per_year`` — change in logsum consumer surplus.
     * ``bcr`` — annual user benefit / (annualized capital + ΔO&M).  User benefits only:
       no crowding relief, reliability, emissions, safety or agglomeration terms, so it is
-      a *partial* BCR, conservative relative to a full USDOT BCA.
+      a *partial* BCR, not a full USDOT BCA.
     * FTA Capital Investment Grants style measures (FTA CIG Policy Guidance): project
       boardings on the new lines (an upper bound on linked trips on the project, since a
       trip that rides two new lines is counted twice), the same with transit-dependent

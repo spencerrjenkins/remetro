@@ -317,7 +317,7 @@ export function createMap(container: string, theme: Theme, view: MapView = {}): 
     const f = share ? (x: number) => fmt.pct(x, 0) : fmt.k;
     const titles: Record<string, string> = {
       density: "Residents + jobs per km²",
-      acc45: "Jobs reachable within 45 min by rail and walking",
+      acc45: "Jobs reachable within 45 min by rail (reached on foot or by bus or car) or walking",
       accdelta: "Change in jobs reachable in 45 min (proposal − baseline)",
       low_inc: "Share of residents below twice the poverty line",
       minority: "Share of residents who are people of color",

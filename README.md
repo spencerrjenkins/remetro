@@ -45,16 +45,17 @@ See [docs/TRANSFERABILITY.md](docs/TRANSFERABILITY.md).
 |---|---|---|---|---|---|
 | Metrorail today | $101B (replacement) | $1,658M/yr | — | 438k | — |
 | + Purple Line (committed, 2027) | sunk | $1,663M/yr | +$5M/yr | 440k | n/a |
-| Expansion, $10B budget | +$10.0B | $1,737M/yr | +$74M/yr | 458k | 0.055 |
-| Expansion, $25B budget | +$25.0B | $1,781M/yr | +$118M/yr | 469k | 0.050 |
-| Expansion, $50B budget | +$48.7B | $1,823M/yr | +$160M/yr | 482k | 0.035 |
+| Expansion, $10B budget | +$10.0B | $1,738M/yr | +$75M/yr | 459k | 0.059 |
+| Expansion, $25B budget | +$23.5B | $1,780M/yr | +$117M/yr | 470k | 0.047 |
+| Expansion, $50B budget | +$47.1B | $1,815M/yr | +$152M/yr | 481k | 0.034 |
 | Greenfield redesign | $101B (replacement) | $1,771M/yr | +$113M/yr vs. Metrorail | 464k | dominates |
 
 - **A network designed from scratch would serve the region better than Metrorail:**
-  6.8% more user benefit at Metrorail's replacement cost, in all 16 sensitivity cases
-  (5–11%).
-- **Expansion rankings are robust; benefit levels are lower bounds.** BCRs count rider
-  time savings only.
+  6.8% more user benefit at Metrorail's replacement cost (5–11% across the 16 sensitivity
+  cases). The lead falls to 3.6% if riders can board whichever suitable line comes first,
+  which those cases do not cover; the redesign was not re-optimized for that.
+- **Expansion rankings are more reliable than benefit levels.** The BCRs count rider time
+  savings only. Ridership error can run in either direction.
 
 Details, equity results and caveats: [docs/regions/dc.md](docs/regions/dc.md).
 
@@ -76,16 +77,17 @@ redesign would carry far more benefit but cost $1.5B/yr more to run. Details:
 | Network | Capital cost (P50) | Added benefit | Weekday trips | User-benefit BCR |
 |---|---|---|---|---|
 | San Diego rail today | $45B (replacement) | — | 137k | — |
-| Light rail, $2B / $5B / $10B budget | +$2.0B / +$4.9B / +$10.0B | +$64M / +$76M / +$154M per yr | 185k / 194k / 249k | 0.27 / 0.18 / 0.19 |
+| Light rail, $2B / $5B / $10B budget | +$2.0B / +$5.0B / +$9.7B | +$45M / +$66M / +$138M per yr | 170k / 185k / 237k | 0.21 / 0.13 / 0.17 |
 | Metro, $10B / $20B budget | +$9.6B / +$19.7B | +$106M / +$186M per yr | 214k / 274k | 0.13 / 0.11 |
 
 **Read these as a ranking, not a forecast.** The model fits San Diego weakly. On a corridor
 like SANDAG's Purple Line it predicts about three times SANDAG's own ridership.
 
 - For the same $10B, light rail beats a metro in every sensitivity case.
-- The designs of $5B and more pick the inland north–south corridor that SANDAG's Purple
-  Line concept serves.
-- $2B, spent mostly on frequent trains over existing Trolley track, returns the most per dollar.
+- The $10B light-rail plan and both metro plans pick the inland north–south corridor that
+  SANDAG's Purple Line concept serves. The $5B plan does not.
+- $2B, spent mostly on more frequent trains over existing Trolley track, has the highest
+  benefit–cost ratio of any expansion (0.21).
 
 Details: [docs/regions/sandiego.md](docs/regions/sandiego.md).
 
@@ -101,7 +103,7 @@ Details: [docs/regions/sandiego.md](docs/regions/sandiego.md).
 | **Benchmarks** | The same algorithm code on the Mandl and Mumford0–3 route-design instances, reported as gaps to the best published solutions | Mumford (2013) |
 | **Evaluation** | User benefit and partial benefit–cost ratio; FTA CIG–style project boardings and cost per boarding; ridership with uncertainty; crowding; accessibility (jobs within 30/45/60 min) by population group, Palma ratio and share below a sufficiency standard; greedy phasing of each expansion | FTA CIG, USDOT BCA |
 | **Validation** | Station counts out of sample; observed station-to-station trips (WMATA Oct 2015; BART 2025); a held-out-county profile that selects the feeder access range | agency data |
-| **Robustness** | One-at-a-time sensitivity: every flagged assumption is re-run through re-estimation and re-evaluation | — |
+| **Robustness** | One-at-a-time sensitivity: the main assumptions are re-run through re-estimation and re-evaluation. Not tested: the 10-minute wait cap, line pooling, the limit of 32 nearest stations, the feeder time weight and the peak-hour share | — |
 | **Outputs** | Web app, GTFS feeds of every design, figures, LaTeX tables, a paper whose numbers are generated | — |
 
 The objective (annual user benefit of a candidate network over 1.2 M OD pairs in

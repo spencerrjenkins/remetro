@@ -45,8 +45,9 @@ generic rule would give something else:
   would give 8.8 km.
 - `access.feeder_max_km: 40`. The profile rule also selects 40 km here.
 - `cost.water_alignment: as_classified`. The method default (`tunnel`) prices every
-  water km as tunnel plus the premium. Washington's designs cross only 0.6–1.6 km of
-  water, so the default would add $0.35–0.88B (1–4%) to their capital costs.
+  water km as tunnel plus the premium. Washington's expansions cross only 0.6–1.3 km of
+  new water, so the default would add $0.34–0.47B (1–3%) to their capital costs, and
+  $0.88B (1%) to the greenfield design's.
 
 ## Results
 
@@ -54,23 +55,33 @@ generic rule would give something else:
 |---|---|---|---|---|---|
 | Metrorail today | $101B (replacement) | $1,658M/yr | — | 438k | — |
 | + Purple Line (committed, 2027) | sunk | $1,663M/yr | +$5M/yr | 440k | n/a |
-| Expansion, $10B budget | +$10.0B | $1,737M/yr | +$74M/yr | 458k | 0.055 |
-| Expansion, $25B budget | +$25.0B | $1,781M/yr | +$118M/yr | 469k | 0.050 |
-| Expansion, $50B budget | +$48.7B | $1,823M/yr | +$160M/yr | 482k | 0.035 |
+| Expansion, $10B budget | +$10.0B | $1,738M/yr | +$75M/yr | 459k | 0.059 |
+| Expansion, $25B budget | +$23.5B | $1,780M/yr | +$117M/yr | 470k | 0.047 |
+| Expansion, $50B budget | +$47.1B | $1,815M/yr | +$152M/yr | 481k | 0.034 |
 | Greenfield redesign | $101B (replacement) | $1,771M/yr | +$113M/yr vs. Metrorail | 464k | dominates |
 
 - **A network designed from scratch would serve the region better than Metrorail.** At
   Metrorail's replacement cost, it yields 6.8% more user benefit and costs $114M/yr
-  less to operate. The advantage holds (5–11%) in all 16 sensitivity cases.
-- **Expansion rankings are robust; their benefit levels are lower bounds.** Design
+  less to operate. The advantage is 5–11% across the 16 sensitivity cases. None of them
+  lets riders board whichever suitable line comes first (line pooling). With that, the
+  lead falls to 3.6%; the redesign was not re-optimized for it.
+- **Expansion rankings are more reliable than their benefit levels.** Design
   rankings hold under every plausible assumption change (Spearman ρ ≥ 0.96). The BCRs
-  above count rider time savings only. The model also undervalues new lines: it gives
-  the Purple Line about 7% of MTA's ridership forecast, because it under-represents
-  transfers and has no bus alternative. Do not read them as "expansion does not pay"
-  ([VALIDATION.md](../VALIDATION.md) §7–8).
+  above count rider time savings only, and ridership error can run in either direction.
+  The model gives the Purple Line about 7% of MTA's ridership forecast, because it
+  under-represents transfers and has no bus alternative. It over-predicts outer
+  extensions: 1.6 times the observed riders on the Silver Line's second phase. Do not
+  read the BCRs as "expansion does not pay" ([VALIDATION.md](../VALIDATION.md) §7–8).
+- **Search.** The design found at $50B when the search aims for trips adds slightly more
+  benefit (+$156M a year) than the one found when it aims for benefit (+$152M), so the
+  $50B search is not fully converged. Its added benefit is at least that much short of
+  the best possible in the model.
 - **Equity.** The $50B expansion cuts the share of residents who can reach fewer than
-  100,000 jobs within 45 minutes from 35.9% to 24.1% (low-income residents: 26.3% to
-  16.7%).
+  100,000 jobs within 45 minutes from 35.9% to 27.3% (low-income residents: 26.3% to
+  19.1%). Access here is by rail, reached on foot or by a bus or car
+  feeder at 25 km/h that the model gives everyone, or by walking alone. Bus-only trips are
+  not counted. If people could only walk to stations, the share today would
+  be 72.7%, so the levels depend on that assumption.
 
 Validation, sensitivity and the limits of these results: [VALIDATION.md](../VALIDATION.md)
 and [SCIENTIFIC_ASSESSMENT.md](../SCIENTIFIC_ASSESSMENT.md).

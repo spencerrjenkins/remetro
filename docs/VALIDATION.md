@@ -160,9 +160,10 @@ quarter-hour cell up to at least one trip, which inflates its total.
 
 Two conclusions follow.
 
-1. **The network, run times and routing are right.** When the *observed* trips are
+1. **Routing is consistent with observed transfer rates.** When the *observed* trips are
    assigned to the model network, they make 0.36 transfers per trip, close to the
-   0.30 implied by NTD. The transfer gap is therefore not a routing error.
+   0.30 implied by NTD. The transfer gap is therefore not mainly a routing error. This
+   does not test which line riders choose.
 2. **The model's trips are too short.** About a third of modeled rail trips take
    under 10 minutes (observed: 12–14%), and trips over 30 minutes are
    under-represented. Short trips within one line rarely need a transfer, so this
@@ -191,6 +192,9 @@ and bus skims; see `SCIENTIFIC_ASSESSMENT.md`.
 
 The model was **not** fitted to station counts. It is compared with average
 weekday entries by station from the WMATA ridership portal (98 stations matched).
+The two totals differ: the portal entries sum to 495,724, which is 13% above the
+438,000 the model is scaled to. Correlations are unaffected, but percentage errors
+include that gap.
 
 | | All stations | Excluding airports |
 |---|---|---|
@@ -215,7 +219,7 @@ Residuals follow interpretable patterns:
   over-predicted, because feeder access is modeled as uniform and does not see
   parking supply.
 
-## 7. External check: the Purple Line forecast
+## 7. External checks: the Purple Line forecast and recent openings
 
 The Purple Line (Bethesda–New Carrollton light rail, opening 2027) has an independent
 forecast. The Maryland Transit Administration forecast **74,160 weekday boardings in
@@ -244,11 +248,26 @@ with the Silver Line, is assigned 17k boardings against 99k on the Silver Line,
 because all-or-nothing assignment without common-lines pooling sends every rider to
 one of the parallel services.
 
-**Consequence.** New lines, especially crosstown and transfer-feeding lines, are
-undervalued. Added ridership and added user benefit for every expansion are best read
-as **lower bounds**, and the benefit–cost ratios as heavily conservative. Design
-*rankings* are less affected (§8), but a crosstown-line design is penalized relative to
-a radial one. A multinomial model with bus skims and frequency-based assignment is the
+**Recent openings point the other way.** Five tests each removed a recently opened
+segment, refitted the model without its corridor and predicted the segment's riders. All
+five came out too high:
+
+| Segment | Predicted ÷ observed riders |
+|---|---|
+| San Diego Mid-Coast | 1.95 |
+| Silver Line Phase 2 | 1.63 |
+| Silver Line Phases 1 and 2 | 1.54 |
+| BART Milpitas and Berryessa | 1.42 |
+| Potomac Yard (infill station) | 1.18 |
+
+These are not true forecast tests, because some of the input data are from after the
+openings.
+
+**Consequence.** Crosstown and transfer-fed lines are undervalued, and outer extensions
+are over-predicted. Added ridership and user benefit can therefore be wrong in either
+direction, and so can the benefit–cost ratios, which count rider time savings only.
+Design *rankings* are less affected (§8), but a crosstown-line design is penalized
+relative to a radial one. A multinomial model with bus skims and frequency-based assignment is the
 fix (`SCIENTIFIC_ASSESSMENT.md`, remaining gaps).
 
 ## 8. Sensitivity of conclusions (`sensitivity.json`)
@@ -261,47 +280,50 @@ benefit advantage over Metrorail at the same replacement cost.
 
 | Case | Rank ρ | Δ gain, $10B | Δ gain, $25B | Δ gain, $50B | Greenfield vs Metrorail |
 |---|---|---|---|---|---|
-| *base* | 1.00 | (+$74M/yr) | (+$118M/yr) | (+$160M/yr) | +6.8% |
-| `transfer_penalty=5` | 1.00 | −0% | +0% | +2% | +7.1% |
-| `transfer_penalty=15` | 1.00 | −0% | −1% | −1% | +6.7% |
-| `wait_weight=1.5` | 0.98 | −9% | −6% | −5% | +5.0% |
-| `walk_circuity=1.15` | 1.00 | −1% | −1% | +1% | +6.7% |
-| `walk_circuity=1.45` | 1.00 | +0% | +0% | −1% | +6.9% |
-| `feeder_penalties×0.5` | 1.00 | +5% | +0% | −1% | +6.8% |
-| `feeder_penalties×1.5` | 1.00 | −2% | −1% | +3% | +6.8% |
-| `no_worksite_supplement` | 0.99 | −19% | −6% | −17% | +6.1% |
-| `worksite_supplement_incl_low_conf` | 1.00 | +1% | +1% | +1% | +6.8% |
+| *base* | 1.00 | (+$75M/yr) | (+$117M/yr) | (+$152M/yr) | +6.8% |
+| `transfer_penalty=5` | 1.00 | +1% | +2% | +0% | +7.1% |
+| `transfer_penalty=15` | 1.00 | −1% | −1% | −0% | +6.7% |
+| `wait_weight=1.5` | 1.00 | −6% | −7% | −5% | +5.0% |
+| `walk_circuity=1.15` | 1.00 | −1% | −1% | +0% | +6.7% |
+| `walk_circuity=1.45` | 1.00 | +1% | +0% | −0% | +6.9% |
+| `feeder_penalties×0.5` | 1.00 | +0% | +5% | +3% | +6.8% |
+| `feeder_penalties×1.5` | 1.00 | −0% | −4% | −1% | +6.8% |
+| `no_worksite_supplement` | 0.96 | −11% | −17% | −10% | +6.1% |
+| `worksite_supplement_incl_low_conf` | 1.00 | +0% | +1% | +1% | +6.8% |
 | `scale_target=FY2019 (610k)` | 1.00 | +39% | +39% | +39% | +6.8% |
-| `station_choice_set_k=2` | 0.83 | −23% | −12% | −23% | +8.0% |
-| `trip_length_calibrated` | 0.99 | +19% | +23% | +45% | +10.0% |
-| `feeder_max_km=15` | 0.96 | −12% | −20% | −22% | +11.2% |
-| `feeder_max_km=25` | 0.99 | −5% | −9% | −10% | +8.4% |
-| `feeder_max_km=60` | 0.98 | +3% | +5% | +5% | +6.1% |
+| `station_choice_set_k=2` | 0.82 | −20% | −15% | −50% | +8.0% |
+| `trip_length_calibrated` | 0.96 | +10% | +31% | +54% | +10.0% |
+| `feeder_max_km=15` | 0.96 | −17% | −23% | −25% | +11.2% |
+| `feeder_max_km=25` | 0.96 | −8% | −11% | −11% | +8.4% |
+| `feeder_max_km=60` | 1.00 | +5% | +6% | +6% | +6.1% |
 | `unit_costs=P80` | 1.00 | +0% | +0% | +0% | +6.8% |
 
 What survives every case:
 
-- **Design rankings.** ρ ≥ 0.96 in 15 of 16 cases. The exception (ρ 0.83) is the
+- **Design rankings.** ρ ≥ 0.96 in 15 of 16 cases. The exception (ρ 0.82) is the
   two-station choice set, which §4 rejects because adding the Purple Line then *loses*
   riders.
 - **The greenfield result.** A network designed from scratch at Metrorail's
-  replacement cost yields 5–11% more user benefit than Metrorail in every case.
-- **The ordering of the budgets.** A larger budget always buys more benefit, at a
-  falling rate per dollar.
+  replacement cost yields 5–11% more user benefit than Metrorail in every case run. Line
+  pooling is not among them: if riders can board whichever suitable line comes first, the
+  lead falls to 3.6% (the redesign was not re-optimized for that).
+- **The ordering of the budgets.** A larger budget buys more benefit, at a falling rate
+  per dollar, in every case except that same two-station choice set, where the $50B
+  design gains less than the $25B design.
 
 What moves:
 
 - **Benefit levels.** The FY2019 (pre-pandemic) ridership scale raises every gain by
   39%, the size of the post-pandemic ridership loss. The trip-length-calibrated model
-  raises the $50B gain by 45%, confirming that the base model undervalues long radial
-  lines (§5). Restricting feeder access to 15 km lowers gains by 12–22%.
-- **The federal worksite supplement** matters for the $10B and $50B designs (−17 to
-  −19% without it), because their lines serve worksites that LODES under-reports.
+  raises the $50B gain by 54%, confirming that the base model undervalues long radial
+  lines (§5). Restricting feeder access to 15 km lowers gains by 17–25%.
+- **The federal worksite supplement** matters for every expansion (−10 to
+  −17% without it), because their lines serve worksites that LODES under-reports.
 
 P80 unit costs change no benefit, only cost: P80 capital is about 1.5× P50, which
 lowers each expansion's BCR by roughly a quarter once O&M is included. The discount rate also
-changes cost only: at 3.1% instead of 7%, the expansions' BCRs rise from 0.055, 0.050
-and 0.035 to 0.072, 0.076 and 0.054.
+changes cost only: at 3.1% instead of 7%, the expansions' BCRs rise from 0.059, 0.047
+and 0.034 to 0.080, 0.069 and 0.052.
 
 ## 9. Optimizer benchmark (`outputs/benchmarks/utrp_summary.csv`)
 
@@ -315,19 +337,23 @@ transfer. Gaps are relative to the best published C_p, mean over seeds.
 | Mandl | 10.18 | 2.3% | **1.0%** | 2.0% | 2.5% | 7.8% | 12.1% | 9.8% |
 | Mumford0 | 14.09 | 9.3% | **8.5%** | 10.7% | 22.9% | 39.1% | 43.6% | 42.1% |
 | Mumford1 | 21.69 | **8.5%** | 13.4% | 14.1% | 24.2% | 33.4% | 32.8% | 31.7% |
-| Mumford2 | 25.19 | **3.2%** | 8.9% | 8.5% | 11.9% | 15.3% | 15.2% | 14.4% |
-| Mumford3 | 27.96 | **2.1%** | 7.1% | 6.9% | 9.1% | 11.6% | 11.5% | 10.7% |
+| Mumford2 | 24.92 | **4.3%** | 10.1% | 9.7% | 13.1% | 16.5% | 16.5% | 15.6% |
+| Mumford3 | 27.60 | **3.4%** | 8.5% | 8.3% | 10.5% | 13.1% | 13.0% | 12.1% |
 
-**Reading.** Greedy construction, simulated annealing and ALNS come within 1–9% of the
-best published route sets, which come from specialized methods with 10⁵–10⁶
+**Reading.** Greedy construction, simulated annealing and ALNS come within about 1–14% of
+the best published route sets (greedy 2–9%, simulated annealing 1–13%, ALNS 2–14%), which come from specialized methods with 10⁵–10⁶
 evaluations. That is evidence that the search used on the DC problem is competent.
 MMAS and NSGA-II do no better than random search here: as implemented, they do not
 exploit structure within a 10,000-evaluation budget on whole-route-set design.
 
 On the DC problem, which chooses a few lines from a pool rather than a whole route
-set, NSGA-II and simulated annealing find the best designs and the differences
-between the leading algorithms are small (Friedman p < 10⁻⁴ in every scenario, but
-the leading three are within 1% of each other). The benchmark result is why the paper
+set, NSGA-II has the best median in every expansion and simulated annealing in the
+greenfield (Friedman p = 0.003 at $10B and < 10⁻⁴ elsewhere). In the expansions the leading
+three algorithms are within about 1% of each other on *total* benefit, but most of that
+is the existing system. On *added* benefit, the third-best algorithm's median is 19%, 16%
+and 13% below the best at $10B, $25B and $50B. The $50B search is also not fully
+converged: the design found with the trips objective adds more benefit (+$156M a year)
+than the one found with the benefit objective (+$152M). The benchmark result is why the paper
 draws conclusions about *designs* from the leading algorithms rather than about
 which metaheuristic is best in general.
 

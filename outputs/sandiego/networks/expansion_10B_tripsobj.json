@@ -1,5 +1,5 @@
 {
- "name": "remetro expansion_10B_tripsobj (sa, seed 23)",
+ "name": "remetro expansion_10B_tripsobj (sa, seed 37)",
  "stations": [
   {
    "id": "MTS_12tS",
@@ -625,17 +625,10 @@
    "kind": "candidate"
   },
   {
-   "id": "C0018",
-   "name": "Third Avenue Village",
-   "lon": -117.08752320000002,
-   "lat": 32.6420253,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0034",
-   "name": "John Otis",
-   "lon": -117.0945035,
-   "lat": 32.6687814,
+   "id": "C0015",
+   "name": "Harborside",
+   "lon": -117.07553780000002,
+   "lat": 32.612652100000005,
    "kind": "candidate"
   },
   {
@@ -646,17 +639,10 @@
    "kind": "candidate"
   },
   {
-   "id": "C0039",
-   "name": "Rancho de la Naci\u00f3n",
-   "lon": -117.0850426,
-   "lat": 32.680170700000005,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0066",
-   "name": "Valencia Park",
-   "lon": -117.0830825,
-   "lat": 32.6953236,
+   "id": "C0040",
+   "name": "Chula Vista",
+   "lon": -117.08061040000001,
+   "lat": 32.6324732,
    "kind": "candidate"
   },
   {
@@ -674,13 +660,6 @@
    "kind": "candidate"
   },
   {
-   "id": "C0091",
-   "name": "Clairemont Mesa Gateway",
-   "lon": -117.1737738,
-   "lat": 32.8362511,
-   "kind": "candidate"
-  },
-  {
    "id": "C0107",
    "name": "Orleck Heights",
    "lon": -117.11307369999999,
@@ -692,6 +671,34 @@
    "name": "Allied Gardens",
    "lon": -117.0906326,
    "lat": 32.797095899999995,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0121",
+   "name": "Ira Harbison",
+   "lon": -117.06680779999999,
+   "lat": 32.680225799999995,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0161",
+   "name": "Sweetwater Heights",
+   "lon": -117.06391490000001,
+   "lat": 32.6611051,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0182",
+   "name": "Sunny Vista",
+   "lon": -117.0694504,
+   "lat": 32.643490500000006,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0190",
+   "name": "O'Farrell",
+   "lon": -117.06174279999999,
+   "lat": 32.69507049999999,
    "kind": "candidate"
   }
  ],
@@ -1088,7 +1095,6 @@
    "name": "Teal Line",
    "color": "#00897B",
    "stations": [
-    "C0091",
     "C0038",
     "C0000",
     "C0001",
@@ -1098,11 +1104,12 @@
     "C0074",
     "C0080",
     "MTS_62nS",
-    "C0066",
-    "C0039",
-    "C0034",
-    "C0018",
-    "MTS_hstS",
+    "C0190",
+    "C0121",
+    "C0161",
+    "C0182",
+    "C0040",
+    "C0015",
     "MTS_palS",
     "MTS_plmS",
     "MTS_iriS",
@@ -1110,7 +1117,6 @@
     "MTS_sayS"
    ],
    "seg_time_s": [
-    167.3,
     171.3,
     133.3,
     164.2,
@@ -1119,19 +1125,19 @@
     155.5,
     167.6,
     258.9,
-    197.6,
-    162.0,
-    155.4,
-    222.6,
-    154.6,
-    240.0,
+    161.3,
+    163.0,
+    182.1,
+    176.9,
+    158.3,
+    187.1,
+    148.2,
     120.0,
     180.0,
     180.0,
     240.0
    ],
    "track_m": [
-    1858.5,
     1948.7,
     1080.8,
     1785.9,
@@ -1140,12 +1146,13 @@
     1588.9,
     1863.7,
     3952.6,
-    2549.9,
-    1736.3,
-    1585.5,
-    3121.1,
-    1567.7,
-    3209.0,
+    1719.5,
+    1759.9,
+    2195.8,
+    2076.1,
+    1652.8,
+    2310.1,
+    1421.0,
     1937.7,
     2459.1,
     2312.6,
@@ -1155,60 +1162,39 @@
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "light_rail",
-   "description": "Clairemont Mesa Gateway \u2013 San Ysidro Station"
+   "description": "Convoy District \u2013 San Ysidro Station"
   },
   {
    "id": "N2",
    "name": "Gold Line",
    "color": "#C99A06",
    "stations": [
-    "MTS_pepS",
-    "MTS_vahS",
-    "MTS_nobS",
-    "MTS_balS",
-    "MTS_claS",
-    "MTS_tecS",
-    "MTS_morS",
-    "MTS_favS",
-    "MTS_hazS",
-    "MTS_mivS",
-    "MTS_rioS",
-    "MTS_fenS",
-    "MTS_quaS"
+    "MTS_25tS",
+    "MTS_32nS",
+    "MTS_47tS",
+    "MTS_eucS",
+    "MTS_62nS",
+    "MTS_masS"
    ],
    "seg_time_s": [
-    60.0,
-    120.0,
-    420.0,
+    240.0,
+    240.0,
     120.0,
     180.0,
-    133.2,
-    180.0,
-    120.0,
-    120.0,
-    120.0,
-    120.0,
-    60.0
+    180.0
    ],
    "track_m": [
-    571.3,
-    825.6,
-    7520.5,
-    1910.3,
-    2288.5,
-    1079.1,
-    2719.8,
-    1161.9,
-    825.6,
-    833.6,
-    1501.5,
-    788.6
+    1543.4,
+    3353.9,
+    864.2,
+    2124.3,
+    2922.6
    ],
    "headway_peak_min": 4.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "light_rail",
-   "description": "UCSD Central Campus Station \u2013 Stadium"
+   "description": "25th & Commercial St Station \u2013 Massachusetts Ave Station"
   }
  ],
  "transfer_links": [
@@ -1273,9 +1259,9 @@
   "mode": "light_rail",
   "objective": "trips",
   "algorithm": "sa",
-  "seed": 23,
+  "seed": 37,
   "budget_musd": 10000.0,
-  "objective_value": 249414.41539445266,
-  "trips_model": 249414.41539445266
+  "objective_value": 236225.44747364568,
+  "trips_model": 236225.44747364568
  }
 }

@@ -227,7 +227,7 @@ def _abstract(d: pd.DataFrame, cfg: Cfg) -> str:
             f"The largest budget-constrained expansion (\\${r['capex_p50_busd']:.0f}\\,B P50) adds "
             f"\\${r['delta_benefit_musd_yr']:,.0f}\\,M a year in user benefit and "
             f"{_k(r['delta_trips'])} weekday trips to {base_name or metro}"
-            + (f" (user-benefit BCR {r['bcr']:.2f}, a lower bound)." if pd.notna(r.get("bcr")) else ".")
+            + (f" (user-benefit BCR {r['bcr']:.2f}, rider benefits only)." if pd.notna(r.get("bcr")) else ".")
         )
     if "greenfield" in d.index and ek in d.index:
         g, w = d.loc["greenfield"], d.loc[ek]

@@ -30,7 +30,7 @@ const ROWS: { head: string; rows: Row[] }[] = [
   {
     head: "Access",
     rows: [
-      { label: "Jobs within 45 minutes", def: "Jobs the average resident can reach in 45 minutes door to door by rail and walking, including the wait.", get: (s) => s.accessibility?.jobs_45min?.all, f: fmt.k, good: 1 },
+      { label: "Jobs within 45 minutes", def: "Jobs the average resident can reach in 45 minutes door to door by rail, reached on foot or by a bus or car feeder, or by walking alone, including the wait. Bus-only trips are not counted.", get: (s) => s.accessibility?.jobs_45min?.all, f: fmt.k, good: 1 },
       { label: "Residents near a station", def: "Share of residents living within 800 m (about a 10-minute walk) of a station.", get: (s) => s.coverage?.pop_share, f: (v) => fmt.pct(v), good: 1, df: pts },
       { label: "Jobs near a station", def: "Share of jobs within 800 m of a station.", get: (s) => s.coverage?.jobs_share, f: (v) => fmt.pct(v), good: 1, df: pts },
     ],

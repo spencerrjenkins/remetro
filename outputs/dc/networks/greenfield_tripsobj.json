@@ -1190,6 +1190,7 @@
  ],
  "design": {
   "scenario": "greenfield",
+  "mode": "heavy_rail",
   "objective": "trips",
   "algorithm": "sa",
   "seed": 37,

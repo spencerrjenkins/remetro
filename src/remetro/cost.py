@@ -236,17 +236,35 @@ class CostModel:
         m = getattr(net, "modes", None) or []
         return list(m) if len(m) == len(net.lines) else [dm] * len(net.lines)
 
+    @staticmethod
+    def _cycle_min(seg) -> float:
+        """Round-trip running time with 10% terminal recovery (min)."""
+        return 2 * float(np.sum(seg)) * 1.10
+
+    @classmethod
+    def _peak_trains(cls, seg, headway_min: float) -> int:
+        return int(np.ceil(cls._cycle_min(seg) / headway_min))
+
+    def purchased_trains(self, net) -> dict[str, int]:
+        """Peak trains to buy per parameter group: every line's, or only the new lines' when the
+        existing system is sunk.  Each line needs its own trains at its own headway."""
+        existing = getattr(net, "existing", None) or [False] * len(net.lines)
+        out: dict[str, int] = {}
+        for seg, hw, mode, ex in zip(net.seg_min, net.headway_min, self._line_modes(net), existing):
+            g = self.group(mode)
+            out[g] = out.get(g, 0) + (0 if self.sunk and ex else self._peak_trains(seg, hw))
+        return out
+
     def fleet_by_group(self, net) -> dict[str, tuple[int, float]]:
         """Peak trains and annual vehicle (car) revenue hours per parameter group."""
         sh = self.p["service_hours"]
-        layover = 1.10  # +10% terminal recovery
         off = float(self.U.cfg.service["default_offpeak_headway_min"])
         fac = getattr(self, "vrh_factor", {}) or {}
         out: dict[str, list] = {}
         for seg, hw, mode in zip(net.seg_min, net.headway_min, self._line_modes(net)):
             g = self.group(mode)
-            cycle = 2 * float(np.sum(seg)) * layover
-            trains = int(np.ceil(cycle / hw))
+            cycle = self._cycle_min(seg)
+            trains = self._peak_trains(seg, hw)
             tph_peak, tph_off = 60 / hw, 60 / max(off, hw)
             train_hours_day = cycle / 60 * (tph_peak * sh["weekday_peak"] + tph_off * sh["weekday_offpeak"])
             train_hours_we = cycle / 60 * tph_off * sh["weekend_hours"]
@@ -264,13 +282,10 @@ class CostModel:
         return sum(t for t, _ in fb.values()), sum(v for _, v in fb.values())
 
     def _fleet_capex(self, net, car_key: str = "p50", draw=None) -> float:
-        """Rolling stock (M$): cars × unit cost per group; only the new lines' share when sunk."""
+        """Rolling stock (M$): cars × unit cost per group; only the new lines' trains when sunk."""
         total = 0.0
-        fb = self.fleet_by_group(net)
-        for g, (trains, _) in fb.items():
+        for g, trains in self.purchased_trains(net).items():
             cars = trains * self.gparam(g, "cars_per_train") * (1 + self.gparam(g, "spare_ratio"))
-            if self.sunk:  # only incremental fleet for new lines
-                cars *= self._new_line_fraction(net, g)
             unit = self.gparam(g, "car_musd")
             total += cars * (draw(unit) if draw is not None else unit[car_key])
         return total
@@ -294,14 +309,6 @@ class CostModel:
             )
             / 1e6
         )
-
-    def _new_line_fraction(self, net, group: str | None = None) -> float:
-        ex = getattr(net, "existing", None) or [False] * len(net.lines)
-        modes = self._line_modes(net)
-        sel = [group is None or self.group(m) == group for m in modes]
-        tot = sum(float(np.sum(s)) for s, k in zip(net.seg_min, sel) if k) or 1.0
-        new = sum(float(np.sum(s)) for s, e, k in zip(net.seg_min, ex, sel) if k and not e)
-        return new / tot
 
     # ---------------------------------------------------------------- reporting
     def breakdown(self, net) -> CostBreakdown:

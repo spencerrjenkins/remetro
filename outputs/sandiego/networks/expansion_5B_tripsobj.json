@@ -1,5 +1,5 @@
 {
- "name": "remetro expansion_5B_tripsobj (alns, seed 97)",
+ "name": "remetro expansion_5B_tripsobj (nsga2, seed 37)",
  "stations": [
   {
    "id": "MTS_12tS",
@@ -611,66 +611,52 @@
    "kind": "coaster"
   },
   {
-   "id": "C0015",
-   "name": "Harborside",
-   "lon": -117.07553780000002,
-   "lat": 32.612652100000005,
+   "id": "C0010",
+   "name": "Cortez Hill",
+   "lon": -117.16070140000001,
+   "lat": 32.72563819999999,
    "kind": "candidate"
   },
   {
-   "id": "C0018",
-   "name": "Third Avenue Village",
-   "lon": -117.08752320000002,
-   "lat": 32.6420253,
+   "id": "C0013",
+   "name": "Linda Vista Hills",
+   "lon": -117.1529109,
+   "lat": 32.80485089999999,
    "kind": "candidate"
   },
   {
-   "id": "C0020",
-   "name": "Colina Park",
-   "lon": -117.0815386,
-   "lat": 32.7540155,
+   "id": "C0014",
+   "name": "University Heights",
+   "lon": -117.15473449999999,
+   "lat": 32.7537473,
    "kind": "candidate"
   },
   {
-   "id": "C0034",
-   "name": "John Otis",
-   "lon": -117.0945035,
-   "lat": 32.6687814,
+   "id": "C0019",
+   "name": "Chesterton",
+   "lon": -117.15903709999999,
+   "lat": 32.7961916,
    "kind": "candidate"
   },
   {
-   "id": "C0039",
-   "name": "Rancho de la Naci\u00f3n",
-   "lon": -117.0850426,
-   "lat": 32.680170700000005,
+   "id": "C0035",
+   "name": "Hillcrest",
+   "lon": -117.15386799999999,
+   "lat": 32.74191439999999,
    "kind": "candidate"
   },
   {
-   "id": "C0040",
-   "name": "Chula Vista",
-   "lon": -117.08061040000001,
-   "lat": 32.6324732,
+   "id": "C0038",
+   "name": "Convoy District",
+   "lon": -117.1559552,
+   "lat": 32.8299367,
    "kind": "candidate"
   },
   {
-   "id": "C0066",
-   "name": "Valencia Park",
-   "lon": -117.0830825,
-   "lat": 32.6953236,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0086",
-   "name": "Webster",
-   "lon": -117.0877979,
-   "lat": 32.72519400000001,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0093",
-   "name": "Chollas Creek",
-   "lon": -117.0845806,
-   "lat": 32.741347499999996,
+   "id": "C0045",
+   "name": "Mission Heights",
+   "lon": -117.16514590000001,
+   "lat": 32.785071599999995,
    "kind": "candidate"
   }
  ],
@@ -1067,65 +1053,138 @@
    "name": "Teal Line",
    "color": "#00897B",
    "stations": [
-    "C0015",
-    "C0040",
-    "C0018",
-    "C0034",
-    "C0039",
-    "C0066",
-    "MTS_eucS",
-    "C0086",
-    "C0093",
-    "C0020",
-    "MTS_frmS",
-    "MTS_msdS",
-    "MTS_quaS",
-    "MTS_fenS",
-    "MTS_rioS",
-    "MTS_mivS",
-    "MTS_hazS"
+    "MTS_sfdS",
+    "MTS_seaS",
+    "MTS_conS",
+    "MTS_gasS",
+    "MTS_imtS",
+    "MTS_barS",
+    "MTS_harS",
+    "MTS_pacS",
+    "MTS_8thS",
+    "MTS_24tS",
+    "MTS_estS",
+    "MTS_hstS",
+    "MTS_palS",
+    "MTS_plmS",
+    "MTS_iriS",
+    "MTS_beyS"
    ],
    "seg_time_s": [
-    187.1,
-    141.8,
-    222.6,
-    155.4,
-    162.0,
-    157.9,
-    164.4,
-    167.7,
-    150.4,
-    234.1,
-    120.0,
     120.0,
     60.0,
     120.0,
     120.0,
-    120.0
+    134.5,
+    120.0,
+    120.0,
+    120.0,
+    180.0,
+    180.0,
+    120.0,
+    240.0,
+    120.0,
+    180.0,
+    180.0
    ],
    "track_m": [
-    2310.1,
-    1275.8,
-    3121.1,
-    1585.5,
-    1736.3,
-    1643.5,
-    1791.2,
-    1865.9,
-    1472.4,
-    3384.2,
-    1367.9,
-    807.9,
-    788.6,
-    1501.5,
-    833.6,
-    825.6
+    601.9,
+    679.1,
+    366.9,
+    595.5,
+    1108.1,
+    1493.5,
+    957.6,
+    1746.1,
+    1477.4,
+    2723.0,
+    1049.3,
+    3209.0,
+    1937.7,
+    2459.1,
+    2312.6
    ],
    "headway_peak_min": 4.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "light_rail",
-   "description": "Harborside \u2013 Hazard Center Station"
+   "description": "Santa Fe Depot \u2013 Beyer Blvd Station"
+  },
+  {
+   "id": "N2",
+   "name": "Gold Line",
+   "color": "#C99A06",
+   "stations": [
+    "MTS_masS",
+    "MTS_62nS",
+    "MTS_eucS",
+    "MTS_47tS",
+    "MTS_32nS",
+    "MTS_25tS",
+    "MTS_12tS"
+   ],
+   "seg_time_s": [
+    180.0,
+    180.0,
+    120.0,
+    240.0,
+    240.0,
+    240.0
+   ],
+   "track_m": [
+    2922.6,
+    2124.3,
+    864.2,
+    3353.9,
+    1543.4,
+    1136.2
+   ],
+   "headway_peak_min": 4.0,
+   "headway_offpeak_min": 10.0,
+   "existing": false,
+   "mode": "light_rail",
+   "description": "Massachusetts Ave Station \u2013 12th & Imperial Station"
+  },
+  {
+   "id": "N3",
+   "name": "Rose Line",
+   "color": "#D81B60",
+   "stations": [
+    "MTS_5thS",
+    "C0010",
+    "C0035",
+    "C0014",
+    "MTS_hazS",
+    "C0045",
+    "C0019",
+    "C0013",
+    "C0038"
+   ],
+   "seg_time_s": [
+    130.5,
+    172.1,
+    145.1,
+    169.6,
+    165.3,
+    147.1,
+    136.3,
+    211.7
+   ],
+   "track_m": [
+    1015.6,
+    1967.3,
+    1350.5,
+    1910.9,
+    1812.2,
+    1396.4,
+    1149.1,
+    2872.5
+   ],
+   "headway_peak_min": 4.0,
+   "headway_offpeak_min": 10.0,
+   "existing": false,
+   "mode": "light_rail",
+   "description": "5th Avenue Station \u2013 Convoy District"
   }
  ],
  "transfer_links": [
@@ -1189,10 +1248,10 @@
   "scenario": "expansion_5B",
   "mode": "light_rail",
   "objective": "trips",
-  "algorithm": "alns",
-  "seed": 97,
+  "algorithm": "nsga2",
+  "seed": 37,
   "budget_musd": 5000.0,
-  "objective_value": 174610.45510984055,
-  "trips_model": 174610.45510984055
+  "objective_value": 174385.37405284782,
+  "trips_model": 174385.37405284782
  }
 }

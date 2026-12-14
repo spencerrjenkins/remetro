@@ -1,5 +1,5 @@
 {
- "name": "remetro expansion_10B (greedy, seed 11)",
+ "name": "remetro expansion_10B (nsga2, seed 163)",
  "stations": [
   {
    "id": "STN_N06",
@@ -835,13 +835,6 @@
    "kind": "purple"
   },
   {
-   "id": "C0031",
-   "name": "McNair East",
-   "lon": -77.3995783,
-   "lat": 38.9505023,
-   "kind": "candidate"
-  },
-  {
    "id": "C0034",
    "name": "WestEnd Alexandria",
    "lon": -77.1345487,
@@ -898,17 +891,17 @@
    "kind": "candidate"
   },
   {
-   "id": "C0120",
-   "name": "Observatory Heights",
-   "lon": -77.2049086,
-   "lat": 39.14128589999999,
+   "id": "C0093",
+   "name": "Ardmore",
+   "lon": -77.3089806,
+   "lat": 38.84860719999999,
    "kind": "candidate"
   },
   {
-   "id": "C0241",
-   "name": "Amberleigh",
-   "lon": -77.1745545,
-   "lat": 38.7522652,
+   "id": "C0191",
+   "name": "Fairfax Circle",
+   "lon": -77.2862942,
+   "lat": 38.86921120000001,
    "kind": "candidate"
   }
  ],
@@ -1546,7 +1539,74 @@
    "name": "Teal Line",
    "color": "#00897B",
    "stations": [
-    "C0120",
+    "C0093",
+    "C0191",
+    "STN_K08",
+    "STN_K07",
+    "STN_K06",
+    "STN_K05",
+    "STN_K04",
+    "STN_K03",
+    "STN_K02",
+    "STN_K01",
+    "STN_C05",
+    "STN_C04",
+    "STN_C03",
+    "STN_C02",
+    "STN_A01_C01",
+    "STN_B01_F01",
+    "STN_B02",
+    "STN_B03"
+   ],
+   "seg_time_s": [
+    196.4,
+    134.7,
+    240.0,
+    180.0,
+    180.0,
+    240.0,
+    120.0,
+    60.0,
+    120.0,
+    120.0,
+    180.0,
+    120.0,
+    60.0,
+    120.0,
+    90.0,
+    90.0,
+    120.0
+   ],
+   "track_m": [
+    3206.3,
+    1612.6,
+    3921.2,
+    3875.3,
+    3402.7,
+    4113.8,
+    799.8,
+    805.3,
+    1071.7,
+    1647.0,
+    2069.2,
+    939.1,
+    634.6,
+    661.1,
+    537.7,
+    600.0,
+    1054.0
+   ],
+   "headway_peak_min": 8.0,
+   "headway_offpeak_min": 10.0,
+   "existing": false,
+   "mode": "heavy_rail",
+   "description": "Ardmore \u2013 Union Station"
+  },
+  {
+   "id": "N2",
+   "name": "Gold Line",
+   "color": "#C99A06",
+   "stations": [
     "C0059",
     "STN_A15",
     "STN_A14",
@@ -1566,15 +1626,9 @@
     "STN_D01",
     "STN_D02",
     "STN_D03_F03",
-    "STN_D04",
-    "STN_D05",
-    "STN_D06",
-    "STN_D07",
-    "STN_D08",
-    "STN_G01"
+    "STN_D04"
    ],
    "seg_time_s": [
-    128.1,
     199.1,
     240.0,
     180.0,
@@ -1593,15 +1647,9 @@
     60.0,
     60.0,
     120.0,
-    60.0,
-    120.0,
-    120.0,
-    60.0,
-    120.0,
-    240.0
+    60.0
    ],
    "track_m": [
-    1443.3,
     3276.7,
     4296.5,
     3387.3,
@@ -1620,124 +1668,74 @@
     527.8,
     696.2,
     745.5,
-    585.2,
-    813.5,
-    887.3,
-    1033.5,
-    1231.6,
-    4195.3
+    585.2
    ],
    "headway_peak_min": 8.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
-   "description": "Observatory Heights \u2013 Benning Rd"
-  },
-  {
-   "id": "N2",
-   "name": "Gold Line",
-   "color": "#C99A06",
-   "stations": [
-    "STN_C05",
-    "STN_K01",
-    "STN_K02",
-    "STN_K03",
-    "STN_K04",
-    "STN_K05",
-    "STN_N01",
-    "STN_N02",
-    "STN_N03",
-    "STN_N04",
-    "STN_N06",
-    "STN_N07",
-    "STN_N08",
-    "C0031"
-   ],
-   "seg_time_s": [
-    120.0,
-    120.0,
-    60.0,
-    120.0,
-    240.0,
-    360.0,
-    120.0,
-    120.0,
-    120.0,
-    420.0,
-    120.0,
-    180.0,
-    124.7
-   ],
-   "track_m": [
-    1647.0,
-    1071.7,
-    805.3,
-    799.8,
-    4113.8,
-    7544.1,
-    1313.7,
-    1128.3,
-    1108.0,
-    9505.4,
-    1859.0,
-    2169.1,
-    1354.1
-   ],
-   "headway_peak_min": 6.0,
-   "headway_offpeak_min": 10.0,
-   "existing": false,
-   "mode": "heavy_rail",
-   "description": "Rosslyn \u2013 McNair East"
+   "description": "Oakmont Manor \u2013 Federal Center SW"
   },
   {
    "id": "N3",
    "name": "Rose Line",
    "color": "#D81B60",
    "stations": [
-    "STN_C03",
-    "C0038",
-    "STN_C06",
-    "C0057",
-    "C0066",
-    "C0052",
-    "C0049",
-    "C0044",
     "C0034",
-    "STN_J02",
-    "STN_J03",
-    "C0241"
+    "C0044",
+    "C0049",
+    "C0052",
+    "C0066",
+    "C0057",
+    "STN_C06",
+    "C0038",
+    "STN_C03"
    ],
    "seg_time_s": [
-    112.2,
-    149.6,
-    196.5,
-    156.3,
-    124.2,
-    136.7,
-    128.5,
     136.8,
-    127.0,
-    300.0,
-    141.4
+    128.5,
+    136.7,
+    124.2,
+    156.3,
+    196.5,
+    149.6,
+    112.2
    ],
    "track_m": [
-    1055.9,
-    1997.8,
-    3207.7,
-    2169.8,
-    1342.1,
-    1665.2,
-    1451.4,
     1667.5,
-    1412.9,
-    5807.3,
-    1785.3
+    1451.4,
+    1665.2,
+    1342.1,
+    2169.8,
+    3207.7,
+    1997.8,
+    1055.9
    ],
    "headway_peak_min": 4.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
-   "description": "Farragut West \u2013 Amberleigh"
+   "description": "WestEnd Alexandria \u2013 Farragut West"
+  },
+  {
+   "id": "N4",
+   "name": "Sky Line",
+   "color": "#039BE5",
+   "stations": [
+    "STN_N04",
+    "STN_N06"
+   ],
+   "seg_time_s": [
+    420.0
+   ],
+   "track_m": [
+    9505.4
+   ],
+   "headway_peak_min": 4.0,
+   "headway_offpeak_min": 10.0,
+   "existing": false,
+   "mode": "heavy_rail",
+   "description": "Spring Hill \u2013 Wiehle-Reston East"
   }
  ],
  "transfer_links": [
@@ -1769,11 +1767,12 @@
  ],
  "design": {
   "scenario": "expansion_10B",
+  "mode": "heavy_rail",
   "objective": "user_benefit",
-  "algorithm": "greedy",
-  "seed": 11,
+  "algorithm": "nsga2",
+  "seed": 163,
   "budget_musd": 10000.0,
-  "objective_value": 1736.744019426602,
-  "trips_model": 458119.42922584986
+  "objective_value": 1738.43188957147,
+  "trips_model": 458542.5238572966
  }
 }

@@ -309,7 +309,8 @@ def run_experiments(cfg: Cfg, force: bool = False, workers: int | None = None, q
 def _save(rows: list[dict], f) -> None:
     df = pd.DataFrame(rows)
     for c in ("best", "curve", "front"):
-        df[c] = df[c].map(json.dumps) if c in df and not isinstance(df[c].iloc[0], str) else df.get(c)
+        if c in df:  # cached rows are already JSON text; new rows are lists
+            df[c] = df[c].map(lambda v: v if isinstance(v, str) else json.dumps(v))
     df.to_parquet(f, index=False)
 
 

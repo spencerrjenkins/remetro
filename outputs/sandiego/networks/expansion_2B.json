@@ -1,5 +1,5 @@
 {
- "name": "remetro expansion_2B (sa, seed 229)",
+ "name": "remetro expansion_2B (sa, seed 101)",
  "stations": [
   {
    "id": "MTS_12tS",
@@ -1087,7 +1087,7 @@
     825.6,
     571.3
    ],
-   "headway_peak_min": 4.0,
+   "headway_peak_min": 6.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "light_rail",
@@ -1098,38 +1098,32 @@
    "name": "Gold Line",
    "color": "#C99A06",
    "stations": [
-    "MTS_broS",
-    "MTS_masS",
-    "MTS_62nS",
-    "MTS_eucS",
-    "MTS_47tS",
     "MTS_32nS",
-    "MTS_25tS",
-    "MTS_12tS"
+    "MTS_47tS",
+    "MTS_eucS",
+    "MTS_62nS",
+    "MTS_masS",
+    "MTS_broS"
    ],
    "seg_time_s": [
-    180.0,
-    180.0,
-    180.0,
+    240.0,
     120.0,
-    240.0,
-    240.0,
-    240.0
+    180.0,
+    180.0,
+    180.0
    ],
    "track_m": [
-    2397.9,
-    2922.6,
-    2124.3,
-    864.2,
     3353.9,
-    1543.4,
-    1136.2
+    864.2,
+    2124.3,
+    2922.6,
+    2397.9
    ],
-   "headway_peak_min": 4.0,
+   "headway_peak_min": 10.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "light_rail",
-   "description": "Lemon Grove Depot \u2013 12th & Imperial Station"
+   "description": "32nd & Commercial St Station \u2013 Lemon Grove Depot"
   }
  ],
  "transfer_links": [
@@ -1194,9 +1188,9 @@
   "mode": "light_rail",
   "objective": "user_benefit",
   "algorithm": "sa",
-  "seed": 229,
+  "seed": 101,
   "budget_musd": 2000.0,
-  "objective_value": 244.9884974807574,
-  "trips_model": 185121.10910679892
+  "objective_value": 225.32453841173776,
+  "trips_model": 170404.0356224362
  }
 }

@@ -2,8 +2,10 @@
 
 This document specifies the model exactly as implemented. File references point to
 `src/remetro/`. Parameters live in `configs/dc.yaml`; sourced values live in
-`data/reference/`. Assumptions without a direct source are marked **ASSUMPTION**,
-and each one is covered by a sensitivity test in VALIDATION.md.
+`data/reference/`. Assumptions without a direct source are marked **ASSUMPTION**. The
+main ones are covered by sensitivity tests in VALIDATION.md. Five modeling choices are
+not tested: the 10-minute wait cap, the absence of line pooling, the limit of 32 nearest
+stations, the feeder time weight and the peak-hour share.
 
 ## 1. Study area and zones (`zones.py`)
 
@@ -202,7 +204,8 @@ V = β₀ + β_gc·GC(o,d) + β_dist·ln dist(o,d) + β_zv·ZeroVehShare(o) + β
     expected signs, so the rule changes nothing. In San Diego it sets β_jd to zero.
   - Overdispersion is reported as a Pearson dispersion. Parameter uncertainty comes
     from a 200-draw tract-cluster bootstrap, and these draws are propagated into the
-    90% ridership intervals.
+    90% ridership ranges, which therefore cover the choice coefficients only. Across the
+    model structures tested, results spread 6–20 times wider.
 - **Validation:**
   - leave-one-county-out cross-validation (18 folds). Where fewer than
     `choice.min_cv_counties` (5) counties hold tracts, the folds are ten compact
@@ -230,14 +233,16 @@ V = β₀ + β_gc·GC(o,d) + β_dist·ln dist(o,d) + β_zv·ZeroVehShare(o) + β
   morning and evening trips.
 
 **Crowding.** Peak-hour load = daily directional load × peak-hour share (0.12,
-**ASSUMPTION**; sensitivity tested). It is compared with capacity = 60/headway ×
+**ASSUMPTION**). It is compared with capacity = 60/headway ×
 800 (8 cars × 100 passengers per car, WMATA's planning standard).
 
 **Accessibility.** For every design-area zone: the jobs reachable within 30, 45
 and 60 min.
 
-- Door to door, rail with unweighted waits, or walking alone (crow-fly × 1.3 at
-  4.8 km/h).
+- Door to door by rail (with unweighted waits), reached on foot or by a bus or car
+  feeder, or by walking alone (crow-fly × 1.3 at 4.8 km/h). The feeder runs at 25 km/h
+  and is available to everyone, including households without a car. Bus-only trips are
+  not counted.
 - Summarized as population-weighted means for all residents, low-income residents
   (< 200% of the poverty line), people of color and zero-vehicle households.
 - Inequality is reported as the Palma ratio (top 10% / bottom 40% of residents by
@@ -263,7 +268,7 @@ designs and the Purple Line itself are compared with Metrorail today.
 
 **Benefit–cost ratio.** Δ user benefit / (new capital × CRF + ΔO&M). This counts
 **user benefits only**. Decongestion, emissions, safety, reliability and
-agglomeration are omitted, so it is a lower bound on a full USDOT BCA and is used to
+agglomeration are omitted, so it is a partial ratio, not a full USDOT BCA, and is used to
 rank designs, not to judge fundability.
 
 **FTA CIG–style measures.** These follow the definitions of the Capital Investment
@@ -377,9 +382,10 @@ or truncate lines beyond the pool.
   search.
 - **Simulated annealing:** relative temperature 0.05 → 0.0005, geometric cooling.
 - **Adaptive large neighborhood search** (Ropke & Pisinger 2006):
-  - destroy operators: remove a random line, the line with the least benefit, or the
-    most expensive line;
-  - repair operators: random, greedy-best-of-sample and cheapest feasible;
+  - destroy operators: remove one or two random lines; remove a line and every line that
+    shares a station with it; or shorten a line by up to three stops;
+  - repair operators: greedy insertion (the best of six sampled lines), random insertion,
+    extending a line by up to three stops, or changing a line's headway;
   - operator weights adapt every 25 iterations (scores 33/9/13, reaction 0.1);
   - acceptance as in SA.
 - **MAX–MIN Ant System:** 10 ants, α = 1, β = 2, ρ = 0.1, τ ∈ [τ_min, τ_max],

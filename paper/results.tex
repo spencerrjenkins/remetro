@@ -9,8 +9,8 @@ existing assets sunk; the greenfield design is measured against Metrorail with b
 costed at replacement value. Figure~\ref{fig:maps} maps the designs.
 
 \begin{table}[t]\centering\scriptsize
-\caption{Evaluated networks. Trips are modeled average weekday station entries (90\% interval
-from the coefficient bootstrap). Capital cost is P50, excluding optimism bias; for expansions
+\caption{Evaluated networks. Trips are modeled average weekday station entries (90\% range,
+choice coefficients only). Capital cost is P50, excluding optimism bias; for expansions
 it is new works only. Full-cost \$/trip annualizes the whole system at replacement cost
 (7\% real, 50 years) and adds O\&M.}
 \label{tab:networks}
@@ -28,9 +28,9 @@ Purple Line, the \$10\,B, \$25\,B and \$50\,B designs add \$\DeltaBenefitExpansi
 \$\DeltaBenefitExpansionTwentyFiveB\ and \$\DeltaBenefitExpansionFiftyB\,M a year in user
 benefit and \DeltaTripsExpansionTenB, \DeltaTripsExpansionTwentyFiveB\ and
 \DeltaTripsExpansionFiftyB\ weekday trips. Their user-benefit BCRs are \BCRExpansionTenB,
-\BCRExpansionTwentyFiveB\ and \BCRExpansionFiftyB. These are lower bounds (Section~\ref{sec:sensitivity}
-and the limitations): they omit non-user benefits, and the demand model undervalues new
-lines. The best \$50\,B design captures \CeilingShareExpansionFiftyB\ of the gain of an
+\BCRExpansionTwentyFiveB\ and \BCRExpansionFiftyB. These omit non-user
+benefits, and ridership error can run in either direction (Section~\ref{sec:sensitivity}
+and the limitations). The best \$50\,B design captures \CeilingShareExpansionFiftyB\ of the gain of an
 unconstrained network containing every pool line.
 
 The greenfield design, at Metrorail's replacement cost (\$\CapexGreenfield\,B against
@@ -65,8 +65,13 @@ The Friedman test rejects equal performance in every scenario
 and $p\FriedmanPGreenfield$ for the \$10\,B, \$25\,B, \$50\,B and greenfield scenarios). The
 best median comes from \BestAlgoExpansionTenB, \BestAlgoExpansionTwentyFiveB,
 \BestAlgoExpansionFiftyB\ and \BestAlgoGreenfield\ respectively. In the expansions, the
-leading three algorithms are within 1\% of one another, and random search and the ant
-system trail; differences are larger in the greenfield scenario.
+leading three algorithms are within about 1\% of one another on total benefit, most of which
+comes from the existing system. On \emph{added} benefit, the third-best algorithm's median is
+19\%, 16\% and 13\% below the best at \$10\,B, \$25\,B and \$50\,B. Random search trails
+throughout, and differences are larger in the greenfield scenario. The \$50\,B search is not
+fully converged: the trips objective found a design that adds
+\$\DeltaBenefitExpansionFiftyBTripsobj\,M a year, more than the benefit objective's
+\$\DeltaBenefitExpansionFiftyB\,M.
 
 On the standard instances, with 10{,}000 evaluations per run, the best gaps to published
 solutions are \BenchGapMandl\ on Mandl (\BenchAlgoMandl), \BenchGapMumfordZero\ on
@@ -94,8 +99,9 @@ Job access improves for every group. The share of residents who can reach fewer 
 100{,}000 jobs within 45 minutes, a sufficiency standard \citep{martens2022}, falls from
 \BelowSuffWmataPurple\ with the committed network to \BelowSuffExpansionFiftyB\ with the
 \$50\,B expansion; for low-income residents, from \BelowSuffLowIncWmataPurple\ to
-\BelowSuffLowIncExpansionFiftyB. The Palma ratio of 45-minute job access falls from
-\PalmaWmataPurple\ to \PalmaExpansionFiftyB.
+\BelowSuffLowIncExpansionFiftyB. Access is by rail, reached on foot or by a bus or car
+feeder that the model gives everyone, or by walking alone; bus-only trips are not counted.
+The levels depend on that feeder assumption.
 
 \subsection{Sensitivity}
 \label{sec:sensitivity}
@@ -103,7 +109,8 @@ Each of \SensNCases\ cases changes one assumption, re-estimates the choice model
 behavior is affected, and re-evaluates every design. The lowest rank correlation with the
 base ranking is $\rho=\SensMinRho$, for a two-station choice set already rejected on
 face validity; every other case has $\rho\ge0.96$. The greenfield design beats Metrorail
-by 5--11\% in every case. Benefit \emph{levels} move more: the pre-pandemic ridership
+by 5--11\% in every case. Those cases do not let riders board whichever suitable line comes
+first; with that, the lead falls to 3.6\% (the redesign was not re-optimized for it). Benefit \emph{levels} move more: the pre-pandemic ridership
 scale raises every expansion's gain by 39\%, and a model calibrated to the observed
-trip-length distribution raises the \$50\,B gain by 45\%, confirming that the base model
+trip-length distribution raises the \$50\,B gain by 54\%, confirming that the base model
 undervalues long radial lines. Full results are in \texttt{docs/VALIDATION.md}.

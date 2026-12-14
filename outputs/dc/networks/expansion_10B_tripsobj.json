@@ -835,27 +835,6 @@
    "kind": "purple"
   },
   {
-   "id": "C0034",
-   "name": "WestEnd Alexandria",
-   "lon": -77.1345487,
-   "lat": 38.81053849999999,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0038",
-   "name": "George Washington University",
-   "lon": -77.0441925,
-   "lat": 38.8928746,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0044",
-   "name": "Brookville",
-   "lon": -77.1265577,
-   "lat": 38.82322189999999,
-   "kind": "candidate"
-  },
-  {
    "id": "C0049",
    "name": "Varsity Park",
    "lon": -77.1117749,
@@ -870,17 +849,17 @@
    "kind": "candidate"
   },
   {
+   "id": "C0055",
+   "name": "Seminary Valley",
+   "lon": -77.1203796,
+   "lat": 38.8102625,
+   "kind": "candidate"
+  },
+  {
    "id": "C0057",
    "name": "Penrose",
    "lon": -77.0854088,
    "lat": 38.86371319999999,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0059",
-   "name": "Oakmont Manor",
-   "lon": -77.1892739,
-   "lat": 39.14004490000001,
    "kind": "candidate"
   },
   {
@@ -902,6 +881,13 @@
    "name": "Fairfax Circle",
    "lon": -77.2862942,
    "lat": 38.86921120000001,
+   "kind": "candidate"
+  },
+  {
+   "id": "C0223",
+   "name": "Fair Vernon",
+   "lon": -77.1979036,
+   "lat": 38.76919049999999,
    "kind": "candidate"
   }
  ],
@@ -1539,80 +1525,6 @@
    "name": "Teal Line",
    "color": "#00897B",
    "stations": [
-    "C0059",
-    "STN_A15",
-    "STN_A14",
-    "STN_A13",
-    "STN_A12",
-    "STN_A11",
-    "STN_A10",
-    "STN_A09",
-    "STN_A08",
-    "STN_A07",
-    "STN_A06",
-    "STN_A05",
-    "STN_A04",
-    "STN_A03",
-    "STN_A02",
-    "STN_A01_C01",
-    "STN_D01",
-    "STN_D02",
-    "STN_D03_F03",
-    "STN_F04"
-   ],
-   "seg_time_s": [
-    199.1,
-    240.0,
-    180.0,
-    180.0,
-    120.0,
-    180.0,
-    120.0,
-    180.0,
-    120.0,
-    120.0,
-    120.0,
-    120.0,
-    120.0,
-    90.0,
-    120.0,
-    60.0,
-    60.0,
-    120.0,
-    120.0
-   ],
-   "track_m": [
-    3276.7,
-    4296.5,
-    3387.3,
-    1768.3,
-    2339.3,
-    3478.1,
-    1653.8,
-    2760.7,
-    1634.6,
-    1544.5,
-    913.1,
-    1439.6,
-    1727.9,
-    1128.4,
-    1220.1,
-    527.8,
-    696.2,
-    745.5,
-    1246.3
-   ],
-   "headway_peak_min": 8.0,
-   "headway_offpeak_min": 10.0,
-   "existing": false,
-   "mode": "heavy_rail",
-   "description": "Oakmont Manor \u2013 Waterfront"
-  },
-  {
-   "id": "N2",
-   "name": "Gold Line",
-   "color": "#C99A06",
-   "stations": [
     "C0093",
     "C0191",
     "STN_K08",
@@ -1626,8 +1538,7 @@
     "STN_C05",
     "STN_C04",
     "STN_C03",
-    "STN_C02",
-    "STN_A01_C01"
+    "STN_C02"
    ],
    "seg_time_s": [
     196.4,
@@ -1642,8 +1553,7 @@
     120.0,
     180.0,
     120.0,
-    60.0,
-    120.0
+    60.0
    ],
    "track_m": [
     3206.3,
@@ -1658,55 +1568,57 @@
     1647.0,
     2069.2,
     939.1,
-    634.6,
-    661.1
+    634.6
    ],
    "headway_peak_min": 8.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
-   "description": "Ardmore \u2013 Metro Center"
+   "description": "Ardmore \u2013 McPherson Sq"
   },
   {
-   "id": "N3",
-   "name": "Rose Line",
-   "color": "#D81B60",
+   "id": "N2",
+   "name": "Gold Line",
+   "color": "#C99A06",
    "stations": [
-    "C0034",
-    "C0044",
-    "C0049",
-    "C0052",
-    "C0066",
-    "C0057",
+    "STN_C05",
     "STN_C06",
-    "C0038",
-    "STN_C03"
+    "C0057",
+    "C0066",
+    "C0052",
+    "C0049",
+    "C0055",
+    "STN_J02",
+    "STN_J03",
+    "C0223"
    ],
    "seg_time_s": [
-    136.8,
-    128.5,
-    136.7,
-    124.2,
-    156.3,
+    120.0,
     196.5,
-    149.6,
-    112.2
+    156.3,
+    124.2,
+    136.7,
+    156.5,
+    131.6,
+    300.0,
+    179.9
    ],
    "track_m": [
-    1667.5,
-    1451.4,
-    1665.2,
-    1342.1,
-    2169.8,
+    1602.9,
     3207.7,
-    1997.8,
-    1055.9
+    2169.8,
+    1342.1,
+    1665.2,
+    2175.2,
+    1531.9,
+    5807.3,
+    2779.7
    ],
    "headway_peak_min": 4.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "heavy_rail",
-   "description": "WestEnd Alexandria \u2013 Farragut West"
+   "description": "Rosslyn \u2013 Fair Vernon"
   }
  ],
  "transfer_links": [
@@ -1738,11 +1650,12 @@
  ],
  "design": {
   "scenario": "expansion_10B",
+  "mode": "heavy_rail",
   "objective": "trips",
   "algorithm": "nsga2",
   "seed": 37,
   "budget_musd": 10000.0,
-  "objective_value": 457899.9192804513,
-  "trips_model": 457899.9192804513
+  "objective_value": 456153.26864542457,
+  "trips_model": 456153.26864542457
  }
 }

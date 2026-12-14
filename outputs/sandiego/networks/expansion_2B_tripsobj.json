@@ -1,5 +1,5 @@
 {
- "name": "remetro expansion_2B_tripsobj (alns, seed 11)",
+ "name": "remetro expansion_2B_tripsobj (nsga2, seed 37)",
  "stations": [
   {
    "id": "MTS_12tS",
@@ -611,17 +611,17 @@
    "kind": "coaster"
   },
   {
+   "id": "C0016",
+   "name": "North Park",
+   "lon": -117.13466190000001,
+   "lat": 32.7561212,
+   "kind": "candidate"
+  },
+  {
    "id": "C0074",
    "name": "Rolando",
    "lon": -117.0624306,
    "lat": 32.76114689999999,
-   "kind": "candidate"
-  },
-  {
-   "id": "C0099",
-   "name": "Mount Nebo",
-   "lon": -117.03464489999999,
-   "lat": 32.76082400000001,
    "kind": "candidate"
   }
  ],
@@ -1018,62 +1018,35 @@
    "name": "Teal Line",
    "color": "#00897B",
    "stations": [
-    "MTS_elcS",
-    "MTS_amaS",
-    "MTS_groS",
-    "MTS_lamS",
-    "C0099",
-    "C0074",
-    "MTS_sdsS",
-    "MTS_frmS",
-    "MTS_msdS",
-    "MTS_quaS",
-    "MTS_fenS",
-    "MTS_rioS",
-    "MTS_mivS",
-    "MTS_hazS",
-    "MTS_favS",
-    "MTS_morS"
+    "MTS_25tS",
+    "MTS_32nS",
+    "MTS_47tS",
+    "MTS_eucS",
+    "MTS_62nS",
+    "MTS_masS",
+    "MTS_broS"
    ],
    "seg_time_s": [
     240.0,
-    120.0,
-    180.0,
-    148.9,
-    203.0,
-    155.5,
     240.0,
     120.0,
-    120.0,
-    60.0,
-    120.0,
-    120.0,
-    120.0,
-    120.0,
+    180.0,
+    180.0,
     180.0
    ],
    "track_m": [
-    3518.0,
-    978.5,
-    2542.8,
-    1438.1,
-    2674.6,
-    1588.9,
-    2930.6,
-    1367.9,
-    807.9,
-    788.6,
-    1501.5,
-    833.6,
-    825.6,
-    1161.9,
-    2719.8
+    1543.4,
+    3353.9,
+    864.2,
+    2124.3,
+    2922.6,
+    2397.9
    ],
-   "headway_peak_min": 4.0,
+   "headway_peak_min": 8.0,
    "headway_offpeak_min": 10.0,
    "existing": false,
    "mode": "light_rail",
-   "description": "El Cajon Station \u2013 Morena/Linda Vista Station"
+   "description": "25th & Commercial St Station \u2013 Lemon Grove Depot"
   },
   {
    "id": "N2",
@@ -1136,6 +1109,97 @@
    "existing": false,
    "mode": "light_rail",
    "description": "Beyer Blvd Station \u2013 Santa Fe Depot"
+  },
+  {
+   "id": "N3",
+   "name": "Rose Line",
+   "color": "#D81B60",
+   "stations": [
+    "MTS_pepS",
+    "MTS_vahS",
+    "MTS_nobS",
+    "MTS_balS",
+    "MTS_claS",
+    "MTS_tecS",
+    "MTS_morS",
+    "MTS_favS",
+    "MTS_hazS",
+    "MTS_mivS",
+    "C0016"
+   ],
+   "seg_time_s": [
+    60.0,
+    120.0,
+    420.0,
+    120.0,
+    180.0,
+    133.2,
+    180.0,
+    120.0,
+    120.0,
+    184.7
+   ],
+   "track_m": [
+    571.3,
+    825.6,
+    7520.5,
+    1910.3,
+    2288.5,
+    1079.1,
+    2719.8,
+    1161.9,
+    825.6,
+    2256.1
+   ],
+   "headway_peak_min": 4.0,
+   "headway_offpeak_min": 10.0,
+   "existing": false,
+   "mode": "light_rail",
+   "description": "UCSD Central Campus Station \u2013 North Park"
+  },
+  {
+   "id": "N4",
+   "name": "Sky Line",
+   "color": "#039BE5",
+   "stations": [
+    "C0074",
+    "MTS_sdsS",
+    "MTS_frmS",
+    "MTS_msdS",
+    "MTS_quaS",
+    "MTS_fenS",
+    "MTS_rioS",
+    "MTS_mivS",
+    "MTS_hazS",
+    "MTS_favS"
+   ],
+   "seg_time_s": [
+    155.5,
+    240.0,
+    120.0,
+    120.0,
+    60.0,
+    120.0,
+    120.0,
+    120.0,
+    120.0
+   ],
+   "track_m": [
+    1588.9,
+    2930.6,
+    1367.9,
+    807.9,
+    788.6,
+    1501.5,
+    833.6,
+    825.6,
+    1161.9
+   ],
+   "headway_peak_min": 12.0,
+   "headway_offpeak_min": 12.0,
+   "existing": false,
+   "mode": "light_rail",
+   "description": "Rolando \u2013 Fashion Valley Station"
   }
  ],
  "transfer_links": [
@@ -1199,10 +1263,10 @@
   "scenario": "expansion_2B",
   "mode": "light_rail",
   "objective": "trips",
-  "algorithm": "alns",
-  "seed": 11,
+  "algorithm": "nsga2",
+  "seed": 37,
   "budget_musd": 2000.0,
-  "objective_value": 173019.863880131,
-  "trips_model": 173019.863880131
+  "objective_value": 169278.7958202504,
+  "trips_model": 169278.7958202504
  }
 }

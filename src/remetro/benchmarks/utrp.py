@@ -41,7 +41,7 @@ INSTANCES = {
 }
 # Best known C_p (mean of 10 seeds) as tabulated by Holliday, El-Geneidy & Dudek (2025),
 # Transportmetrica B 13(1), doi:10.1080/21680566.2025.2561863.
-BEST_KNOWN_CP = {"mandl": 10.18, "mumford0": 14.09, "mumford1": 21.69, "mumford2": 25.19, "mumford3": 27.96}
+BEST_KNOWN_CP = {"mandl": 10.18, "mumford0": 14.09, "mumford1": 21.69, "mumford2": 24.92, "mumford3": 27.60}
 
 
 def load_instance(name: str, root: Path = DATA) -> tuple[np.ndarray, np.ndarray]:

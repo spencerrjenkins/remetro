@@ -187,11 +187,11 @@ How to read this:
 | | Washington | Bay Area |
 |---|---|---|
 | Existing network: user benefit, trips | $1,658M/yr, 438k | $826M/yr, 319k |
-| $10B expansion: added benefit, BCR | +$74M/yr, 0.055 | +$79M/yr, 0.056 |
-| $25B expansion | +$118M/yr, 0.050 | +$97M/yr, 0.038 |
-| $50B expansion | +$160M/yr, 0.035 | +$130M/yr, 0.027 |
+| $10B expansion: added benefit, BCR | +$75M/yr, 0.059 | +$79M/yr, 0.056 |
+| $25B expansion | +$117M/yr, 0.047 | +$97M/yr, 0.038 |
+| $50B expansion | +$152M/yr, 0.034 | +$130M/yr, 0.027 |
 | Greenfield vs. existing, user benefit | +6.8%, dominates (cheaper to run) | +42%, does not dominate (O&M +$1.5B/yr) |
-| Sensitivity: minimum rank correlation | 0.96 | 0.80 (two-station choice set; otherwise ≥ 0.98) |
+| Sensitivity: minimum rank correlation | 0.82 (two-station choice set; otherwise ≥ 0.96) | 0.80 (two-station choice set; otherwise ≥ 0.98) |
 | Model ridership of the committed new line vs. agency forecast | Purple Line about 7% | BSVII about 26% |
 
 Diminishing returns to expansion show up in both regions with similar first-$10B
@@ -248,7 +248,7 @@ results.
 most riders are people the demand data never saw, and the model puts them where commuters
 would be.
 
-**What survives.** The plans agree with SANDAG's on *where* to build, and light rail beats a
+**What survives.** The plans of $10B and more agree with SANDAG's on *where* to build, and light rail beats a
 metro for the same $10B in every sensitivity case. **What does not** is the size of the
 gains: on a corridor like SANDAG's Purple Line the model predicts about three times SANDAG's
 ridership, at little more than half its cost per km.

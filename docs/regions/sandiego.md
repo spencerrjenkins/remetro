@@ -101,66 +101,70 @@ SANDAG's plan are in `planning_context.md` and are used only for comparison (§6
 
 ## 5. Results
 
-| Network | Capital cost (P50) | Added user benefit | Weekday trips (90% CI) | User-benefit BCR |
+| Network | Capital cost (P50) | Added user benefit | Weekday trips (90% range, choice coefficients only) | User-benefit BCR |
 |---|---|---|---|---|
 | San Diego rail today | $45B (replacement) | — ($181M/yr in total) | 137k (121–152k) | — |
-| Light rail, $2B budget | +$2.0B | +$64M/yr | 185k (162–207k) | 0.27 |
-| Light rail, $5B | +$4.9B | +$76M/yr | 194k (170–217k) | 0.18 |
-| Light rail, $10B | +$10.0B | +$154M/yr | 249k (205–285k) | 0.19 |
+| Light rail, $2B budget | +$2.0B | +$45M/yr | 170k (150–190k) | 0.21 |
+| Light rail, $5B | +$5.0B | +$66M/yr | 185k (162–211k) | 0.13 |
+| Light rail, $10B | +$9.7B | +$138M/yr | 237k (197–271k) | 0.17 |
 | Metro, $10B | +$9.6B | +$106M/yr | 214k (183–241k) | 0.13 |
 | Metro, $20B | +$19.7B | +$186M/yr | 274k (227–307k) | 0.11 |
 | Greenfield (light rail) | $44B (replacement) | +$253M/yr | 321k (251–374k) | 3.7 |
 
-The confidence intervals cover uncertainty in the estimated choice model only. They do not
-cover the weak fit in §3, so the true uncertainty is much wider.
+The 90% ranges cover uncertainty in the estimated choice coefficients only. They do not
+cover the weak fit in §3 or the model's structure, so the true uncertainty is much wider.
 
 **The designs**
 
-- **Light rail, $2B** adds only 7 km of new track. It mostly runs a train every 4 minutes
-  on existing Trolley track, on a new El Cajon–SDSU–Mission Valley–UC San Diego service.
-  It returns the most per dollar of any expansion, and its lesson is about frequency: the
+- **Light rail, $2B** adds only 7 km of new track. It mostly runs a train every 6 minutes
+  on existing Trolley track, on a new El Cajon–SDSU–Mission Valley–UC San Diego service,
+  with a short service between southeast San Diego and Lemon Grove every 10 minutes. It has
+  the highest benefit–cost ratio of any expansion, and its lesson is about frequency: the
   Orange and Green lines run every 15 minutes today.
-- **Light rail, $5B** builds 21 km from Chula Vista through southeast San Diego and City
-  Heights to Mission Valley, then shares track to UC San Diego.
-- **Light rail, $10B** builds 32 km from San Ysidro, Chula Vista and National City through
-  SDSU to Kearny Mesa, plus more frequent trains between Mission Valley and UC San Diego.
+- **Light rail, $5B** follows the same idea. It builds 15 km of new track in short links and
+  adds three services, mostly over existing track: San Ysidro–downtown and
+  Spring Street–SDSU–Old Town every 4 minutes, and Lemon Grove–downtown–UC San Diego
+  (Nobel Drive) every 6 minutes.
+- **Light rail, $10B** builds 34 km, nearly all of it on a line from Chula Vista through
+  National City, southeast San Diego and SDSU to Kearny Mesa, every 4 minutes. It also runs
+  more frequent trains between the border area (Beyer Blvd) and downtown.
 - **Metro, $10B** follows nearly the same inland corridor from Chula Vista to Kearny Mesa
   (27 km). **Metro, $20B** adds branches to Sorrento Mesa and farther into Chula Vista.
 
-**Light rail or metro?** At $10B light rail gives riders about 45% more. It can use track
+**Light rail or metro?** At $10B light rail gives riders about 30% more. It can use track
 that exists, and a metro here starts with no network to connect into except by transfer.
 Capacity is the argument on the other side. At its busiest point the $10B light-rail line
 is loaded to 1.6 times its planning capacity, because the model does not limit crowding.
 That rests on ridership that is probably several times too high.
 
 **Equity.** Today 63% of residents can reach fewer than 100,000 jobs within 45 minutes.
-That falls to 58% with light rail at $10B, 59% with a metro at $10B and 52% with one at
-$20B. The light-rail designs concentrate gains: the Palma ratio of job access *rises* from
-21.8 to 26.4 at $10B. The $20B metro lowers it to 17.1.
+That falls to 57% with light rail at $10B, 59% with a metro at $10B and 52% with one at
+$20B. Access is by rail, reached on foot or by a bus or car feeder at 25 km/h that the model
+gives everyone, or by walking alone. Bus-only trips are not counted. The levels depend on
+that assumption.
 
 **Robustness.** Across 13 one-at-a-time sensitivity cases:
 
 | Design | Added user benefit, range |
 |---|---|
-| Light rail $2B | $47–72M/yr |
-| Light rail $5B | $52–82M/yr |
-| Light rail $10B | $124–174M/yr |
+| Light rail $2B | $34–48M/yr |
+| Light rail $5B | $52–73M/yr |
+| Light rail $10B | $85–160M/yr |
 | Metro $10B | $60–124M/yr |
 | Metro $20B | $115–208M/yr |
 
-Every gain stays positive, and the ranking barely moves (Spearman ρ ≥ 0.99). The exception
-is cutting the station choice set to two stations (ρ = 0.92), where the $5B plan falls below
-the $2B plan. These cases test assumptions inside the model. They cannot test whether a
-commuting model suits San Diego at all.
+Every gain stays positive, and the ranking barely moves (Spearman ρ ≥ 0.97). Light rail
+beats the metro at $10B in every case. These cases test assumptions inside the model. They
+cannot test whether a commuting model suits San Diego at all.
 
 **Search.** Runs from different seeds end further apart than in a converged search:
 
-- The best $2B design ($245M/yr in total benefit) beats the *median* $5B run of every
-  algorithm. The $5B plan is likely well short of the best possible, so its small gain over
-  $2B should not be read as "the next $3B buys nothing".
-- The searches that aim for riders instead of value found designs with *fewer* riders at
-  $2B, $5B and $20B, and for the greenfield. They get 6 seeds and one algorithm, against 12
-  seeds and seven algorithms.
+- The best $2B design ($225M/yr in total benefit) beats the *median* $5B run of four of the
+  seven algorithms. The $5B plan is likely well short of the best possible, so its low
+  benefit–cost ratio should not be read as "the next $3B buys little".
+- The searches that aim for riders instead of value found designs with *fewer* riders in
+  every scenario except the $10B metro, where they found the same design. They get 6 seeds
+  and one algorithm, against 12 seeds and seven algorithms.
 
 ## 6. Against SANDAG's plans
 
@@ -170,14 +174,13 @@ commuting model suits San Diego at all.
 | Weekday riders on the line | 83,000 | 25,700–29,100 (2029) |
 | Cost per km | about $360M | $585–770M |
 
-- **Where to build: they agree.** The model was not shown SANDAG's plans. It chooses the
-  corridor through southeast San Diego and City Heights or SDSU, which SANDAG also found
-  to have the strongest demand.
+- **Where to build: they agree from $10B up.** The model was not shown SANDAG's plans. Its
+  $10B light-rail plan and both metro plans choose the corridor through southeast San
+  Diego and City Heights or SDSU, which SANDAG also found to have the strongest demand.
 - **How much it is worth: they do not.** The model's line has about three times the riders
   at roughly 50–60% of the price per km. If SANDAG is right on both, the value for money
-  would be far below the BCRs in §5. The model's light-rail lines carry even more (85,000
-  at $5B, 111,000 at $10B), though some of those riders are moved from the Blue and Green
-  lines whose track they share.
+  would be far below the BCRs in §5. The model's $10B light-rail line on this
+  corridor carries even more (99,000).
 - **Kearny Mesa and Sorrento Mesa** are served by the larger designs. SANDAG's adopted 2025
   Regional Plan has no funded rail there and uses Rapid bus instead.
 - **The airport** is not served by any expansion. Every SANDAG airport concept is

@@ -476,3 +476,51 @@ def test_every_algorithm_finds_a_feasible_utrp_route_set(algo):
 
     r = _bench_task("mumford0", algo, 11, 600)
     assert r["feasible"] and np.isfinite(r["cp"])
+
+
+def test_new_lines_pay_for_their_own_trains():
+    """A new line's rolling stock depends on its own headway, not on its share of running time."""
+    from types import SimpleNamespace
+
+    from remetro.cost import CostModel
+
+    cm = CostModel.__new__(CostModel)  # only the fleet arithmetic is under test
+    cfg = SimpleNamespace(design={"mode": "light_rail"}, service={"default_offpeak_headway_min": 15})
+    cm.U = SimpleNamespace(cfg=cfg)
+    cm.mode_params = {}
+    hours = {
+        "weekday_peak": 6,
+        "weekday_offpeak": 13,
+        "weekend_hours": 18,
+        "weekdays": 255,
+        "weekend_days": 110,
+    }
+    cm.p = {"cars_per_train": 3, "spare_ratio": 0.2, "car_musd": {"p50": 5.0}, "service_hours": hours}
+    old, new = np.array([30.0]), np.array([20.0])  # one-way running minutes
+
+    def net(headway):
+        return SimpleNamespace(
+            lines=[0, 1], seg_min=[old, new], headway_min=[15.0, headway], existing=[True, False]
+        )
+
+    cm.sunk = True
+    # cycle = 2 x 20 x 1.1 = 44 min: 11 trains every 4 min, 4 every 12 min; a car costs 3 x 1.2 x 5
+    assert cm._fleet_capex(net(4.0)) == pytest.approx(11 * 18.0)
+    assert cm._fleet_capex(net(12.0)) == pytest.approx(4 * 18.0)
+    cm.sunk = False  # replacement cost: the old line's 5 trains (66 / 15) are bought as well
+    assert cm._fleet_capex(net(4.0)) == pytest.approx((5 + 11) * 18.0)
+
+
+def test_resumed_runs_can_be_saved(tmp_path):
+    """Rows loaded from the cache hold JSON text and new rows hold lists; both must save."""
+    import json
+
+    import pandas as pd
+
+    from remetro.optimize.experiment import _save
+
+    new = {"best": [[[1, 2], 4.0]], "curve": [[1, 2.0]], "front": [[1.0, 2.0, 3.0]]}
+    cached = {k: json.dumps(v) for k, v in new.items()}
+    _save([cached, new], tmp_path / "runs.parquet")
+    out = pd.read_parquet(tmp_path / "runs.parquet")
+    assert out.iloc[0].to_dict() == out.iloc[1].to_dict() == cached

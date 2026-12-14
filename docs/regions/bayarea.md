@@ -76,7 +76,7 @@ its funding is less certain (a June 2026 Grand Jury report called the federal gr
 
 ## 4. Results
 
-| Network | Capital cost (P50) | User benefit | Added benefit | Weekday trips (90% CI) | User-benefit BCR |
+| Network | Capital cost (P50) | User benefit | Added benefit | Weekday trips (90% range, choice coefficients only) | User-benefit BCR |
 |---|---|---|---|---|---|
 | Bay Area rail today | $171B (replacement) | $826M/yr | — | 319k (305–331k) | — |
 | + committed (BSVII, Eastridge, Healdsburg) | sunk | $835M/yr | +$8M/yr | 322k | n/a |
@@ -85,9 +85,10 @@ its funding is less certain (a June 2026 Grand Jury report called the federal gr
 | Expansion, $50B budget | +$50.0B | $965M/yr | +$130M/yr | 366k | 0.027 |
 | Greenfield redesign | $170B (replacement) | $1,177M/yr | +$350M/yr vs. today | 430k | 0.25 (does not dominate) |
 
-- **Expansion returns look like Washington's.** User-benefit BCRs fall from 0.056
-  ($10B) to 0.027 ($50B); in Washington they fall from 0.055 to 0.035. As there, these
-  are lower bounds that count rider time savings only.
+- **Returns fall as the budget grows.** User-benefit BCRs fall from 0.056 ($10B) to 0.027
+  ($50B). These ratios count rider time savings only. Ridership error can run in either
+  direction. They should not be compared with another region's: BCRs scale directly with
+  κ, which is fitted separately in each region.
 - **The designs:**
   - The $10B design adds new BART services on existing track and short new links in the
     East Bay (San Lorenzo–Daly City, Oakland–Livermore, Richmond–Martinez,
@@ -107,14 +108,18 @@ its funding is less certain (a June 2026 Grand Jury report called the federal gr
   - The share of residents reaching fewer than 100,000 jobs within 45 minutes falls
     from 45.3% today to 39.0% ($10B) and 38.3% ($50B); for low-income residents,
     from 41.5% to 36.0% and 35.0%.
-  - The Palma ratio of job access falls from 35.4 to 26.5.
+  - Access here is by rail, reached on foot or by a bus or car
+    feeder at 25 km/h that the model gives everyone, or by walking alone. Bus-only trips are
+    not counted. The levels depend on that assumption.
 - **Committed projects:**
   - The three projects add 3,460 weekday trips; BART Silicon Valley Phase II accounts
     for 3,080 of them (`outputs/bayarea/validation/committed_without_bsvii.json`).
   - The model gives BSVII's four stations 3,700 weekday entries, about 26% of FTA's
     current-year forecast of 14,200 daily linked trips (FTA risk assessment, 2024).
   - Washington's Purple Line received about 7% of its forecast, so the
-    under-prediction of new lines is milder here but in the same direction.
+    under-prediction against forecasts is milder here but in the same direction. Against
+    *observed* riders on a recent extension the error reverses: the model over-predicts
+    Milpitas and Berryessa by 42% ([VALIDATION.md](../VALIDATION.md) §7).
 - **Robustness:** across 14 one-at-a-time sensitivity cases:
   - every expansion's gain stays positive ($10B: +$61–166M/yr; $50B: +$40–272M/yr);
   - the greenfield benefit stays 29–45% above today's network;

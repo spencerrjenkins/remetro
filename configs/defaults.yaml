@@ -67,7 +67,7 @@ service:
   transfer_walk_min: 3.0
   track_capacity_tph: 26            # region: signalling of the design mode (WMATA ~26 tph)
   train_capacity_pax: 800           # region: design-mode train capacity at the planning load
-  peak_hour_share: 0.12             # share of daily entries in the busiest hour (ASSUMPTION; sensitivity)
+  peak_hour_share: 0.12             # share of daily entries in the busiest hour (ASSUMPTION; not sensitivity-tested)
 
 candidates:
   min_spacing_core_m: 900
